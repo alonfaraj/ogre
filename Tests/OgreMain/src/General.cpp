@@ -265,6 +265,29 @@ static void createRandomEntityClones(Entity* ent, size_t cloneCount, const Vecto
     }
 }
 
+struct DestroyCounter : public MovableObject::Listener
+{
+    int destroyed = 0;
+    void objectDestroyed(MovableObject*) override { destroyed++; }
+};
+
+TEST_F(SceneNodeTest, SkyReplacesOldEntities)
+{
+    DestroyCounter plane, dome;
+
+    mSceneMgr->setSkyPlane(true, Plane(Vector3::NEGATIVE_UNIT_Y, -100), "BaseWhite");
+    for (auto& o : mSceneMgr->getMovableObjects(MOT_ENTITY))
+        o.second->setListener(&plane);
+    mSceneMgr->setSkyPlane(true, Plane(Vector3::NEGATIVE_UNIT_Y, -100), "BaseWhite");
+    EXPECT_EQ(plane.destroyed, 1);
+
+    mSceneMgr->setSkyDome(true, "BaseWhite");
+    for (auto& o : mSceneMgr->getMovableObjects(MOT_ENTITY))
+        o.second->setListener(&dome);
+    mSceneMgr->setSkyDome(true, "BaseWhite");
+    EXPECT_EQ(dome.destroyed, 5);
+}
+
 struct SceneQueryTest : public RootWithoutRenderSystemFixture {
     SceneManager* mSceneMgr;
     Camera* mCamera;
