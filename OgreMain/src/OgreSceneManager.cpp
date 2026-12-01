@@ -1183,6 +1183,14 @@ void SceneManager::setSkyPlane(
                  groupName);
 }
 
+/// the sky renderers register their entities under fixed names, which a new sky reuses
+static void destroySkyEntities(SceneManager* sm)
+{
+    sm->destroyMovableObject(sm->getName() + "SkyPlane", MOT_ENTITY);
+    for (int i = 0; i < 5; ++i)
+        sm->destroyMovableObject("SkyDomePlane" + StringConverter::toString(i), MOT_ENTITY);
+}
+
 void SceneManager::_setSkyPlane(bool enable, const Plane& plane, const String& materialName,
                                 Real gscale, Real tiling, uint8 renderQueue, Real bow,
                                 int xsegments, int ysegments, const String& groupName)
@@ -1190,6 +1198,9 @@ void SceneManager::_setSkyPlane(bool enable, const Plane& plane, const String& m
     setSkyRenderingEnabled(false);
     if(!enable)
         return;
+
+    destroySkyEntities(this);
+    mSkyRenderer.reset();
 
     auto skyPlane = new SkyPlaneRenderer(this);
     skyPlane->create(plane, materialName, gscale, tiling, renderQueue, bow, xsegments, ysegments, groupName);
@@ -1217,6 +1228,9 @@ void SceneManager::_setSkyBox(bool enable, const String& materialName, Real dist
     setSkyRenderingEnabled(false);
     if(!enable)
         return;
+
+    destroySkyEntities(this);
+    mSkyRenderer.reset();
 
     auto skyBox = new SkyBoxRenderer(this);
     skyBox->create(materialName, distance, renderQueue, orientation, groupName);
@@ -1249,6 +1263,9 @@ void SceneManager::_setSkyDome(bool enable, const String& materialName, Real cur
     setSkyRenderingEnabled(false);
     if(!enable)
         return;
+
+    destroySkyEntities(this);
+    mSkyRenderer.reset();
 
     auto skyDome = new SkyDomeRenderer(this);
     skyDome->create(materialName, curvature, tiling, distance, renderQueue, orientation, xsegments, ysegments,

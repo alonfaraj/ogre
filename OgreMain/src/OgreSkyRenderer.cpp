@@ -239,13 +239,6 @@ void SceneManager::SkyDomeRenderer::create(
 
         String entName = "SkyDomePlane" + StringConverter::toString(i);
 
-        // Create entity
-        if (mSkyDomeEntity[i])
-        {
-            // destroy old one, do it by name for speed
-            mSceneManager->destroyEntity(entName);
-            mSkyDomeEntity[i] = 0;
-        }
         // construct manually so we don't have problems if destroyAllMovableObjects called
         MovableObjectFactory* factory = Root::getSingleton().getMovableObjectFactory(MOT_ENTITY);
 
