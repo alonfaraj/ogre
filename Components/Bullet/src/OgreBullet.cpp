@@ -42,7 +42,7 @@ btCapsuleShape* createCapsuleCollider(const MovableObject* mo)
 
     auto sz = mo->getBoundingBox().getHalfSize();
 
-    btScalar height = std::max(sz.x, std::max(sz.y, sz.z));
+    const btScalar height = std::max(sz.x, std::max(sz.y, sz.z));
     btScalar radius;
     btCapsuleShape* shape;
     // Orient the capsule such that its height is aligned with the largest dimension.
@@ -74,7 +74,7 @@ btCylinderShape* createCylinderCollider(const MovableObject* mo)
 
     auto sz = convert(mo->getBoundingBox().getHalfSize());
 
-    btScalar height = std::max(sz.x(), std::max(sz.y(), sz.z()));
+    const btScalar height = std::max(sz.x(), std::max(sz.y(), sz.z()));
     btCylinderShape* shape;
     // Orient the capsule such that its height is aligned with the largest dimension.
     if (height == sz.y())
@@ -107,7 +107,7 @@ btHeightfieldTerrainShape* createHeightfieldTerrainShape(const Terrain* terrain,
 #ifdef OGRE_BUILD_COMPONENT_TERRAIN
     OgreAssert(terrain && terrain->getHeightData() && terrain->isLoaded(), "invalid terrain supplied");
     int i;
-    uint16 size = terrain->getSize();
+    const uint16 size = terrain->getSize();
     float *heightData = terrain->getHeightData();
     /* need to flip terrain data */
 
@@ -117,12 +117,12 @@ btHeightfieldTerrainShape* createHeightfieldTerrainShape(const Terrain* terrain,
             heightData + size * (size - i - 1),
             sizeof(float) * size);
     }
-    Real minHeight = terrain->getMinHeight();
-    Real maxHeight = terrain->getMaxHeight();
+    const Real minHeight = terrain->getMinHeight();
+    const Real maxHeight = terrain->getMaxHeight();
     data->bodyPosition = terrain->getPosition();
-    Real worldSize = terrain->getWorldSize();
-    float scaled = worldSize / (size - 1);
-    btVector3 localScale(scaled, 1.0f, scaled);
+    const Real worldSize = terrain->getWorldSize();
+    const float scaled = worldSize / (size - 1);
+    const btVector3 localScale(scaled, 1.0f, scaled);
     btHeightfieldTerrainShape *shape = new btHeightfieldTerrainShape((int)size, (int)size,
                                         data->terrainHeights, 1, minHeight, maxHeight,
                                         1, PHY_FLOAT, true);
@@ -145,7 +145,7 @@ struct EntityCollisionListener
 
 static void onTick(btDynamicsWorld* world, btScalar timeStep)
 {
-    int numManifolds = world->getDispatcher()->getNumManifolds();
+    const int numManifolds = world->getDispatcher()->getNumManifolds();
     auto manifolds = world->getDispatcher()->getInternalManifoldPointer();
     for (int i = 0; i < numManifolds; i++)
     {
@@ -369,11 +369,11 @@ btRigidBody* DynamicsWorld::addTerrainRigidBody(TerrainGroup* terrainGroup, long
 btRigidBody* DynamicsWorld::addTerrainRigidBody(Terrain* terrain, int group, int mask, bool debugDraw)
 {
 #ifdef OGRE_BUILD_COMPONENT_TERRAIN
-    btVector3 inertia(0, 0, 0);
+    const btVector3 inertia(0, 0, 0);
     HeightFieldData hfdata;
     btHeightfieldTerrainShape* shape = createHeightfieldTerrainShape(terrain, &hfdata);
     /* FIXME: destroy this node when terrain chunk is destroyed */
-    Ogre::Vector3 positionOffset = hfdata.bodyPosition - terrain->getPosition();
+    const Ogre::Vector3 positionOffset = hfdata.bodyPosition - terrain->getPosition();
     SceneNode* node = terrain->_getRootSceneNode()->createChildSceneNode(positionOffset, Quaternion::IDENTITY);
     RigidBodyState* state = new RigidBodyState(node);
     auto rb = new btRigidBody(0, state, shape, inertia);
@@ -468,8 +468,8 @@ struct RayResultCallbackWrapper : public btCollisionWorld::RayResultCallback
 void CollisionWorld::rayTest(const Ray& ray, RayResultCallback* callback, float maxDist)
 {
     RayResultCallbackWrapper wrapper(callback, maxDist);
-    btVector3 from = convert(ray.getOrigin());
-    btVector3 to = convert(ray.getPoint(maxDist));
+    const btVector3 from = convert(ray.getOrigin());
+    const btVector3 to = convert(ray.getPoint(maxDist));
     mBtWorld->rayTest(from, to, wrapper);
 }
 
@@ -507,7 +507,7 @@ void VertexIndexToShape::addStaticVertexData(const VertexData* vertex_data)
     // Get the positional buffer element
     {
         const VertexElement* posElem = data->vertexDeclaration->findElementBySemantic(VES_POSITION);
-        HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(posElem->getSource());
+        const HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(posElem->getSource());
         const unsigned int vSize = (unsigned int)vbuf->getVertexSize();
 
         unsigned char* vertex =
@@ -553,7 +553,7 @@ void VertexIndexToShape::addAnimatedVertexData(const VertexData* vertex_data, co
     {
         const VertexElement* posElem = data->vertexDeclaration->findElementBySemantic(VES_POSITION);
         assert(posElem);
-        HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(posElem->getSource());
+        const HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(posElem->getSource());
         const unsigned int vSize = (unsigned int)vbuf->getVertexSize();
 
         unsigned char* vertex =
@@ -580,7 +580,7 @@ void VertexIndexToShape::addAnimatedVertexData(const VertexData* vertex_data, co
         const VertexElement* bneElem = vertex_data->vertexDeclaration->findElementBySemantic(VES_BLEND_INDICES);
         assert(bneElem);
 
-        HardwareVertexBufferSharedPtr vbuf = vertex_data->vertexBufferBinding->getBuffer(bneElem->getSource());
+        const HardwareVertexBufferSharedPtr vbuf = vertex_data->vertexBufferBinding->getBuffer(bneElem->getSource());
         const unsigned int vSize = (unsigned int)vbuf->getVertexSize();
         unsigned char* vertex = static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY)) +
                                 vertex_data->vertexStart * vSize;
@@ -634,7 +634,7 @@ void VertexIndexToShape::addIndexData(IndexData* data, const unsigned int offset
     mIndexBuffer = tmp_ind;
 
     const unsigned int numTris = (unsigned int)data->indexCount / 3;
-    HardwareIndexBufferSharedPtr ibuf = data->indexBuffer;
+    const HardwareIndexBufferSharedPtr ibuf = data->indexBuffer;
     const bool use32bitindexes = (ibuf->getType() == HardwareIndexBuffer::IT_32BIT);
     unsigned int index_offset = prev_size;
 
@@ -719,7 +719,7 @@ btBvhTriangleMeshShape* VertexIndexToShape::createTrimesh()
 {
     assert(mVertexCount && (mIndexCount >= 6) && ("Mesh must have some vertices and at least 6 indices (2 triangles)"));
 
-    unsigned int numFaces = mIndexCount / 3;
+    const unsigned int numFaces = mIndexCount / 3;
 
     btTriangleMesh* trimesh = new btTriangleMesh();
     unsigned int* indices = mIndexBuffer;
@@ -806,7 +806,7 @@ void VertexIndexToShape::addEntity(const Entity* entity, const Affine3& transfor
     mTransform = transform;
     mScale = node ? node->getScale() : Vector3(1, 1, 1);
 
-    bool hasSkeleton = entity->hasSkeleton();
+    const bool hasSkeleton = entity->hasSkeleton();
 
     if (entity->getMesh()->sharedVertexData)
     {
@@ -896,7 +896,7 @@ void DebugDrawer::drawLine(const btVector3& from, const btVector3& to, const btV
     else if (mLines.getCurrentVertexCount() == 0)
         mLines.beginUpdate(0);
 
-    ColourValue col(color.x(), color.y(), color.z());
+    const ColourValue col(color.x(), color.y(), color.z());
     mLines.position(convert(from));
     mLines.colour(col);
     mLines.position(convert(to));
@@ -938,14 +938,14 @@ bool KinematicMotionSimple::recoverFromPenetration(btCollisionWorld* collisionWo
 
     btVector3 minAabb, maxAabb;
     bool shapes_found = false;
-    btTransform bodyPosition = mGhostObject->getWorldTransform();
+    const btTransform bodyPosition = mGhostObject->getWorldTransform();
     btDispatcher* dispatch = collisionWorld->getDispatcher();
 
     /* This is taken from Godot to implement btCompoundShape here */
     for (int kinIndex = 0; kinIndex < (int)mCollisionShapes.size(); kinIndex++)
     {
 
-        btTransform shapeTransform = bodyPosition * mCollisionTransforms[kinIndex];
+        const btTransform shapeTransform = bodyPosition * mCollisionTransforms[kinIndex];
 
         btVector3 shapeAabbMin, shapeAabbMax;
         mCollisionShapes[kinIndex]->getAabb(shapeTransform, shapeAabbMin, shapeAabbMax);
@@ -1011,8 +1011,8 @@ bool KinematicMotionSimple::recoverFromPenetration(btCollisionWorld* collisionWo
         if (mManifoldArray.size() == 0 && mAllowManualNarrowPhase)
         {
             /* Manual narrow phase: because Bullet does not collide ghosts by default */
-            btCollisionObjectWrapper obA(NULL, obj0->getCollisionShape(), obj0, obj0->getWorldTransform(), -1, i);
-            btCollisionObjectWrapper obB(NULL, obj1->getCollisionShape(), obj1, obj1->getWorldTransform(), -1, 0);
+            const btCollisionObjectWrapper obA(NULL, obj0->getCollisionShape(), obj0, obj0->getWorldTransform(), -1, i);
+            const btCollisionObjectWrapper obB(NULL, obj1->getCollisionShape(), obj1, obj1->getWorldTransform(), -1, 0);
             btCollisionAlgorithm* algorithm = dispatch->findAlgorithm(&obA, &obB, NULL, BT_CONTACT_POINT_ALGORITHMS);
             DeepPenetrationContactResultCallback contactPointResult(&obA, &obB);
 
@@ -1021,7 +1021,7 @@ bool KinematicMotionSimple::recoverFromPenetration(btCollisionWorld* collisionWo
             dispatch->freeCollisionAlgorithm(algorithm);
             if (contactPointResult.hasHit())
             {
-                btVector3 touchingNormal = contactPointResult.mNormal;
+                const btVector3 touchingNormal = contactPointResult.mNormal;
                 mCurrentPosition += touchingNormal * contactPointResult.mPenetrationDistance * btScalar(0.2);
                 penetration = true;
             }
@@ -1031,12 +1031,12 @@ bool KinematicMotionSimple::recoverFromPenetration(btCollisionWorld* collisionWo
             for (int j = 0; j < mManifoldArray.size(); j++)
             {
                 btPersistentManifold* manifold = mManifoldArray[j];
-                btScalar directionSign = manifold->getBody0() == mGhostObject ? btScalar(-1.0) : btScalar(1.0);
+                const btScalar directionSign = manifold->getBody0() == mGhostObject ? btScalar(-1.0) : btScalar(1.0);
                 for (int p = 0; p < manifold->getNumContacts(); p++)
                 {
                     const btManifoldPoint& pt = manifold->getContactPoint(p);
 
-                    btScalar dist = pt.getDistance();
+                    const btScalar dist = pt.getDistance();
 
                     if (dist < -mMaxPenetrationDepth)
                     {
@@ -1047,7 +1047,7 @@ bool KinematicMotionSimple::recoverFromPenetration(btCollisionWorld* collisionWo
                         //	m_touchingNormal = pt.m_normalWorldOnB * directionSign;//??
 
                         //}
-                        btVector3 touchingNormal = pt.m_normalWorldOnB;
+                        const btVector3 touchingNormal = pt.m_normalWorldOnB;
                         if (touchingNormal.y() > 0 && (touchingNormal.y() > Ogre::Math::Abs(touchingNormal.x()) ||
                                                        touchingNormal.y() > Ogre::Math::Abs(touchingNormal.z())))
                             mIsOnFloor = true;
@@ -1133,7 +1133,7 @@ void KinematicMotionSimple::setupCollisionShapes(btCollisionObject* body)
             //            std::cout << "\tchild shape: " << i << " " << shape;
             //            std::cout << "\tchild shape: " << i << " is compound: " << shape->isCompound();
             //            std::cout << "\tchild shape: " << i << " is convex: " << shape->isConvex();
-            btTransform xform = s.second * s.first->getChildTransform(i);
+            const btTransform xform = s.second * s.first->getChildTransform(i);
             //            std::cout << i << ": " << shape << "\n";
             if (shape->isConvex())
             {

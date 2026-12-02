@@ -75,7 +75,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PropertySet::addProperty(PropertyBase* prop)
     {
-        std::pair<PropertyMap::iterator, bool> retPair = mPropertyMap.emplace(prop->getName(), prop);
+        const std::pair<PropertyMap::iterator, bool> retPair = mPropertyMap.emplace(prop->getName(), prop);
         if (!retPair.second)
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, "Duplicate property entry!",
                 "PropertySet::addProperty");
@@ -83,13 +83,13 @@ namespace Ogre
     //---------------------------------------------------------------------
     bool PropertySet::hasProperty(const String& name) const
     {
-        PropertyMap::const_iterator i = mPropertyMap.find(name);
+        const PropertyMap::const_iterator i = mPropertyMap.find(name);
         return i != mPropertyMap.end();
     }
     //---------------------------------------------------------------------
     PropertyBase* PropertySet::getProperty(const String& name) const
     {
-        PropertyMap::const_iterator i = mPropertyMap.find(name);
+        const PropertyMap::const_iterator i = mPropertyMap.find(name);
         if (i != mPropertyMap.end())
             return i->second;
         else
@@ -175,7 +175,7 @@ namespace Ogre
     {
         for (const auto& v : values)
         {
-            PropertyMap::iterator j = mPropertyMap.find(v.first);
+            const PropertyMap::iterator j = mPropertyMap.find(v.first);
             if (j != mPropertyMap.end())
             {
                 // matching properties
