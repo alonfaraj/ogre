@@ -92,7 +92,7 @@ namespace Volume {
         // Add vertex-normals to the buffer
         decl->addElement(0, offset, VET_FLOAT3, VES_NORMAL);
 
-        HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(
+        const HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(
             decl->getVertexSize(MAIN_BINDING),
             operation.vertexData->vertexCount,
             HardwareBuffer::HBU_STATIC_WRITE_ONLY);

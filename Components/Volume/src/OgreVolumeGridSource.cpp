@@ -34,7 +34,7 @@ namespace Volume {
     
     Vector3 GridSource::getIntersectionStart(const Ray &ray, Real maxDistance) const
     {
-        AxisAlignedBox box((Real)0, (Real)0, (Real)0, (Real)mWidth / mPosXScale, (Real)mHeight / mPosYScale, (Real)mDepth / mPosZScale);
+        const AxisAlignedBox box((Real)0, (Real)0, (Real)0, (Real)mWidth / mPosXScale, (Real)mHeight / mPosYScale, (Real)mDepth / mPosZScale);
         
         // Inside the grid
         if (box.intersects(ray.getOrigin()))
@@ -43,10 +43,10 @@ namespace Volume {
         }
         
         // Outside the grid, ray intersects it
-        std::pair<bool, Real> intersection = ray.intersects(box);
+        const std::pair<bool, Real> intersection = ray.intersects(box);
         if (intersection.first)
         {
-            Vector3 direction = ray.getDirection().normalisedCopy();
+            const Vector3 direction = ray.getDirection().normalisedCopy();
             return ray.getOrigin() + direction * intersection.second;
         }
 
@@ -58,13 +58,13 @@ namespace Volume {
 
     Vector3 GridSource::getIntersectionEnd(const Ray &ray, Real maxDistance) const
     {
-        AxisAlignedBox box((Real)0, (Real)0, (Real)0, (Real)mWidth / mPosXScale, (Real)mHeight / mPosYScale, (Real)mDepth / mPosZScale);
-        Vector3 direction = ray.getDirection().normalisedCopy();
-        Vector3 invertedDirection = (Real)-1.0 * direction;
-        Vector3 origin = ray.getOrigin() + direction * box.getSize().length();
+        const AxisAlignedBox box((Real)0, (Real)0, (Real)0, (Real)mWidth / mPosXScale, (Real)mHeight / mPosYScale, (Real)mDepth / mPosZScale);
+        const Vector3 direction = ray.getDirection().normalisedCopy();
+        const Vector3 invertedDirection = (Real)-1.0 * direction;
+        const Vector3 origin = ray.getOrigin() + direction * box.getSize().length();
 
-        Ray inverted(origin, invertedDirection);
-        std::pair<bool, Real> intersection = inverted.intersects(box);
+        const Ray inverted(origin, invertedDirection);
+        const std::pair<bool, Real> intersection = inverted.intersects(box);
         if (intersection.first)
         {
             return origin + invertedDirection * intersection.second;
@@ -91,35 +91,35 @@ namespace Volume {
     
     Vector4 GridSource::getValueAndGradient(const Vector3 &position) const
     {
-        Vector3 scaledPosition(position.x * mPosXScale, position.y * mPosYScale, position.z * mPosZScale);
+        const Vector3 scaledPosition(position.x * mPosXScale, position.y * mPosYScale, position.z * mPosZScale);
         Vector3 gradient;
         if (mTrilinearGradient)
         {
-            size_t x0 = (size_t)scaledPosition.x;
-            size_t x1 = (size_t)ceil(scaledPosition.x);
-            size_t y0 = (size_t)scaledPosition.y;
-            size_t y1 = (size_t)ceil(scaledPosition.y);
-            size_t z0 = (size_t)scaledPosition.z;
-            size_t z1 = (size_t)ceil(scaledPosition.z);
+            const size_t x0 = (size_t)scaledPosition.x;
+            const size_t x1 = (size_t)ceil(scaledPosition.x);
+            const size_t y0 = (size_t)scaledPosition.y;
+            const size_t y1 = (size_t)ceil(scaledPosition.y);
+            const size_t z0 = (size_t)scaledPosition.z;
+            const size_t z1 = (size_t)ceil(scaledPosition.z);
         
-            Real dX = scaledPosition.x - (Real)x0;
-            Real dY = scaledPosition.y - (Real)y0;
-            Real dZ = scaledPosition.z - (Real)z0;
+            const Real dX = scaledPosition.x - (Real)x0;
+            const Real dY = scaledPosition.y - (Real)y0;
+            const Real dZ = scaledPosition.z - (Real)z0;
         
-            Vector3 f000 = getGradient(x0, y0, z0);
-            Vector3 f100 = getGradient(x1, y0, z0);
-            Vector3 f010 = getGradient(x0, y1, z0);
-            Vector3 f001 = getGradient(x0, y0, z1);
-            Vector3 f101 = getGradient(x1, y0, z1);
-            Vector3 f011 = getGradient(x0, y1, z1);
-            Vector3 f110 = getGradient(x1, y1, z0);
-            Vector3 f111 = getGradient(x1, y1, z1);
+            const Vector3 f000 = getGradient(x0, y0, z0);
+            const Vector3 f100 = getGradient(x1, y0, z0);
+            const Vector3 f010 = getGradient(x0, y1, z0);
+            const Vector3 f001 = getGradient(x0, y0, z1);
+            const Vector3 f101 = getGradient(x1, y0, z1);
+            const Vector3 f011 = getGradient(x0, y1, z1);
+            const Vector3 f110 = getGradient(x1, y1, z0);
+            const Vector3 f111 = getGradient(x1, y1, z1);
 
-            Real oneMinX = (Real)1.0 - dX;
-            Real oneMinY = (Real)1.0 - dY;
-            Real oneMinZ = (Real)1.0 - dZ;
-            Real oneMinXoneMinY = oneMinX * oneMinY;
-            Real dXOneMinY = dX * oneMinY;
+            const Real oneMinX = (Real)1.0 - dX;
+            const Real oneMinY = (Real)1.0 - dY;
+            const Real oneMinZ = (Real)1.0 - dZ;
+            const Real oneMinXoneMinY = oneMinX * oneMinY;
+            const Real dXOneMinY = dX * oneMinY;
 
             gradient = oneMinZ * (f000 * oneMinXoneMinY
                 + f100 * dXOneMinY
@@ -144,35 +144,35 @@ namespace Volume {
     
     Real GridSource::getValue(const Vector3 &position) const
     {
-        Vector3 scaledPosition(position.x * mPosXScale, position.y * mPosYScale, position.z * mPosZScale);
+        const Vector3 scaledPosition(position.x * mPosXScale, position.y * mPosYScale, position.z * mPosZScale);
         Real value;
         if (mTrilinearValue)
         {
-            size_t x0 = (size_t)scaledPosition.x;
-            size_t x1 = (size_t)ceil(scaledPosition.x);
-            size_t y0 = (size_t)scaledPosition.y;
-            size_t y1 = (size_t)ceil(scaledPosition.y);
-            size_t z0 = (size_t)scaledPosition.z;
-            size_t z1 = (size_t)ceil(scaledPosition.z);
+            const size_t x0 = (size_t)scaledPosition.x;
+            const size_t x1 = (size_t)ceil(scaledPosition.x);
+            const size_t y0 = (size_t)scaledPosition.y;
+            const size_t y1 = (size_t)ceil(scaledPosition.y);
+            const size_t z0 = (size_t)scaledPosition.z;
+            const size_t z1 = (size_t)ceil(scaledPosition.z);
 
-            Real dX = scaledPosition.x - (Real)x0;
-            Real dY = scaledPosition.y - (Real)y0;
-            Real dZ = scaledPosition.z - (Real)z0;
+            const Real dX = scaledPosition.x - (Real)x0;
+            const Real dY = scaledPosition.y - (Real)y0;
+            const Real dZ = scaledPosition.z - (Real)z0;
 
-            Real f000 = getVolumeGridValue(x0, y0, z0);
-            Real f100 = getVolumeGridValue(x1, y0, z0);
-            Real f010 = getVolumeGridValue(x0, y1, z0);
-            Real f001 = getVolumeGridValue(x0, y0, z1);
-            Real f101 = getVolumeGridValue(x1, y0, z1);
-            Real f011 = getVolumeGridValue(x0, y1, z1);
-            Real f110 = getVolumeGridValue(x1, y1, z0);
-            Real f111 = getVolumeGridValue(x1, y1, z1);
+            const Real f000 = getVolumeGridValue(x0, y0, z0);
+            const Real f100 = getVolumeGridValue(x1, y0, z0);
+            const Real f010 = getVolumeGridValue(x0, y1, z0);
+            const Real f001 = getVolumeGridValue(x0, y0, z1);
+            const Real f101 = getVolumeGridValue(x1, y0, z1);
+            const Real f011 = getVolumeGridValue(x0, y1, z1);
+            const Real f110 = getVolumeGridValue(x1, y1, z0);
+            const Real f111 = getVolumeGridValue(x1, y1, z1);
 
-            Real oneMinX = (Real)1.0 - dX;
-            Real oneMinY = (Real)1.0 - dY;
-            Real oneMinZ = (Real)1.0 - dZ;
-            Real oneMinXoneMinY = oneMinX * oneMinY;
-            Real dXOneMinY = dX * oneMinY;
+            const Real oneMinX = (Real)1.0 - dX;
+            const Real oneMinY = (Real)1.0 - dY;
+            const Real oneMinZ = (Real)1.0 - dZ;
+            const Real oneMinXoneMinY = oneMinX * oneMinY;
+            const Real dXOneMinY = dX * oneMinY;
 
             value = oneMinZ * (f000 * oneMinXoneMinY
                 + f100 * dXOneMinY
@@ -187,9 +187,9 @@ namespace Volume {
         else
         {
             // Nearest neighbour else
-            size_t x = (size_t)(scaledPosition.x + (Real)0.5);
-            size_t y = (size_t)(scaledPosition.y + (Real)0.5);
-            size_t z = (size_t)(scaledPosition.z + (Real)0.5);
+            const size_t x = (size_t)(scaledPosition.x + (Real)0.5);
+            const size_t y = (size_t)(scaledPosition.y + (Real)0.5);
+            const size_t z = (size_t)(scaledPosition.z + (Real)0.5);
             value = (Real)getVolumeGridValue(x, y, z);
         }
         return value;
@@ -220,25 +220,25 @@ namespace Volume {
     
     void GridSource::combineWithSource(CSGOperationSource *operation, Source *source, const Vector3 &center, Real radius)
     {
-        Real worldWidthScale = (Real)1.0 / mPosXScale;
-        Real worldHeightScale = (Real)1.0 / mPosYScale;
-        Real worldDepthScale = (Real)1.0 / mPosZScale;
+        const Real worldWidthScale = (Real)1.0 / mPosXScale;
+        const Real worldHeightScale = (Real)1.0 / mPosYScale;
+        const Real worldDepthScale = (Real)1.0 / mPosZScale;
 
         operation->setSourceA(this);
         operation->setSourceB(source);
         // No need for trilineaer interpolation here as we iterate over the
         // cells anyway.
-        bool oldTrilinearValue = mTrilinearValue;
+        const bool oldTrilinearValue = mTrilinearValue;
         mTrilinearValue = false;
         float value;
         int x, y;
-        Vector3 scaledCenter(center.x * mPosXScale, center.y * mPosYScale, center.z * mPosZScale);
-        int xStart = Math::Clamp(static_cast<int>(scaledCenter.x - radius * mPosXScale), 0, static_cast<int>(mWidth));
-        int xEnd = Math::Clamp(static_cast<int>(scaledCenter.x + radius * mPosXScale), 0, static_cast<int>(mWidth));
-        int yStart = Math::Clamp(static_cast<int>(scaledCenter.y - radius * mPosYScale), 0, static_cast<int>(mHeight));
-        int yEnd = Math::Clamp(static_cast<int>(scaledCenter.y + radius * mPosYScale), 0, static_cast<int>(mHeight));
-        int zStart = Math::Clamp(static_cast<int>(scaledCenter.z - radius * mPosZScale), 0, static_cast<int>(mDepth));
-        int zEnd = Math::Clamp(static_cast<int>(scaledCenter.z + radius * mPosZScale), 0, static_cast<int>(mDepth));
+        const Vector3 scaledCenter(center.x * mPosXScale, center.y * mPosYScale, center.z * mPosZScale);
+        const int xStart = Math::Clamp(static_cast<int>(scaledCenter.x - radius * mPosXScale), 0, static_cast<int>(mWidth));
+        const int xEnd = Math::Clamp(static_cast<int>(scaledCenter.x + radius * mPosXScale), 0, static_cast<int>(mWidth));
+        const int yStart = Math::Clamp(static_cast<int>(scaledCenter.y - radius * mPosYScale), 0, static_cast<int>(mHeight));
+        const int yEnd = Math::Clamp(static_cast<int>(scaledCenter.y + radius * mPosYScale), 0, static_cast<int>(mHeight));
+        const int zStart = Math::Clamp(static_cast<int>(scaledCenter.z - radius * mPosZScale), 0, static_cast<int>(mDepth));
+        const int zEnd = Math::Clamp(static_cast<int>(scaledCenter.z + radius * mPosZScale), 0, static_cast<int>(mDepth));
         Vector3 pos;
         for (int z = zStart; z < zEnd; ++z)
         {

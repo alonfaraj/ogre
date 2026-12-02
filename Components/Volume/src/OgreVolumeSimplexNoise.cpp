@@ -90,17 +90,17 @@ namespace Volume {
     {
         Real n0, n1, n2, n3; // Noise contributions from the four corners
         // Skew the input space to determine which simplex cell we're in
-        Real s = (xIn + yIn + zIn) * F3; // Very nice and simple skew factor for 3D
-        int i = (int)std::floor(xIn + s);
-        int j = (int)std::floor(yIn + s);
-        int k = (int)std::floor(zIn + s);
-        Real t = (i + j + k) * G3;
-        Real X0 = i - t; // Unskew the cell origin back to (x,y,z) space
-        Real Y0 = j - t;
-        Real Z0 = k - t;
-        Real x0 = xIn - X0; // The x,y,z distances from the cell origin
-        Real y0 = yIn - Y0;
-        Real z0 = zIn - Z0;
+        const Real s = (xIn + yIn + zIn) * F3; // Very nice and simple skew factor for 3D
+        const int i = (int)std::floor(xIn + s);
+        const int j = (int)std::floor(yIn + s);
+        const int k = (int)std::floor(zIn + s);
+        const Real t = (i + j + k) * G3;
+        const Real X0 = i - t; // Unskew the cell origin back to (x,y,z) space
+        const Real Y0 = j - t;
+        const Real Z0 = k - t;
+        const Real x0 = xIn - X0; // The x,y,z distances from the cell origin
+        const Real y0 = yIn - Y0;
+        const Real z0 = zIn - Z0;
         // For the 3D case, the simplex shape is a slightly irregular tetrahedron.
         // Determine which simplex we are in.
         int i1, j1, k1; // Offsets for second corner of simplex in (i,j,k) coords
@@ -169,23 +169,23 @@ namespace Volume {
         // a step of (0,1,0) in (i,j,k) means a step of (-c,1-c,-c) in (x,y,z), and
         // a step of (0,0,1) in (i,j,k) means a step of (-c,-c,1-c) in (x,y,z), where
         // c = 1/6.
-        Real x1 = x0 - i1 + G3; // Offsets for second corner in (x,y,z) coords
-        Real y1 = y0 - j1 + G3;
-        Real z1 = z0 - k1 + G3;
-        Real x2 = x0 - i2 + (Real)2.0 * G3; // Offsets for third corner in (x,y,z) coords
-        Real y2 = y0 - j2 + (Real)2.0*G3;
-        Real z2 = z0 - k2 + (Real)2.0*G3;
-        Real x3 = x0 - (Real)1.0 + (Real)3.0 * G3; // Offsets for last corner in (x,y,z) coords
-        Real y3 = y0 - (Real)1.0 + (Real)3.0 * G3;
-        Real z3 = z0 - (Real)1.0 + (Real)3.0 * G3;
+        const Real x1 = x0 - i1 + G3; // Offsets for second corner in (x,y,z) coords
+        const Real y1 = y0 - j1 + G3;
+        const Real z1 = z0 - k1 + G3;
+        const Real x2 = x0 - i2 + (Real)2.0 * G3; // Offsets for third corner in (x,y,z) coords
+        const Real y2 = y0 - j2 + (Real)2.0*G3;
+        const Real z2 = z0 - k2 + (Real)2.0*G3;
+        const Real x3 = x0 - (Real)1.0 + (Real)3.0 * G3; // Offsets for last corner in (x,y,z) coords
+        const Real y3 = y0 - (Real)1.0 + (Real)3.0 * G3;
+        const Real z3 = z0 - (Real)1.0 + (Real)3.0 * G3;
         // Work out the hashed gradient indices of the four simplex corners
-        int ii = i & 255;
-        int jj = j & 255;
-        int kk = k & 255;
-        int gi0 = permMod12[ii + perm[jj + perm[kk]]];
-        int gi1 = permMod12[ii + i1 + perm[jj + j1 + perm[kk + k1]]];
-        int gi2 = permMod12[ii + i2 + perm[jj + j2 + perm[kk + k2]]];
-        int gi3 = permMod12[ii + 1 + perm[jj + 1 + perm[kk + 1]]];
+        const int ii = i & 255;
+        const int jj = j & 255;
+        const int kk = k & 255;
+        const int gi0 = permMod12[ii + perm[jj + perm[kk]]];
+        const int gi1 = permMod12[ii + i1 + perm[jj + j1 + perm[kk + k1]]];
+        const int gi2 = permMod12[ii + i2 + perm[jj + j2 + perm[kk + k2]]];
+        const int gi3 = permMod12[ii + 1 + perm[jj + 1 + perm[kk + 1]]];
         // Calculate the contribution from the four corners
         Real t0 = (Real)0.6 - x0 * x0 - y0 * y0 - z0 * z0;
         if (t0 < 0)

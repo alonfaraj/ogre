@@ -44,15 +44,15 @@ namespace Volume {
     {
 
         // We have a highest resolution.
-        Vector3 from = node->getFrom();
-        Vector3 to = node->getTo();
+        const Vector3 from = node->getFrom();
+        const Vector3 to = node->getTo();
         if (to.x - from.x <= mMaxCellSize)
         {
             return false;
         }
 
         // Don't split if nothing is inside.
-        Vector4 centerValue = mSrc->getValueAndGradient(node->getCenter());
+        const Vector4 centerValue = mSrc->getValueAndGradient(node->getCenter());
         if (Math::Abs(centerValue.w) > (to - from).length() * mSrc->getVolumeSpaceToWorldSpaceFactor())
         {
             node->setCenterValue(centerValue);
@@ -60,14 +60,14 @@ namespace Volume {
         }
 
         // Error metric of http://www.andrew.cmu.edu/user/jessicaz/publication/meshing/
-        Real f000 = mSrc->getValue(from);
-        Real f001 = mSrc->getValue(node->getCorner3());
-        Real f010 = mSrc->getValue(node->getCorner4());
-        Real f011 = mSrc->getValue(node->getCorner7());
-        Real f100 = mSrc->getValue(node->getCorner1());
-        Real f101 = mSrc->getValue(node->getCorner2());
-        Real f110 = mSrc->getValue(node->getCorner5());
-        Real f111 = mSrc->getValue(to);
+        const Real f000 = mSrc->getValue(from);
+        const Real f001 = mSrc->getValue(node->getCorner3());
+        const Real f010 = mSrc->getValue(node->getCorner4());
+        const Real f011 = mSrc->getValue(node->getCorner7());
+        const Real f100 = mSrc->getValue(node->getCorner1());
+        const Real f101 = mSrc->getValue(node->getCorner2());
+        const Real f110 = mSrc->getValue(node->getCorner5());
+        const Real f111 = mSrc->getValue(to);
 
         Vector3 positions[19][2] = {
             {node->getCenterBackBottom(), Vector3((Real)0.5, (Real)0.0, (Real)0.0)},
@@ -103,7 +103,7 @@ namespace Volume {
             gradient.x = value.x;
             gradient.y = value.y;
             gradient.z = value.z;
-            Real interpolated = interpolate(f000, f001, f010, f011, f100, f101, f110, f111, position[1]);
+            const Real interpolated = interpolate(f000, f001, f010, f011, f100, f101, f110, f111, position[1]);
             Real gradientMagnitude = gradient.length();
             if (gradientMagnitude < FLT_EPSILON)
             {

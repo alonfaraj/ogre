@@ -65,9 +65,9 @@ namespace Volume {
     {
     
         Timer t;
-        DataStreamPtr streamRead = Root::getSingleton().openFileStream(serializedVolumeFile);
+        const DataStreamPtr streamRead = Root::getSingleton().openFileStream(serializedVolumeFile);
 #if OGRE_NO_ZIP_ARCHIVE == 0
-        DataStreamPtr uncompressStream(OGRE_NEW DeflateStream(serializedVolumeFile, streamRead));
+        const DataStreamPtr uncompressStream(OGRE_NEW DeflateStream(serializedVolumeFile, streamRead));
         StreamSerialiser ser(uncompressStream);
 #else
         StreamSerialiser ser(streamRead);
@@ -92,7 +92,7 @@ namespace Volume {
         mDepth = static_cast<int>(depth);
         mDepthTimesHeight = static_cast<int>(mDepth * mHeight);
         
-        Vector3 worldDimension = readTo - readFrom;
+        const Vector3 worldDimension = readTo - readFrom;
         mPosXScale = (Real)1.0 / (Real)worldDimension.x * (Real)mWidth;
         mPosYScale = (Real)1.0 / (Real)worldDimension.y * (Real)mHeight;
         mPosZScale = (Real)1.0 / (Real)worldDimension.z * (Real)mDepth;
@@ -101,7 +101,7 @@ namespace Volume {
         mMaxClampedAbsoluteDensity = 0;
 
         // Read data
-        size_t elementCount = mWidth * mHeight * mDepth;
+        const size_t elementCount = mWidth * mHeight * mDepth;
         mData = OGRE_ALLOC_T(uint16, elementCount, MEMCATEGORY_GENERAL);
         ser.read(mData, elementCount);
 

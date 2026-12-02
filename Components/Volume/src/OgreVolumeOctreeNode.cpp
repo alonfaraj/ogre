@@ -46,9 +46,9 @@ namespace Volume {
     {
         if (!mChildren)
         {
-            Vector3 xWidth(mTo.x - mFrom.x, (Real)0.0, (Real)0.0);
-            Vector3 yWidth((Real)0.0, mTo.y - mFrom.y, (Real)0.0);
-            Vector3 zWidth((Real)0.0, (Real)0.0, mTo.z - mFrom.z);
+            const Vector3 xWidth(mTo.x - mFrom.x, (Real)0.0, (Real)0.0);
+            const Vector3 yWidth((Real)0.0, mTo.y - mFrom.y, (Real)0.0);
+            const Vector3 zWidth((Real)0.0, (Real)0.0, mTo.z - mFrom.z);
             MeshBuilder::addCubeToManualObject(
                 manual,
                 mFrom,

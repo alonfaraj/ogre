@@ -63,7 +63,7 @@ namespace Volume {
             }
         }
 
-        int edge = mcEdges[cubeIndex];
+        const int edge = mcEdges[cubeIndex];
 
         // Nothing intersects.
         if (!edge)
@@ -162,7 +162,7 @@ namespace Volume {
             return;
         }
 
-        int edge = msEdges[squareIndex];
+        const int edge = msEdges[squareIndex];
 
         // Find the intersection vertices.
         Vector3 intersectionPoints[8];

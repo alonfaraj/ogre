@@ -93,7 +93,7 @@ namespace Volume {
 
     bool Chunk::contributesToVolumeMesh(const Vector3 &from, const Vector3 &to) const
     {
-        Real centralValue = mShared->parameters->src->getValue((to - from) / (Real)2.0 + from);
+        const Real centralValue = mShared->parameters->src->getValue((to - from) / (Real)2.0 + from);
         return Math::Abs(centralValue) <= (to - from).length() * mShared->parameters->src->getVolumeSpaceToWorldSpaceFactor();
     }
 
@@ -159,8 +159,8 @@ namespace Volume {
         if (mShared->parameters->updateFrom != Vector3::ZERO || mShared->parameters->updateTo != Vector3::ZERO)
         {
             // Early out if an update of a part of the tree volume is going on and this chunk is outside of the area.
-            AxisAlignedBox chunkCube(from, to);
-            AxisAlignedBox updatedCube(mShared->parameters->updateFrom, mShared->parameters->updateTo);
+            const AxisAlignedBox chunkCube(from, to);
+            const AxisAlignedBox updatedCube(mShared->parameters->updateFrom, mShared->parameters->updateTo);
             if (!chunkCube.intersects(updatedCube))
             {
                 return;
@@ -197,11 +197,11 @@ namespace Volume {
 
     void Chunk::prepareGeometry(size_t level, OctreeNode *root, DualGridGenerator *dualGridGenerator, MeshBuilder *meshBuilder, const Vector3 &totalFrom, const Vector3 &totalTo)
     {
-        OctreeNodeSplitPolicy policy(mShared->parameters->src,
+        const OctreeNodeSplitPolicy policy(mShared->parameters->src,
             mShared->parameters->errorMultiplicator * mShared->parameters->baseError);
         mError = (Real)level * mShared->parameters->errorMultiplicator * mShared->parameters->baseError;
         root->split(&policy, mShared->parameters->src, mError);
-        Real maxMSDistance = (Real)level * mShared->parameters->errorMultiplicator * mShared->parameters->baseError * mShared->parameters->skirtFactor;
+        const Real maxMSDistance = (Real)level * mShared->parameters->errorMultiplicator * mShared->parameters->baseError * mShared->parameters->skirtFactor;
         IsoSurface *is = OGRE_NEW IsoSurfaceMC(mShared->parameters->src);
         dualGridGenerator->generateDualGrid(root, is, meshBuilder, maxMSDistance, totalFrom, totalTo,
             mShared->parameters->createDualGridVisualization);
@@ -212,7 +212,7 @@ namespace Volume {
 
     void Chunk::loadGeometry(MeshBuilder *meshBuilder, DualGridGenerator *dualGridGenerator, OctreeNode *root, size_t level, bool isUpdate)
     {
-        size_t chunkTriangles = meshBuilder->generateBuffers(mRenderOp);
+        const size_t chunkTriangles = meshBuilder->generateBuffers(mRenderOp);
         mInvisible = chunkTriangles == 0;
 
         if (mShared->parameters->lodCallback)
@@ -362,20 +362,20 @@ namespace Volume {
         ConfigFile config;
         config.loadFromResourceSystem(filename, resourceGroup);
 
-        String source = config.getSetting("source");
-        Vector3 dimensions = StringConverter::parseVector3(config.getSetting("sourceDimensions"));
-        bool trilinearValue = StringConverter::parseBool(config.getSetting("trilinearValue"));
-        bool trilinearGradient = StringConverter::parseBool(config.getSetting("trilinearGradient"));
-        bool sobelGradient = StringConverter::parseBool(config.getSetting("sobelGradient"));
-        bool async = StringConverter::parseBool(config.getSetting("async"));
+        const String source = config.getSetting("source");
+        const Vector3 dimensions = StringConverter::parseVector3(config.getSetting("sourceDimensions"));
+        const bool trilinearValue = StringConverter::parseBool(config.getSetting("trilinearValue"));
+        const bool trilinearGradient = StringConverter::parseBool(config.getSetting("trilinearGradient"));
+        const bool sobelGradient = StringConverter::parseBool(config.getSetting("sobelGradient"));
+        const bool async = StringConverter::parseBool(config.getSetting("async"));
 
         TextureSource *textureSource = new TextureSource(source, dimensions.x, dimensions.y, dimensions.z, trilinearValue, trilinearGradient, sobelGradient);
     
-        Vector3 from = StringConverter::parseVector3(config.getSetting("scanFrom"));
-        Vector3 to = StringConverter::parseVector3(config.getSetting("scanTo"));
-        size_t level = StringConverter::parseUnsignedInt(config.getSetting("level"));
-        Real scale = StringConverter::parseReal(config.getSetting("scale"));
-        Real maxScreenSpaceError = StringConverter::parseReal(config.getSetting("maxScreenSpaceError"));
+        const Vector3 from = StringConverter::parseVector3(config.getSetting("scanFrom"));
+        const Vector3 to = StringConverter::parseVector3(config.getSetting("scanTo"));
+        const size_t level = StringConverter::parseUnsignedInt(config.getSetting("level"));
+        const Real scale = StringConverter::parseReal(config.getSetting("scale"));
+        const Real maxScreenSpaceError = StringConverter::parseReal(config.getSetting("maxScreenSpaceError"));
     
         ChunkParameters parameters;
         parameters.sceneManager = sceneManager;
@@ -406,7 +406,7 @@ namespace Volume {
             StringStream stream;
             stream << "materialOfLevel" << i;
 
-            String materialOfLevel = config.getSetting(stream.str());
+            const String materialOfLevel = config.getSetting(stream.str());
             if (!materialOfLevel.empty())
             {
                 mat = MaterialManager::getSingleton().getByName(config.getSetting(stream.str()));
@@ -511,18 +511,18 @@ namespace Volume {
             return true;
         }
     
-        Real k = ((Real)mCamera->getViewport()->getActualHeight() / ((Real)2.0 * std::tan(mCamera->getFOVy().valueRadians() / (Real)2.0)));
+        const Real k = ((Real)mCamera->getViewport()->getActualHeight() / ((Real)2.0 * std::tan(mCamera->getFOVy().valueRadians() / (Real)2.0)));
 
         
         // Get the distance to the center.
-        Vector3 camPos = mCamera->getRealPosition();
+        const Vector3 camPos = mCamera->getRealPosition();
         Real d = (mBox.getCenter() * mShared->parameters->scale).distance(camPos);
         if (d < 1.0)
         {
             d = 1.0;
         }
 
-        Real screenSpaceError = mError / d * k;
+        const Real screenSpaceError = mError / d * k;
 
         if (screenSpaceError <= mShared->parameters->maxScreenSpaceError / mShared->parameters->scale)
         {

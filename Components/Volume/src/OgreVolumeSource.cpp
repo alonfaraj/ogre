@@ -49,7 +49,7 @@ namespace Volume {
 
     Vector3 Source::getIntersectionEnd(const Ray &ray, Real maxDistance) const
     {
-        Vector3 dir = ray.getDirection().normalisedCopy();
+        const Vector3 dir = ray.getDirection().normalisedCopy();
         return ray.getOrigin() + dir * maxDistance;
     }
 
@@ -63,7 +63,7 @@ namespace Volume {
 
     void Source::serialize(const Vector3 &from, const Vector3 &to, float voxelWidth, const String &file)
     {
-        Real maxClampedAbsoluteDensity = (from - to).length() / (Real)16.0;
+        const Real maxClampedAbsoluteDensity = (from - to).length() / (Real)16.0;
         serialize(from, to, voxelWidth, maxClampedAbsoluteDensity, file);
     }
 
@@ -72,9 +72,9 @@ namespace Volume {
     void Source::serialize(const Vector3 &from, const Vector3 &to, float voxelWidth, Real maxClampedAbsoluteDensity, const String &file)
     {
         // Compress
-        DataStreamPtr stream = Root::getSingleton().createFileStream(file);
+        const DataStreamPtr stream = Root::getSingleton().createFileStream(file);
 #if OGRE_NO_ZIP_ARCHIVE == 0
-        DataStreamPtr compressStream(OGRE_NEW DeflateStream(file, stream));
+        const DataStreamPtr compressStream(OGRE_NEW DeflateStream(file, stream));
         StreamSerialiser ser(compressStream);
 #else
         StreamSerialiser ser(stream);
@@ -85,10 +85,10 @@ namespace Volume {
         ser.write(&from);
         ser.write(&to);
         ser.write<float>(&voxelWidth);
-        Vector3 diagonal = to - from;
-        size_t gridWidth = (size_t)(diagonal.x / voxelWidth);
-        size_t gridHeight = (size_t)(diagonal.y / voxelWidth);
-        size_t gridDepth = (size_t)(diagonal.z / voxelWidth);
+        const Vector3 diagonal = to - from;
+        const size_t gridWidth = (size_t)(diagonal.x / voxelWidth);
+        const size_t gridHeight = (size_t)(diagonal.y / voxelWidth);
+        const size_t gridDepth = (size_t)(diagonal.z / voxelWidth);
         ser.write<size_t>(&gridWidth);
         ser.write<size_t>(&gridHeight);
         ser.write<size_t>(&gridDepth);
@@ -132,24 +132,24 @@ namespace Volume {
 
     bool Source::getFirstRayIntersection(const Ray &ray, Vector3 &result, Real scale, size_t maxIterations, Real maxDistance) const
     {
-        Ray scaledRay(ray.getOrigin() / scale, ray.getDirection());
-        Vector3 start = getIntersectionStart(scaledRay, maxDistance);
+        const Ray scaledRay(ray.getOrigin() / scale, ray.getDirection());
+        const Vector3 start = getIntersectionStart(scaledRay, maxDistance);
         Vector3 cur = start;
-        Vector3 end = getIntersectionEnd(scaledRay, maxDistance);
+        const Vector3 end = getIntersectionEnd(scaledRay, maxDistance);
      
-        Vector4 startVal = getValueAndGradient(start);
-        Vector3 scaleSampleGradient(startVal.x, startVal.y, startVal.z);
-        Vector3 scaleSampleEnd = start + scaleSampleGradient.normalisedCopy();
-        Real scaleSample = getValue(scaleSampleEnd);
+        const Vector4 startVal = getValueAndGradient(start);
+        const Vector3 scaleSampleGradient(startVal.x, startVal.y, startVal.z);
+        const Vector3 scaleSampleEnd = start + scaleSampleGradient.normalisedCopy();
+        const Real scaleSample = getValue(scaleSampleEnd);
         Real densityScale = (Real)1.0 / Math::Abs(scaleSample - startVal.w) * (Real)2.0;
 
         Real densityCur = getValue(cur);
-        Vector3 dir = scaledRay.getDirection().normalisedCopy();
+        const Vector3 dir = scaledRay.getDirection().normalisedCopy();
 
         size_t count = 0;
         Vector3 prev = Vector3::ZERO, prevPrev = Vector3::ZERO;
         bool atEnd = false;
-        Real totalLength = (start - end).length();
+        const Real totalLength = (start - end).length();
         while (Math::Abs(densityCur) > (Real)0.01 && !atEnd)
         {
             cur += dir * (Real)-1.0 * (densityCur / densityScale);

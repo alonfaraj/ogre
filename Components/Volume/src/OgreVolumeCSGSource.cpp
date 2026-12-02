@@ -48,7 +48,7 @@ namespace Volume {
 
     Vector4 CSGSphereSource::getValueAndGradient(const Vector3 &position) const
     {
-        Vector3 pMinCenter = position- mCenter;
+        const Vector3 pMinCenter = position- mCenter;
         Vector3 gradient = pMinCenter;
         return Vector4(
             gradient.x,
@@ -62,7 +62,7 @@ namespace Volume {
 
     Real CSGSphereSource::getValue(const Vector3 &position) const
     {
-        Vector3 pMinCenter = position - mCenter;
+        const Vector3 pMinCenter = position - mCenter;
         return mR - pMinCenter.length();
     }
     
@@ -193,8 +193,8 @@ namespace Volume {
 
     Real CSGIntersectionSource::getValue(const Vector3 &position) const
     {
-        Real valueA = mA->getValue(position);
-        Real valueB = mB->getValue(position);
+        const Real valueA = mA->getValue(position);
+        const Real valueB = mB->getValue(position);
         if (valueA < valueB)
         {
             return valueA;
@@ -231,8 +231,8 @@ namespace Volume {
 
     Real CSGUnionSource::getValue(const Vector3 &position) const
     {
-        Real valueA = mA->getValue(position);
-        Real valueB = mB->getValue(position);
+        const Real valueA = mA->getValue(position);
+        const Real valueB = mB->getValue(position);
         if (valueA > valueB)
         {
             return valueA;
@@ -269,8 +269,8 @@ namespace Volume {
 
     Real CSGDifferenceSource::getValue(const Vector3 &position) const
     {
-        Real valueA = mA->getValue(position);
-        Real valueB = (Real)-1.0 * mB->getValue(position);
+        const Real valueA = mA->getValue(position);
+        const Real valueB = (Real)-1.0 * mB->getValue(position);
         if (valueA < valueB)
         {
             return valueA;
