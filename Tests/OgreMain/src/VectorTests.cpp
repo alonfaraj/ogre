@@ -94,9 +94,9 @@ TEST(VectorTests,Vector4Scaler)
 //--------------------------------------------------------------------------
 TEST(VectorTests,PerpendicularVector)
 {
-    Vector3 v1(1, 0, 0);
-    Vector3 v2(0, 1, 0);
-    Vector3 v3(0, 0, 1);
+    const Vector3 v1(1, 0, 0);
+    const Vector3 v2(0, 1, 0);
+    const Vector3 v3(0, 0, 1);
 
     EXPECT_EQ(v1.dotProduct(v1.perpendicular()), (Real)0);
     EXPECT_EQ(v2.dotProduct(v2.perpendicular()), (Real)0);
@@ -169,7 +169,7 @@ TEST(VectorTests, Matrix3SVD)
 //--------------------------------------------------------------------------
 TEST(VectorTests, Matrix3QDU)
 {
-    Matrix3 linear = Matrix3::IDENTITY * -2; // some scaling and reflection
+    const Matrix3 linear = Matrix3::IDENTITY * -2; // some scaling and reflection
     Matrix3 rot;
     Vector3 scale, shear;
 
@@ -214,8 +214,8 @@ TEST(VectorTests, TypeCasts)
 {
     int arr[16] = { 0 };
 
-    Affine3 affine(arr);
-    Matrix4 matrix(arr);
+    const Affine3 affine(arr);
+    const Matrix4 matrix(arr);
 
     EXPECT_EQ(affine, Affine3::ZERO);
     EXPECT_EQ(matrix, Matrix4::ZERO);
@@ -223,7 +223,7 @@ TEST(VectorTests, TypeCasts)
     typedef TransformBase<4, int> Matrix4i; // something that is neither float nor double
     Matrix4i imat;
 
-    Vector3i vec(1, 2, 3);
+    const Vector3i vec(1, 2, 3);
     imat.setTrans(vec);
 
     EXPECT_EQ(imat.getTrans(), vec);

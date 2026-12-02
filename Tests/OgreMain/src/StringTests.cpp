@@ -182,9 +182,9 @@ TEST_F(StringTests,MatchGlobBacktrack)
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseReal)
 {
-    Real r = 23.454;
+    const Real r = 23.454;
 
-    String s = StringConverter::toString(r);
+    const String s = StringConverter::toString(r);
 
     EXPECT_EQ(r, StringConverter::parseReal(s));
     EXPECT_EQ(r, StringConverter::parseReal("23.454"));
@@ -193,19 +193,19 @@ TEST_F(StringTests,ParseReal)
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseInt32)
 {
-    int32 r = -223546;
+    const int32 r = -223546;
 
-    String s = StringConverter::toString(r);
-    int32 t = StringConverter::parseInt(s);
+    const String s = StringConverter::toString(r);
+    const int32 t = StringConverter::parseInt(s);
 
     EXPECT_EQ(r, t);
 }
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseInt64)
 {
-    long r = -2147483647;
+    const long r = -2147483647;
 
-    String s = StringConverter::toString(r);
+    const String s = StringConverter::toString(r);
     int64 t;
     StringConverter::parse(s, t);
 
@@ -214,9 +214,9 @@ TEST_F(StringTests,ParseInt64)
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseUInt64)
 {
-    uint64 r = ~0;
+    const uint64 r = ~0;
 
-    String s = StringConverter::toString(r);
+    const String s = StringConverter::toString(r);
     uint64 t;
     StringConverter::parse(s, t);
 
@@ -225,40 +225,40 @@ TEST_F(StringTests,ParseUInt64)
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseSizeT)
 {
-    size_t r = ~0;
+    const size_t r = ~0;
 
-    String s = StringConverter::toString(r);
-    size_t t = StringConverter::parseSizeT(s);
+    const String s = StringConverter::toString(r);
+    const size_t t = StringConverter::parseSizeT(s);
 
     EXPECT_EQ(r, t);
 }
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseVector3)
 {
-    Vector3 r(0.12, 3.22, -4.04);
+    const Vector3 r(0.12, 3.22, -4.04);
 
-    String s = StringConverter::toString(r);
-    Vector3 t = StringConverter::parseVector3(s);
+    const String s = StringConverter::toString(r);
+    const Vector3 t = StringConverter::parseVector3(s);
 
     EXPECT_EQ(r, t);
 }
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseMatrix4)
 {
-    Matrix4 r(1.12, 0, 0, 34, 0, 0.87, 0, 20, 0, 0, 0.56, 10, 0, 0, 0, 1);
+    const Matrix4 r(1.12, 0, 0, 34, 0, 0.87, 0, 20, 0, 0, 0.56, 10, 0, 0, 0, 1);
 
-    String s = StringConverter::toString(r);
-    Matrix4 t = StringConverter::parseMatrix4(s);
+    const String s = StringConverter::toString(r);
+    const Matrix4 t = StringConverter::parseMatrix4(s);
 
     EXPECT_EQ(r, t);
 }
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseQuaternion)
 {
-    Quaternion r(1.12, 0.87, 0.67, 1);
+    const Quaternion r(1.12, 0.87, 0.67, 1);
 
-    String s = StringConverter::toString(r);
-    Quaternion t = StringConverter::parseQuaternion(s);
+    const String s = StringConverter::toString(r);
+    const Quaternion t = StringConverter::parseQuaternion(s);
 
     EXPECT_EQ(r, t);
 }
@@ -278,16 +278,16 @@ TEST_F(StringTests,ParseBool)
 //--------------------------------------------------------------------------
 TEST_F(StringTests,ParseColourValue)
 {
-    ColourValue r(0.34, 0.44, 0.77, 1.0);
+    const ColourValue r(0.34, 0.44, 0.77, 1.0);
 
-    String s = StringConverter::toString(r);
-    ColourValue t = StringConverter::parseColourValue(s);
+    const String s = StringConverter::toString(r);
+    const ColourValue t = StringConverter::parseColourValue(s);
     EXPECT_EQ(r, t);
 }
 //--------------------------------------------------------------------------
 TEST_F(StringTests,EndsWith)
 {
-    String s = "Hello World!";
+    const String s = "Hello World!";
 
     EXPECT_TRUE(StringUtil::endsWith(s, "world!"));
     EXPECT_FALSE(StringUtil::endsWith(s, "hello"));
@@ -337,7 +337,7 @@ TEST_F(StringTests,ReplaceAll)
 
 TEST_F(StringTests,StartsWith)
 {
-    String s = "Hello World!";
+    const String s = "Hello World!";
 
     EXPECT_TRUE(StringUtil::startsWith(s, "hello"));
     EXPECT_FALSE(StringUtil::startsWith(s, "world"));

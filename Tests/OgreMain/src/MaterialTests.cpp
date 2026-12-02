@@ -21,10 +21,10 @@ using namespace Ogre;
 
 TEST(MaterialTests, Serializer)
 {
-    Root root;
-    DefaultTextureManager texMgr;
+    const Root root;
+    const DefaultTextureManager texMgr;
 
-    String group = "General";
+    const String group = "General";
 
     auto mat = std::make_shared<Material>(nullptr, "Material Name", 0, group);
     auto pass = mat->createTechnique()->createPass();
@@ -60,7 +60,7 @@ TEST(MaterialTests, Serializer)
 
 TEST(MaterialTests, LateShadowCaster)
 {
-    Root root("");
+    const Root root("");
     auto tech = MaterialManager::getSingleton().create("Material", RGN_DEFAULT)->createTechnique();
     tech->setShadowCasterMaterial("Caster");
     EXPECT_FALSE(tech->getShadowCasterMaterial());
@@ -75,9 +75,9 @@ TEST(MaterialTests, LateShadowCaster)
 
 TEST(MaterialTests, TessellationProgramRefs)
 {
-    Root root;
+    const Root root;
 
-    String group = "General";
+    const String group = "General";
     auto& gpm = GpuProgramManager::getSingleton();
     gpm.createProgram("hs", group, "null", GPT_HULL_PROGRAM);
     gpm.createProgram("ds", group, "null", GPT_DOMAIN_PROGRAM);
@@ -102,7 +102,7 @@ TEST(MaterialTests, TessellationProgramRefs)
 
 TEST(MaterialTests, IterateRectLights)
 {
-    Root root("");
+    const Root root("");
     String src = "material Mat { technique { pass { iteration once_per_light rect } } }";
     DataStreamPtr stream = std::make_shared<MemoryDataStream>("memory.material", &src[0], src.size());
     MaterialManager::getSingleton().parseScript(stream, RGN_DEFAULT);
@@ -115,7 +115,7 @@ TEST(MaterialTests, DestroyedAfterRoot)
 {
     MaterialPtr material;
     {
-        Root root("");
+        const Root root("");
         material = MaterialManager::getSingleton().create("Material", RGN_DEFAULT, true);
         material->load();
     }

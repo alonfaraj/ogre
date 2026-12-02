@@ -103,10 +103,10 @@ TEST(BitwiseTests,IntReadWrite)
 //--------------------------------------------------------------------------
 TEST(BitwiseTests,Half)
 {
-    for(float f : {1.f, -1.f, float(INFINITY), 65504.f})
+    for(const float f : {1.f, -1.f, float(INFINITY), 65504.f})
     {
-        uint16 g = Bitwise::floatToHalf(f);
-        float h = Bitwise::halfToFloat(g);
+        const uint16 g = Bitwise::floatToHalf(f);
+        const float h = Bitwise::halfToFloat(g);
         EXPECT_EQ(f, h);
     }
 }

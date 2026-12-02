@@ -63,7 +63,7 @@ void MeshLodTests::addProfile(LodConfig& config)
     // The vertex positions should exist or you get an assert.
     VertexData* vertexData = config.mesh->getSubMesh(0)->vertexData;
     const VertexElement* elemPos = vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-    HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
+    const HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
     assert(vbuf->getNumVertices() > 2);
     unsigned char* vertex = static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY));
     float* pFloat;
@@ -116,7 +116,7 @@ static void addVertexPadding(VertexData* data, size_t padding)
     for (const auto& binding : bindings)
     {
         auto src = binding.second;
-        size_t vertexSize = src->getVertexSize();
+        const size_t vertexSize = src->getVertexSize();
         auto dst = HardwareBufferManager::getSingleton().createVertexBuffer(
             vertexSize, src->getNumVertices() + padding, src->getUsage(), src->hasShadowBuffer());
 
@@ -133,7 +133,7 @@ TEST_F(MeshLodTests, VertexStart)
 {
     // edge lists for stencil shadows still require vertexStart 0
     mMesh->freeEdgeList();
-    MeshPtr padded = mMesh->clone("MeshLodTestsPadded.mesh");
+    const MeshPtr padded = mMesh->clone("MeshLodTestsPadded.mesh");
     if (padded->sharedVertexData)
         addVertexPadding(padded->sharedVertexData, 7);
     for (auto subMesh : padded->getSubMeshes())

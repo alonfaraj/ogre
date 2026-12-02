@@ -77,7 +77,7 @@ TEST_F(Instancing, ShaderBatchFromVertexAndIndexStart) {
     sub->indexData->indexCount = 3;
 
     InstanceBatchShader batch(NULL, mesh, MaterialManager::getSingleton().getDefaultMaterial(), 1, NULL, "");
-    RenderOperation op = batch.build(sub);
+    const RenderOperation op = batch.build(sub);
 
     uint16 batchIndices[3];
     op.indexData->indexBuffer->readData(0, sizeof(batchIndices), batchIndices);

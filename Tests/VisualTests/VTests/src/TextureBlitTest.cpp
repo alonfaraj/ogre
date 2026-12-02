@@ -109,15 +109,15 @@ namespace
     {
         // Now look for the texture
         bool found = false;
-        unsigned short numTechniques = mat->getNumTechniques();
+        const unsigned short numTechniques = mat->getNumTechniques();
         for (unsigned short i = 0; i < numTechniques; ++i)
         {
             Ogre::Technique* tech = mat->getTechnique(i);
-            unsigned short numPasses = tech->getNumPasses();
+            const unsigned short numPasses = tech->getNumPasses();
             for (unsigned short j = 0; j < numPasses; ++j)
             {
                 Ogre::Pass* pass = tech->getPass(j);
-                unsigned short numTUs = pass->getNumTextureUnitStates();
+                const unsigned short numTUs = pass->getNumTextureUnitStates();
                 for (unsigned short k = 0; k < numTUs; ++k)
                 {
                     found = true;
@@ -164,12 +164,12 @@ void TextureBlitTest::setupContent()
         Ogre::PF_BYTE_RGB,
         Ogre::TU_DYNAMIC_WRITE_ONLY_DISCARDABLE);
 
-    Ogre::PixelBox pb(ColorImage.width, ColorImage.height, 1, Ogre::PF_BYTE_RGB, (void *)ColorImage.pixel_data);
-    Ogre::HardwarePixelBufferSharedPtr buffer = m_colorTexture->getBuffer();
+    const Ogre::PixelBox pb(ColorImage.width, ColorImage.height, 1, Ogre::PF_BYTE_RGB, (void *)ColorImage.pixel_data);
+    const Ogre::HardwarePixelBufferSharedPtr buffer = m_colorTexture->getBuffer();
     buffer->blitFromMemory(pb);
 
     // Get the material
-    Ogre::MaterialPtr matColourPtr = Ogre::MaterialManager::getSingleton().getByName("Examples/OgreDance");
+    const Ogre::MaterialPtr matColourPtr = Ogre::MaterialManager::getSingleton().getByName("Examples/OgreDance");
 
     ReplaceTexture(matColourPtr, ColorTextureName);
 
@@ -194,12 +194,12 @@ void TextureBlitTest::setupContent()
         Ogre::PF_DEPTH16,
         Ogre::TU_DYNAMIC_WRITE_ONLY_DISCARDABLE);
 
-    Ogre::PixelBox dpb(DepthImage.width, DepthImage.height, 1, Ogre::PF_DEPTH16, (void *)DepthImage.pixel_data);
-    Ogre::HardwarePixelBufferSharedPtr dbuffer = m_depthTexture->getBuffer();
+    const Ogre::PixelBox dpb(DepthImage.width, DepthImage.height, 1, Ogre::PF_DEPTH16, (void *)DepthImage.pixel_data);
+    const Ogre::HardwarePixelBufferSharedPtr dbuffer = m_depthTexture->getBuffer();
     dbuffer->blitFromMemory(dpb);
 
     // Get the material
-    Ogre::MaterialPtr matDepthPtr = Ogre::MaterialManager::getSingleton().getByName("Examples/OgreParade");
+    const Ogre::MaterialPtr matDepthPtr = Ogre::MaterialManager::getSingleton().getByName("Examples/OgreParade");
 
     ReplaceTexture(matDepthPtr, DepthTextureName);
 

@@ -74,7 +74,7 @@ public:
 TEST_F(RadixSortTests,FloatVector)
 {
     std::vector<float> container;
-    FloatSortFunctor func;
+    const FloatSortFunctor func;
     RadixSort<std::vector<float>, float, float> sorter;
 
     for (int i = 0; i < 1000; ++i)
@@ -96,7 +96,7 @@ TEST_F(RadixSortTests,FloatVector)
 TEST_F(RadixSortTests,FloatList)
 {
     std::list<float> container;
-    FloatSortFunctor func;
+    const FloatSortFunctor func;
     RadixSort<std::list<float>, float, float> sorter;
 
     for (int i = 0; i < 1000; ++i)
@@ -118,7 +118,7 @@ TEST_F(RadixSortTests,FloatList)
 TEST_F(RadixSortTests,UnsignedIntList)
 {
     std::list<unsigned int> container;
-    UnsignedIntSortFunctor func;
+    const UnsignedIntSortFunctor func;
     RadixSort<std::list<unsigned int>, unsigned int, unsigned int> sorter;
 
     for (int i = 0; i < 1000; ++i)
@@ -140,7 +140,7 @@ TEST_F(RadixSortTests,UnsignedIntList)
 TEST_F(RadixSortTests,IntList)
 {
     std::list<int> container;
-    IntSortFunctor func;
+    const IntSortFunctor func;
     RadixSort<std::list<int>, int, int> sorter;
 
     for (int i = 0; i < 1000; ++i)
@@ -162,7 +162,7 @@ TEST_F(RadixSortTests,IntList)
 TEST_F(RadixSortTests,UnsignedIntVector)
 {
     std::vector<unsigned int> container;
-    UnsignedIntSortFunctor func;
+    const UnsignedIntSortFunctor func;
     RadixSort<std::vector<unsigned int>, unsigned int, unsigned int> sorter;
 
     for (int i = 0; i < 1000; ++i)
@@ -184,7 +184,7 @@ TEST_F(RadixSortTests,UnsignedIntVector)
 TEST_F(RadixSortTests,IntVector)
 {
     std::vector<int> container;
-    IntSortFunctor func;
+    const IntSortFunctor func;
     RadixSort<std::vector<int>, int, int> sorter;
 
     for (int i = 0; i < 1000; ++i)

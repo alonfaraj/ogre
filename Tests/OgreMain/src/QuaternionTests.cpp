@@ -39,7 +39,7 @@ TEST(QuaternionTests,Norm)
 TEST(QuaternionTests,FromVectors)
 {
     // VectorBase<3, Real>::getRotationTo tests
-    Vector3 list[][2] =
+    const Vector3 list[][2] =
     {
         // Generate identity quaternions
         { Vector3(1, 0, 0), Vector3(1, 0, 0) },
@@ -59,13 +59,13 @@ TEST(QuaternionTests,FromVectors)
 
     for (size_t index = 0; index < sizeof(list) / sizeof(Vector3[2]); ++index)
     {
-        Vector3 from = list[index][0];
-        Vector3 to = list[index][1];
-        Vector3 result = from.getRotationTo(to) * from;
+        const Vector3 from = list[index][0];
+        const Vector3 to = list[index][1];
+        const Vector3 result = from.getRotationTo(to) * from;
         EXPECT_TRUE(to.normalisedCopy().positionEquals(result.normalisedCopy())) << " index is " << index << std::endl;
         EXPECT_NEAR(from.length(), result.length(), 1e-6) << " index is " << index << std::endl;
     }
-    Vector3 list2[][2] =
+    const Vector3 list2[][2] =
     {
         // Edge cases, return IDENTITY, because there is no correct rotation
         { Vector3(0, 0, 0), Vector3(1, 0, 0) },
@@ -73,9 +73,9 @@ TEST(QuaternionTests,FromVectors)
     };
     for (size_t index = 0; index < sizeof(list2) / sizeof(Vector3[2]); ++index)
     {
-        Vector3 from = list2[index][0];
-        Vector3 to = list2[index][1];
-        Quaternion quat = from.getRotationTo(to);
+        const Vector3 from = list2[index][0];
+        const Vector3 to = list2[index][1];
+        const Quaternion quat = from.getRotationTo(to);
         EXPECT_EQ(quat, Quaternion::IDENTITY) << " index is " << index << std::endl;
     }
 }
@@ -85,8 +85,8 @@ TEST(QuaternionTests,Exp)
     /** Comparison values got from the Octave quaternion package. */
 
     // Case a quaternion for which angle is 0 degrees.
-    Quaternion quatA(1., 0., 0., 0.);
-    Quaternion expQuatA = quatA.Exp();
+    const Quaternion quatA(1., 0., 0., 0.);
+    const Quaternion expQuatA = quatA.Exp();
     EXPECT_NEAR(expQuatA.w, 2.71828182845905, 1e-6);
     EXPECT_NEAR(expQuatA.x, 0., 1e-6);
     EXPECT_NEAR(expQuatA.y, 0., 1e-6);
@@ -94,7 +94,7 @@ TEST(QuaternionTests,Exp)
 
     // Case of a common quaternion (no specific rotation).
     Quaternion quatB(0.2, 0.7, Ogre::Math::PI, 0.9);
-    Quaternion expQuatB = quatB.Exp();
+    const Quaternion expQuatB = quatB.Exp();
     EXPECT_NEAR(expQuatB.w, -1.19693377635754, 1e-6);
     EXPECT_NEAR(expQuatB.x, -0.05095014937169, 1e-6);
     EXPECT_NEAR(expQuatB.y, -0.22866373566485, 1e-6);
@@ -102,7 +102,7 @@ TEST(QuaternionTests,Exp)
 
     // Normalised quaternion B.
     quatB.normalise() ;
-    Quaternion expUnitQuatB = quatB.Exp();
+    const Quaternion expUnitQuatB = quatB.Exp();
     EXPECT_NEAR(expUnitQuatB.w, 0.575155457731263, 1e-6);
     EXPECT_NEAR(expUnitQuatB.x, 0.186879761760123, 1e-6);
     EXPECT_NEAR(expUnitQuatB.y, 0.838714409500305, 1e-6);
@@ -116,7 +116,7 @@ TEST(QuaternionTests,Log)
     // Case of a common quaternion (no specific rotation).
     Quaternion quat(0.85, Ogre::Math::PI, 0.6, 0.2);
     quat.normalise() ;
-    Quaternion logUnitQuat = quat.Log();
+    const Quaternion logUnitQuat = quat.Log();
     EXPECT_NEAR(logUnitQuat.w, 0., 1e-6);
     EXPECT_NEAR(logUnitQuat.x, 1.28572906735070, 1e-6);
     EXPECT_NEAR(logUnitQuat.y, 0.24555616385496, 1e-6);
@@ -128,9 +128,9 @@ TEST(QuaternionTests, Precision)
     if(OGRE_DOUBLE_PRECISION == 0)
         GTEST_SKIP() << "OGRE_DOUBLE_PRECISION required";
 
-    Quaternion rot(Radian(5), Vector3::UNIT_X);
-    Quaternion rot_inv(Radian(-5), Vector3::UNIT_X);
-    Vector3 v_s(0, 5e6, 0);
+    const Quaternion rot(Radian(5), Vector3::UNIT_X);
+    const Quaternion rot_inv(Radian(-5), Vector3::UNIT_X);
+    const Vector3 v_s(0, 5e6, 0);
     Vector3 v_e = rot * v_s;
     v_e = rot_inv * v_e;
     EXPECT_LE((v_s - v_e).length(), 0.6);

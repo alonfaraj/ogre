@@ -20,7 +20,7 @@ void RootWithoutRenderSystemFixture::SetUp()
 
     // Load resource paths from config file
     ConfigFile cf;
-    String resourcesPath = mFSLayer->getConfigFilePath("resources.cfg");
+    const String resourcesPath = mFSLayer->getConfigFilePath("resources.cfg");
 
     cf.load(resourcesPath);
     // Go through all sections & settings in the file

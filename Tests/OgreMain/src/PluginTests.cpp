@@ -22,7 +22,7 @@ typedef RootWithoutRenderSystemFixture DotSceneTests;
 
 TEST_F(DotSceneTests, exportImport)
 {
-    String pluginsCfg = mFSLayer->getConfigFilePath("plugins.cfg");
+    const String pluginsCfg = mFSLayer->getConfigFilePath("plugins.cfg");
     ConfigFile cf;
     cf.load(pluginsCfg);
 
@@ -76,7 +76,7 @@ typedef RootWithoutRenderSystemFixture ParticleFXTests;
 
 TEST_F(ParticleFXTests, TextureAnimatorStart)
 {
-    String pluginsCfg = mFSLayer->getConfigFilePath("plugins.cfg");
+    const String pluginsCfg = mFSLayer->getConfigFilePath("plugins.cfg");
     ConfigFile cf;
     cf.load(pluginsCfg);
     auto pluginDir = cf.getSetting("PluginFolder");

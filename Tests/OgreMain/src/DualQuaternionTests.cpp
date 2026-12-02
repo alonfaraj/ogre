@@ -37,8 +37,8 @@ using namespace Ogre;
 TEST(DualQuaternionTests,Conversion)
 {
     DualQuaternion dQuat;
-    Quaternion quat(Radian(Degree(60)), Vector3::UNIT_Y);
-    Vector3 translation(0, 0, 10);
+    const Quaternion quat(Radian(Degree(60)), Vector3::UNIT_Y);
+    const Vector3 translation(0, 0, 10);
     dQuat.fromRotationTranslation(quat, translation);
         
     Quaternion result;
@@ -51,7 +51,7 @@ TEST(DualQuaternionTests,Conversion)
 //--------------------------------------------------------------------------
 TEST(DualQuaternionTests,DefaultValue)
 {
-    DualQuaternion dQuatDefault;
+    const DualQuaternion dQuatDefault;
     
     Quaternion quatDefault;
     Vector3 transDefault;
@@ -65,8 +65,8 @@ TEST(DualQuaternionTests,DefaultValue)
 TEST(DualQuaternionTests,Matrix)
 {
     Affine3 transform;
-    Vector3 translation(10, 4, 0);
-    Vector3 scale = Vector3::UNIT_SCALE;
+    const Vector3 translation(10, 4, 0);
+    const Vector3 scale = Vector3::UNIT_SCALE;
     Quaternion rotation;
     rotation.FromAngleAxis(Radian(Math::PI), Vector3::UNIT_Z);
     transform.makeTransform(translation, scale, rotation);

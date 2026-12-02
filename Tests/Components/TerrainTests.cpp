@@ -120,8 +120,8 @@ TEST_F(TerrainTests, rayIntersectsAllAlignments)
         const Vector3 worldPoint = localPoint + t.getPosition();
         const Vector3& up = ups[i];
 
-        Ray ray(worldPoint + up * 50.0f, -up);
-        std::pair<bool, Vector3> hit = t.rayIntersects(ray);
+        const Ray ray(worldPoint + up * 50.0f, -up);
+        const std::pair<bool, Vector3> hit = t.rayIntersects(ray);
         ASSERT_TRUE(hit.first);
         EXPECT_NEAR(hit.second.x, worldPoint.x, 0.01f);
         EXPECT_NEAR(hit.second.y, worldPoint.y, 0.01f);
@@ -164,7 +164,7 @@ TEST_F(TerrainTests, create)
     ASSERT_TRUE(t->prepare(imp));
 
     {
-        DefaultHardwareBufferManager hbm;
+        const DefaultHardwareBufferManager hbm;
         StreamSerialiser ser(Root::createFileStream("TerrainTest.dat"));
         t->save(ser);
         OGRE_DELETE t;

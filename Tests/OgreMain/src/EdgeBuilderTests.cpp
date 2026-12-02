@@ -57,7 +57,7 @@ TEST_F(EdgeBuilderTests,SingleIndexBufSingleVertexBuf)
     vd.vertexStart = 0;
     vd.vertexDeclaration = HardwareBufferManager::getSingleton().createVertexDeclaration();
     vd.vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
-    HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float)*3, 4, HardwareBuffer::HBU_STATIC,true);
+    const HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float)*3, 4, HardwareBuffer::HBU_STATIC,true);
     vd.vertexBufferBinding->setBinding(0, vbuf);
     float* pFloat = static_cast<float*>(vbuf->lock(HardwareBuffer::HBL_DISCARD));
     *pFloat++ = 0  ; *pFloat++ = 0  ; *pFloat++ = 0  ;
@@ -86,7 +86,7 @@ TEST_F(EdgeBuilderTests,SingleIndexBufSingleVertexBuf)
     EXPECT_TRUE(edgeData->edgeGroups.size() == 1);
     // 4 triangles
     EXPECT_TRUE(edgeData->triangles.size() == 4);
-    EdgeData::EdgeGroup& eg = edgeData->edgeGroups[0];
+    const EdgeData::EdgeGroup& eg = edgeData->edgeGroups[0];
     // 6 edges
     EXPECT_TRUE(eg.edges.size() == 6);
 
@@ -106,7 +106,7 @@ TEST_F(EdgeBuilderTests,MultiIndexBufSingleVertexBuf)
     vd.vertexStart = 0;
     vd.vertexDeclaration = HardwareBufferManager::getSingleton().createVertexDeclaration();
     vd.vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
-    HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float)*3, 4, HardwareBuffer::HBU_STATIC,true);
+    const HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float)*3, 4, HardwareBuffer::HBU_STATIC,true);
     vd.vertexBufferBinding->setBinding(0, vbuf);
     float* pFloat = static_cast<float*>(vbuf->lock(HardwareBuffer::HBL_DISCARD));
     *pFloat++ = 0  ; *pFloat++ = 0  ; *pFloat++ = 0  ;
@@ -159,7 +159,7 @@ TEST_F(EdgeBuilderTests,MultiIndexBufSingleVertexBuf)
     EXPECT_TRUE(edgeData->edgeGroups.size() == 1);
     // 4 triangles
     EXPECT_TRUE(edgeData->triangles.size() == 4);
-    EdgeData::EdgeGroup& eg = edgeData->edgeGroups[0];
+    const EdgeData::EdgeGroup& eg = edgeData->edgeGroups[0];
     // 6 edges
     EXPECT_TRUE(eg.edges.size() == 6);
 

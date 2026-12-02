@@ -78,7 +78,7 @@ public:
 TEST(CPreprocessorTests, MacroBraces)
 {
     CPreprocessor prep;
-    String src = "#define MY_MACRO(x) print( x )\n"
+    const String src = "#define MY_MACRO(x) print( x )\n"
                  "MY_MACRO( (myValue * 3) * 2)";
 
     size_t olen;
@@ -92,7 +92,7 @@ TEST(CPreprocessorTests, MacroBraces)
 TEST(CPreprocessorTests, MacroExpansion)
 {
     CPreprocessor prep;
-    String src = "#define mad( a, b, c ) fma( a, b, c )\n"
+    const String src = "#define mad( a, b, c ) fma( a, b, c )\n"
                  "mad( x.s, y, a )";
 
     size_t olen;
@@ -106,7 +106,7 @@ TEST(CPreprocessorTests, MacroExpansion)
 TEST(CPreprocessorTests, IfDef)
 {
     CPreprocessor prep;
-    String src = "#define A\n"
+    const String src = "#define A\n"
                  "#ifndef A\n"
                  "undefined\n"
                  "#else\n"
@@ -124,7 +124,7 @@ TEST(CPreprocessorTests, IfDef)
 TEST(CPreprocessorTests, ElseIf)
 {
     CPreprocessor prep;
-    String src = "#define A 0\n"
+    const String src = "#define A 0\n"
                  "#if A == 1\n"
                  "value is 1\n"
                  "#elif A == 0\n"
@@ -146,7 +146,7 @@ TEST(CPreprocessorTests, ElseIf)
 TEST(CPreprocessorTests, MacroMacroArgument)
 {
     CPreprocessor prep;
-    String src = "#define LEFT(left, right) (left)\n"
+    const String src = "#define LEFT(left, right) (left)\n"
                  "#define USE(a, b, F) F(a, b)\n"
                  "USE(A, B, LEFT)";
 
@@ -161,7 +161,7 @@ TEST(CPreprocessorTests, MacroMacroArgument)
 TEST(CPreprocessorTests, MacroMacroArgumentAndExpansion)
 {
     CPreprocessor prep;
-    String src = "#define RIGHT(left, right) (right)\n"
+    const String src = "#define RIGHT(left, right) (right)\n"
                  "#define LEFT(left, right) (left)\n"
                  "#define USE(a, b, F) F(a, b)\n"
                  "USE(RIGHT(A, C), B, LEFT)";
@@ -177,7 +177,7 @@ TEST(CPreprocessorTests, MacroMacroArgumentAndExpansion)
 TEST(CPreprocessorTests, MacroRecursion1)
 {
     CPreprocessor prep;
-    String src = "#define U(b) (b,U(b),b)\n"
+    const String src = "#define U(b) (b,U(b),b)\n"
                  "U(U)";
 
     size_t olen;
@@ -192,7 +192,7 @@ TEST(CPreprocessorTests, MacroRecursion1)
 TEST(CPreprocessorTests, MacroRecursion2)
 {
     CPreprocessor prep;
-    String src = "#define Z(b) (b,b,b)\n"
+    const String src = "#define Z(b) (b,b,b)\n"
                  "Z(Z+Z(1))";
 
     size_t olen;
@@ -206,7 +206,7 @@ TEST(CPreprocessorTests, MacroRecursion2)
 TEST(CPreprocessorTests, MacroRecursion3)
 {
     CPreprocessor prep;
-    String src = "#define Z(b) (b,b,b)\n"
+    const String src = "#define Z(b) (b,b,b)\n"
                  "Z(Z(Z(1)+Z(2)))";
 
     size_t olen;
@@ -220,7 +220,7 @@ TEST(CPreprocessorTests, MacroRecursion3)
 TEST(CPreprocessorTests, MacroConcat)
 {
     CPreprocessor prep;
-    String src = "#define concat( a, b ) a##b\n"
+    const String src = "#define concat( a, b ) a##b\n"
                  "concat( Hello , World )";
 
     size_t olen;
@@ -238,7 +238,7 @@ static void checkMacroArgumentCondition(const String& condition, const String& d
     SCOPED_TRACE(commonFirst);
     SCOPED_TRACE(forward);
     CPreprocessor prep;
-    String common = "uniform TYPE common;\n";
+    const String common = "uniform TYPE common;\n";
     String src = "#define TYPE vec4\n"
                  "#define OGRE_UNIFORMS(params) params\n"
                  "#define FORWARD(params) OGRE_UNIFORMS(params)\n" + defines +
@@ -255,7 +255,7 @@ static void checkMacroArgumentCondition(const String& condition, const String& d
     String str(out, olen);
     free(out);
 
-    String expected = (commonFirst ? "uniform vec4 common; " : "") +
+    const String expected = (commonFirst ? "uniform vec4 common; " : "") +
                       String(enabled ? "uniform vec4 enabled; " : "uniform vec4 disabled; ") +
                       (commonFirst ? "" : "uniform vec4 common; ") + "float after;";
     EXPECT_EQ(StringUtil::split(str), StringUtil::split(expected));
@@ -270,7 +270,7 @@ TEST(CPreprocessorTests, MacroArgumentIfDef)
 {
     for (const String& defines : {String(), String("#define FOO\n"), String("#define FOO 0\n"),
                                  String("#define FOO 1\n"), String("#define FOO BAR\n#define BAR 0\n")})
-        for (bool commonFirst : {false, true})
+        for (const bool commonFirst : {false, true})
             checkMacroArgumentCondition("#ifdef FOO", defines, !defines.empty(), commonFirst);
 }
 
@@ -278,8 +278,8 @@ TEST(CPreprocessorTests, MacroArgumentIfNDef)
 {
     for (const String& defines : {String(), String("#define FOO\n"), String("#define FOO 0\n"),
                                  String("#define FOO 1\n"), String("#define FOO BAR\n#define BAR 0\n")})
-        for (bool commonFirst : {false, true})
-            for (bool forward : {false, true})
+        for (const bool commonFirst : {false, true})
+            for (const bool forward : {false, true})
                 checkMacroArgumentCondition("#ifndef FOO", defines, defines.empty(), commonFirst, forward);
 }
 
@@ -287,8 +287,8 @@ TEST(CPreprocessorTests, MacroArgumentDefinedExpression)
 {
     for (const String& defines : {String(), String("#define FOO\n"), String("#define FOO 0\n"),
                                  String("#define FOO 1\n"), String("#define FOO BAR\n#define BAR 0\n")})
-        for (bool commonFirst : {false, true})
-            for (bool forward : {false, true})
+        for (const bool commonFirst : {false, true})
+            for (const bool forward : {false, true})
                 checkMacroArgumentCondition("#if defined(FOO)", defines, !defines.empty(), commonFirst, forward);
 }
 
@@ -296,8 +296,8 @@ TEST(CPreprocessorTests, MacroArgumentElifDefined)
 {
     for (const String& defines : {String(), String("#define FOO\n"), String("#define FOO 0\n"),
                                  String("#define FOO 1\n"), String("#define FOO BAR\n#define BAR 0\n")})
-        for (bool commonFirst : {false, true})
-            for (bool forward : {false, true})
+        for (const bool commonFirst : {false, true})
+            for (const bool forward : {false, true})
                 checkMacroArgumentCondition("#if 0\nuniform TYPE rejected;\n#elif defined(FOO)",
                                             defines, !defines.empty(), commonFirst, forward);
 }
@@ -306,7 +306,7 @@ TEST(CPreprocessorTests, MacroArgumentForwardedIfDef)
 {
     for (const String& defines : {String(), String("#define FOO\n"), String("#define FOO 0\n"),
                                  String("#define FOO 1\n"), String("#define FOO BAR\n#define BAR 0\n")})
-        for (bool commonFirst : {false, true})
+        for (const bool commonFirst : {false, true})
             checkMacroArgumentCondition("#ifdef FOO", defines, !defines.empty(), commonFirst, true);
 }
 
@@ -364,7 +364,7 @@ static void checkMacroExpansion(const String& source, const String& expected)
     size_t length = 0;
     char* output = prep.Parse(source.c_str(), source.size(), length);
     ASSERT_NE(output, nullptr);
-    String result(output, length);
+    const String result(output, length);
     free(output);
     EXPECT_EQ(StringUtil::split(result), StringUtil::split(expected));
 }
@@ -407,7 +407,7 @@ TEST(CPreprocessorTests, MacroPastedNameRescan)
 
 TEST(CPreprocessorTests, MacroRepeatedArgumentStorage)
 {
-    String argument(256, 'x');
+    const String argument(256, 'x');
     checkMacroExpansion("#define REPEAT(x) x + x + x\nREPEAT(" + argument + ")\n",
                         argument + " + " + argument + " + " + argument);
 }
@@ -470,9 +470,9 @@ TEST(CPreprocessorTests, MacroRecursiveFreshInvocations)
 TEST(CPreprocessorTests, ParseKeepsUnchangedInputInSitu)
 {
     CPreprocessor prep;
-    String src = "layout(location = 0) in vec3 position;\n"
+    const String src = "layout(location = 0) in vec3 position;\n"
                  "void main() { gl_Position = vec4(position, 1.0); }\n";
-    InSituParse result(prep, src);
+    const InSituParse result(prep, src);
     ASSERT_FALSE(result.IsNull());
     EXPECT_TRUE(result.InSource);
     EXPECT_EQ(result.Text(), src);
@@ -481,7 +481,7 @@ TEST(CPreprocessorTests, ParseKeepsUnchangedInputInSitu)
 TEST(CPreprocessorTests, ParseKeepsBlankInputInSitu)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "\n\n\n");
+    const InSituParse result(prep, "\n\n\n");
     ASSERT_FALSE(result.IsNull());
     EXPECT_TRUE(result.InSource);
     EXPECT_EQ(result.Text(), "\n\n\n");
@@ -490,7 +490,7 @@ TEST(CPreprocessorTests, ParseKeepsBlankInputInSitu)
 TEST(CPreprocessorTests, ParseCopiesWhenTextChanges)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "/* comment */");
+    const InSituParse result(prep, "/* comment */");
     ASSERT_FALSE(result.IsNull());
     EXPECT_FALSE(result.InSource);
     EXPECT_EQ(result.Text(), " ");
@@ -499,7 +499,7 @@ TEST(CPreprocessorTests, ParseCopiesWhenTextChanges)
 TEST(CPreprocessorTests, ParseReturnsNullForEmptyInput)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "");
+    const InSituParse result(prep, "");
     EXPECT_TRUE(result.IsNull());
 }
 
@@ -508,7 +508,7 @@ TEST(CPreprocessorTests, ParseWithoutTrailingNewlineIsFreeable)
     // Regression: the original returned a pointer into a static newline table
     // here, which the documented free()-unless-inside-the-source rule then freed.
     CPreprocessor prep;
-    InSituParse result(prep, "#if 0\na\n#endif");
+    const InSituParse result(prep, "#if 0\na\n#endif");
     ASSERT_FALSE(result.IsNull());
     EXPECT_FALSE(result.InSource);
     EXPECT_EQ(result.Text(), "\n\n");
@@ -529,7 +529,7 @@ TEST(CPreprocessorTests, DefineUndefAndObjectReuse)
     prep.Define(symbol, std::strlen(symbol));
 
     // Declared first, so it outlives the later parses that still reference LATER
-    InSituParse first(prep,
+    const InSituParse first(prep,
         "#if ENABLE == 3 && defined(SYM)\n"
         "yes ENABLE\n"
         "#endif\n"
@@ -537,7 +537,7 @@ TEST(CPreprocessorTests, DefineUndefAndObjectReuse)
     ASSERT_FALSE(first.IsNull());
     EXPECT_EQ(first.Text(), "\nyes 3\n\n\n");
 
-    InSituParse second(prep, "LATER ENABLE\n");
+    const InSituParse second(prep, "LATER ENABLE\n");
     ASSERT_FALSE(second.IsNull());
     EXPECT_EQ(second.Text(), "9 3\n");
 
@@ -545,7 +545,7 @@ TEST(CPreprocessorTests, DefineUndefAndObjectReuse)
     EXPECT_FALSE(prep.Undef(name, std::strlen(name)));
     EXPECT_FALSE(prep.Undef("NOPE", 4));
 
-    InSituParse third(prep, "LATER ENABLE\n");
+    const InSituParse third(prep, "LATER ENABLE\n");
     ASSERT_FALSE(third.IsNull());
     EXPECT_EQ(third.Text(), "9 ENABLE\n");
 }
@@ -557,14 +557,14 @@ TEST(CPreprocessorTests, DefineUndefAndObjectReuse)
 TEST(CPreprocessorTests, MacroArgumentLimit)
 {
     CPreprocessor prep;
-    InSituParse sixteen(prep,
+    const InSituParse sixteen(prep,
         "#define F(a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15) a0+a15\n"
         "F(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)\n");
     ASSERT_FALSE(sixteen.IsNull());
     EXPECT_EQ(StringUtil::split(sixteen.Text()), StringUtil::split("1+16"));
 
     CPreprocessor tooMany;
-    InSituParse seventeen(tooMany,
+    const InSituParse seventeen(tooMany,
         "#define F(a) a\n"
         "F(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17)\n");
     EXPECT_TRUE(seventeen.IsNull());
@@ -580,7 +580,7 @@ TEST(CPreprocessorTests, NestedIfLimit)
     }
 
     CPreprocessor prep;
-    InSituParse ok(prep, open + "x\n" + close);
+    const InSituParse ok(prep, open + "x\n" + close);
     ASSERT_FALSE(ok.IsNull());
     EXPECT_NE(ok.Text().find('x'), String::npos);
 
@@ -592,7 +592,7 @@ TEST(CPreprocessorTests, NestedIfLimit)
     }
 
     CPreprocessor tooDeep;
-    InSituParse overflow(tooDeep, open32 + "x\n" + close32);
+    const InSituParse overflow(tooDeep, open32 + "x\n" + close32);
     EXPECT_TRUE(overflow.IsNull());
 }
 
@@ -602,7 +602,7 @@ TEST(CPreprocessorTests, EmbeddedNulBytes)
     String src("a\0b\n#define X 1\nX", 16);
     src.append("\0X\n", 3);
 
-    InSituParse result(prep, src);
+    const InSituParse result(prep, src);
     ASSERT_FALSE(result.IsNull());
     EXPECT_FALSE(result.InSource);
     // Embedded NULs are ordinary text; only the macro name after them expands.
@@ -613,7 +613,7 @@ TEST(CPreprocessorTests, EmbeddedNulBytes)
 TEST(CPreprocessorTests, CrLfWithLineContinuation)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "#define A 1 \\\r\n + 2\r\nA\r\nx \\\r\ny\r\n");
+    const InSituParse result(prep, "#define A 1 \\\r\n + 2\r\nA\r\nx \\\r\ny\r\n");
     ASSERT_FALSE(result.IsNull());
     EXPECT_NE(result.Text().find("1  + 2"), String::npos);
     EXPECT_NE(result.Text().find("x y"), String::npos);
@@ -622,7 +622,7 @@ TEST(CPreprocessorTests, CrLfWithLineContinuation)
 TEST(CPreprocessorTests, UnterminatedStringIsPassedThrough)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "x \"abc\ny");
+    const InSituParse result(prep, "x \"abc\ny");
     ASSERT_FALSE(result.IsNull());
     EXPECT_TRUE(result.InSource);
     EXPECT_EQ(result.Text(), "x \"abc\ny");
@@ -631,7 +631,7 @@ TEST(CPreprocessorTests, UnterminatedStringIsPassedThrough)
 TEST(CPreprocessorTests, UnterminatedBlockCommentIsClosed)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "x /* abc\ny");
+    const InSituParse result(prep, "x /* abc\ny");
     ASSERT_FALSE(result.IsNull());
     EXPECT_EQ(result.Text(), "x  \n");
 }
@@ -639,7 +639,7 @@ TEST(CPreprocessorTests, UnterminatedBlockCommentIsClosed)
 TEST(CPreprocessorTests, DirectiveAtEndWithoutNewline)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "#define A 1\nA\n#if 1");
+    const InSituParse result(prep, "#define A 1\nA\n#if 1");
     ASSERT_FALSE(result.IsNull());
     EXPECT_EQ(StringUtil::split(result.Text()), StringUtil::split("1"));
 }
@@ -647,7 +647,7 @@ TEST(CPreprocessorTests, DirectiveAtEndWithoutNewline)
 TEST(CPreprocessorTests, UnclosedIfAtEndOfSource)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "#if 1\nx\n");
+    const InSituParse result(prep, "#if 1\nx\n");
     EXPECT_TRUE(result.IsNull());
 }
 
@@ -662,14 +662,14 @@ TEST(CPreprocessorTests, NegativeIntermediateIsRejected)
 {
     // Preserved quirk: a negative intermediate #if result is not a valid number.
     CPreprocessor prep;
-    InSituParse result(prep, "#if 1 - 2\nyes\n#else\nno\n#endif\n");
+    const InSituParse result(prep, "#if 1 - 2\nyes\n#else\nno\n#endif\n");
     EXPECT_TRUE(result.IsNull());
 }
 
 TEST(CPreprocessorTests, DivisionByZeroIsRejected)
 {
     CPreprocessor prep;
-    InSituParse result(prep, "#if 1/0\nyes\n#endif\n");
+    const InSituParse result(prep, "#if 1/0\nyes\n#endif\n");
     EXPECT_TRUE(result.IsNull());
 }
 

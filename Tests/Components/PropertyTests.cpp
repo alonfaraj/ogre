@@ -51,7 +51,7 @@ TEST(Property, StringProp) {
     Foo foo;
     PropertySet props;
 
-    PropertyDefMap::iterator defi =
+    const PropertyDefMap::iterator defi =
         propertyDefs.emplace("name", PropertyDef("name", "The name of the object.", PROP_STRING)).first;
 
     props.addProperty(

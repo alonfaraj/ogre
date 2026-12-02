@@ -62,7 +62,7 @@ void FileSystemArchiveTests::TearDown()
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListNonRecursive)
 {
-    StringVectorPtr vec = mArch->list(false);
+    const StringVectorPtr vec = mArch->list(false);
 
     EXPECT_EQ((unsigned int)2, (unsigned int)vec->size());
     sort(vec->begin(), vec->end());
@@ -79,7 +79,7 @@ TEST_F(FileSystemArchiveTests,Exists)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListRecursive)
 {
-    StringVectorPtr vec = mArch->list(true);
+    const StringVectorPtr vec = mArch->list(true);
 
     EXPECT_EQ((size_t)6, vec->size());
     sort(vec->begin(), vec->end());
@@ -93,21 +93,21 @@ TEST_F(FileSystemArchiveTests,ListRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListFileInfoNonRecursive)
 {
-    FileInfoListPtr vec = mArch->listFileInfo(false);
+    const FileInfoListPtr vec = mArch->listFileInfo(false);
 
     // Only execute size checks, if the values have been set for the current platform
     if(mFileSizeRoot1 >0 && mFileSizeRoot2 > 0) 
     {
         EXPECT_EQ((size_t)2, vec->size());
         sort(vec->begin(), vec->end());
-        FileInfo& fi1 = vec->at(0);
+        const FileInfo& fi1 = vec->at(0);
         EXPECT_EQ(String("rootfile.txt"), fi1.filename);
         EXPECT_EQ(String("rootfile.txt"), fi1.basename);
         EXPECT_EQ(BLANKSTRING, fi1.path);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.compressedSize);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.uncompressedSize);
 
-        FileInfo& fi2 = vec->at(1);
+        const FileInfo& fi2 = vec->at(1);
         EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
         EXPECT_EQ(String("rootfile2.txt"), fi2.basename);
         EXPECT_EQ(BLANKSTRING, fi2.path);
@@ -118,21 +118,21 @@ TEST_F(FileSystemArchiveTests,ListFileInfoNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,ListFileInfoRecursive)
 {
-    FileInfoListPtr vec = mArch->listFileInfo(true);
+    const FileInfoListPtr vec = mArch->listFileInfo(true);
     sort(vec->begin(), vec->end());
 
     // Only execute size checks, if the values have been set for the current platform
     if(mFileSizeRoot1 >0 && mFileSizeRoot2 > 0) 
     {
         EXPECT_EQ((size_t)6, vec->size()); 
-        FileInfo& fi1 = vec->at(4);
+        const FileInfo& fi1 = vec->at(4);
         EXPECT_EQ(String("rootfile.txt"), fi1.filename);
         EXPECT_EQ(String("rootfile.txt"), fi1.basename);
         EXPECT_EQ(BLANKSTRING, fi1.path);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.compressedSize);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.uncompressedSize);
 
-        FileInfo& fi2 = vec->at(5);
+        const FileInfo& fi2 = vec->at(5);
         EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
         EXPECT_EQ(String("rootfile2.txt"), fi2.basename);
         EXPECT_EQ(BLANKSTRING, fi2.path);
@@ -140,28 +140,28 @@ TEST_F(FileSystemArchiveTests,ListFileInfoRecursive)
         EXPECT_EQ((size_t)mFileSizeRoot2, fi2.uncompressedSize);
     }
 
-    FileInfo& fi3 = vec->at(0);
+    const FileInfo& fi3 = vec->at(0);
     EXPECT_EQ(String("level1/materials/scripts/file.material"), fi3.filename);
     EXPECT_EQ(String("file.material"), fi3.basename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi3.path);
     EXPECT_EQ((size_t)0, fi3.compressedSize);
     EXPECT_EQ((size_t)0, fi3.uncompressedSize);
 
-    FileInfo& fi4 = vec->at(1);
+    const FileInfo& fi4 = vec->at(1);
     EXPECT_EQ(String("level1/materials/scripts/file2.material"), fi4.filename);
     EXPECT_EQ(String("file2.material"), fi4.basename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi4.path);
     EXPECT_EQ((size_t)0, fi4.compressedSize);
     EXPECT_EQ((size_t)0, fi4.uncompressedSize);
 
-    FileInfo& fi5 = vec->at(2);
+    const FileInfo& fi5 = vec->at(2);
     EXPECT_EQ(String("level2/materials/scripts/file3.material"), fi5.filename);
     EXPECT_EQ(String("file3.material"), fi5.basename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi5.path);
     EXPECT_EQ((size_t)0, fi5.compressedSize);
     EXPECT_EQ((size_t)0, fi5.uncompressedSize);
 
-    FileInfo& fi6 = vec->at(3);
+    const FileInfo& fi6 = vec->at(3);
     EXPECT_EQ(String("level2/materials/scripts/file4.material"), fi6.filename);
     EXPECT_EQ(String("file4.material"), fi6.basename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi6.path);
@@ -171,7 +171,7 @@ TEST_F(FileSystemArchiveTests,ListFileInfoRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,FindNonRecursive)
 {
-    StringVectorPtr vec = mArch->find("*.txt", false);
+    const StringVectorPtr vec = mArch->find("*.txt", false);
 
     EXPECT_EQ((size_t)2, vec->size());
     sort(vec->begin(), vec->end());
@@ -181,7 +181,7 @@ TEST_F(FileSystemArchiveTests,FindNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,FindRecursive)
 {
-    StringVectorPtr vec = mArch->find("*.material", true);
+    const StringVectorPtr vec = mArch->find("*.material", true);
 
     EXPECT_EQ((size_t)4, vec->size());
     sort(vec->begin(), vec->end());
@@ -193,21 +193,21 @@ TEST_F(FileSystemArchiveTests,FindRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,FindFileInfoNonRecursive)
 {
-    FileInfoListPtr vec = mArch->findFileInfo("*.txt", false);
+    const FileInfoListPtr vec = mArch->findFileInfo("*.txt", false);
 
     // Only execute size checks, if the values have been set for the current platform
     if(mFileSizeRoot1 >0 && mFileSizeRoot2 > 0) 
     {
         EXPECT_EQ((size_t)2, vec->size());
         sort(vec->begin(), vec->end());
-        FileInfo& fi1 = vec->at(0);
+        const FileInfo& fi1 = vec->at(0);
         EXPECT_EQ(String("rootfile.txt"), fi1.filename);
         EXPECT_EQ(String("rootfile.txt"), fi1.basename);
         EXPECT_EQ(BLANKSTRING, fi1.path);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.compressedSize);
         EXPECT_EQ((size_t)mFileSizeRoot1, fi1.uncompressedSize);
 
-        FileInfo& fi2 = vec->at(1);
+        const FileInfo& fi2 = vec->at(1);
         EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
         EXPECT_EQ(String("rootfile2.txt"), fi2.basename);
         EXPECT_EQ(BLANKSTRING, fi2.path);
@@ -218,33 +218,33 @@ TEST_F(FileSystemArchiveTests,FindFileInfoNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,FindFileInfoRecursive)
 {
-    FileInfoListPtr vec = mArch->findFileInfo("*.material", true);
+    const FileInfoListPtr vec = mArch->findFileInfo("*.material", true);
 
     EXPECT_EQ((size_t)4, vec->size());
     sort(vec->begin(), vec->end());
 
-    FileInfo& fi3 = vec->at(0);
+    const FileInfo& fi3 = vec->at(0);
     EXPECT_EQ(String("level1/materials/scripts/file.material"), fi3.filename);
     EXPECT_EQ(String("file.material"), fi3.basename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi3.path);
     EXPECT_EQ((size_t)0, fi3.compressedSize);
     EXPECT_EQ((size_t)0, fi3.uncompressedSize);
 
-    FileInfo& fi4 = vec->at(1);
+    const FileInfo& fi4 = vec->at(1);
     EXPECT_EQ(String("level1/materials/scripts/file2.material"), fi4.filename);
     EXPECT_EQ(String("file2.material"), fi4.basename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi4.path);
     EXPECT_EQ((size_t)0, fi4.compressedSize);
     EXPECT_EQ((size_t)0, fi4.uncompressedSize);
 
-    FileInfo& fi5 = vec->at(2);
+    const FileInfo& fi5 = vec->at(2);
     EXPECT_EQ(String("level2/materials/scripts/file3.material"), fi5.filename);
     EXPECT_EQ(String("file3.material"), fi5.basename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi5.path);
     EXPECT_EQ((size_t)0, fi5.compressedSize);
     EXPECT_EQ((size_t)0, fi5.uncompressedSize);
 
-    FileInfo& fi6 = vec->at(3);
+    const FileInfo& fi6 = vec->at(3);
     EXPECT_EQ(String("level2/materials/scripts/file4.material"), fi6.filename);
     EXPECT_EQ(String("file4.material"), fi6.basename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi6.path);
@@ -254,7 +254,7 @@ TEST_F(FileSystemArchiveTests,FindFileInfoRecursive)
 //--------------------------------------------------------------------------
 TEST_F(FileSystemArchiveTests,FileRead)
 {
-    DataStreamPtr stream = mArch->open("rootfile.txt");
+    const DataStreamPtr stream = mArch->open("rootfile.txt");
     EXPECT_EQ(String("this is line 1 in file 1"), stream->getLine());
     EXPECT_EQ(String("this is line 2 in file 1"), stream->getLine());
     EXPECT_EQ(String("this is line 3 in file 1"), stream->getLine());
@@ -269,12 +269,12 @@ TEST_F(FileSystemArchiveTests,ReadInterleave)
     // Test overlapping reads from same archive
 
     // File 1
-    DataStreamPtr stream1 = mArch->open("rootfile.txt");
+    const DataStreamPtr stream1 = mArch->open("rootfile.txt");
     EXPECT_EQ(String("this is line 1 in file 1"), stream1->getLine());
     EXPECT_EQ(String("this is line 2 in file 1"), stream1->getLine());
 
     // File 2
-    DataStreamPtr stream2 = mArch->open("rootfile2.txt");
+    const DataStreamPtr stream2 = mArch->open("rootfile2.txt");
     EXPECT_EQ(String("this is line 1 in file 2"), stream2->getLine());
     EXPECT_EQ(String("this is line 2 in file 2"), stream2->getLine());
     EXPECT_EQ(String("this is line 3 in file 2"), stream2->getLine());
@@ -298,11 +298,11 @@ TEST_F(FileSystemArchiveTests,CreateAndRemoveFile)
 {
     EXPECT_TRUE(!mArch->isReadOnly());
 
-    String fileName = "a_test_file.txt";
-    DataStreamPtr stream = mArch->create(fileName);
+    const String fileName = "a_test_file.txt";
+    const DataStreamPtr stream = mArch->create(fileName);
 
-    String testString = "Some text here";
-    size_t written = stream->write((const void*)testString.c_str(), testString.size());
+    const String testString = "Some text here";
+    const size_t written = stream->write((const void*)testString.c_str(), testString.size());
     EXPECT_EQ(testString.size(), written);
 
     stream->close();

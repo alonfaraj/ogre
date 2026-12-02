@@ -41,15 +41,15 @@ TEST(StreamSerialiserTests,WriteBasic)
     Archive* arch = factory.createInstance("./", false);
     arch->load();
 
-    String fileName = "testSerialiser.dat";
-    Vector3 aTestVector(0.3, 15.2, -12.0);
-    String aTestString = "Some text here";
-    int aTestValue = 99;
-    uint32 chunkID = StreamSerialiser::makeIdentifier("TEST");
+    const String fileName = "testSerialiser.dat";
+    const Vector3 aTestVector(0.3, 15.2, -12.0);
+    const String aTestString = "Some text here";
+    const int aTestValue = 99;
+    const uint32 chunkID = StreamSerialiser::makeIdentifier("TEST");
 
     // write the data
     {
-        DataStreamPtr stream = arch->create(fileName);
+        const DataStreamPtr stream = arch->create(fileName);
 
         StreamSerialiser serialiser(stream);
 
@@ -63,7 +63,7 @@ TEST(StreamSerialiserTests,WriteBasic)
 
     // read it back
     {
-        DataStreamPtr stream = arch->open(fileName);
+        const DataStreamPtr stream = arch->open(fileName);
 
         StreamSerialiser serialiser(stream);
 

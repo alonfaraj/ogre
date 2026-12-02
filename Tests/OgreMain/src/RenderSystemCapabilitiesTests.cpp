@@ -56,7 +56,7 @@ void RenderSystemCapabilitiesTests::SetUp()
 
     Ogre::ConfigFile cf;
     cf.load(Ogre::FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
-    Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/CustomCapabilities";
+    const Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/CustomCapabilities";
 
     // Actual parsing happens here. The following test methods confirm parse results only.
     mRenderSystemCapabilitiesManager->parseCapabilitiesFromArchive(testPath, "FileSystem", true);
@@ -209,8 +209,8 @@ TEST_F(RenderSystemCapabilitiesTests,WriteSimpleCapabilities)
 {
     using namespace Ogre;
     using namespace std;
-    String name = "simple caps";
-    String filename = "simpleCapsTest.rendercaps";
+    const String name = "simple caps";
+    const String filename = "simpleCapsTest.rendercaps";
 
     // set up caps of every type
     RenderSystemCapabilitiesSerializer serializer;
@@ -241,7 +241,7 @@ TEST_F(RenderSystemCapabilitiesTests,WriteSimpleCapabilities)
     }
 
     // check that the file is closed nicely
-    String closeBracket = *(lines.end() - 2);
+    const String closeBracket = *(lines.end() - 2);
     EXPECT_EQ(String("}"), closeBracket);
     EXPECT_EQ(String(""), lines.back());
 
@@ -254,12 +254,12 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAllFalseCapabilities)
 {
     using namespace Ogre;
     using namespace std;
-    String name = "all false caps";
-    String filename = "allFalseCapsTest.rendercaps";
+    const String name = "all false caps";
+    const String filename = "allFalseCapsTest.rendercaps";
 
     // set up caps of every type
     RenderSystemCapabilitiesSerializer serializer;
-    RenderSystemCapabilities caps;
+    const RenderSystemCapabilities caps;
 
     // write them to file
     serializer.writeScript(&caps, name, filename);
@@ -283,7 +283,7 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAllFalseCapabilities)
     }
 
       // check that the file is closed nicely
-    String closeBracket = *(lines.end() - 2);
+    const String closeBracket = *(lines.end() - 2);
     EXPECT_EQ(String("}"), closeBracket);
     EXPECT_EQ(String(""), lines.back());
 
@@ -324,8 +324,8 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAllTrueCapabilities)
 {
     using namespace Ogre;
     using namespace std;
-    String name = "all false caps";
-    String filename = "allFalseCapsTest.rendercaps";
+    const String name = "all false caps";
+    const String filename = "allFalseCapsTest.rendercaps";
 
     // set up caps of every type
     RenderSystemCapabilitiesSerializer serializer;
@@ -384,7 +384,7 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAllTrueCapabilities)
     }
 
     // check that the file is closed nicely
-    String closeBracket = *(lines.end() - 2);
+    const String closeBracket = *(lines.end() - 2);
     EXPECT_EQ(String("}"), closeBracket);
     EXPECT_EQ(String(""), lines.back());
 
@@ -424,8 +424,8 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAndReadComplexCapabilities)
 {
     using namespace Ogre;
     using namespace std;
-    String name = "complex caps";
-    String filename = "complexCapsTest.rendercaps";
+    const String name = "complex caps";
+    const String filename = "complexCapsTest.rendercaps";
 
     // set up caps of every type
     RenderSystemCapabilitiesSerializer serializer;
@@ -492,7 +492,7 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAndReadComplexCapabilities)
     EXPECT_TRUE(rsc != 0);
 
     // create a reference, so that were are working with two refs
-    RenderSystemCapabilities& caps2 = *rsc;
+    const RenderSystemCapabilities& caps2 = *rsc;
 
     EXPECT_EQ(caps.hasCapability(RSC_ANISOTROPY), caps2.hasCapability(RSC_ANISOTROPY));
     EXPECT_EQ(caps.hasCapability(RSC_HWSTENCIL), caps2.hasCapability(RSC_HWSTENCIL));
@@ -547,7 +547,7 @@ TEST_F(RenderSystemCapabilitiesTests, CustomCapabilities)
 
     Ogre::ConfigFile cf;
     cf.load(Ogre::FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
-    Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/CustomCapabilities/customCapabilitiesTest.cfg";
+    const Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/CustomCapabilities/customCapabilitiesTest.cfg";
 
     auto caps = RenderSystemCapabilitiesManager::getSingleton().loadCapabilitiesConfig(testPath);
 

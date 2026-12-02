@@ -44,8 +44,8 @@ THE SOFTWARE.
 
 TEST(ResourceGroupLocationTest, ResourceLocationPriority)
 {
-    std::unique_ptr<DummyArchiveFactory> fact = std::unique_ptr<DummyArchiveFactory>(new DummyArchiveFactory);
-    Ogre::Root root("");
+    const std::unique_ptr<DummyArchiveFactory> fact = std::unique_ptr<DummyArchiveFactory>(new DummyArchiveFactory);
+    const Ogre::Root root("");
     Ogre::ArchiveManager& archiveMgr = Ogre::ArchiveManager::getSingleton();
     archiveMgr.addArchiveFactory(fact.get());
 
@@ -53,7 +53,7 @@ TEST(ResourceGroupLocationTest, ResourceLocationPriority)
     resGrpMgr.addResourceLocation("ResourceLocationPriority0", "DummyArchive");
     resGrpMgr.addResourceLocation("ResourceLocationPriority1", "DummyArchive");
 
-    Ogre::DataStreamPtr filePtr = resGrpMgr.openResource("dummyArchiveTest");
+    const Ogre::DataStreamPtr filePtr = resGrpMgr.openResource("dummyArchiveTest");
     EXPECT_TRUE(filePtr);
 
     unsigned char contents;
@@ -70,9 +70,9 @@ TEST(ResourceGroupLocationTest, ResourceLocationPriority)
 TEST(ResourceGroupLocationTest, NonUniqueResourceNames)
 {
     using namespace Ogre;
-    DefaultHardwareBufferManager defaultHwBufMgr;
-    Root root("");
-    DefaultTextureManager defaultTexMgr;
+    const DefaultHardwareBufferManager defaultHwBufMgr;
+    const Root root("");
+    const DefaultTextureManager defaultTexMgr;
 
     ConfigFile cf;
     cf.load(FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));

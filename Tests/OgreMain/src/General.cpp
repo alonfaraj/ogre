@@ -75,7 +75,7 @@ TEST_F(CameraTests,customProjectionMatrix)
 {
     Camera cam("", NULL);
     std::vector<Vector3> corners(cam.getWorldSpaceCorners(), cam.getWorldSpaceCorners() + 8);
-    RealRect extents = cam.getFrustumExtents();
+    const RealRect extents = cam.getFrustumExtents();
     cam.setCustomProjectionMatrix(true, cam.getProjectionMatrix());
     for(int j = 0; j < 8; j++) {
         for(int k = 0; k < 3; k++) {
@@ -295,7 +295,7 @@ TEST_F(SceneQueryTest,Intersection)
 {
     IntersectionSceneQuery* intersectionQuery = mSceneMgr->createIntersectionQuery();
 
-    int expected[][2] = {
+    const int expected[][2] = {
         {0, 391},   {1, 8},     {117, 128}, {118, 171}, {118, 24},  {121, 72},  {121, 95},
         {132, 344}, {14, 227},  {14, 49},   {144, 379}, {151, 271}, {153, 28},  {164, 222},
         {169, 212}, {176, 20},  {179, 271}, {185, 238}, {190, 47},  {193, 481}, {201, 210},
@@ -306,7 +306,7 @@ TEST_F(SceneQueryTest,Intersection)
         {498, 82},  {72, 77}
     };
 
-    IntersectionSceneQueryResult& results = intersectionQuery->execute();
+    const IntersectionSceneQueryResult& results = intersectionQuery->execute();
     EXPECT_EQ(results.movables2movables.size(), sizeof(expected)/sizeof(expected[0]));
 
     int i = 0;
@@ -337,7 +337,7 @@ struct MeshSerializerBufferRange : public RootWithoutRenderSystemFixture
 typedef RootWithoutRenderSystemFixture MeshTests;
 TEST_F(MeshTests, BoundsFromVertexStart)
 {
-    MeshPtr mesh = MeshManager::getSingleton().createManual("BoundsVertexStart", RGN_DEFAULT);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual("BoundsVertexStart", RGN_DEFAULT);
     mesh->sharedVertexData = new VertexData();
     mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
     auto vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float) * 3, 2, HBU_CPU_TO_GPU);
@@ -443,7 +443,7 @@ TEST_F(MeshTests, PoseNormalsFromVertexStart)
 
 TEST_F(MeshTests, BoneBoundingRadiusFromVertexStart)
 {
-    MeshPtr mesh = MeshManager::getSingleton().createManual("BoneRadiusVertexStart", RGN_DEFAULT);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual("BoneRadiusVertexStart", RGN_DEFAULT);
     mesh->sharedVertexData = new VertexData();
     mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
     auto vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float) * 3, 2, HBU_CPU_TO_GPU);
@@ -501,7 +501,7 @@ TEST_F(MeshTests, EntityMaterialLodBias)
     sceneMgr->getRootSceneNode()->createChildSceneNode()->attachObject(cam);
 
     // material LOD 1 starts at a distance of 100
-    MaterialPtr mat = MaterialManager::getSingleton().create("LodBiasMat", RGN_DEFAULT);
+    const MaterialPtr mat = MaterialManager::getSingleton().create("LodBiasMat", RGN_DEFAULT);
     mat->setLodLevels({100});
 
     MeshManager::getSingleton().createPlane("LodBiasPlane", RGN_DEFAULT, Plane(Vector3::UNIT_Z, 0), 1, 1);
@@ -518,7 +518,7 @@ TEST_F(MeshTests, EntityMaterialLodBias)
 TEST_F(MeshTests, CurvedPlaneOddSegmentsCentred)
 {
     // single segment: the 4 corners are equidistant from the centre, so equally bent
-    MeshPtr mesh = MeshManager::getSingleton().createCurvedPlane(
+    const MeshPtr mesh = MeshManager::getSingleton().createCurvedPlane(
         "CurvedPlane", RGN_DEFAULT, Plane(Vector3::UNIT_Z, 0), 2, 2, 1, 1, 1, false, 0);
 
     float pos[4][3];
@@ -530,7 +530,7 @@ TEST_F(MeshTests, CurvedPlaneOddSegmentsCentred)
 typedef RootWithoutRenderSystemFixture SubMeshTests;
 TEST_F(SubMeshTests, ExtremesFromSharedVertices)
 {
-    MeshPtr mesh = MeshManager::getSingleton().createManual("ExtremesSharedVertices", RGN_DEFAULT);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual("ExtremesSharedVertices", RGN_DEFAULT);
     mesh->sharedVertexData = new VertexData();
     mesh->sharedVertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
     auto vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(sizeof(float) * 3, 3, HBU_CPU_TO_GPU);
@@ -547,7 +547,7 @@ TEST_F(SubMeshTests, ExtremesFromSharedVertices)
 
 TEST_F(MeshSerializerBufferRange, ExportsUsedRange)
 {
-    MeshPtr mesh = MeshManager::getSingleton().createManual("BufferRangeSrc", RGN_DEFAULT);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual("BufferRangeSrc", RGN_DEFAULT);
     SubMesh* subMesh = mesh->createSubMesh();
     subMesh->useSharedVertices = false;
 
@@ -586,7 +586,7 @@ TEST_F(MeshSerializerBufferRange, ExportsUsedRange)
 
     auto readStream = std::make_shared<MemoryDataStream>("BufferRange.mesh", buffer.data(), stream->tell(),
                                                          false, true);
-    MeshPtr imported = MeshManager::getSingleton().createManual("BufferRangeDst", RGN_DEFAULT);
+    const MeshPtr imported = MeshManager::getSingleton().createManual("BufferRangeDst", RGN_DEFAULT);
     serializer.importMesh(readStream, imported.get());
 
     SubMesh* importedSubMesh = imported->getSubMesh(0);
@@ -598,13 +598,13 @@ TEST_F(MeshSerializerBufferRange, ExportsUsedRange)
     EXPECT_EQ(importedSubMesh->indexData->indexCount, 3u);
 
     auto importedVertexBuffer = importedSubMesh->vertexData->vertexBufferBinding->getBuffer(0);
-    HardwareBufferLockGuard vertexLock(importedVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
+    const HardwareBufferLockGuard vertexLock(importedVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
     const float* importedPositions = static_cast<const float*>(vertexLock.pData);
     for (size_t i = 0; i < 3; ++i)
         EXPECT_EQ(Vector3(importedPositions + i * 3), Vector3(positions[4 + i]));
 
     auto importedIndexBuffer = importedSubMesh->indexData->indexBuffer;
-    HardwareBufferLockGuard indexLock(importedIndexBuffer, HardwareBuffer::HBL_READ_ONLY);
+    const HardwareBufferLockGuard indexLock(importedIndexBuffer, HardwareBuffer::HBL_READ_ONLY);
     const uint16* importedIndices = static_cast<const uint16*>(indexLock.pData);
     for (size_t i = 0; i < 3; ++i)
         EXPECT_EQ(importedIndices[i], uint16(i));
@@ -618,7 +618,7 @@ namespace
 /// a triangle whose index data and generated LODs all live in one shared index buffer
 MeshPtr createSharedLodMesh(const String& name, const std::vector<std::pair<size_t, size_t>>& lodRanges)
 {
-    MeshPtr mesh = MeshManager::getSingleton().createManual(name, RGN_DEFAULT);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual(name, RGN_DEFAULT);
     SubMesh* subMesh = mesh->createSubMesh();
     subMesh->useSharedVertices = false;
 
@@ -685,7 +685,7 @@ MeshPtr exportAndImport(const MeshPtr& mesh, const String& name, size_t* exporte
 
 std::vector<uint16> readLodIndices(const IndexData* indexData)
 {
-    HardwareBufferLockGuard lock(indexData->indexBuffer, indexData->indexStart * sizeof(uint16),
+    const HardwareBufferLockGuard lock(indexData->indexBuffer, indexData->indexStart * sizeof(uint16),
                                  indexData->indexCount * sizeof(uint16), HardwareBuffer::HBL_READ_ONLY);
     const uint16* data = static_cast<const uint16*>(lock.pData);
     return std::vector<uint16>(data, data + indexData->indexCount);
@@ -695,8 +695,8 @@ std::vector<uint16> readLodIndices(const IndexData* indexData)
 TEST_F(MeshSerializerBufferRange, ExportsUsedLodRanges)
 {
     // disjoint LOD ranges in a buffer shared with other geometry, as in a GeometryPool page
-    MeshPtr mesh = createSharedLodMesh("LodRangeSrc", {{10, 3}, {20, 3}});
-    MeshPtr imported = exportAndImport(mesh, "LodRangeDst");
+    const MeshPtr mesh = createSharedLodMesh("LodRangeSrc", {{10, 3}, {20, 3}});
+    const MeshPtr imported = exportAndImport(mesh, "LodRangeDst");
 
     SubMesh* subMesh = imported->getSubMesh(0);
     ASSERT_EQ(imported->getNumLodLevels(), 3);
@@ -718,8 +718,8 @@ TEST_F(MeshSerializerBufferRange, ExportsUsedLodRanges)
 TEST_F(MeshSerializerBufferRange, SharesOverlappingLodRanges)
 {
     // overlapping ranges, as written by the compressed LOD generator, keep sharing one buffer
-    MeshPtr mesh = createSharedLodMesh("LodOverlapSrc", {{4, 6}, {7, 6}});
-    MeshPtr imported = exportAndImport(mesh, "LodOverlapDst");
+    const MeshPtr mesh = createSharedLodMesh("LodOverlapSrc", {{4, 6}, {7, 6}});
+    const MeshPtr imported = exportAndImport(mesh, "LodOverlapDst");
 
     SubMesh* subMesh = imported->getSubMesh(0);
     ASSERT_EQ(subMesh->mLodFaceList.size(), 2u);
@@ -739,7 +739,7 @@ TEST_F(MeshSerializerBufferRange, SharesOverlappingLodRanges)
 
 TEST(Image, FlipV)
 {
-    ResourceGroupManager mgr;
+    const ResourceGroupManager mgr;
     STBIImageCodec::startup();
     ConfigFile cf;
     cf.load(FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
@@ -777,7 +777,7 @@ TEST(Image, FlipAllFacesSlicesAndMipmaps)
                             box.setColourAt(ColourValue(x, y, z, face * 2 + mip), x, y, z);
             }
 
-        for (bool vertical : {false, true})
+        for (const bool vertical : {false, true})
         {
             Image img = *src;
             vertical ? img.flipAroundX() : img.flipAroundY();
@@ -786,7 +786,7 @@ TEST(Image, FlipAllFacesSlicesAndMipmaps)
             for (uint32 face = 0; face < img.getNumFaces(); face++)
                 for (uint32 mip = 0; mip <= img.getNumMipmaps(); mip++)
                 {
-                    PixelBox box = img.getPixelBox(face, mip);
+                    const PixelBox box = img.getPixelBox(face, mip);
                     uint32 w = box.getWidth(), h = box.getHeight();
                     for (uint32 z = 0; z < box.getDepth(); z++)
                         for (uint32 y = 0; y < h; y++)
@@ -801,7 +801,7 @@ TEST(Image, FlipAllFacesSlicesAndMipmaps)
 
 TEST(Image, Resize)
 {
-    ResourceGroupManager mgr;
+    const ResourceGroupManager mgr;
     STBIImageCodec::startup();
     ConfigFile cf;
     cf.load(FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
@@ -848,7 +848,7 @@ TEST(Image, Combine)
 
 TEST(Image, Compressed)
 {
-    Root root;
+    const Root root;
     ConfigFile cf;
     cf.load(FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
     auto testPath = cf.getSettings("Tests").begin()->second;
@@ -904,7 +904,7 @@ TEST(Image, PVRTextureArray)
 #if OGRE_NO_DDS_CODEC == 0
 TEST(Image, DDSTruncated)
 {
-    Root root;
+    const Root root;
 
     // "DDS " + header for a 2x2 RGBA8 image, followed by its 16 bytes of pixel data
     uint32 dds[32 + 4] = {0x20534444, 124, 0x1007, 2, 2};
@@ -939,12 +939,12 @@ TEST_F(ResourceLoading, CollsionUseExisting)
     UsePreviousResourceLoadingListener listener;
     ResourceGroupManager::getSingleton().setLoadingListener(&listener);
 
-    MaterialPtr mat = MaterialManager::getSingleton().create("Collision", "Tests");
+    const MaterialPtr mat = MaterialManager::getSingleton().create("Collision", "Tests");
     EXPECT_TRUE(mat);
     EXPECT_FALSE(MaterialManager::getSingleton().create("Collision", "Tests"));
     EXPECT_FALSE(mat->clone("Collision"));
 
-    MeshPtr mesh = MeshManager::getSingleton().create("Collision", "Tests");
+    const MeshPtr mesh = MeshManager::getSingleton().create("Collision", "Tests");
     EXPECT_TRUE(mesh);
     EXPECT_FALSE(MeshManager::getSingleton().create("Collision", "Tests"));
     EXPECT_FALSE(mesh->clone("Collision"));
@@ -976,7 +976,7 @@ TEST_F(ResourceLoading, CollsionDeleteExisting)
     ResourceGroupManager::getSingleton().setLoadingListener(&listener);
     ResourceGroupManager::getSingleton().createResourceGroup("EmptyGroup", false);
 
-    MaterialPtr mat = MaterialManager::getSingleton().create("Collision", "EmptyGroup");
+    const MaterialPtr mat = MaterialManager::getSingleton().create("Collision", "EmptyGroup");
     EXPECT_TRUE(mat);
     EXPECT_TRUE(MaterialManager::getSingleton().create("Collision", "EmptyGroup"));
     EXPECT_TRUE(mat->clone("Collision"));
@@ -1000,7 +1000,7 @@ TEST_F(TextureTests, Blank)
 
 TEST(GpuSharedParameters, align)
 {
-    Root root("");
+    const Root root("");
     GpuSharedParameters params("dummy");
 
     // trivial case
@@ -1029,17 +1029,17 @@ TEST_F(HighLevelGpuProgramTest, resolveIncludes)
     rgm.addResourceLocation(".", "FileSystem", RGN_DEFAULT, false, false);
 
     // recursive inclusion
-    String bar = "World";
+    const String bar = "World";
     rgm.createResource("bar.cg", RGN_DEFAULT)->write(bar.c_str(), bar.size());
-    String foo = "Hello\n#include <bar.cg>\n";
+    const String foo = "Hello\n#include <bar.cg>\n";
     rgm.createResource("foo.cg", RGN_DEFAULT)->write(foo.c_str(), foo.size());
     const char* src = "#include <foo.cg>";
 
-    String res = HighLevelGpuProgram::_resolveIncludes(src, mat.get(), "main.cg", true);
+    const String res = HighLevelGpuProgram::_resolveIncludes(src, mat.get(), "main.cg", true);
     rgm.deleteResource("foo.cg", RGN_DEFAULT);
     rgm.deleteResource("bar.cg", RGN_DEFAULT);
 
-    String ref = "#line 1  \"foo.cg\"\n"
+    const String ref = "#line 1  \"foo.cg\"\n"
                  "Hello\n"
                  "#line 1  \"bar.cg\"\n"
                  "World\n"
@@ -1050,7 +1050,7 @@ TEST_F(HighLevelGpuProgramTest, resolveIncludes)
 
 TEST(Math, TriangleRayIntersection)
 {
-    Vector3 tri[3] = {{-1, 0, 0}, {1, 0, 0}, {0, 1, 0}};
+    const Vector3 tri[3] = {{-1, 0, 0}, {1, 0, 0}, {0, 1, 0}};
     auto ray = Ray({0, 0.5, 1}, {0, 0, -1});
 
     EXPECT_TRUE(Math::intersects(ray, tri[0], tri[1], tri[2], true, true).first);
@@ -1174,26 +1174,26 @@ TEST(GpuProgramParams, Variability)
 
 TEST(Billboard, TextureCoords)
 {
-    Root root("");
+    const Root root("");
     MaterialManager::getSingleton().initialise();
 
-    float xsegs = 3;
-    float ysegs = 3;
+    const float xsegs = 3;
+    const float ysegs = 3;
     BillboardSet bbs("name");
     bbs.setTextureStacksAndSlices(ysegs, xsegs);
 
     auto& texcoords = bbs.getTextureCoords();
 
 
-    float width = 300;
-    float height = 300;
-    float gap = 20;
+    const float width = 300;
+    const float height = 300;
+    const float gap = 20;
 
     for (int y = 0; y < ysegs; ++y)
     {
         for (int x = 0; x < xsegs; ++x)
         {
-            FloatRect ref((x + 0) / xsegs, (ysegs - y - 1) / ysegs, // uv
+            const FloatRect ref((x + 0) / xsegs, (ysegs - y - 1) / ysegs, // uv
                           (x + 1) / xsegs, (ysegs - y - 0) / ysegs);
             auto& genRect = texcoords[(ysegs - y - 1)*xsegs + x];
             EXPECT_EQ(genRect, ref);
@@ -1228,7 +1228,7 @@ TEST(ParticleEmitter, AngleAbove180EmitsInAllDirections)
     TestEmitter emitter;
     emitter.setDirection(Vector3::UNIT_X);
 
-    for (Real degrees : {180, 270, 360})
+    for (const Real degrees : {180, 270, 360})
     {
         emitter.setAngle(Degree(degrees));
 
@@ -1247,7 +1247,7 @@ TEST_F(ParticleSystemTests, SelfAssignmentKeepsSettings)
     ParticleSystem ps("ps", RGN_DEFAULT);
     ps.getRenderer()->setParameter("billboard_type", "oriented_self");
 
-    ParticleSystem& alias = ps;
+    const ParticleSystem& alias = ps;
     ps = alias;
 
     EXPECT_EQ(ps.getRenderer()->getParameter("billboard_type"), "oriented_self");
@@ -1279,7 +1279,7 @@ TEST(GpuSharedParameters, LightArrayAutoConstants)
     Light red, green;
     red.setDiffuseColour(ColourValue::Red);
     green.setDiffuseColour(ColourValue::Green);
-    LightList lights{&red, &green};
+    const LightList lights{&red, &green};
     AutoParamDataSource source;
     source.setCurrentLightList(&lights);
 
@@ -1301,7 +1301,7 @@ TEST(AutoParamDataSource, NeutralFogWithoutFog)
     AutoParamDataSource source;
     source.setFog(FOG_NONE, ColourValue::Black, 0.5, 0, 1);
     const Vector4f& p = source.getFogParams();
-    for (float d : {0.0f, 0.001f, 1.0f, 100.0f, 1e6f})
+    for (const float d : {0.0f, 0.001f, 1.0f, 100.0f, 1e6f})
     {
         EXPECT_GE((p[2] - d) * p[3], 1.0f); // linear
         EXPECT_EQ(std::exp(-d * p[0]), 1.0f); // exp

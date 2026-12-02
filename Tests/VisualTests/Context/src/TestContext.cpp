@@ -141,17 +141,17 @@ void TestContext::setup()
     mPluginNameMap["PlayPenTests"] = new PlaypenTestPlugin();
 
     Ogre::String batchName = BLANKSTRING;
-    time_t raw = time(0);
+    const time_t raw = time(0);
 
     // timestamp for the filename
     char temp[25];
     strftime(temp, 19, "%Y_%m_%d_%H%M_%S", gmtime(&raw));
     // used in paths, so it must not contain ':' for Windows
-    Ogre::String filestamp = Ogre::String(temp);
+    const Ogre::String filestamp = Ogre::String(temp);
 
     // A nicer formatted version for display.
     strftime(temp, 20, "%Y-%m-%d %H:%M:%S", gmtime(&raw));
-    Ogre::String timestamp = Ogre::String(temp);
+    const Ogre::String timestamp = Ogre::String(temp);
 
     if(mOutputDir.empty())
     {
@@ -185,7 +185,7 @@ OgreBites::Sample* TestContext::loadTests()
     // load all of the plugins in the set
     for(auto it : mPluginNameMap)
     {
-        OgreBites::SampleSet newSamples = it.second->getSamples();
+        const OgreBites::SampleSet newSamples = it.second->getSamples();
         for (auto newSample : newSamples)
         {
             // capability check
@@ -261,7 +261,7 @@ bool TestContext::frameEnded(const Ogre::FrameEvent& evt)
         if (mCurrentSample->isScreenshotFrame(mCurrentFrame))
         {
             // take a screenshot
-            Ogre::String filename = mOutputDir + mBatch->name + "/" +
+            const Ogre::String filename = mOutputDir + mBatch->name + "/" +
                     mCurrentSample->getInfo()["Title"] + "_" +
                 Ogre::StringConverter::toString(mCurrentFrame) + ".png";
             // remember the name of the shot, for later comparison purposes
@@ -358,7 +358,7 @@ void TestContext::go(OgreBites::Sample* initialSample)
 bool TestContext::oneTimeConfig()
 {
     // try restore
-    bool restore = mRoot->restoreConfig();
+    const bool restore = mRoot->restoreConfig();
 
     // set render system if user-defined
     if(restore && mRenderSystemName != "SAVED" && mRoot->getRenderSystemByName(mRenderSystemName)) {
@@ -409,9 +409,9 @@ void TestContext::setupDirectories(Ogre::String batchName)
         static_cast<Ogre::FileSystemLayer*>(mFSLayer)->createDirectory(mOutputDir);
 
         // add a directory for the render system
-        Ogre::String rsysName = Ogre::Root::getSingleton().getRenderSystem()->getName();
+        const Ogre::String rsysName = Ogre::Root::getSingleton().getRenderSystem()->getName();
         // strip spaces from render system name
-        for (char i : rsysName)
+        for (const char i : rsysName)
             if (i != ' ')
                 mOutputDir += i;
         mOutputDir += "/";
@@ -471,7 +471,7 @@ void TestContext::finishedTests()
 
         if (compareTo)
         {
-            ComparisonResultVector results = mBatch->compare(*compareTo);
+            const ComparisonResultVector results = mBatch->compare(*compareTo);
 
             if(mGenerateHtml)
             {
@@ -487,7 +487,7 @@ void TestContext::finishedTests()
             if(mSummaryOutputDir != "NONE")
             {
                 Ogre::String rs;
-                for(char j : mRenderSystemName)
+                for(const char j : mRenderSystemName)
                     if(j!=' ')
                         rs += j;
 

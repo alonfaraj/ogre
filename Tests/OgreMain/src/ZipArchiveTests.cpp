@@ -48,7 +48,7 @@ void ZipArchiveTests::SetUp()
 {
     Ogre::ConfigFile cf;
     cf.load(Ogre::FileSystemLayer(OGRE_VERSION_NAME).getConfigFilePath("resources.cfg"));
-    Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/misc/ArchiveTest.zip";
+    const Ogre::String testPath = cf.getSettings("Tests").begin()->second+"/misc/ArchiveTest.zip";
 
     arch = Ogre::ZipArchiveFactory().createInstance(testPath, true);
     arch->load();
@@ -61,7 +61,7 @@ void ZipArchiveTests::TearDown()
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,ListNonRecursive)
 {
-    StringVectorPtr vec = arch->list(false);
+    const StringVectorPtr vec = arch->list(false);
 
     EXPECT_EQ((size_t)2, vec->size());
     EXPECT_EQ(String("rootfile.txt"), vec->at(0));
@@ -72,7 +72,7 @@ TEST_F(ZipArchiveTests,ListNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,ListRecursive)
 {
-    StringVectorPtr vec = arch->list(true);
+    const StringVectorPtr vec = arch->list(true);
 
     EXPECT_EQ((size_t)6, vec->size());
     EXPECT_EQ(fileId("level1/materials/scripts/file.material"), vec->at(0));
@@ -85,16 +85,16 @@ TEST_F(ZipArchiveTests,ListRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,ListFileInfoNonRecursive)
 {
-    FileInfoListPtr vec = arch->listFileInfo(false);
+    const FileInfoListPtr vec = arch->listFileInfo(false);
 
     EXPECT_EQ((size_t)2, vec->size());
-    FileInfo& fi1 = vec->at(0);
+    const FileInfo& fi1 = vec->at(0);
     EXPECT_EQ(String("rootfile.txt"), fi1.filename);
     EXPECT_EQ(BLANKSTRING, fi1.path);
     EXPECT_EQ((size_t)40, fi1.compressedSize);
     EXPECT_EQ((size_t)130, fi1.uncompressedSize);
 
-    FileInfo& fi2 = vec->at(1);
+    const FileInfo& fi2 = vec->at(1);
     EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
     EXPECT_EQ(BLANKSTRING, fi2.path);
     EXPECT_EQ((size_t)45, fi2.compressedSize);
@@ -103,40 +103,40 @@ TEST_F(ZipArchiveTests,ListFileInfoNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,ListFileInfoRecursive)
 {
-    FileInfoListPtr vec = arch->listFileInfo(true);
+    const FileInfoListPtr vec = arch->listFileInfo(true);
 
     EXPECT_EQ((size_t)6, vec->size());
-    FileInfo& fi3 = vec->at(0);
+    const FileInfo& fi3 = vec->at(0);
     EXPECT_EQ(fileId("level1/materials/scripts/file.material"), fi3.filename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi3.path);
     EXPECT_EQ((size_t)0, fi3.compressedSize);
     EXPECT_EQ((size_t)0, fi3.uncompressedSize);
 
-    FileInfo& fi4 = vec->at(1);
+    const FileInfo& fi4 = vec->at(1);
     EXPECT_EQ(fileId("level1/materials/scripts/file2.material"), fi4.filename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi4.path);
     EXPECT_EQ((size_t)0, fi4.compressedSize);
     EXPECT_EQ((size_t)0, fi4.uncompressedSize);
 
-    FileInfo& fi5 = vec->at(2);
+    const FileInfo& fi5 = vec->at(2);
     EXPECT_EQ(fileId("level2/materials/scripts/file3.material"), fi5.filename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi5.path);
     EXPECT_EQ((size_t)0, fi5.compressedSize);
     EXPECT_EQ((size_t)0, fi5.uncompressedSize);
 
-    FileInfo& fi6 = vec->at(3);
+    const FileInfo& fi6 = vec->at(3);
     EXPECT_EQ(fileId("level2/materials/scripts/file4.material"), fi6.filename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi6.path);
     EXPECT_EQ((size_t)0, fi6.compressedSize);
     EXPECT_EQ((size_t)0, fi6.uncompressedSize);
 
-    FileInfo& fi1 = vec->at(4);
+    const FileInfo& fi1 = vec->at(4);
     EXPECT_EQ(String("rootfile.txt"), fi1.filename);
     EXPECT_EQ(BLANKSTRING, fi1.path);
     EXPECT_EQ((size_t)40, fi1.compressedSize);
     EXPECT_EQ((size_t)130, fi1.uncompressedSize);
 
-    FileInfo& fi2 = vec->at(5);
+    const FileInfo& fi2 = vec->at(5);
     EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
     EXPECT_EQ(BLANKSTRING, fi2.path);
     EXPECT_EQ((size_t)45, fi2.compressedSize);
@@ -145,7 +145,7 @@ TEST_F(ZipArchiveTests,ListFileInfoRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FindNonRecursive)
 {
-    StringVectorPtr vec = arch->find("*.txt", false);
+    const StringVectorPtr vec = arch->find("*.txt", false);
 
     EXPECT_EQ((size_t)2, vec->size());
     EXPECT_EQ(String("rootfile.txt"), vec->at(0));
@@ -154,7 +154,7 @@ TEST_F(ZipArchiveTests,FindNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FindExactNonRecursive)
 {
-    StringVectorPtr vec = arch->find("rootfile.txt", false);
+    const StringVectorPtr vec = arch->find("rootfile.txt", false);
 
     EXPECT_EQ((size_t)1, vec->size());
     EXPECT_EQ(String("rootfile.txt"), vec->at(0));
@@ -162,7 +162,7 @@ TEST_F(ZipArchiveTests,FindExactNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FindRecursive)
 {
-    StringVectorPtr vec = arch->find("*.material", true);
+    const StringVectorPtr vec = arch->find("*.material", true);
 
     EXPECT_EQ((size_t)4, vec->size());
     EXPECT_EQ(fileId("level1/materials/scripts/file.material"), vec->at(0));
@@ -173,16 +173,16 @@ TEST_F(ZipArchiveTests,FindRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FindFileInfoNonRecursive)
 {
-    FileInfoListPtr vec = arch->findFileInfo("*.txt", false);
+    const FileInfoListPtr vec = arch->findFileInfo("*.txt", false);
 
     EXPECT_EQ((size_t)2, vec->size());
-    FileInfo& fi1 = vec->at(0);
+    const FileInfo& fi1 = vec->at(0);
     EXPECT_EQ(String("rootfile.txt"), fi1.filename);
     EXPECT_EQ(BLANKSTRING, fi1.path);
     EXPECT_EQ((size_t)40, fi1.compressedSize);
     EXPECT_EQ((size_t)130, fi1.uncompressedSize);
 
-    FileInfo& fi2 = vec->at(1);
+    const FileInfo& fi2 = vec->at(1);
     EXPECT_EQ(String("rootfile2.txt"), fi2.filename);
     EXPECT_EQ(BLANKSTRING, fi2.path);
     EXPECT_EQ((size_t)45, fi2.compressedSize);
@@ -191,29 +191,29 @@ TEST_F(ZipArchiveTests,FindFileInfoNonRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FindFileInfoRecursive)
 {
-    FileInfoListPtr vec = arch->findFileInfo("*.material", true);
+    const FileInfoListPtr vec = arch->findFileInfo("*.material", true);
 
     EXPECT_EQ((size_t)4, vec->size());
 
-    FileInfo& fi3 = vec->at(0);
+    const FileInfo& fi3 = vec->at(0);
     EXPECT_EQ(fileId("level1/materials/scripts/file.material"), fi3.filename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi3.path);
     EXPECT_EQ((size_t)0, fi3.compressedSize);
     EXPECT_EQ((size_t)0, fi3.uncompressedSize);
 
-    FileInfo& fi4 = vec->at(1);
+    const FileInfo& fi4 = vec->at(1);
     EXPECT_EQ(fileId("level1/materials/scripts/file2.material"), fi4.filename);
     EXPECT_EQ(String("level1/materials/scripts/"), fi4.path);
     EXPECT_EQ((size_t)0, fi4.compressedSize);
     EXPECT_EQ((size_t)0, fi4.uncompressedSize);
 
-    FileInfo& fi5 = vec->at(2);
+    const FileInfo& fi5 = vec->at(2);
     EXPECT_EQ(fileId("level2/materials/scripts/file3.material"), fi5.filename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi5.path);
     EXPECT_EQ((size_t)0, fi5.compressedSize);
     EXPECT_EQ((size_t)0, fi5.uncompressedSize);
 
-    FileInfo& fi6 = vec->at(3);
+    const FileInfo& fi6 = vec->at(3);
     EXPECT_EQ(fileId("level2/materials/scripts/file4.material"), fi6.filename);
     EXPECT_EQ(String("level2/materials/scripts/"), fi6.path);
     EXPECT_EQ((size_t)0, fi6.compressedSize);
@@ -222,7 +222,7 @@ TEST_F(ZipArchiveTests,FindFileInfoRecursive)
 //--------------------------------------------------------------------------
 TEST_F(ZipArchiveTests,FileRead)
 {
-    DataStreamPtr stream = arch->open("rootfile.txt");
+    const DataStreamPtr stream = arch->open("rootfile.txt");
     EXPECT_EQ(String("this is line 1 in file 1"), stream->getLine());
     EXPECT_EQ(String("this is line 2 in file 1"), stream->getLine());
     EXPECT_EQ(String("this is line 3 in file 1"), stream->getLine());
@@ -235,12 +235,12 @@ TEST_F(ZipArchiveTests,ReadInterleave)
 {
     // Test overlapping reads from same archive
     // File 1
-    DataStreamPtr stream1 = arch->open("rootfile.txt");
+    const DataStreamPtr stream1 = arch->open("rootfile.txt");
     EXPECT_EQ(String("this is line 1 in file 1"), stream1->getLine());
     EXPECT_EQ(String("this is line 2 in file 1"), stream1->getLine());
 
     // File 2
-    DataStreamPtr stream2 = arch->open("rootfile2.txt");
+    const DataStreamPtr stream2 = arch->open("rootfile2.txt");
     EXPECT_EQ(String("this is line 1 in file 2"), stream2->getLine());
     EXPECT_EQ(String("this is line 2 in file 2"), stream2->getLine());
     EXPECT_EQ(String("this is line 3 in file 2"), stream2->getLine());

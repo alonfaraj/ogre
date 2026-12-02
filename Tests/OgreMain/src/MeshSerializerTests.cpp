@@ -76,8 +76,8 @@ void MeshSerializerTests::SetUp()
     MaterialManager::getSingleton().initialise();
 
     // Load resource paths from config file
-    FileSystemLayer fsLayer(OGRE_VERSION_NAME);
-    String resourcesPath = fsLayer.getConfigFilePath("resources.cfg");
+    const FileSystemLayer fsLayer(OGRE_VERSION_NAME);
+    const String resourcesPath = fsLayer.getConfigFilePath("resources.cfg");
     ConfigFile cf;
 
     // Go through all sections & settings in the file
@@ -154,7 +154,7 @@ void MeshSerializerTests::TearDown()
 //--------------------------------------------------------------------------
 TEST_F(MeshSerializerTests,Mesh_clone)
 {
-    MeshPtr cloneMesh = mMesh->clone(mMesh->getName() + ".clone.mesh", mMesh->getGroup());
+    const MeshPtr cloneMesh = mMesh->clone(mMesh->getName() + ".clone.mesh", mMesh->getGroup());
     assertMeshClone(mMesh.get(), cloneMesh.get());
 }
 //--------------------------------------------------------------------------
@@ -348,7 +348,7 @@ void MeshSerializerTests::assertMeshClone(Mesh* a, Mesh* b, MeshVersion version 
         EXPECT_TRUE(a->hasManualLodLevel() == b->hasManualLodLevel());
         EXPECT_TRUE(a->getLodStrategy() == b->getLodStrategy());
 
-        int numLods = a->getNumLodLevels();
+        const int numLods = a->getNumLodLevels();
         for (int i = 0; i < numLods; i++) {
             if (version != MESH_VERSION_1_0 && a->getAutoBuildEdgeLists() == b->getAutoBuildEdgeLists()) {
                 assertEdgeDataClone(a->getEdgeList(i), b->getEdgeList(i));
@@ -360,8 +360,8 @@ void MeshSerializerTests::assertMeshClone(Mesh* a, Mesh* b, MeshVersion version 
     }
 
     EXPECT_TRUE(a->getNumSubMeshes() == b->getNumSubMeshes());
-    int numLods = std::min(a->getNumLodLevels(), b->getNumLodLevels());
-    size_t numSubmeshes = a->getNumSubMeshes();
+    const int numLods = std::min(a->getNumLodLevels(), b->getNumLodLevels());
+    const size_t numSubmeshes = a->getNumSubMeshes();
     for (size_t i = 0; i < numSubmeshes; i++) {
         SubMesh* aSubmesh = a->getSubMesh(i);
         SubMesh* bSubmesh = b->getSubMesh(i);
@@ -433,7 +433,7 @@ bool MeshSerializerTests::isLodMixed(const Mesh* pMesh)
         return false;
     }
 
-    unsigned short numLods = pMesh->getNumLodLevels();
+    const unsigned short numLods = pMesh->getNumLodLevels();
     for (unsigned short i = 1; i < numLods; ++i) {
         if (!pMesh->_isManualLodLevel(i)) {
             return true;
@@ -454,7 +454,7 @@ void MeshSerializerTests::assertVertexDataClone(VertexData* a, VertexData* b, Me
             EXPECT_TRUE(aBindings.size() == bBindings.size());
             typedef VertexBufferBinding::VertexBufferBindingMap::const_iterator bindingIterator;
             bindingIterator aIt = aBindings.begin();
-            bindingIterator aEndIt = aBindings.end();
+            const bindingIterator aEndIt = aBindings.end();
             bindingIterator bIt = bBindings.begin();
             for (; aIt != aEndIt; aIt++, bIt++) {
                 EXPECT_TRUE(aIt->first == bIt->first);
@@ -472,7 +472,7 @@ void MeshSerializerTests::assertVertexDataClone(VertexData* a, VertexData* b, Me
             EXPECT_TRUE(aElements.size() == bElements.size());
             typedef VertexDeclaration::VertexElementList::const_iterator bindingIterator;
             bindingIterator aIt = aElements.begin();
-            bindingIterator aEndIt = aElements.end();
+            const bindingIterator aEndIt = aElements.end();
             bindingIterator bIt;
             for (; aIt != aEndIt; aIt++) {
                 bIt = std::find(bElements.begin(), bElements.end(), *aIt);
@@ -481,13 +481,13 @@ void MeshSerializerTests::assertVertexDataClone(VertexData* a, VertexData* b, Me
 #ifndef OGRE_TEST_XMLSERIALIZER
                 const VertexElement& aElem = *aIt;
                 const VertexElement& bElem = *bIt;
-                HardwareVertexBufferSharedPtr abuf = a->vertexBufferBinding->getBuffer(aElem.getSource());
-                HardwareVertexBufferSharedPtr bbuf = b->vertexBufferBinding->getBuffer(bElem.getSource());
+                const HardwareVertexBufferSharedPtr abuf = a->vertexBufferBinding->getBuffer(aElem.getSource());
+                const HardwareVertexBufferSharedPtr bbuf = b->vertexBufferBinding->getBuffer(bElem.getSource());
                 unsigned char* avertex = static_cast<unsigned char*>(abuf->lock(HardwareBuffer::HBL_READ_ONLY));
                 unsigned char* bvertex = static_cast<unsigned char*>(bbuf->lock(HardwareBuffer::HBL_READ_ONLY));
-                size_t avSize = abuf->getVertexSize();
-                size_t bvSize = bbuf->getVertexSize();
-                size_t elemSize = VertexElement::getTypeSize(aElem.getType());
+                const size_t avSize = abuf->getVertexSize();
+                const size_t bvSize = bbuf->getVertexSize();
+                const size_t elemSize = VertexElement::getTypeSize(aElem.getType());
                 unsigned char* avEnd = avertex + a->vertexCount * avSize;
                 bool error = false;
                 for (; avertex < avEnd; avertex += avSize, bvertex += bvSize) {
@@ -514,7 +514,7 @@ void MeshSerializerTests::assertVertexDataClone(VertexData* a, VertexData* b, Me
             EXPECT_TRUE(aAnimData.size() == bAnimData.size());
             typedef VertexData::HardwareAnimationDataList::const_iterator bindingIterator;
             bindingIterator aIt = aAnimData.begin();
-            bindingIterator aEndIt = aAnimData.end();
+            const bindingIterator aEndIt = aAnimData.end();
             bindingIterator bIt = bAnimData.begin();
             for (; aIt != aEndIt; aIt++, bIt++) {
                 EXPECT_TRUE(aIt->parametric == bIt->parametric);
@@ -565,7 +565,7 @@ void MeshSerializerTests::assertIndexDataClone(IndexData* a, IndexData* b, MeshV
 
             char* abuf = (char*) a->indexBuffer->lock(HardwareBuffer::HBL_READ_ONLY);
             char* bbuf = (char*) b->indexBuffer->lock(HardwareBuffer::HBL_READ_ONLY);
-            size_t size = a->indexBuffer->getIndexSize();
+            const size_t size = a->indexBuffer->getIndexSize();
             char* astart = abuf + a->indexStart * size;
             char* bstart = bbuf + b->indexStart * size;
             EXPECT_TRUE(memcmp(astart, bstart, a->indexCount * size) == 0);
@@ -597,11 +597,11 @@ void MeshSerializerTests::assertLodUsageClone(const MeshLodUsage& a, const MeshL
 //--------------------------------------------------------------------------
 void MeshSerializerTests::getResourceFullPath(const ResourcePtr& resource, String& outPath)
 {
-    ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
-    String group = resource->getGroup();
-    String name = resource->getName();
+    const ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
+    const String group = resource->getGroup();
+    const String name = resource->getName();
     FileInfo* info = NULL;
-    FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
+    const FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
     FileInfoList::iterator it, itEnd;
     it = locPtr->begin();
     itEnd = locPtr->end();
@@ -645,7 +645,7 @@ bool MeshSerializerTests::copyFile(const String& srcPath, const String& dstPath)
 //--------------------------------------------------------------------------
 bool MeshSerializerTests::isEqual(Real a, Real b) const
 {
-    Real absoluteError = std::abs(a * mErrorFactor);
+    const Real absoluteError = std::abs(a * mErrorFactor);
     return ((a - absoluteError) <= b) && ((a + absoluteError) >= b);
 }
 //--------------------------------------------------------------------------
@@ -656,7 +656,7 @@ bool MeshSerializerTests::isEqual(const Vector3& a, const Vector3& b) const
 //--------------------------------------------------------------------------
 TEST_F(MeshSerializerTests, VertexColour)
 {
-    MaterialPtr mat = MaterialManager::getSingleton().create("AmbientVertexColourTracking", RGN_DEFAULT);
+    const MaterialPtr mat = MaterialManager::getSingleton().create("AmbientVertexColourTracking", RGN_DEFAULT);
 
     ManualObject man("test");
     man.begin(mat);

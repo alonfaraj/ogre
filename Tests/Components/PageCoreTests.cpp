@@ -73,10 +73,10 @@ void PageCoreTests::TearDown()
 //--------------------------------------------------------------------------
 TEST_F(PageCoreTests,SimpleCreateSaveLoadWorld)
 {
-    String worldName = "MyWorld";
-    String filename = "myworld.world";
-    String sectionName1 = "Section1";
-    String sectionName2 = "Section2";
+    const String worldName = "MyWorld";
+    const String filename = "myworld.world";
+    const String sectionName1 = "Section1";
+    const String sectionName2 = "Section2";
     PagedWorld* world = mPageManager->createWorld(worldName);
     PagedWorldSection* section = world->createSection("Grid2D", mSceneMgr, sectionName1);
     section = world->createSection("Grid2D", mSceneMgr, sectionName2);

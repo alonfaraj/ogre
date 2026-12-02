@@ -19,7 +19,7 @@ const char* TEST_GROUP = "OgreFileSystemAccessTest";
 
 void writeFile(const String& path, const String& contents)
 {
-    DataStreamPtr s = Root::createFileStream(path, "", true);
+    const DataStreamPtr s = Root::createFileStream(path, "", true);
     s->write(contents.c_str(), contents.size());
 }
 

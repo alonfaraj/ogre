@@ -43,13 +43,13 @@ TEST_F(FileSystemUnicodeTests, CreateWriteReadRemove)
 
     ASSERT_FALSE(FileSystemLayer::fileExists(path));
 
-    DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
+    const DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
     out->write(contents.c_str(), contents.size());
     out->close();
 
     ASSERT_TRUE(FileSystemLayer::fileExists(path));
 
-    DataStreamPtr in = Root::openFileStream(path);
+    const DataStreamPtr in = Root::openFileStream(path);
     EXPECT_EQ(contents, in->getAsString());
     in->close();
 
@@ -62,7 +62,7 @@ TEST_F(FileSystemUnicodeTests, Rename)
     const String path = mDir + "/" + UNICODE_FILE;
     const String renamed = path + ".renamed";
 
-    DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
+    const DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
     out->write("x", 1);
     out->close();
 
@@ -77,7 +77,7 @@ TEST_F(FileSystemUnicodeTests, ArchiveEnumeration)
 {
     const String path = mDir + "/" + UNICODE_FILE;
 
-    DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
+    const DataStreamPtr out = Root::createFileStream(path, ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME, true);
     out->write("x", 1);
     out->close();
 
@@ -87,7 +87,7 @@ TEST_F(FileSystemUnicodeTests, ArchiveEnumeration)
 
     EXPECT_TRUE(arch->exists(UNICODE_FILE));
 
-    StringVectorPtr files = arch->list(false);
+    const StringVectorPtr files = arch->list(false);
     ASSERT_EQ((size_t)1, files->size());
     EXPECT_EQ(String(UNICODE_FILE), files->at(0));
 

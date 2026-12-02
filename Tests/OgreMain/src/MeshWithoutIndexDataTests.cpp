@@ -72,8 +72,8 @@ TEST_F(MeshWithoutIndexDataTests,CreateSimpleLine)
     line->position(0, 50, 0);
     line->position(50, 100, 0);
     line->end();
-    String fileName = "line.mesh";
-    MeshPtr lineMesh = line->convertToMesh(fileName);
+    const String fileName = "line.mesh";
+    const MeshPtr lineMesh = line->convertToMesh(fileName);
     OGRE_DELETE line;
 
     EXPECT_TRUE(lineMesh->getNumSubMeshes() == 1);
@@ -89,7 +89,7 @@ TEST_F(MeshWithoutIndexDataTests,CreateSimpleLine)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -113,8 +113,8 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineList)
     lineList->position(0, 50, 0);
     lineList->position(50, 50, 0);
     lineList->end();
-    String fileName = "lineList.mesh";
-    MeshPtr lineListMesh = lineList->convertToMesh(fileName);
+    const String fileName = "lineList.mesh";
+    const MeshPtr lineListMesh = lineList->convertToMesh(fileName);
     OGRE_DELETE lineList;
 
     EXPECT_TRUE(lineListMesh->getNumSubMeshes() == 1);
@@ -130,7 +130,7 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineList)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLineList = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedLineList = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -152,8 +152,8 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineStrip)
     lineStrip->position(50, 50, 0);
     lineStrip->position(100, 100, 0);
     lineStrip->end();
-    String fileName = "lineStrip.mesh";
-    MeshPtr lineStripMesh = lineStrip->convertToMesh(fileName);
+    const String fileName = "lineStrip.mesh";
+    const MeshPtr lineStripMesh = lineStrip->convertToMesh(fileName);
     OGRE_DELETE lineStrip;
 
     EXPECT_TRUE(lineStripMesh->getNumSubMeshes() == 1);
@@ -169,7 +169,7 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineStrip)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLineStrip = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedLineStrip = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -191,8 +191,8 @@ TEST_F(MeshWithoutIndexDataTests,CreatePointList)
     pointList->position(50, 50, 0);
     pointList->position(100, 100, 0);
     pointList->end();
-    String fileName = "pointList.mesh";
-    MeshPtr pointListMesh = pointList->convertToMesh(fileName);
+    const String fileName = "pointList.mesh";
+    const MeshPtr pointListMesh = pointList->convertToMesh(fileName);
     OGRE_DELETE pointList;
 
     EXPECT_TRUE(pointListMesh->getNumSubMeshes() == 1);
@@ -208,7 +208,7 @@ TEST_F(MeshWithoutIndexDataTests,CreatePointList)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedPointList = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedPointList = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -223,8 +223,8 @@ TEST_F(MeshWithoutIndexDataTests,CreatePointList)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
 {
-    String matName = "lineMat";
-    MaterialPtr matPtr = MaterialManager::getSingleton().create(matName, "General");
+    const String matName = "lineMat";
+    const MaterialPtr matPtr = MaterialManager::getSingleton().create(matName, "General");
     Pass* pass = matPtr->getTechnique(0)->getPass(0);
     pass->setDiffuse(1.0, 0.1, 0.1, 0);
 
@@ -233,8 +233,8 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
     line->position(0, 50, 0);
     line->position(50, 100, 0);
     line->end();
-    String fileName = "lineWithMat.mesh";
-    MeshPtr lineMesh = line->convertToMesh(fileName);
+    const String fileName = "lineWithMat.mesh";
+    const MeshPtr lineMesh = line->convertToMesh(fileName);
     OGRE_DELETE line;
 
     EXPECT_TRUE(lineMesh->getNumSubMeshes() == 1);
@@ -254,7 +254,7 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedLine = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
     remove((matName + ".material").c_str());
@@ -270,27 +270,27 @@ TEST_F(MeshWithoutIndexDataTests,CreateLineWithMaterial)
 //--------------------------------------------------------------------------
 static void createMeshWithMaterial(const String& fileName)
 {
-    String matFileNameSuffix = ".material";
-    String matName1 = "red";
-    String matFileName1 = matName1 + matFileNameSuffix;
+    const String matFileNameSuffix = ".material";
+    const String matName1 = "red";
+    const String matFileName1 = matName1 + matFileNameSuffix;
     MaterialPtr matPtr = MaterialManager::getSingleton().create(matName1, "General");
     Pass* pass = matPtr->getTechnique(0)->getPass(0);
     pass->setDiffuse(1.0, 0.1, 0.1, 0);
 
-    String matName2 = "green";
-    String matFileName2 = matName2 + matFileNameSuffix;
+    const String matName2 = "green";
+    const String matFileName2 = matName2 + matFileNameSuffix;
     matPtr = MaterialManager::getSingleton().create(matName2, "General");
     pass = matPtr->getTechnique(0)->getPass(0);
     pass->setDiffuse(0.1, 1.0, 0.1, 0);
 
-    String matName3 = "blue";
-    String matFileName3 = matName3 + matFileNameSuffix;
+    const String matName3 = "blue";
+    const String matFileName3 = matName3 + matFileNameSuffix;
     matPtr = MaterialManager::getSingleton().create(matName3, "General");
     pass = matPtr->getTechnique(0)->getPass(0);
     pass->setDiffuse(0.1, 0.1, 1.0, 0);
 
-    String matName4 = "yellow";
-    String matFileName4 = matName4 + matFileNameSuffix;
+    const String matName4 = "yellow";
+    const String matFileName4 = matName4 + matFileNameSuffix;
     matPtr = MaterialManager::getSingleton().create(matName4, "General");
     pass = matPtr->getTechnique(0)->getPass(0);
     pass->setDiffuse(1.0, 1.0, 0.1, 0);
@@ -330,9 +330,9 @@ static void createMeshWithMaterial(const String& fileName)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CreateMesh)
 {
-    String fileName = "indexMix.mesh";
+    const String fileName = "indexMix.mesh";
     createMeshWithMaterial(fileName);
-    MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
+    const MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
 
     EXPECT_TRUE(mesh->getNumSubMeshes() == 4);
     RenderOperation rop;
@@ -349,7 +349,7 @@ TEST_F(MeshWithoutIndexDataTests,CreateMesh)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -360,12 +360,12 @@ TEST_F(MeshWithoutIndexDataTests,CreateMesh)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,CloneMesh)
 {
-    String originalName = "toClone.mesh";
+    const String originalName = "toClone.mesh";
     createMeshWithMaterial(originalName);
-    MeshPtr mesh = mMeshMgr->getByName(originalName, "General");
+    const MeshPtr mesh = mMeshMgr->getByName(originalName, "General");
 
-    String fileName = "clone.mesh";
-    MeshPtr clone = mesh->clone(fileName);
+    const String fileName = "clone.mesh";
+    const MeshPtr clone = mesh->clone(fileName);
     EXPECT_TRUE(mesh->getNumSubMeshes() == 4);
 
     MeshSerializer meshWriter;
@@ -374,7 +374,7 @@ TEST_F(MeshWithoutIndexDataTests,CloneMesh)
     mMeshMgr->remove(fileName, "General");
 
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem");
-    MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
+    const MeshPtr loadedMesh = mMeshMgr->load(fileName, "General");
 
     remove(fileName.c_str());
 
@@ -385,13 +385,13 @@ TEST_F(MeshWithoutIndexDataTests,CloneMesh)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,EdgeList)
 {
-    String fileName = "testEdgeList.mesh";
+    const String fileName = "testEdgeList.mesh";
     ManualObject* line = OGRE_NEW ManualObject("line");
     line->begin("BaseWhiteNoLighting", RenderOperation::OT_LINE_LIST);
     line->position(0, 50, 0);
     line->position(50, 100, 0);
     line->end();
-    MeshPtr mesh = line->convertToMesh(fileName);
+    const MeshPtr mesh = line->convertToMesh(fileName);
     OGRE_DELETE line;
 
     // whole mesh must not contain index data, for this test
@@ -410,9 +410,9 @@ TEST_F(MeshWithoutIndexDataTests,EdgeList)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,GenerateExtremes)
 {
-    String fileName = "testGenerateExtremes.mesh";
+    const String fileName = "testGenerateExtremes.mesh";
     createMeshWithMaterial(fileName);
-    MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
+    const MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
 
     const size_t NUM_EXTREMES = 4;
     for (ushort i = 0; i < mesh->getNumSubMeshes(); ++i)
@@ -436,9 +436,9 @@ TEST_F(MeshWithoutIndexDataTests,GenerateExtremes)
 //--------------------------------------------------------------------------
 TEST_F(MeshWithoutIndexDataTests,BuildTangentVectors)
 {
-    String fileName = "testBuildTangentVectors.mesh";
+    const String fileName = "testBuildTangentVectors.mesh";
     createMeshWithMaterial(fileName);
-    MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
+    const MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
 
     EXPECT_THROW(mesh->buildTangentVectors(), InvalidParametersException);
     
@@ -448,7 +448,7 @@ TEST_F(MeshWithoutIndexDataTests,BuildTangentVectors)
 TEST_F(MeshWithoutIndexDataTests,GenerateLodLevels)
 {
 #ifdef OGRE_BUILD_COMPONENT_MESHLODGENERATOR
-    String fileName = "testGenerateLodLevels.mesh";
+    const String fileName = "testGenerateLodLevels.mesh";
     createMeshWithMaterial(fileName);
     MeshPtr mesh = mMeshMgr->getByName(fileName, "General");
 

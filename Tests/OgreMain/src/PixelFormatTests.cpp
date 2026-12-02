@@ -57,14 +57,14 @@ void PixelFormatTests::TearDown()
 //--------------------------------------------------------------------------
 TEST_F(PixelFormatTests,IntegerPackUnpack)
 {
-    ColourValue src(1./1023, 512./1023, 0, 1./3);
+    const ColourValue src(1./1023, 512./1023, 0, 1./3);
 
     // naive implementation
     const uint16 ir = static_cast<uint16>( Math::saturate( src.r ) * 1023.0f + 0.5f );
     const uint16 ig = static_cast<uint16>( Math::saturate( src.g ) * 1023.0f + 0.5f );
     const uint16 ib = static_cast<uint16>( Math::saturate( src.b ) * 1023.0f + 0.5f );
     const uint16 ia = static_cast<uint16>( Math::saturate( src.a ) * 3.0f + 0.5f );
-    uint32 ref = (ia << 30u) | (ir << 20u) | (ig << 10u) | (ib);
+    const uint32 ref = (ia << 30u) | (ir << 20u) | (ig << 10u) | (ib);
 
     uint32 packed;
     PixelUtil::packColour(src, PF_A2R10G10B10, &packed);
@@ -86,7 +86,7 @@ TEST_F(PixelFormatTests,FloatPackUnpack)
     EXPECT_EQ(src, ColourValue(r, g, b, a));
 
     // Float16
-    ColourValue  ref{1.0f, -1.0f, 1.5f, 2.0f}; // conversion to float16 should round to nearest
+    const ColourValue  ref{1.0f, -1.0f, 1.5f, 2.0f}; // conversion to float16 should round to nearest
     uint16 data2[4];
     ColourValue  dst;
 
@@ -99,7 +99,7 @@ TEST_F(PixelFormatTests,FloatPackUnpack)
 TEST_F(PixelFormatTests,FloatGRChannelOrder)
 {
     // red is the first channel in memory, as in PF_SHORT_GR and RG16F/RG32F
-    ColourValue src(0.25, 0.75, 0, 1);
+    const ColourValue src(0.25, 0.75, 0, 1);
 
     float data32[2];
     PixelUtil::packColour(src, PF_FLOAT32_GR, data32);
@@ -132,15 +132,15 @@ static void naiveBulkPixelConversion(const PixelBox &src, const PixelBox &dst)
 {
     uint8 *srcptr = src.data;
     uint8 *dstptr = dst.data;
-    size_t srcPixelSize = PixelUtil::getNumElemBytes(src.format);
-    size_t dstPixelSize = PixelUtil::getNumElemBytes(dst.format);
+    const size_t srcPixelSize = PixelUtil::getNumElemBytes(src.format);
+    const size_t dstPixelSize = PixelUtil::getNumElemBytes(dst.format);
 
     // Calculate pitches+skips in bytes
-    unsigned long srcRowSkipBytes = src.getRowSkip()*srcPixelSize;
-    unsigned long srcSliceSkipBytes = src.getSliceSkip()*srcPixelSize;
+    const unsigned long srcRowSkipBytes = src.getRowSkip()*srcPixelSize;
+    const unsigned long srcSliceSkipBytes = src.getSliceSkip()*srcPixelSize;
 
-    unsigned long dstRowSkipBytes = dst.getRowSkip()*dstPixelSize;
-    unsigned long dstSliceSkipBytes = dst.getSliceSkip()*dstPixelSize;
+    const unsigned long dstRowSkipBytes = dst.getRowSkip()*dstPixelSize;
+    const unsigned long dstSliceSkipBytes = dst.getSliceSkip()*dstPixelSize;
 
     // The brute force fallback
     float r,g,b,a;
@@ -166,7 +166,7 @@ static void naiveBulkPixelConversion(const PixelBox &src, const PixelBox &dst)
 void PixelFormatTests::setupBoxes(PixelFormat srcFormat, PixelFormat dstFormat)
 {
     unsigned int width = (mSize-4) / PixelUtil::getNumElemBytes(srcFormat);
-    unsigned int width2 = (mSize-4) / PixelUtil::getNumElemBytes(dstFormat);
+    const unsigned int width2 = (mSize-4) / PixelUtil::getNumElemBytes(dstFormat);
     if(width > width2)
         width = width2;
 
@@ -179,7 +179,7 @@ void PixelFormatTests::testCase(PixelFormat srcFormat, PixelFormat dstFormat)
 {
     setupBoxes(srcFormat, dstFormat);
     // Check end of buffer
-    unsigned long eob = mDst1.getWidth()*PixelUtil::getNumElemBytes(dstFormat);
+    const unsigned long eob = mDst1.getWidth()*PixelUtil::getNumElemBytes(dstFormat);
     mTemp[eob] = (unsigned char)0x56;
     mTemp[eob+1] = (unsigned char)0x23;
 
