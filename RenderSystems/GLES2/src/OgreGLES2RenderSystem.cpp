@@ -1025,7 +1025,7 @@ namespace Ogre {
         // Call super class
         RenderSystem::_render(op);
 
-        void* pBufferData = 0;
+        const void* pBufferData = 0;
 
         GLVertexArrayObject* vao = static_cast<GLVertexArrayObject*>(op.vertexData->vertexDeclaration);
 
@@ -1158,7 +1158,7 @@ namespace Ogre {
                                             const ColourValue& colour,
                                             float depth, unsigned short stencil)
     {
-        uchar* colourWrite = mStateCacheManager->getColourMask();
+        const uchar* colourWrite = mStateCacheManager->getColourMask();
         const bool colourMask = !colourWrite[0] || !colourWrite[1] ||
                           !colourWrite[2] || !colourWrite[3];
         const GLuint stencilMask = mStateCacheManager->getStencilMask();
@@ -1274,7 +1274,7 @@ namespace Ogre {
         // Must reset depth/colour write mask to according with user desired, otherwise,
         // clearFrameBuffer would be wrong because the value we are recorded may be
         // difference with the really state stored in GL context.
-        uchar* colourWrite = mStateCacheManager->getColourMask();
+        const uchar* colourWrite = mStateCacheManager->getColourMask();
         const GLuint stencilMask = mStateCacheManager->getStencilMask();
         const GLboolean depthMask = mStateCacheManager->getDepthMask();
         mStateCacheManager->setStencilMask(stencilMask);
@@ -1599,7 +1599,7 @@ namespace Ogre {
         const GLES2HardwareBuffer* hwGlBuffer = vertexBuffer->_getImpl<GLES2HardwareBuffer>();
 
         mStateCacheManager->bindGLBuffer(GL_ARRAY_BUFFER, hwGlBuffer->getGLBufferId());
-        void* pBufferData = VBO_BUFFER_OFFSET(elem.getOffset() + vertexStart * vertexBuffer->getVertexSize());
+        const void* pBufferData = VBO_BUFFER_OFFSET(elem.getOffset() + vertexStart * vertexBuffer->getVertexSize());
 
         const unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
         GLboolean normalised = GL_FALSE;

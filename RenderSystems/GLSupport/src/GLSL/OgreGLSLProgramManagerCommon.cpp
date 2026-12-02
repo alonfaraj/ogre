@@ -189,7 +189,7 @@ namespace Ogre {
         std::vector<uint32> keysToErase;
         for (auto & p : mPrograms)
         {
-            GLSLProgramCommon* prgm = p.second;
+            const GLSLProgramCommon* prgm = p.second;
             if(prgm->isUsingShader(shader))
             {
                 OGRE_DELETE prgm;

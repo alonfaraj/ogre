@@ -229,7 +229,7 @@ void GLTextureBuffer::upload(const PixelBox &data, const Box &dest)
             glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
         }
 
-        void* pdata = data.getTopLeftFrontPixelPtr();
+        const void* pdata = data.getTopLeftFrontPixelPtr();
 
         switch(mTarget) {
             case GL_TEXTURE_1D:

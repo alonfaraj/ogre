@@ -136,7 +136,7 @@ namespace Ogre {
 
         void* pdata = NULL;
 #else
-        void* pdata = data.getTopLeftFrontPixelPtr();
+        const void* pdata = data.getTopLeftFrontPixelPtr();
 #endif
 
         if (PixelUtil::isCompressed(data.format))

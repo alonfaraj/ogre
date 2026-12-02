@@ -75,7 +75,7 @@ namespace Ogre {
 
     void GL3PlusRenderToVertexBuffer::bindVerticesOutput(Pass* pass)
     {
-        VertexDeclaration* declaration = mVertexData->vertexDeclaration;
+        const VertexDeclaration* declaration = mVertexData->vertexDeclaration;
         const size_t elemCount = declaration->getElementCount();
 
         if (elemCount == 0)

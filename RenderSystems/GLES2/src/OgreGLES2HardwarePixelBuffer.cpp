@@ -145,7 +145,7 @@ namespace Ogre {
 
         void* pdata = NULL;
 #else
-        void* pdata = data.getTopLeftFrontPixelPtr();
+        const void* pdata = data.getTopLeftFrontPixelPtr();
 #endif
 
         if (PixelUtil::isCompressed(data.format))
@@ -406,7 +406,7 @@ namespace Ogre {
     GLES2RenderBuffer::GLES2RenderBuffer(GLenum format, uint32 width, uint32 height, GLsizei numSamples):
     GLHardwarePixelBufferCommon(width, height, 1, GLES2PixelUtil::getClosestOGREFormat(format), HBU_GPU_ONLY)
     {
-        GLES2RenderSystem* rs = getGLES2RenderSystem();
+        const GLES2RenderSystem* rs = getGLES2RenderSystem();
 
         mGLInternalFormat = format;
         mNumSamples = numSamples;

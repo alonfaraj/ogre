@@ -16,7 +16,7 @@ namespace Ogre
 {
 Display* getXDisplay(Display* glDisplay, Atom& deleteWindow, Atom& fullScreen, Atom& state)
 {
-    char* displayString = glDisplay ? DisplayString(glDisplay) : NULL;
+    const char* displayString = glDisplay ? DisplayString(glDisplay) : NULL;
 
     auto xDisplay = XOpenDisplay(displayString);
 

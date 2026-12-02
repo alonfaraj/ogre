@@ -211,7 +211,7 @@ namespace Ogre {
     {
         ::EGLSurface surface;
 
-        int* attrib_list = NULL;
+        const int* attrib_list = NULL;
 #if OGRE_PLATFORM != OGRE_PLATFORM_EMSCRIPTEN
         int attribs[] = {EGL_GL_COLORSPACE_KHR, EGL_GL_COLORSPACE_SRGB_KHR, EGL_NONE};
 

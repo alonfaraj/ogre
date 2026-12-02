@@ -259,7 +259,7 @@ namespace Ogre {
     */
     void GLES2FBOManager::detectFBOFormats()
     {
-        GLES2RenderSystem* rs = getGLES2RenderSystem();
+        const GLES2RenderSystem* rs = getGLES2RenderSystem();
         const bool hasGLES3 = rs->hasMinGLVersion(3, 0);
 #if OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN
         memset(mProps, 0, sizeof(mProps));

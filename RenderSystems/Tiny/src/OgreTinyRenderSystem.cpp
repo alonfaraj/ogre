@@ -363,8 +363,8 @@ namespace Ogre {
 
         mDefaultShader.uniform_doLighting &= bool(normData);
 
-        int16* idx16Data = NULL;
-        int32* idx32Data = NULL;
+        const int16* idx16Data = NULL;
+        const int32* idx32Data = NULL;
         size_t drawCount = op.vertexData->vertexCount;
         if (op.useIndexes)
         {
@@ -382,9 +382,9 @@ namespace Ogre {
             drawCount = op.indexData->indexCount;
         }
 
-        Vector3f* v = NULL;
-        Vector2* uv = NULL;
-        Vector3f* n = NULL;
+        const Vector3f* v = NULL;
+        const Vector2* uv = NULL;
+        const Vector3f* n = NULL;
         vec4 clip_vert[3]; // triangle coordinates (clip coordinates), written by VS, read by FS
         do
         {

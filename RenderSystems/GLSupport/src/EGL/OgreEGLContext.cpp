@@ -50,7 +50,7 @@ namespace Ogre {
     {
         assert(drawable);
         GLRenderSystemCommon* renderSystem = static_cast<GLRenderSystemCommon*>(Root::getSingleton().getRenderSystem());
-        EGLContext* mainContext = static_cast<EGLContext*>(renderSystem->_getMainContext());
+        const EGLContext* mainContext = static_cast<EGLContext*>(renderSystem->_getMainContext());
         ::EGLContext shareContext = (::EGLContext) 0;
 
         if (mainContext)

@@ -134,7 +134,7 @@ namespace Ogre {
             reallocateBuffer(targetBufferIndex);
         }
 
-        GLHardwareBuffer* vertexBuffer = mVertexBuffers[targetBufferIndex]->_getImpl<GLHardwareBuffer>();
+        const GLHardwareBuffer* vertexBuffer = mVertexBuffers[targetBufferIndex]->_getImpl<GLHardwareBuffer>();
         const GLuint bufferId = vertexBuffer->getGLBufferId();
 
         //Bind the target buffer
@@ -199,7 +199,7 @@ namespace Ogre {
 //-----------------------------------------------------------------------------
     void GLRenderToVertexBuffer::bindVerticesOutput(Pass* pass)
     {
-        VertexDeclaration* declaration = mVertexData->vertexDeclaration;
+        const VertexDeclaration* declaration = mVertexData->vertexDeclaration;
         bool useVaryingAttributes = false;
         
         //Check if we are FixedFunc/ASM shaders (Static attributes) or GLSL (Varying attributes)
@@ -221,7 +221,7 @@ namespace Ogre {
         if (useVaryingAttributes)
         {
             //Have GLSL shaders, using varying attributes
-            GLSL::GLSLLinkProgram* linkProgram = GLSL::GLSLLinkProgramManager::getSingleton().getActiveLinkProgram();
+            const GLSL::GLSLLinkProgram* linkProgram = GLSL::GLSLLinkProgramManager::getSingleton().getActiveLinkProgram();
             const uint linkProgramId = linkProgram->getGLHandle();
             
             std::vector<GLint> locations;

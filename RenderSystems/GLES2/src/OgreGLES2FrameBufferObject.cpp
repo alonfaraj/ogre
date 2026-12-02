@@ -81,7 +81,7 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
     
     void GLES2FrameBufferObject::initialise()
     {
-        GLES2RenderSystem* rs = getGLES2RenderSystem();
+        const GLES2RenderSystem* rs = getGLES2RenderSystem();
         assert(mContext == rs->_getCurrentContext());
         
         // Release depth and stencil, if they were bound
@@ -269,7 +269,7 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
             OGRE_CHECK_GL_ERROR(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, mFB));
 
 
-            GLRenderSystemCommon* rs = static_cast<GLRenderSystemCommon*>(Root::getSingleton().getRenderSystem());
+            const GLRenderSystemCommon* rs = static_cast<GLRenderSystemCommon*>(Root::getSingleton().getRenderSystem());
             std::vector<GLenum> invalidateAttachments = { GL_DEPTH_ATTACHMENT };
 
             for(unsigned int x=0; x<OGRE_MAX_MULTIPLE_RENDER_TARGETS; ++x)

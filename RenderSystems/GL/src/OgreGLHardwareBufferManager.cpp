@@ -228,7 +228,7 @@ namespace Ogre {
                 const uint32 offset = bufferPos + pCurrent->size + (uint32)sizeof(GLScratchBufferAlloc);
                 if (offset < SCRATCH_POOL_SIZE)
                 {
-                    GLScratchBufferAlloc* pNext = (GLScratchBufferAlloc*)(
+                    const GLScratchBufferAlloc* pNext = (GLScratchBufferAlloc*)(
                         mScratchBufferPool + offset);
                     if (pNext->free)
                     {

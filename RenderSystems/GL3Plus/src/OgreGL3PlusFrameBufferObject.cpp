@@ -266,7 +266,7 @@ GL3PlusFrameBufferObject::GL3PlusFrameBufferObject()
     {
         bind(true); // recreate FBO if unusable with current context, bind it
 
-        GLDepthBufferCommon *glDepthBuffer = static_cast<GLDepthBufferCommon*>(depthBuffer);
+        const GLDepthBufferCommon *glDepthBuffer = static_cast<GLDepthBufferCommon*>(depthBuffer);
         if( glDepthBuffer )
         {
             auto *depthBuf   = glDepthBuffer->getDepthBuffer();

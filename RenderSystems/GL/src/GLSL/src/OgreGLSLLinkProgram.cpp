@@ -139,7 +139,7 @@ namespace Ogre {
             GpuProgramManager::getSingleton().getMicrocodeFromCache(id);
         
         const GLenum binaryFormat = *((GLenum *)(cacheMicrocode->getPtr()));
-        uint8 * programBuffer = cacheMicrocode->getPtr() + sizeof(GLenum);
+        const uint8 * programBuffer = cacheMicrocode->getPtr() + sizeof(GLenum);
         const size_t sizeOfBuffer = cacheMicrocode->size() - sizeof(GLenum);
         glProgramBinary(mGLProgramHandle,
                         binaryFormat, 

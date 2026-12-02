@@ -2187,7 +2187,7 @@ namespace Ogre {
 
         if (op.useIndexes)
         {
-            void* pBufferData = 0;
+            const void* pBufferData = 0;
             mStateCacheManager->bindGLBuffer(GL_ELEMENT_ARRAY_BUFFER_ARB,
                                 op.indexData->indexBuffer->_getImpl<GLHardwareBuffer>()->getGLBufferId());
 

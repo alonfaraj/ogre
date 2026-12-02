@@ -152,14 +152,14 @@ namespace Ogre {
 //-----------------------------------------------------------------------------
     void GLES2RenderToVertexBuffer::bindVerticesOutput(Pass* pass)
     {
-        VertexDeclaration* declaration = mVertexData->vertexDeclaration;
+        const VertexDeclaration* declaration = mVertexData->vertexDeclaration;
         const size_t elemCount = declaration->getElementCount();
 
         if (elemCount > 0)
         {
             GLuint linkProgramId = 0;
             // Have GLSL shaders, using varying attributes
-            GLSLESProgramCommon* linkProgram = GLSLESProgramManager::getSingleton().getActiveProgram();
+            const GLSLESProgramCommon* linkProgram = GLSLESProgramManager::getSingleton().getActiveProgram();
             linkProgramId = linkProgram->getGLProgramHandle();
 
             // Note: 64 is the minimum number of interleaved attributes allowed by GL_EXT_transform_feedback
