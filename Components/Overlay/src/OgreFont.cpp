@@ -337,7 +337,7 @@ namespace Ogre
 
     void* Font::_prepareFont(void* context, uint32& glyphCount, int32& max_height, int32& max_width)
     {
-        float vpScale = OverlayManager::getSingleton().getPixelRatio();
+        const float vpScale = OverlayManager::getSingleton().getPixelRatio();
         MemoryDataStream ttfchunk(_getTTFData(), false);
 #ifdef HAVE_FREETYPE
         FT_Library ftLibrary = static_cast<FT_Library>(context);
@@ -348,7 +348,7 @@ namespace Ogre
             OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Could not open font face");
 
         // Convert our point size to freetype 26.6 fixed point format
-        FT_F26Dot6 ftSize = (FT_F26Dot6)(mTtfSize * (1 << 6));
+        const FT_F26Dot6 ftSize = (FT_F26Dot6)(mTtfSize * (1 << 6));
         if (FT_Set_Char_Size(face, ftSize, 0, mTtfResolution * vpScale, mTtfResolution * vpScale))
             OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Could not set char size");
 
@@ -398,8 +398,8 @@ namespace Ogre
 
     void Font::_loadGlyphs(void* _face, int32 max_height, Image& img, uint32& l, uint32& m)
     {
-        uint char_spacer = 1;
-        float finalWidth = img.getWidth();
+        const uint char_spacer = 1;
+        const float finalWidth = img.getWidth();
 
 #ifdef HAVE_FREETYPE
         FT_Face face = static_cast<FT_Face>(_face);
@@ -417,7 +417,7 @@ namespace Ogre
                 int buffer_h = 0, buffer_pitch = 0;
 #ifdef HAVE_FREETYPE
                 // Load & render glyph
-                FT_Error ftResult = FT_Load_Char( face, cp, FT_LOAD_RENDER );
+                const FT_Error ftResult = FT_Load_Char( face, cp, FT_LOAD_RENDER );
                 if (ftResult)
                 {
                     // problem loading this glyph, continue
@@ -429,13 +429,13 @@ namespace Ogre
                 buffer = face->glyph->bitmap.buffer;
                 OgreAssertDbg(buffer || (!face->glyph->bitmap.width && !face->glyph->bitmap.rows), "attempting to load NULL buffer");
 
-                uint advance = face->glyph->advance.x >> 6;
-                uint width = face->glyph->bitmap.width;
+                const uint advance = face->glyph->advance.x >> 6;
+                const uint width = face->glyph->bitmap.width;
                 buffer_pitch = face->glyph->bitmap.pitch;
                 buffer_h = face->glyph->bitmap.rows;
 
-                FT_Pos y_bearing = mTtfMaxBearingY - (face->glyph->metrics.horiBearingY >> 6);
-                FT_Pos x_bearing = face->glyph->metrics.horiBearingX >> 6;
+                const FT_Pos y_bearing = mTtfMaxBearingY - (face->glyph->metrics.horiBearingY >> 6);
+                const FT_Pos x_bearing = face->glyph->metrics.horiBearingX >> 6;
 #else
                 int idx = stbtt_FindGlyphIndex(font, cp);
                 if (!idx)
@@ -471,7 +471,7 @@ namespace Ogre
                 for(int j = 0; j < buffer_h; j++ )
                 {
                     uchar* pSrc = buffer + j * buffer_pitch;
-                    uint32 row = j + m + y_bearing;
+                    const uint32 row = j + m + y_bearing;
                     uchar* pDest = img.getData(l, row);
                     for(unsigned int k = 0; k < width; k++ )
                     {
@@ -491,12 +491,12 @@ namespace Ogre
                     }
                 }
 
-                UVRect uvs((Real)l / (Real)img.getWidth(),            // u1
+                const UVRect uvs((Real)l / (Real)img.getWidth(),            // u1
                            (Real)m / (Real)img.getHeight(),           // v1
                            (Real)(l + width) / (Real)img.getWidth(),  // u2
                            (m + max_height) / (Real)img.getHeight()); // v2
 
-                float font_height = max_height;
+                const float font_height = max_height;
                 setGlyphInfo({cp, uvs, width / font_height, x_bearing / font_height, advance / font_height});
 
                 // Advance a column
@@ -545,14 +545,14 @@ namespace Ogre
         stbtt_fontinfo font;
         auto face = _prepareFont(&font, glyphCount, max_height, max_width);
 #endif
-        uint char_spacer = 1;
+        const uint char_spacer = 1;
 
         // Now work out how big our texture needs to be
-        size_t rawSize = (max_width + char_spacer) * (max_height + char_spacer) * glyphCount;
+        const size_t rawSize = (max_width + char_spacer) * (max_height + char_spacer) * glyphCount;
 
-        uint32 tex_side = static_cast<uint32>(Math::Sqrt((Real)rawSize));
+        const uint32 tex_side = static_cast<uint32>(Math::Sqrt((Real)rawSize));
         // Now round up to nearest power of two
-        uint32 roundUpSize = Bitwise::firstPO2From(tex_side);
+        const uint32 roundUpSize = Bitwise::firstPO2From(tex_side);
 
         // Would we benefit from using a non-square texture (2X width)
         uint32 finalWidth, finalHeight;
@@ -664,7 +664,7 @@ namespace Ogre
         // Format is "code_points start1-end1 start2-end2"
         Font* f = static_cast<Font*>(target);
 
-        StringVector vec = StringUtil::split(val, " \t");
+        const StringVector vec = StringUtil::split(val, " \t");
         for (auto & item : vec)
         {
             StringVector itemVec = StringUtil::split(item, "-");

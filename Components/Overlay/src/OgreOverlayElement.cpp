@@ -360,7 +360,7 @@ namespace Ogre {
     void OverlayElement::_update(void)
     {
         Real vpWidth, vpHeight;
-        OverlayManager& oMgr = OverlayManager::getSingleton();
+        const OverlayManager& oMgr = OverlayManager::getSingleton();
         vpWidth = (Real) (oMgr.getViewportWidth());
         vpHeight = (Real) (oMgr.getViewportHeight());
 
@@ -399,7 +399,7 @@ namespace Ogre {
         mWidth  = mPixelWidth  * mPixelScaleX;
         mHeight = mPixelHeight * mPixelScaleY;
 
-        Real tmpPixelWidth = mPixelWidth;
+        const Real tmpPixelWidth = mPixelWidth;
 
         _updateFromParent();
         // NB container subclasses will update children too
@@ -448,12 +448,12 @@ namespace Ogre {
         else
         {
             RenderSystem* rSys = Root::getSingleton().getRenderSystem();
-            OverlayManager& oMgr = OverlayManager::getSingleton();
+            const OverlayManager& oMgr = OverlayManager::getSingleton();
 
             // Calculate offsets required for mapping texel origins to pixel origins in the
             // current rendersystem
-            Real hOffset = rSys->getHorizontalTexelOffset() / oMgr.getViewportWidth();
-            Real vOffset = rSys->getVerticalTexelOffset() / oMgr.getViewportHeight();
+            const Real hOffset = rSys->getHorizontalTexelOffset() / oMgr.getViewportWidth();
+            const Real vOffset = rSys->getVerticalTexelOffset() / oMgr.getViewportHeight();
 
             parentLeft = 0.0f + hOffset;
             parentTop = 0.0f + vOffset;
@@ -582,7 +582,7 @@ namespace Ogre {
         case GMM_PIXELS :
             {
                 Real vpWidth, vpHeight;
-                OverlayManager& oMgr = OverlayManager::getSingleton();
+                const OverlayManager& oMgr = OverlayManager::getSingleton();
                 vpWidth = (Real) (oMgr.getViewportWidth());
                 vpHeight = (Real) (oMgr.getViewportHeight());
 
@@ -594,7 +594,7 @@ namespace Ogre {
         case GMM_RELATIVE_ASPECT_ADJUSTED :
             {
                 Real vpWidth, vpHeight;
-                OverlayManager& oMgr = OverlayManager::getSingleton();
+                const OverlayManager& oMgr = OverlayManager::getSingleton();
                 vpWidth = (Real) (oMgr.getViewportWidth());
                 vpHeight = (Real) (oMgr.getViewportHeight());
 
@@ -705,7 +705,7 @@ namespace Ogre {
         case GMM_PIXELS :
             {
                 Real vpWidth, vpHeight;
-                OverlayManager& oMgr = OverlayManager::getSingleton();
+                const OverlayManager& oMgr = OverlayManager::getSingleton();
                 vpWidth = (Real) (oMgr.getViewportWidth());
                 vpHeight = (Real) (oMgr.getViewportHeight());
 
@@ -729,7 +729,7 @@ namespace Ogre {
         case GMM_RELATIVE_ASPECT_ADJUSTED :
             {
                 Real vpWidth, vpHeight;
-                OverlayManager& oMgr = OverlayManager::getSingleton();
+                const OverlayManager& oMgr = OverlayManager::getSingleton();
                 vpWidth = (Real) (oMgr.getViewportWidth());
                 vpHeight = (Real) (oMgr.getViewportHeight());
 

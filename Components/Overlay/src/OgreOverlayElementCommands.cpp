@@ -63,7 +63,7 @@ namespace Ogre {
         //-----------------------------------------------------------------------
         String CmdMetricsMode::doGet(const void* target) const
         {
-            GuiMetricsMode gmm = 
+            const GuiMetricsMode gmm = 
                 static_cast<const OverlayElement*>(target)->getMetricsMode();
 
             switch (gmm)
@@ -98,7 +98,7 @@ namespace Ogre {
         //-----------------------------------------------------------------------
         String CmdHorizontalAlign::doGet(const void* target) const
         {
-            GuiHorizontalAlignment gha = 
+            const GuiHorizontalAlignment gha = 
                 static_cast<const OverlayElement*>(target)->getHorizontalAlignment();
             switch(gha)
             {
@@ -132,7 +132,7 @@ namespace Ogre {
         //-----------------------------------------------------------------------
         String CmdVerticalAlign::doGet(const void* target) const
         {
-            GuiVerticalAlignment gva = 
+            const GuiVerticalAlignment gva = 
                 static_cast<const OverlayElement*>(target)->getVerticalAlignment();
             switch(gva)
             {

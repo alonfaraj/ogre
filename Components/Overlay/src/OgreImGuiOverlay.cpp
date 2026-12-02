@@ -136,7 +136,7 @@ void ImGuiOverlay::ImGUIRenderable::createMaterial()
 
 ImFont* ImGuiOverlay::addFont(const String& name, const String& group)
 {
-    FontPtr font = FontManager::getSingleton().getByName(name, group);
+    const FontPtr font = FontManager::getSingleton().getByName(name, group);
     if (!font)
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
                     StringUtil::format("Font '%s' not found in group '%s'", name.c_str(), group.c_str()));
@@ -162,7 +162,7 @@ ImFont* ImGuiOverlay::addFont(const String& name, const String& group)
     // ptr must persist until createFontTexture
     cprangePtr = mCodePointRanges.back().data();
 
-    float vpScale = OverlayManager::getSingleton().getPixelRatio();
+    const float vpScale = OverlayManager::getSingleton().getPixelRatio();
 
     ImFontConfig cfg;
     strncpy(cfg.Name, name.c_str(), IM_ARRAYSIZE(cfg.Name) - 1);
@@ -211,7 +211,7 @@ void ImGuiOverlay::NewFrame()
     io.KeyAlt = false;
     io.KeySuper = false;
 
-    OverlayManager& oMgr = OverlayManager::getSingleton();
+    const OverlayManager& oMgr = OverlayManager::getSingleton();
 
     // Setup display size (every frame to accommodate for window resizing)
     auto vpScale = oMgr.getPixelRatio();
@@ -291,13 +291,13 @@ void ImGuiOverlay::ImGUIRenderable::_update()
     //     - OGRE-API specific hint: http://www.ogre3d.org/forums/viewtopic.php?f=5&p=536881#p536881
     //     - IMGUI Dx9 demo solution:
     //     https://github.com/ocornut/imgui/blob/v1.50/examples/directx9_example/imgui_impl_dx9.cpp#L127-L138
-    ImGuiIO& io = ImGui::GetIO();
-    float texelOffsetX = rSys->getHorizontalTexelOffset();
-    float texelOffsetY = rSys->getVerticalTexelOffset();
-    float L = texelOffsetX;
-    float R = io.DisplaySize.x + texelOffsetX;
-    float T = texelOffsetY;
-    float B = io.DisplaySize.y + texelOffsetY;
+    const ImGuiIO& io = ImGui::GetIO();
+    const float texelOffsetX = rSys->getHorizontalTexelOffset();
+    const float texelOffsetY = rSys->getVerticalTexelOffset();
+    const float L = texelOffsetX;
+    const float R = io.DisplaySize.x + texelOffsetX;
+    const float T = texelOffsetY;
+    const float B = io.DisplaySize.y + texelOffsetY;
 
     mXform = Matrix4(2.0f / (R - L), 0.0f, 0.0f, (L + R) / (L - R), 0.0f, -2.0f / (B - T), 0.0f,
                      (T + B) / (B - T), 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -310,8 +310,8 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
     // Instruct ImGui to Render() and process the resulting CmdList-s
     // Adopted from https://bitbucket.org/ChaosCreator/imgui-ogre2.1-binding
     // ... Commentary on OGRE forums: http://www.ogre3d.org/forums/viewtopic.php?f=5&t=89081#p531059
-    int vpWidth = vp->getActualWidth();
-    int vpHeight = vp->getActualHeight();
+    const int vpWidth = vp->getActualWidth();
+    const int vpHeight = vp->getActualHeight();
 
     TextureUnitState* tu = mMaterial->getBestTechnique()->getPass(0)->getTextureUnitState(0);
 
@@ -366,7 +366,7 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
 const LightList& ImGuiOverlay::ImGUIRenderable::getLights() const
 {
     // Overlayelements should not be lit by the scene, this will not get called
-    static LightList ll;
+    static const LightList ll;
     return ll;
 }
 
@@ -464,7 +464,7 @@ void ImGuiOverlay::ImGUIRenderable::updateVertexData(ImDrawData* draw_data)
     size_t idx_offset = 0;
     for (const ImDrawList* draw_list : draw_data->CmdLists)
     {
-        bool discard = vtx_offset == 0; // discard on first write
+        const bool discard = vtx_offset == 0; // discard on first write
         bind->getBuffer(0)->writeData(vtx_offset, draw_list->VtxBuffer.size_in_bytes(), draw_list->VtxBuffer.Data,
                                       discard);
         mRenderOp.indexData->indexBuffer->writeData(idx_offset, draw_list->IdxBuffer.size_in_bytes(),

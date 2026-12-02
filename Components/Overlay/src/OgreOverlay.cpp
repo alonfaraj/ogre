@@ -280,8 +280,8 @@ namespace Ogre {
             mRootNode->setOrientation(cam->getDerivedOrientation());
             mRootNode->_update(true, false);
             // Set up the default queue group for the objects about to be added
-            uint8 oldgrp = queue->getDefaultQueueGroup();
-            ushort oldPriority = queue-> getDefaultRenderablePriority();
+            const uint8 oldgrp = queue->getDefaultQueueGroup();
+            const ushort oldPriority = queue-> getDefaultRenderablePriority();
             queue->setDefaultQueueGroup(RENDER_QUEUE_OVERLAY);
             queue->setDefaultRenderablePriority(static_cast<ushort>((mZOrder*100)-1));
             mRootNode->_findVisibleObjects(cam, queue, NULL, true, false);
@@ -304,7 +304,7 @@ namespace Ogre {
         //    2. Rotate
         //    3. Translate
 
-        Radian orientationRotation = Radian(0);
+        const Radian orientationRotation = Radian(0);
 
         Matrix3 rot3x3, scale3x3;
         rot3x3.FromEulerAnglesXYZ(Radian(0), Radian(0), mRotate + orientationRotation);
@@ -326,7 +326,7 @@ namespace Ogre {
         int currZ = -1;
         for (auto *e : m2DElements)
         {
-            int z = e->getZOrder();
+            const int z = e->getZOrder();
             if (z > currZ)
             {
                 OverlayElement* elementFound = e->findElementAt(x,y);

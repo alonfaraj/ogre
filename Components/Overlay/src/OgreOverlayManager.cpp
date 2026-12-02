@@ -103,7 +103,7 @@ namespace Ogre {
     Overlay* OverlayManager::create(const String& name)
     {
         Overlay* ret = 0;
-        OverlayMap::iterator i = mOverlayMap.find(name);
+        const OverlayMap::iterator i = mOverlayMap.find(name);
 
         if (i == mOverlayMap.end())
         {
@@ -124,7 +124,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Overlay* OverlayManager::getByName(const String& name)
     {
-        OverlayMap::iterator i = mOverlayMap.find(name);
+        const OverlayMap::iterator i = mOverlayMap.find(name);
         if (i == mOverlayMap.end())
         {
             return 0;
@@ -138,7 +138,7 @@ namespace Ogre {
 
     void OverlayManager::addOverlay(Overlay* overlay)
     {
-        bool succ = mOverlayMap.emplace(overlay->getName(), overlay).second;
+        const bool succ = mOverlayMap.emplace(overlay->getName(), overlay).second;
         if(succ) return;
         OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM,
                     "Overlay with name '" + overlay->getName() + "' already exists!");
@@ -146,7 +146,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void OverlayManager::destroy(const String& name)
     {
-        OverlayMap::iterator i = mOverlayMap.find(name);
+        const OverlayMap::iterator i = mOverlayMap.find(name);
         if (i == mOverlayMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -290,7 +290,7 @@ namespace Ogre {
     OverlayElement* OverlayManager::createOverlayElement(const String& typeName, const String& instanceName, bool)
     {
         // Check not duplicated
-        ElementMap::iterator ii = mElements.find(instanceName);
+        const ElementMap::iterator ii = mElements.find(instanceName);
         if (ii != mElements.end())
         {
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, "OverlayElement with name " + instanceName +
@@ -310,7 +310,7 @@ namespace Ogre {
     OverlayElement* OverlayManager::createOverlayElementFromFactory(const String& typeName, const String& instanceName)
     {
         // Look up factory
-        FactoryMap::iterator fi = mFactories.find(typeName);
+        const FactoryMap::iterator fi = mFactories.find(typeName);
         if (fi == mFactories.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot locate factory for element type " + typeName,
@@ -324,7 +324,7 @@ namespace Ogre {
     OverlayElement* OverlayManager::getOverlayElement(const String& name,bool)
     {
         // Locate instance
-        ElementMap::iterator ii = mElements.find(name);
+        const ElementMap::iterator ii = mElements.find(name);
         if (ii == mElements.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "OverlayElement with name " + name + " not found.");
@@ -335,7 +335,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     bool OverlayManager::hasOverlayElement(const String& name,bool)
     {
-        ElementMap::iterator ii = mElements.find(name);
+        const ElementMap::iterator ii = mElements.find(name);
         return ii != mElements.end();
     }
 
@@ -348,7 +348,7 @@ namespace Ogre {
     void OverlayManager::destroyOverlayElement(const String& instanceName,bool)
     {
         // Locate instance
-        ElementMap::iterator ii = mElements.find(instanceName);
+        const ElementMap::iterator ii = mElements.find(instanceName);
         if (ii == mElements.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "OverlayElement with name " + instanceName +
@@ -356,7 +356,7 @@ namespace Ogre {
         }
         // Look up factory
         const String& typeName = ii->second->getTypeName();
-        FactoryMap::iterator fi = mFactories.find(typeName);
+        const FactoryMap::iterator fi = mFactories.find(typeName);
         if (fi == mFactories.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot locate factory for element type " + typeName,
@@ -376,7 +376,7 @@ namespace Ogre {
             OverlayElement* element = i->second;
 
             // Get factory to delete
-            FactoryMap::iterator fi = mFactories.find(element->getTypeName());
+            const FactoryMap::iterator fi = mFactories.find(element->getTypeName());
             if (fi == mFactories.end())
             {
                 OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot locate factory for element "

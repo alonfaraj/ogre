@@ -44,7 +44,7 @@ void FontTranslator::translate(ScriptCompiler* compiler, const AbstractNodePtr& 
         return;
     }
 
-    String& name = obj->cls == "font" ? obj->name : obj->cls;
+    const String& name = obj->cls == "font" ? obj->name : obj->cls;
 
     FontPtr font = FontManager::getSingleton().create(name, compiler->getResourceGroup());
     font->_notifyOrigin(obj->file);
@@ -87,7 +87,7 @@ void FontTranslator::parseAttribute(ScriptCompiler* compiler, FontPtr& pFont, co
         if (p.values[0].size() > 1 && p.values[0][0] == 'u')
         {
             // Unicode glyph spec
-            String trimmed = p.values[0].substr(1);
+            const String trimmed = p.values[0].substr(1);
             cp = StringConverter::parseUnsignedInt(trimmed);
         }
         else
@@ -219,7 +219,7 @@ void ElementTranslator::translate(ScriptCompiler* compiler, const AbstractNodePt
         {
             auto prop = c->getProperty();
 
-            bool succ = true;
+            const bool succ = true;
             String val;
             if(prop.values.size() > 1)
             {
@@ -254,7 +254,7 @@ void OverlayTranslator::translate(ScriptCompiler* compiler, const AbstractNodePt
         return;
     }
 
-    String& name = obj->cls == "overlay" ? obj->name : obj->cls;
+    const String& name = obj->cls == "overlay" ? obj->name : obj->cls;
     Overlay* overlay = OverlayManager::getSingleton().create(name);
     overlay->_notifyOrigin(obj->file);
 

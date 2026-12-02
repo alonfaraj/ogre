@@ -176,7 +176,7 @@ namespace Ogre {
         // 6 verts per char since we're doing tri lists without indexes
         // Allocate space for positions & texture coords
         // Note - mRenderOp.vertexData->vertexCount will be less than allocatedVertexCount
-        size_t allocatedVertexCount = mAllocSize * 6;
+        const size_t allocatedVertexCount = mAllocSize * 6;
         VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
         VertexBufferBinding* bind = mRenderOp.vertexData->vertexBufferBinding;
 
@@ -229,14 +229,14 @@ namespace Ogre {
         mFont->load();  // ensure glyph info is there
 
         auto decoded = utftoc32(mCaption);
-        size_t charlen = decoded.size();
+        const size_t charlen = decoded.size();
         checkMemoryAllocation( charlen );
 
         mRenderOp.vertexData->vertexCount = charlen * 6;
         // Get position / texcoord buffer
         const HardwareVertexBufferSharedPtr& vbuf = 
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(POS_TEX_BINDING);
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         pVert = static_cast<float*>(vbufLock.pData);
 
         float largestWidth = 0;
@@ -253,7 +253,7 @@ namespace Ogre {
                 Real len = 0.0f;
                 for( auto j = i; j != iend; j++ )
                 {
-                    Font::CodePoint character = *j;
+                    const Font::CodePoint character = *j;
                     if (character == UNICODE_CR
                         || character == UNICODE_NEL
                         || character == UNICODE_LF) 
@@ -278,7 +278,7 @@ namespace Ogre {
                 newLine = false;
             }
 
-            Font::CodePoint character = *i;
+            const Font::CodePoint character = *i;
             if (character == UNICODE_CR
                 || character == UNICODE_NEL
                 || character == UNICODE_LF)
@@ -313,7 +313,7 @@ namespace Ogre {
             }
 
             const auto& glyphInfo = mFont->getGlyphInfo(character);
-            float width = glyphInfo.aspectRatio * mViewportAspectCoef * mCharHeight * 2.0f;
+            const float width = glyphInfo.aspectRatio * mViewportAspectCoef * mCharHeight * 2.0f;
             const Font::UVRect& uvRect = glyphInfo.uvRect;
 
             if(uvRect.isNull())
@@ -326,7 +326,7 @@ namespace Ogre {
             }
 
             left += glyphInfo.bearing * mCharHeight * 2 * mViewportAspectCoef;
-            FloatRect pos(left, top, left + width, top - mCharHeight * 2);
+            const FloatRect pos(left, top, left + width, top - mCharHeight * 2);
 
             // each vert is (x, y, z, u, v)
             //-------------------------------------------------------------------------------------
@@ -374,7 +374,7 @@ namespace Ogre {
             // advance
             left += (glyphInfo.advance  - glyphInfo.bearing) * mCharHeight * 2.0f * mViewportAspectCoef;
 
-            float currentWidth = (left + 1)/2 - _getDerivedLeft();
+            const float currentWidth = (left + 1)/2 - _getDerivedLeft();
             if (currentWidth > largestWidth)
             {
                 largestWidth = currentWidth;
@@ -580,13 +580,13 @@ namespace Ogre {
     void TextAreaOverlayElement::updateColours(void)
     {
         // Convert to system-specific
-        RGBA topColour = mColourTop.getAsBYTE();
-        RGBA bottomColour = mColourBottom.getAsBYTE();
+        const RGBA topColour = mColourTop.getAsBYTE();
+        const RGBA bottomColour = mColourBottom.getAsBYTE();
 
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(COLOUR_BINDING);
 
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         RGBA* pDest = static_cast<RGBA*>(vbufLock.pData);
 
         for (size_t i = 0; i < mAllocSize; ++i)
@@ -764,7 +764,7 @@ namespace Ogre {
     //
     String CmdAlignment::doGet( const void* target ) const
     {
-        TextAreaOverlayElement::Alignment align = static_cast< const TextAreaOverlayElement* >( target )->getAlignment();
+        const TextAreaOverlayElement::Alignment align = static_cast< const TextAreaOverlayElement* >( target )->getAlignment();
         switch (align)
         {
             case TextAreaOverlayElement::Left:

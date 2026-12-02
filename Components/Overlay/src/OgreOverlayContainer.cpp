@@ -70,8 +70,8 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void OverlayContainer::addChildImpl(OverlayElement* elem)
     {
-        String name = elem->getName();
-        ChildMap::iterator i = mChildren.find(name);
+        const String name = elem->getName();
+        const ChildMap::iterator i = mChildren.find(name);
         if (i != mChildren.end())
         {
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, "Child with name " + name +
@@ -116,7 +116,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void OverlayContainer::removeChild(const String& name)
     {
-        ChildMap::iterator i = mChildren.find(name);
+        const ChildMap::iterator i = mChildren.find(name);
         if (i == mChildren.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Child with name " + name +
@@ -127,7 +127,7 @@ namespace Ogre {
         mChildren.erase(i);
 
         // Remove from container list (if found)
-        ChildContainerMap::iterator j = mChildContainers.find(name);
+        const ChildContainerMap::iterator j = mChildContainers.find(name);
         if (j != mChildContainers.end())
             mChildContainers.erase(j);
 
@@ -148,7 +148,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void OverlayContainer::_removeChild(const String& name)
     {
-        ChildMap::iterator i = mChildren.find(name);
+        const ChildMap::iterator i = mChildren.find(name);
         if (i == mChildren.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Child with name " + name +
@@ -159,7 +159,7 @@ namespace Ogre {
         mChildren.erase(i);
 
         // Remove from container list (if found)
-        ChildContainerMap::iterator j = mChildContainers.find(name);
+        const ChildContainerMap::iterator j = mChildContainers.find(name);
         if (j != mChildContainers.end())
             mChildContainers.erase(j);
 
@@ -168,7 +168,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     OverlayElement* OverlayContainer::getChild(const String& name)
     {
-        ChildMap::iterator i = mChildren.find(name);
+        const ChildMap::iterator i = mChildren.find(name);
         if (i == mChildren.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Child with name " + name +
@@ -307,7 +307,7 @@ namespace Ogre {
                     OverlayElement* currentOverlayElement = p.second;
                     if (currentOverlayElement->isVisible() && currentOverlayElement->isEnabled())
                     {
-                        int z = currentOverlayElement->getZOrder();
+                        const int z = currentOverlayElement->getZOrder();
                         if (z > currZ)
                         {
                             OverlayElement* elementFound = currentOverlayElement->findElementAt(x ,y );

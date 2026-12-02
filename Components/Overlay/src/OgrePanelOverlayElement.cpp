@@ -100,7 +100,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void PanelOverlayElement::initialise(void)
     {
-        bool init = !mInitialised;
+        const bool init = !mInitialised;
 
         OverlayContainer::initialise();
         if (init)
@@ -134,7 +134,7 @@ namespace Ogre {
         VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
 
         // Vertex buffer #1
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             HardwareBufferManager::getSingleton().createVertexBuffer(
             decl->getVertexSize(POSITION_BINDING), mRenderOp.vertexData->vertexCount,
             HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY,// mostly static except during resizing
@@ -272,14 +272,14 @@ namespace Ogre {
         top = -((_getDerivedTop() * 2) - 1);
         bottom =  top -  (mHeight * 2);
 
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(POSITION_BINDING);
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pPos = static_cast<float*>(vbufLock.pData);
 
         // Use the furthest away depth value, since materials should have depth-check off
         // This initialised the depth buffer for any 3D objects in front
-        Real zValue = Root::getSingleton().getRenderSystem()->getMaximumDepthInputValue();
+        const Real zValue = Root::getSingleton().getRenderSystem()->getMaximumDepthInputValue();
         *pPos++ = left;
         *pPos++ = top;
         *pPos++ = zValue;
@@ -303,7 +303,7 @@ namespace Ogre {
         if (mMaterial && mInitialised)
         {
             // Assume one technique and pass for the moment
-            size_t numLayers = mMaterial->getTechnique(0)->getPass(0)->getNumTextureUnitStates();
+            const size_t numLayers = mMaterial->getTechnique(0)->getPass(0)->getNumTextureUnitStates();
 
             VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
             // Check the number of texcoords we have in our buffer now
@@ -332,7 +332,7 @@ namespace Ogre {
             if (mNumTexCoordsInBuffer != numLayers)
             {
                 // NB reference counting will take care of the old one if it exists
-                HardwareVertexBufferSharedPtr newbuf =
+                const HardwareVertexBufferSharedPtr newbuf =
                     HardwareBufferManager::getSingleton().createVertexBuffer(
                     decl->getVertexSize(TEXCOORD_BINDING), mRenderOp.vertexData->vertexCount,
                     HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY, // mostly static except during resizing
@@ -346,18 +346,18 @@ namespace Ogre {
             // Get the tcoord buffer & lock
             if (mNumTexCoordsInBuffer)
             {
-                HardwareVertexBufferSharedPtr vbuf =
+                const HardwareVertexBufferSharedPtr vbuf =
                     mRenderOp.vertexData->vertexBufferBinding->getBuffer(TEXCOORD_BINDING);
-                HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+                const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
                 float* pVBStart = static_cast<float*>(vbufLock.pData);
 
-                size_t uvSize = VertexElement::getTypeSize(VET_FLOAT2) / sizeof(float);
-                size_t vertexSize = decl->getVertexSize(TEXCOORD_BINDING) / sizeof(float);
+                const size_t uvSize = VertexElement::getTypeSize(VET_FLOAT2) / sizeof(float);
+                const size_t vertexSize = decl->getVertexSize(TEXCOORD_BINDING) / sizeof(float);
                 for (ushort i = 0; i < numLayers; ++i)
                 {
                     // Calc upper tex coords
-                    Real upperX = mU2 * mTileX[i];
-                    Real upperY = mV2 * mTileY[i];
+                    const Real upperX = mU2 * mTileX[i];
+                    const Real upperY = mV2 * mTileY[i];
 
 
                     /*
@@ -427,9 +427,9 @@ namespace Ogre {
         // 3 params: <layer> <x_tile> <y_tile>
         // Param count is validated higher up
         std::vector<String> vec = StringUtil::split(val);
-        ushort layer = (ushort)StringConverter::parseUnsignedInt(vec[0]);
-        Real x_tile = StringConverter::parseReal(vec[1]);
-        Real y_tile = StringConverter::parseReal(vec[2]);
+        const ushort layer = (ushort)StringConverter::parseUnsignedInt(vec[0]);
+        const Real x_tile = StringConverter::parseReal(vec[1]);
+        const Real y_tile = StringConverter::parseReal(vec[2]);
 
         static_cast<PanelOverlayElement*>(target)->setTiling(x_tile, y_tile, layer);
     }

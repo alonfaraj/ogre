@@ -152,7 +152,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void BorderPanelOverlayElement::initialise(void)
     {
-        bool init = !mInitialised;
+        const bool init = !mInitialised;
 
         // init mRenderOp2 before calling superclass, as virtual _restoreManualHardwareResources would be called within
         if (init)
@@ -234,12 +234,12 @@ namespace Ogre {
                 HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY,
                 true);//Workaround, using shadow buffer to avoid stall due to buffer mapping
 
-        HardwareBufferLockGuard indexLock(mRenderOp2.indexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard indexLock(mRenderOp2.indexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
         ushort* pIdx = static_cast<ushort*>(indexLock.pData);
 
         for (ushort cell = 0; cell < 8; ++cell)
         {
-            ushort base = cell * 4;
+            const ushort base = cell * 4;
             *pIdx++ = base;
             *pIdx++ = base + 1;
             *pIdx++ = base + 2;
@@ -429,10 +429,10 @@ namespace Ogre {
         */
         // No choice but to lock / unlock each time here, but lock only small sections
         
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             mRenderOp2.vertexData->vertexBufferBinding->getBuffer(TEXCOORD_BINDING);
         // Can't use discard since this discards whole buffer
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pUV = static_cast<float*>(vbufLock.pData);
         
         for (uint i = 0; i < 8; ++i)
@@ -626,7 +626,7 @@ namespace Ogre {
         float* pPos = static_cast<float*>(vbufLock.pData);
         // Use the furthest away depth value, since materials should have depth-check off
         // This initialised the depth buffer for any 3D objects in front
-        float zValue = Root::getSingleton().getRenderSystem()->getMaximumDepthInputValue();
+        const float zValue = Root::getSingleton().getRenderSystem()->getMaximumDepthInputValue();
         for (ushort cell = 0; cell < 8; ++cell)
         {
             /*
@@ -762,7 +762,7 @@ namespace Ogre {
     }
     void CmdBorderMaterial::doSet(void* target, const String& val)
     {
-        std::vector<String> vec = StringUtil::split(val);
+        const std::vector<String> vec = StringUtil::split(val);
 
         static_cast<BorderPanelOverlayElement*>(target)->setBorderMaterialName(val);
     }
