@@ -53,11 +53,11 @@ void Widget::nukeOverlayElement(Ogre::OverlayElement *element)
 
 bool Widget::isCursorOver(Ogre::OverlayElement *element, const Ogre::Vector2 &cursorPos, Ogre::Real voidBorder)
 {
-    Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
-    Ogre::Real l = element->_getDerivedLeft() * om.getViewportWidth();
-    Ogre::Real t = element->_getDerivedTop() * om.getViewportHeight();
-    Ogre::Real r = l + element->getWidth();
-    Ogre::Real b = t + element->getHeight();
+    const Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
+    const Ogre::Real l = element->_getDerivedLeft() * om.getViewportWidth();
+    const Ogre::Real t = element->_getDerivedTop() * om.getViewportHeight();
+    const Ogre::Real r = l + element->getWidth();
+    const Ogre::Real b = t + element->getHeight();
 
     return (cursorPos.x >= l + voidBorder && cursorPos.x <= r - voidBorder &&
             cursorPos.y >= t + voidBorder && cursorPos.y <= b - voidBorder);
@@ -65,7 +65,7 @@ bool Widget::isCursorOver(Ogre::OverlayElement *element, const Ogre::Vector2 &cu
 
 Ogre::Vector2 Widget::cursorOffset(Ogre::OverlayElement *element, const Ogre::Vector2 &cursorPos)
 {
-    Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
+    const Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
     return Ogre::Vector2(cursorPos.x - (element->_getDerivedLeft() * om.getViewportWidth() + element->getWidth() / 2),
                          cursorPos.y - (element->_getDerivedTop() * om.getViewportHeight() + element->getHeight() / 2));
 }
@@ -94,11 +94,11 @@ Ogre::Real Widget::getCaptionWidth(const Ogre::DisplayString &caption, Ogre::Tex
 
 void Widget::fitCaptionToArea(const Ogre::DisplayString &caption, Ogre::TextAreaOverlayElement *area, Ogre::Real maxWidth)
 {
-    Ogre::FontPtr f = area->getFont();
+    const Ogre::FontPtr f = area->getFont();
     f->load();
     Ogre::String s = caption;
 
-    size_t nl = s.find('\n');
+    const size_t nl = s.find('\n');
     if (nl != Ogre::String::npos) s = s.substr(0, nl);
 
     Ogre::Real width = 0;
@@ -233,7 +233,7 @@ void TextBox::setText(const Ogre::DisplayString &text)
     mText = text;
     mLines.clear();
 
-    Ogre::FontPtr font = mTextArea->getFont();
+    const Ogre::FontPtr font = mTextArea->getFont();
     font->load(); // ensure glyph info is there
 
     Ogre::String current = text;
@@ -241,7 +241,7 @@ void TextBox::setText(const Ogre::DisplayString &text)
     unsigned int lastSpace = 0;
     unsigned int lineBegin = 0;
     Ogre::Real lineWidth = 0;
-    Ogre::Real rightBoundary = mElement->getWidth() - 2 * mPadding + mScrollTrack->getLeft() + 10;
+    const Ogre::Real rightBoundary = mElement->getWidth() - 2 * mPadding + mScrollTrack->getLeft() + 10;
 
     for (unsigned int i = 0; i < current.length(); i++)
     {
@@ -281,7 +281,7 @@ void TextBox::setText(const Ogre::DisplayString &text)
 
     mLines.push_back(current.substr(lineBegin));
 
-    unsigned int maxLines = getHeightInLines();
+    const unsigned int maxLines = getHeightInLines();
 
     if (mLines.size() > maxLines)     // if too much text, filter based on scroll percentage
     {
@@ -329,7 +329,7 @@ void TextBox::_cursorPressed(const Ogre::Vector2 &cursorPos)
 {
     if (!mScrollHandle->isVisible()) return;   // don't care about clicks if text not scrollable
 
-    Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
+    const Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
 
     if (co.squaredLength() <= 81)
     {
@@ -338,8 +338,8 @@ void TextBox::_cursorPressed(const Ogre::Vector2 &cursorPos)
     }
     else if (Widget::isCursorOver(mScrollTrack, cursorPos))
     {
-        Ogre::Real newTop = mScrollHandle->getTop() + co.y;
-        Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+        const Ogre::Real newTop = mScrollHandle->getTop() + co.y;
+        const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
         mScrollHandle->setTop(Ogre::Math::Clamp<int>((int)newTop, 0, (int)lowerBoundary));
 
         // update text area contents based on new scroll percentage
@@ -352,9 +352,9 @@ void TextBox::_cursorMoved(const Ogre::Vector2 &cursorPos, float wheelDelta)
 {
     if (mDragging)
     {
-        Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
-        Ogre::Real newTop = mScrollHandle->getTop() + co.y - mDragOffset;
-        Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+        const Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
+        const Ogre::Real newTop = mScrollHandle->getTop() + co.y - mDragOffset;
+        const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
         mScrollHandle->setTop(Ogre::Math::Clamp<int>((int)newTop, 0, (int)lowerBoundary));
 
         // update text area contents based on new scroll percentage
@@ -366,8 +366,8 @@ void TextBox::_cursorMoved(const Ogre::Vector2 &cursorPos, float wheelDelta)
 void TextBox::filterLines()
 {
     Ogre::String shown = "";
-    unsigned int maxLines = getHeightInLines();
-    unsigned int newStart = (unsigned int) (mScrollPercentage * (mLines.size() - maxLines) + 0.5);
+    const unsigned int maxLines = getHeightInLines();
+    const unsigned int newStart = (unsigned int) (mScrollPercentage * (mLines.size() - maxLines) + 0.5);
 
     mStartingLine = newStart;
 
@@ -485,7 +485,7 @@ void SelectMenu::removeItem(const Ogre::DisplayString &item)
 void SelectMenu::removeItem(size_t index)
 {
     if(index >= mItems.size()){
-        Ogre::String desc = "Menu \"" + getName() + "\" contains no item at position " +
+        const Ogre::String desc = "Menu \"" + getName() + "\" contains no item at position " +
                 Ogre::StringConverter::toString(index) + ".";
         OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "SelectMenu::removeItem");
     }
@@ -522,7 +522,7 @@ void SelectMenu::selectItem(size_t index, bool notifyListener)
 {
     if (index >= mItems.size())
     {
-        Ogre::String desc = "Menu \"" + getName() + "\" contains no item at position " +
+        const Ogre::String desc = "Menu \"" + getName() + "\" contains no item at position " +
                 Ogre::StringConverter::toString(index) + ".";
         OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "SelectMenu::selectItem");
     }
@@ -553,7 +553,7 @@ void SelectMenu::selectItem(const Ogre::DisplayString &item, bool notifyListener
         }
     }
 
-    Ogre::String desc = "Menu \"" + getName() + "\" contains no item \"" + item + "\".";
+    const Ogre::String desc = "Menu \"" + getName() + "\" contains no item \"" + item + "\".";
     OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "SelectMenu::selectItem");
 }
 
@@ -561,7 +561,7 @@ Ogre::DisplayString SelectMenu::getSelectedItem()
 {
     if (mSelectionIndex == -1)
     {
-        Ogre::String desc = "Menu \"" + getName() + "\" has no item selected.";
+        const Ogre::String desc = "Menu \"" + getName() + "\" has no item selected.";
         OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "SelectMenu::getSelectedItem");
         return "";
     }
@@ -570,13 +570,13 @@ Ogre::DisplayString SelectMenu::getSelectedItem()
 
 void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
 {
-    Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
+    const Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
 
     if (mExpanded)
     {
         if (mScrollHandle->isVisible())   // check for scrolling
         {
-            Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
+            const Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
 
             if (co.squaredLength() <= 81)
             {
@@ -586,11 +586,11 @@ void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
             }
             else if (Widget::isCursorOver(mScrollTrack, cursorPos))
             {
-                Ogre::Real newTop = mScrollHandle->getTop() + co.y;
-                Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+                const Ogre::Real newTop = mScrollHandle->getTop() + co.y;
+                const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
                 mScrollHandle->setTop(Ogre::Math::Clamp<int>((int)newTop, 0, (int)lowerBoundary));
 
-                Ogre::Real scrollPercentage = Ogre::Math::Clamp<Ogre::Real>(newTop / lowerBoundary, 0, 1);
+                const Ogre::Real scrollPercentage = Ogre::Math::Clamp<Ogre::Real>(newTop / lowerBoundary, 0, 1);
                 setDisplayIndex((unsigned int)(scrollPercentage * (mItems.size() - mItemElements.size()) + 0.5));
                 return;
             }
@@ -599,10 +599,10 @@ void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
         if (!isCursorOver(mExpandedBox, cursorPos, 3)) retract();
         else
         {
-            Ogre::Real l = mItemElements.front()->_getDerivedLeft() * om.getViewportWidth() + 5;
-            Ogre::Real t = mItemElements.front()->_getDerivedTop() * om.getViewportHeight() + 5;
-            Ogre::Real r = l + mItemElements.back()->getWidth() - 10;
-            Ogre::Real b = mItemElements.back()->_getDerivedTop() * om.getViewportHeight() +
+            const Ogre::Real l = mItemElements.front()->_getDerivedLeft() * om.getViewportWidth() + 5;
+            const Ogre::Real t = mItemElements.front()->_getDerivedTop() * om.getViewportHeight() + 5;
+            const Ogre::Real r = l + mItemElements.back()->getWidth() - 10;
+            const Ogre::Real b = mItemElements.back()->_getDerivedTop() * om.getViewportHeight() +
                     mItemElements.back()->getHeight() - 5;
 
             if (cursorPos.x >= l && cursorPos.x <= r && cursorPos.y >= t && cursorPos.y <= b)
@@ -622,7 +622,7 @@ void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
             mSmallBox->hide();
 
             // calculate how much vertical space we need
-            Ogre::Real idealHeight = mItemsShown * (mSmallBox->getHeight() - 8) + 20;
+            const Ogre::Real idealHeight = mItemsShown * (mSmallBox->getHeight() - 8) + 20;
             mExpandedBox->setHeight(idealHeight);
             mScrollTrack->setHeight(mExpandedBox->getHeight() - 20);
 
@@ -644,7 +644,7 @@ void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
             if (mItemsShown < mItems.size())  // update scrollbar position
             {
                 mScrollHandle->show();
-                Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+                const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
                 mScrollHandle->setTop((int)(mDisplayIndex * lowerBoundary / (mItems.size() - mItemElements.size())));
             }
             else mScrollHandle->hide();
@@ -654,39 +654,39 @@ void SelectMenu::_cursorPressed(const Ogre::Vector2 &cursorPos)
 
 void SelectMenu::_cursorMoved(const Ogre::Vector2 &cursorPos, float wheelDelta)
 {
-    Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
+    const Ogre::OverlayManager& om = Ogre::OverlayManager::getSingleton();
 
     if (mExpanded)
     {
         if (mDragging)
         {
-            Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
-            Ogre::Real newTop = mScrollHandle->getTop() + co.y - mDragOffset;
-            Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+            const Ogre::Vector2 co = Widget::cursorOffset(mScrollHandle, cursorPos);
+            const Ogre::Real newTop = mScrollHandle->getTop() + co.y - mDragOffset;
+            const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
             mScrollHandle->setTop(Ogre::Math::Clamp<int>((int)newTop, 0, (int)lowerBoundary));
 
-            Ogre::Real scrollPercentage = Ogre::Math::Clamp<Ogre::Real>(newTop / lowerBoundary, 0, 1);
-            int newIndex = (int) (scrollPercentage * (mItems.size() - mItemElements.size()) + 0.5);
+            const Ogre::Real scrollPercentage = Ogre::Math::Clamp<Ogre::Real>(newTop / lowerBoundary, 0, 1);
+            const int newIndex = (int) (scrollPercentage * (mItems.size() - mItemElements.size()) + 0.5);
             if (newIndex != mDisplayIndex) setDisplayIndex(newIndex);
             return;
         }
         else if(fabsf(wheelDelta) > 0.5f)
         {
-            int newIndex = Ogre::Math::Clamp<int>(mDisplayIndex + (wheelDelta > 0 ? -1 : 1), 0, (int)(mItems.size() - mItemElements.size()));
-            Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
+            const int newIndex = Ogre::Math::Clamp<int>(mDisplayIndex + (wheelDelta > 0 ? -1 : 1), 0, (int)(mItems.size() - mItemElements.size()));
+            const Ogre::Real lowerBoundary = mScrollTrack->getHeight() - mScrollHandle->getHeight();
             mScrollHandle->setTop((int)(newIndex * lowerBoundary / (mItems.size() - mItemElements.size())));
             setDisplayIndex(newIndex);
         }
 
-        Ogre::Real l = mItemElements.front()->_getDerivedLeft() * om.getViewportWidth() + 5;
-        Ogre::Real t = mItemElements.front()->_getDerivedTop() * om.getViewportHeight() + 5;
-        Ogre::Real r = l + mItemElements.back()->getWidth() - 10;
-        Ogre::Real b = mItemElements.back()->_getDerivedTop() * om.getViewportHeight() +
+        const Ogre::Real l = mItemElements.front()->_getDerivedLeft() * om.getViewportWidth() + 5;
+        const Ogre::Real t = mItemElements.front()->_getDerivedTop() * om.getViewportHeight() + 5;
+        const Ogre::Real r = l + mItemElements.back()->getWidth() - 10;
+        const Ogre::Real b = mItemElements.back()->_getDerivedTop() * om.getViewportHeight() +
                 mItemElements.back()->getHeight() - 5;
 
         if (cursorPos.x >= l && cursorPos.x <= r && cursorPos.y >= t && cursorPos.y <= b)
         {
-            int newIndex = (int)(mDisplayIndex + (cursorPos.y - t) / (b - t) * mItemElements.size());
+            const int newIndex = (int)(mDisplayIndex + (cursorPos.y - t) / (b - t) * mItemElements.size());
             if (mHighlightIndex != newIndex)
             {
                 mHighlightIndex = newIndex;
@@ -874,7 +874,7 @@ void Slider::_cursorPressed(const Ogre::Vector2 &cursorPos)
 {
     if (!mHandle->isVisible()) return;
 
-    Ogre::Vector2 co = Widget::cursorOffset(mHandle, cursorPos);
+    const Ogre::Vector2 co = Widget::cursorOffset(mHandle, cursorPos);
 
     if (co.squaredLength() <= 81)
     {
@@ -883,8 +883,8 @@ void Slider::_cursorPressed(const Ogre::Vector2 &cursorPos)
     }
     else if (Widget::isCursorOver(mTrack, cursorPos))
     {
-        Ogre::Real newLeft = mHandle->getLeft() + co.x;
-        Ogre::Real rightBoundary = mTrack->getWidth() - mHandle->getWidth();
+        const Ogre::Real newLeft = mHandle->getLeft() + co.x;
+        const Ogre::Real rightBoundary = mTrack->getWidth() - mHandle->getWidth();
 
         mHandle->setLeft(Ogre::Math::Clamp<int>((int)newLeft, 0, (int)rightBoundary));
         setValue(getSnappedValue(newLeft / rightBoundary));
@@ -905,9 +905,9 @@ void Slider::_cursorMoved(const Ogre::Vector2 &cursorPos, float wheelDelta)
 {
     if (mDragging)
     {
-        Ogre::Vector2 co = Widget::cursorOffset(mHandle, cursorPos);
-        Ogre::Real newLeft = mHandle->getLeft() + co.x - mDragOffset;
-        Ogre::Real rightBoundary = mTrack->getWidth() - mHandle->getWidth();
+        const Ogre::Vector2 co = Widget::cursorOffset(mHandle, cursorPos);
+        const Ogre::Real newLeft = mHandle->getLeft() + co.x - mDragOffset;
+        const Ogre::Real rightBoundary = mTrack->getWidth() - mHandle->getWidth();
 
         mHandle->setLeft(Ogre::Math::Clamp<int>((int)newLeft, 0, (int)rightBoundary));
         setValue(getSnappedValue(newLeft / rightBoundary));
@@ -961,7 +961,7 @@ void ParamsPanel::setParamValue(const Ogre::DisplayString &paramName, const Ogre
         }
     }
 
-    Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter \"" + paramName + "\".";
+    const Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter \"" + paramName + "\".";
     OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "ParamsPanel::setParamValue");
 }
 
@@ -969,7 +969,7 @@ void ParamsPanel::setParamValue(unsigned int index, const Ogre::DisplayString &p
 {
     if (index >= mNames.size())
     {
-        Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter at position " +
+        const Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter at position " +
                 Ogre::StringConverter::toString(index) + ".";
         OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "ParamsPanel::setParamValue");
     }
@@ -985,7 +985,7 @@ Ogre::DisplayString ParamsPanel::getParamValue(const Ogre::DisplayString &paramN
         if (mNames[i] == paramName) return mValues[i];
     }
 
-    Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter \"" + paramName + "\".";
+    const Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter \"" + paramName + "\".";
     OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "ParamsPanel::getParamValue");
     return "";
 }
@@ -994,7 +994,7 @@ Ogre::DisplayString ParamsPanel::getParamValue(unsigned int index)
 {
     if (index >= mNames.size())
     {
-        Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter at position " +
+        const Ogre::String desc = "ParamsPanel \"" + getName() + "\" has no parameter at position " +
                 Ogre::StringConverter::toString(index) + ".";
         OGRE_EXCEPT(Ogre::Exception::ERR_ITEM_NOT_FOUND, desc, "ParamsPanel::getParamValue");
     }
@@ -1150,7 +1150,7 @@ TrayManager::TrayManager(const Ogre::String &name, Ogre::RenderWindow *window, T
     mDialogShade->hide();
     mPriorityLayer->add2D(mDialogShade);
 
-    Ogre::String trayNames[] =
+    const Ogre::String trayNames[] =
     { "TopLeft", "Top", "TopRight", "Left", "Center", "Right", "BottomLeft", "Bottom", "BottomRight" };
 
     for (unsigned int i = 0; i < 9; i++)    // make the real trays
@@ -1213,7 +1213,7 @@ Ogre::Ray TrayManager::screenToScene(Ogre::Camera *cam, const Ogre::Vector2 &pt)
 
 Ogre::Vector2 TrayManager::sceneToScreen(Ogre::Camera *cam, const Ogre::Vector3 &pt)
 {
-    Ogre::Vector3 result = cam->getProjectionMatrix() * cam->getViewMatrix() * pt;
+    const Ogre::Vector3 result = cam->getProjectionMatrix() * cam->getViewMatrix() * pt;
     return Ogre::Vector2((result.x + 1) / 2, (-result.y + 1) / 2);
 }
 
@@ -1836,7 +1836,7 @@ void TrayManager::destroyWidget(Widget *widget)
     mTrays[widget->getTrayLocation()]->removeChild(widget->getName());
 
     WidgetList& wList = mWidgets[widget->getTrayLocation()];
-    WidgetList::iterator it = std::find(wList.begin(), wList.end(), widget);
+    const WidgetList::iterator it = std::find(wList.begin(), wList.end(), widget);
     if(it != wList.end())
         wList.erase(it);
 
@@ -1868,7 +1868,7 @@ void TrayManager::moveWidgetToTray(Widget *widget, TrayLocation trayLoc, size_t 
 
     // remove widget from old tray
     WidgetList& wList = mWidgets[widget->getTrayLocation()];
-    WidgetList::iterator it = std::find(wList.begin(), wList.end(), widget);
+    const WidgetList::iterator it = std::find(wList.begin(), wList.end(), widget);
     if (it != wList.end())
     {
         wList.erase(it);
@@ -1915,10 +1915,10 @@ void TrayManager::frameRendered(const Ogre::FrameEvent &evt)
     mWidgetDeathRow.clear();
 
 
-    unsigned long currentTime = mTimer->getMilliseconds();
+    const unsigned long currentTime = mTimer->getMilliseconds();
     if (areFrameStatsVisible() && currentTime - mLastStatUpdateTime >= FRAME_UPDATE_DELAY)
     {
-        Ogre::RenderTarget::FrameStats stats = mWindow->getStatistics();
+        const Ogre::RenderTarget::FrameStats stats = mWindow->getStatistics();
 
         mLastStatUpdateTime = currentTime;
 
@@ -1961,7 +1961,7 @@ void TrayManager::frameRendered(const Ogre::FrameEvent &evt)
 void TrayManager::windowUpdate()
 {
 #if OGRE_PLATFORM != OGRE_PLATFORM_APPLE_IOS
-    unsigned long currentTime = mTimer->getMilliseconds();
+    const unsigned long currentTime = mTimer->getMilliseconds();
     if (currentTime - mLastStatUpdateTime >= FRAME_UPDATE_DELAY)
     {
         mLastStatUpdateTime = currentTime;
@@ -2000,7 +2000,7 @@ bool TrayManager::mousePressed(const MouseButtonEvent &evt)
 {
     if (evt.button != BUTTON_LEFT) return false;
 
-    Ogre::Vector2 cursorPos(mCursor->getLeft(), mCursor->getTop());
+    const Ogre::Vector2 cursorPos(mCursor->getLeft(), mCursor->getTop());
 
     mTrayDrag = false;
 
@@ -2073,7 +2073,7 @@ bool TrayManager::mouseReleased(const MouseButtonEvent &evt)
 {
     if (evt.button != BUTTON_LEFT) return false;
 
-    Ogre::Vector2 cursorPos(mCursor->getLeft(), mCursor->getTop());
+    const Ogre::Vector2 cursorPos(mCursor->getLeft(), mCursor->getTop());
 
     if (mExpandedMenu)   // only check top priority widget until it passes on
     {
@@ -2117,7 +2117,7 @@ bool TrayManager::mouseReleased(const MouseButtonEvent &evt)
 bool TrayManager::mouseMoved(const MouseMotionEvent &evt)
 {
     // thats a separate event. Ignore for now.
-    static float wheelDelta = 0;
+    static const float wheelDelta = 0;
 
     auto vpScale = Ogre::OverlayManager::getSingleton().getPixelRatio();
 

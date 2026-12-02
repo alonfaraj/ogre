@@ -64,7 +64,7 @@ bool AdvancedRenderControls::keyPressed(const KeyboardEvent& evt) {
     if (mTrayMgr->isDialogVisible())
         return true; // don't process any more keys if dialog is up
 
-    int key = evt.keysym.sym;
+    const int key = evt.keysym.sym;
 
     if (key == 'f') // toggle visibility of advanced frame stats
     {
@@ -84,7 +84,7 @@ bool AdvancedRenderControls::keyPressed(const KeyboardEvent& evt) {
         Ogre::TextureFilterOptions tfo;
         unsigned int aniso;
 
-        Ogre::FilterOptions mip = Ogre::MaterialManager::getSingleton().getDefaultTextureFiltering(Ogre::FT_MIP);
+        const Ogre::FilterOptions mip = Ogre::MaterialManager::getSingleton().getDefaultTextureFiltering(Ogre::FT_MIP);
 
         switch (Ogre::MaterialManager::getSingleton().getDefaultTextureFiltering(Ogre::FT_MAG)) {
         case Ogre::FO_LINEAR:

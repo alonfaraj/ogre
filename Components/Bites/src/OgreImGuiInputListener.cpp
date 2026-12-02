@@ -127,7 +127,7 @@ static bool buttonEvent(const ButtonEvent& evt)
         return false;
 
     ImGuiIO& io = ImGui::GetIO();
-    bool down = evt.type == OgreBites::CONTROLLERBUTTONDOWN;
+    const bool down = evt.type == OgreBites::CONTROLLERBUTTONDOWN;
     switch(evt.button)
     {
     case 0:
@@ -190,7 +190,7 @@ bool ImGuiInputListener::mousePressed(const MouseButtonEvent& arg)
         return false;
 
     ImGuiIO& io = ImGui::GetIO();
-    int b = sdl2imgui(arg.button);
+    const int b = sdl2imgui(arg.button);
     if (b < 5)
     {
         io.AddMouseButtonEvent(b, true);
@@ -204,7 +204,7 @@ bool ImGuiInputListener::mouseReleased(const MouseButtonEvent& arg)
         return false;
 
     ImGuiIO& io = ImGui::GetIO();
-    int b = sdl2imgui(arg.button);
+    const int b = sdl2imgui(arg.button);
     if (b < 5)
     {
         io.AddMouseButtonEvent(b, false);

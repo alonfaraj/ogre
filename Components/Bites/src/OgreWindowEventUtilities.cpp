@@ -235,7 +235,7 @@ void WindowEventUtilities::_addRenderWindow(RenderWindow* window)
 //--------------------------------------------------------------------------------//
 void WindowEventUtilities::_removeRenderWindow(RenderWindow* window)
 {
-    RenderWindowList::iterator i = std::find(_msWindows.begin(), _msWindows.end(), window);
+    const RenderWindowList::iterator i = std::find(_msWindows.begin(), _msWindows.end(), window);
     if( i != _msWindows.end() )
         _msWindows.erase( i );
 }

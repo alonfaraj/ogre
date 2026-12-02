@@ -91,7 +91,7 @@ NativeWindowPair ApplicationContextSDL::createWindow(const Ogre::String& name, O
     // allocates the backbuffer in pixels using contentScalingFactor.
     flags |= SDL_WINDOW_ALLOW_HIGHDPI;
 #endif
-    int d = Ogre::StringConverter::parseInt(miscParams["monitorIndex"], 1) - 1;
+    const int d = Ogre::StringConverter::parseInt(miscParams["monitorIndex"], 1) - 1;
     ret.native =
         SDL_CreateWindow(p.name.c_str(), SDL_WINDOWPOS_UNDEFINED_DISPLAY(d),
                          SDL_WINDOWPOS_UNDEFINED_DISPLAY(d), p.width, p.height, flags);
@@ -157,7 +157,7 @@ void ApplicationContextSDL::_destroyWindow(const NativeWindowPair& win)
 
 void ApplicationContextSDL::setWindowGrab(NativeWindowType* win, bool _grab)
 {
-    SDL_bool grab = SDL_bool(_grab);
+    const SDL_bool grab = SDL_bool(_grab);
 
     SDL_SetWindowGrab(win, grab);
 #if OGRE_PLATFORM != OGRE_PLATFORM_APPLE

@@ -61,7 +61,7 @@ void CameraMan::setStyle(CameraStyle style)
         manualStop();
 
         // try to replicate the camera configuration
-        Ogre::Real dist = getDistToTarget();
+        const Ogre::Real dist = getDistToTarget();
         const Ogre::Quaternion& q = mCamera->getOrientation();
         setYawPitchDist(q.getYaw(), q.getPitch(), dist == 0 ? 150 : dist); // enforce some distance
     }
@@ -97,7 +97,7 @@ void CameraMan::frameRendered(const Ogre::FrameEvent &evt)
     {
         // build our acceleration vector based on keyboard input composite
         Ogre::Vector3 accel = Ogre::Vector3::ZERO;
-        Ogre::Matrix3 axes = mCamera->getLocalAxes();
+        const Ogre::Matrix3 axes = mCamera->getLocalAxes();
         if (mGoingForward) accel -= axes.GetColumn(2);
         if (mGoingBack) accel += axes.GetColumn(2);
         if (mGoingRight) accel += axes.GetColumn(0);
@@ -106,7 +106,7 @@ void CameraMan::frameRendered(const Ogre::FrameEvent &evt)
         if (mGoingDown) accel -= axes.GetColumn(1);
 
         // if accelerating, try to reach top speed in a certain time
-        Ogre::Real topSpeed = mFastMove ? mTopSpeed * 20 : mTopSpeed;
+        const Ogre::Real topSpeed = mFastMove ? mTopSpeed * 20 : mTopSpeed;
         if (accel.squaredLength() != 0)
         {
             accel.normalise();
@@ -115,7 +115,7 @@ void CameraMan::frameRendered(const Ogre::FrameEvent &evt)
         // if not accelerating, try to stop in a certain time
         else mVelocity -= mVelocity * evt.timeSinceLastFrame * 10;
 
-        Ogre::Real tooSmall = std::numeric_limits<Ogre::Real>::epsilon();
+        const Ogre::Real tooSmall = std::numeric_limits<Ogre::Real>::epsilon();
 
         // keep camera velocity below top speed and above epsilon
         if (mVelocity.squaredLength() > topSpeed * topSpeed)
@@ -134,7 +134,7 @@ bool CameraMan::keyPressed(const KeyboardEvent &evt)
 {
     if (mStyle == CS_FREELOOK)
     {
-        Keycode key = evt.keysym.sym;
+        const Keycode key = evt.keysym.sym;
         if (key == 'w' || key == SDLK_UP) mGoingForward = true;
         else if (key == 's' || key == SDLK_DOWN) mGoingBack = true;
         else if (key == 'a' || key == SDLK_LEFT) mGoingLeft = true;
@@ -151,7 +151,7 @@ bool CameraMan::keyReleased(const KeyboardEvent &evt)
 {
     if (mStyle == CS_FREELOOK)
     {
-        Keycode key = evt.keysym.sym;
+        const Keycode key = evt.keysym.sym;
         if (key == 'w' || key == SDLK_UP) mGoingForward = false;
         else if (key == 's' || key == SDLK_DOWN) mGoingBack = false;
         else if (key == 'a' || key == SDLK_LEFT) mGoingLeft = false;
@@ -166,13 +166,13 @@ bool CameraMan::keyReleased(const KeyboardEvent &evt)
 
 Ogre::Real CameraMan::getDistToTarget()
 {
-    Ogre::Vector3 offset = mCamera->getPosition() - mTarget->_getDerivedPosition() - mOffset;
+    const Ogre::Vector3 offset = mCamera->getPosition() - mTarget->_getDerivedPosition() - mOffset;
     return offset.length();
 }
 
 void CameraMan::setPivotOffset(const Ogre::Vector3& pivot)
 {
-    Ogre::Real dist = getDistToTarget();
+    const Ogre::Real dist = getDistToTarget();
     mOffset = pivot;
     mCamera->setPosition(mTarget->_getDerivedPosition() + mOffset);
     mCamera->translate(Ogre::Vector3(0, 0, dist), Ogre::Node::TS_LOCAL);
@@ -182,7 +182,7 @@ bool CameraMan::mouseMoved(const MouseMotionEvent &evt)
 {
     if (mStyle == CS_ORBIT)
     {
-        Ogre::Real dist = getDistToTarget();
+        const Ogre::Real dist = getDistToTarget();
 
         if (mOrbiting)   // yaw around the target, and pitch locally
         {
@@ -215,7 +215,7 @@ bool CameraMan::mouseMoved(const MouseMotionEvent &evt)
 bool CameraMan::mouseWheelRolled(const MouseWheelEvent &evt) {
     if (mStyle == CS_ORBIT && evt.y != 0)
     {
-        Ogre::Real dist = (mCamera->getPosition() - mTarget->_getDerivedPosition()).length();
+        const Ogre::Real dist = (mCamera->getPosition() - mTarget->_getDerivedPosition()).length();
         mCamera->translate(Ogre::Vector3(0, 0, -evt.y * 0.08f * dist), Ogre::Node::TS_LOCAL);
     }
 

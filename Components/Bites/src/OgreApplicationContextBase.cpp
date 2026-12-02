@@ -37,7 +37,7 @@ ApplicationContextBase::ApplicationContextBase(const Ogre::String& appName)
 
     if (char* val = getenv("OGRE_CONFIG_DIR"))
     {
-        Ogre::String configDir = Ogre::StringUtil::standardisePath(val);
+        const Ogre::String configDir = Ogre::StringUtil::standardisePath(val);
         mFSLayer->setConfigPaths({ configDir });
     }
 
@@ -324,7 +324,7 @@ void ApplicationContextBase::runRenderingSettingsDialog()
     rs->setConfigOption("Video Mode", oldVm);
     createDummyScene();
 
-    float vpScale = getDisplayDPI()/96;
+    const float vpScale = getDisplayDPI()/96;
     Ogre::OverlayManager::getSingleton().setPixelRatio(vpScale);
     auto overlay = initialiseImGui();
     ImGui::GetStyle().FontScaleMain = vpScale;
@@ -361,7 +361,7 @@ void ApplicationContextBase::enableShaderCache() const
     Ogre::GpuProgramManager::getSingleton().setSaveMicrocodesToCache(true);
 
     // Load for a package version of the shaders.
-    Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
+    const Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
     Ogre::DataStreamPtr istream;
     try
     {
@@ -454,7 +454,7 @@ void ApplicationContextBase::_fireInputEvent(const Event& event, uint32_t window
     Event scaled = event;
     // events arrive in view points, while Ogre uses pixels throughout
     // (assumes all windows have the same scale)
-    float viewScale = getRenderWindow()->getViewPointToPixelScale();
+    const float viewScale = getRenderWindow()->getViewPointToPixelScale();
     if (event.type == MOUSEMOTION)
     {
         scaled.motion.x *= viewScale;
@@ -534,7 +534,7 @@ void ApplicationContextBase::locateResources()
     auto& rgm = Ogre::ResourceGroupManager::getSingleton();
     // load resource paths from config file
     Ogre::ConfigFile cf;
-    Ogre::String resourcesPath = mFSLayer->getConfigFilePath("resources.cfg");
+    const Ogre::String resourcesPath = mFSLayer->getConfigFilePath("resources.cfg");
 #if OGRE_PLATFORM == OGRE_PLATFORM_ANDROID
     Ogre::Archive* apk = Ogre::ArchiveManager::getSingleton().load("", "APKFileSystem", true);
     cf.load(apk->open(resourcesPath));
@@ -618,7 +618,7 @@ Ogre::ImGuiOverlay* ApplicationContextBase::initialiseImGui()
         Ogre::OverlayManager::getSingleton().addOverlay(imguiOverlay); // now owned by overlaymgr
 
         // handle DPI scaling
-        float vpScale = Ogre::OverlayManager::getSingleton().getPixelRatio();
+        const float vpScale = Ogre::OverlayManager::getSingleton().getPixelRatio();
         ImGui::GetStyle().ScaleAllSizes(vpScale);
 
         mImGuiListener.reset(new ImGuiInputListener());
@@ -653,10 +653,10 @@ void ApplicationContextBase::shutdown()
     const auto* gpuMgr = Ogre::GpuProgramManager::getSingletonPtr();
     if (gpuMgr && gpuMgr->getSaveMicrocodesToCache() && gpuMgr->isCacheDirty())
     {
-        Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
+        const Ogre::String path = mFSLayer->getWritablePath(SHADER_CACHE_FILENAME);
         try
         {
-            Ogre::DataStreamPtr ostream = Ogre::Root::createFileStream(path, "", true);
+            const Ogre::DataStreamPtr ostream = Ogre::Root::createFileStream(path, "", true);
             Ogre::LogManager::getSingleton().logMessage("Writing shader cache to "+path);
             gpuMgr->saveMicrocodeCache(ostream);
             ostream->close();

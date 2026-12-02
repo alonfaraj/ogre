@@ -97,7 +97,7 @@ void addAxisMesh(ManualObject* mesh, const Quaternion& rot, const ColourValue& c
 
     // Translate
     mesh->begin(mat, RenderOperation::OT_TRIANGLE_LIST);
-    int base = 0;
+    const int base = 0;
     addPosition(Vector3(2.85f, 0, 0), rot, mesh, color);
     addCircleVertices(2.95f, rot, mesh, color);
     addPosition(Vector3(3.45f, 0, 0), rot, mesh, color);
@@ -107,11 +107,11 @@ void addAxisMesh(ManualObject* mesh, const Quaternion& rot, const ColourValue& c
 
     // Rotate
     mesh->begin(mat, RenderOperation::OT_TRIANGLE_LIST);
-    Quaternion q1(Degree(-90), Vector3::UNIT_Z);
-    Quaternion q2(Degree(90), Vector3::UNIT_Y);
-    Vector3 t1(0, 3 * cos(arcEnd), 3 * sin(arcEnd));
-    Vector3 t2(0, 3 * cos(arcStart), 3 * sin(arcStart) - 0.25f);
-    int rotBase = 0;
+    const Quaternion q1(Degree(-90), Vector3::UNIT_Z);
+    const Quaternion q2(Degree(90), Vector3::UNIT_Y);
+    const Vector3 t1(0, 3 * cos(arcEnd), 3 * sin(arcEnd));
+    const Vector3 t2(0, 3 * cos(arcStart), 3 * sin(arcStart) - 0.25f);
+    const int rotBase = 0;
     addRotatedCircle(q1, t1, -0.3f, rot, mesh, color);
     addRotatedCircle(q2, t2, -0.3f, rot, mesh, color);
     addFan(rotBase, rotBase + 1, 16, mesh);
@@ -122,7 +122,7 @@ void addAxisMesh(ManualObject* mesh, const Quaternion& rot, const ColourValue& c
 
     // Scale
     mesh->begin(mat, RenderOperation::OT_TRIANGLE_LIST);
-    int scaleBase = 0;
+    const int scaleBase = 0;
     addPosition(Vector3(2.85f, 0, 0), rot, mesh, color);
     addCircleVertices(2.85f, rot, mesh, color);
     addPosition(Vector3(3.45f, 0, 0), rot, mesh, color);
@@ -243,8 +243,8 @@ Vector3 computePlaneHit(const Ray& ray, const Vector3& mDragAxis, const Vector3&
     if (v.squaredLength() < 1e-6f)
         v = mDragAxis.perpendicular();
 
-    Vector3 planeNormal = v.crossProduct(mDragAxis).normalisedCopy();
-    Plane plane(planeNormal, planePoint);
+    const Vector3 planeNormal = v.crossProduct(mDragAxis).normalisedCopy();
+    const Plane plane(planeNormal, planePoint);
 
     auto r = ray.intersects(plane);
     if (!r.first)
@@ -448,7 +448,7 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
             mDragGizmoOrientation = mGizmoNode->_getDerivedOrientation();
             mDragGizmoCenter = mGizmoNode->_getDerivedPosition();
             const Quaternion invOri = mDragGizmoOrientation.Inverse();
-            Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
+            const Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
 
             if (axisCount == 2)
             {
@@ -465,7 +465,7 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
                 mDragPlaneNormalLocal = (invOri * cameraDir).normalisedCopy();
             }
 
-            Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
+            const Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
             auto r = localRay.intersects(plane);
             if (!r.first)
             {
@@ -491,7 +491,7 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
             mDragPlaneNormalLocal = cameraDir.normalisedCopy();
         }
 
-        Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
+        const Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
         auto r = startRay.intersects(plane);
         if (!r.first)
         {
@@ -512,9 +512,9 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
         mDragGizmoOrientation = mGizmoNode->_getDerivedOrientation();
         mDragGizmoCenter = mGizmoNode->_getDerivedPosition();
         const Quaternion invOri = mDragGizmoOrientation.Inverse();
-        Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
+        const Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
 
-        Plane plane(mDragAxisLocal, Vector3::ZERO);
+        const Plane plane(mDragAxisLocal, Vector3::ZERO);
         auto r = localRay.intersects(plane);
         if (!r.first)
         {
@@ -532,12 +532,12 @@ void Gizmo::startDrag(const Ray& startRay, const Vector3& cameraDir)
             mDragGizmoOrientation = mGizmoNode->_getDerivedOrientation();
             mDragGizmoCenter = mGizmoNode->_getDerivedPosition();
             const Quaternion invOri = mDragGizmoOrientation.Inverse();
-            Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
-            Vector3 localCameraDir = invOri * cameraDir;
+            const Ray localRay(invOri * (startRay.getOrigin() - mDragGizmoCenter), invOri * startRay.getDirection());
+            const Vector3 localCameraDir = invOri * cameraDir;
             mDragStartHitLocal = computePlaneHit(localRay, mDragAxisLocal, localCameraDir, Vector3::ZERO);
             return;
         }
-        Ray localRay = startRay;
+        const Ray localRay = startRay;
         mDragStartHitLocal = computePlaneHit(localRay, mDragAxisLocal, cameraDir, Vector3::ZERO);
     }
 }
@@ -549,14 +549,14 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
 
     if (mOperation == GO_TRANSLATE)
     {
-        Ray localRay = ray;
+        const Ray localRay = ray;
         if (mDragUsePlane)
         {
-            Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
+            const Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
             auto r = localRay.intersects(plane);
             if (!r.first)
                 return;
-            Vector3 hitLocal = localRay.getPoint(r.second);
+            const Vector3 hitLocal = localRay.getPoint(r.second);
             Vector3 deltaLocal = hitLocal - mDragStartHitLocal;
 
             if (!(mActiveAxis & AXIS_X))
@@ -566,13 +566,13 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
             if (!(mActiveAxis & AXIS_Z))
                 deltaLocal.z = 0;
 
-            Vector3 deltaWorld = mGizmoNode->_getDerivedOrientation() * deltaLocal;
+            const Vector3 deltaWorld = mGizmoNode->_getDerivedOrientation() * deltaLocal;
             mParentNode->setPosition(mInitialObjectPos + deltaWorld);
         }
         else
         {
-            Vector3 hitLocal = computePlaneHit(localRay, mDragAxisLocal, cameraDir, Vector3::ZERO);
-            Real delta = (hitLocal - mDragStartHitLocal).dotProduct(mDragAxisLocal);
+            const Vector3 hitLocal = computePlaneHit(localRay, mDragAxisLocal, cameraDir, Vector3::ZERO);
+            const Real delta = (hitLocal - mDragStartHitLocal).dotProduct(mDragAxisLocal);
             mParentNode->setPosition(mInitialObjectPos + mDragAxisWorld * delta);
         }
 
@@ -582,9 +582,9 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
     if (mOperation == GO_ROTATE)
     {
         const Quaternion invOri = mDragGizmoOrientation.Inverse();
-        Ray localRay(invOri * (ray.getOrigin() - mDragGizmoCenter), invOri * ray.getDirection());
+        const Ray localRay(invOri * (ray.getOrigin() - mDragGizmoCenter), invOri * ray.getDirection());
 
-        Plane plane(mDragAxisLocal, Vector3::ZERO);
+        const Plane plane(mDragAxisLocal, Vector3::ZERO);
         auto r = localRay.intersects(plane);
         if (!r.first)
             return;
@@ -603,8 +603,8 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
         v0.normalise();
         v1.normalise();
 
-        Real cosTheta = Math::Clamp(v0.dotProduct(v1), Real(-1.0), Real(1.0));
-        Real sinTheta = v0.crossProduct(v1).dotProduct(mDragAxisLocal);
+        const Real cosTheta = Math::Clamp(v0.dotProduct(v1), Real(-1.0), Real(1.0));
+        const Real sinTheta = v0.crossProduct(v1).dotProduct(mDragAxisLocal);
 
         mDragAccumulatedAngle += Math::ATan2(sinTheta, cosTheta);
         mDragLastHitLocal = hitLocal;
@@ -617,16 +617,16 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
     if (mOperation == GO_SCALE)
     {
         const Quaternion invOri = mDragGizmoOrientation.Inverse();
-        Ray localRay(invOri * (ray.getOrigin() - mDragGizmoCenter), invOri * ray.getDirection());
-        Vector3 localCameraDir = invOri * cameraDir;
+        const Ray localRay(invOri * (ray.getOrigin() - mDragGizmoCenter), invOri * ray.getDirection());
+        const Vector3 localCameraDir = invOri * cameraDir;
         if (mDragUsePlane)
         {
-            Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
+            const Plane plane(mDragPlaneNormalLocal, Vector3::ZERO);
             auto r = localRay.intersects(plane);
             if (!r.first)
                 return;
-            Vector3 hitLocal = localRay.getPoint(r.second);
-            Vector3 deltaLocal = hitLocal - mDragStartHitLocal;
+            const Vector3 hitLocal = localRay.getPoint(r.second);
+            const Vector3 deltaLocal = hitLocal - mDragStartHitLocal;
 
             Vector3 newScale = mInitialObjectScale;
             if (mActiveAxis & AXIS_X)
@@ -640,11 +640,11 @@ void Gizmo::computeDrag(Ray& ray, const Vector3& cameraDir)
         }
         else
         {
-            Vector3 hitLocal = computePlaneHit(localRay, mDragAxisLocal, localCameraDir, Vector3::ZERO);
-            Real startDist = mDragStartHitLocal.dotProduct(mDragAxisLocal);
-            Real currDist = hitLocal.dotProduct(mDragAxisLocal);
-            Real delta = currDist - startDist;
-            Real scaleFactor = Real(1.0) + delta * Real(0.5);
+            const Vector3 hitLocal = computePlaneHit(localRay, mDragAxisLocal, localCameraDir, Vector3::ZERO);
+            const Real startDist = mDragStartHitLocal.dotProduct(mDragAxisLocal);
+            const Real currDist = hitLocal.dotProduct(mDragAxisLocal);
+            const Real delta = currDist - startDist;
+            const Real scaleFactor = Real(1.0) + delta * Real(0.5);
 
             Vector3 newScale = mInitialObjectScale;
             if (mActiveAxis & AXIS_X)
@@ -686,8 +686,8 @@ void Gizmo::scaleToParent()
     }
 
     // Compute size
-    Vector3 size = worldAABB.getSize();
-    Real maxExtent = std::max({size.x, size.y, size.z});
+    const Vector3 size = worldAABB.getSize();
+    const Real maxExtent = std::max({size.x, size.y, size.z});
 
     // Avoid degenerate scale
     if (maxExtent < Real(1e-6))
@@ -758,7 +758,7 @@ bool Gizmo::pickAxis(Ray& ray)
 
         for (const auto& v : volumes)
         {
-            std::pair<bool, Real> hit = localRay.intersects(v.vol);
+            const std::pair<bool, Real> hit = localRay.intersects(v.vol);
             if (hit.first && hit.second < bestT)
             {
                 bestT = hit.second;

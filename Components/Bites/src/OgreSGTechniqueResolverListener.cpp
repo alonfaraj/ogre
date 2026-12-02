@@ -17,7 +17,7 @@ Ogre::Technique *SGTechniqueResolverListener::handleSchemeNotFound(unsigned shor
     // Case this is the default shader generator scheme.
 
     // Create shader generated technique for this material.
-    bool techniqueCreated = mShaderGenerator->createShaderBasedTechnique(
+    const bool techniqueCreated = mShaderGenerator->createShaderBasedTechnique(
                 *originalMaterial,
                 Ogre::MaterialManager::DEFAULT_SCHEME_NAME,
                 schemeName);
