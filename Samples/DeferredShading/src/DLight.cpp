@@ -58,12 +58,12 @@ void DLight::setAttenuation(float c, float b, float a)
         if (mParentLight->getType() == Light::LT_POINT)
         {
             //// Calculate radius from Attenuation
-            int threshold_level = 10;// difference of 10-15 levels deemed unnoticeable
-            float threshold = 1.0f/((float)threshold_level/256.0f); 
+            const int threshold_level = 10;// difference of 10-15 levels deemed unnoticeable
+            const float threshold = 1.0f/((float)threshold_level/256.0f); 
 
             //// Use quadratic formula to determine outer radius
             c = c-threshold;
-            float d=std::sqrt(b*b-4*a*c);
+            const float d=std::sqrt(b*b-4*a*c);
             outerRadius = (-2*c)/(b+d);
             outerRadius *= 1.2;
         }
@@ -108,9 +108,9 @@ void DLight::rebuildGeometry(float radius)
         break;
     case Light::LT_RECTLIGHT:
     case Light::LT_SPOTLIGHT:
-        Real height = mParentLight->getAttenuationRange();
-        Radian coneRadiusAngle = mParentLight->getSpotlightOuterAngle() / 2;
-        Real rad = Math::Tan(coneRadiusAngle) * height;
+        const Real height = mParentLight->getAttenuationRange();
+        const Radian coneRadiusAngle = mParentLight->getSpotlightOuterAngle() / 2;
+        const Real rad = Math::Tan(coneRadiusAngle) * height;
         createCone(rad, height, 20);
         ENABLE_BIT(mPermutation,LightMaterialGenerator::MI_SPOTLIGHT);
         break;
@@ -195,7 +195,7 @@ Real DLight::getSquaredViewDepth(const Camera* cam) const
     }
     else
     {
-        Vector3 dist = cam->getDerivedPosition() - getParentSceneNode()->_getDerivedPosition();
+        const Vector3 dist = cam->getDerivedPosition() - getParentSceneNode()->_getDerivedPosition();
         return dist.squaredLength();
     }
 }
@@ -209,7 +209,7 @@ void DLight::getWorldTransforms(Matrix4* xform) const
 {
     if (mParentLight->getType() == Light::LT_SPOTLIGHT)
     {
-        Quaternion quat = Vector3::UNIT_Y.getRotationTo(mParentLight->getDerivedDirection());
+        const Quaternion quat = Vector3::UNIT_Y.getRotationTo(mParentLight->getDerivedDirection());
         xform->makeTransform(mParentLight->getDerivedPosition(),
             Vector3::UNIT_SCALE, quat);
     }
@@ -246,7 +246,7 @@ bool DLight::isCameraInsideLight(Ogre::Camera* camera)
         return false;
     case Ogre::Light::LT_POINT:
         {
-        Ogre::Real distanceFromLight = camera->getDerivedPosition()
+        const Ogre::Real distanceFromLight = camera->getDerivedPosition()
             .distance(mParentLight->getDerivedPosition());
         //Small epsilon fix to account for the fact that we aren't a true sphere.
         return distanceFromLight <= mRadius + camera->getNearClipDistance() + 0.1; 
@@ -254,19 +254,19 @@ bool DLight::isCameraInsideLight(Ogre::Camera* camera)
     case Ogre::Light::LT_SPOTLIGHT:
         {
         Ogre::Vector3 lightPos = mParentLight->getDerivedPosition();
-        Ogre::Vector3 lightDir = mParentLight->getDerivedDirection();
-        Ogre::Radian attAngle = mParentLight->getSpotlightOuterAngle();
+        const Ogre::Vector3 lightDir = mParentLight->getDerivedDirection();
+        const Ogre::Radian attAngle = mParentLight->getSpotlightOuterAngle();
         
         //Extend the analytic cone's radius by the near clip range by moving its tip accordingly.
         //Some trigonometry needed here.
-        Ogre::Vector3 clipRangeFix = -lightDir * (camera->getNearClipDistance() / Ogre::Math::Tan(attAngle/2));
+        const Ogre::Vector3 clipRangeFix = -lightDir * (camera->getNearClipDistance() / Ogre::Math::Tan(attAngle/2));
         lightPos = lightPos + clipRangeFix;
     
         Ogre::Vector3 lightToCamDir = camera->getDerivedPosition() - lightPos;
-        Ogre::Real distanceFromLight = lightToCamDir.normalise();
+        const Ogre::Real distanceFromLight = lightToCamDir.normalise();
 
-        Ogre::Real cosAngle = lightToCamDir.dotProduct(lightDir);
-        Ogre::Radian angle = Ogre::Math::ACos(cosAngle);
+        const Ogre::Real cosAngle = lightToCamDir.dotProduct(lightDir);
+        const Ogre::Radian angle = Ogre::Math::ACos(cosAngle);
         //Check whether we will see the cone from our current POV.
         return (distanceFromLight <= (mParentLight->getAttenuationRange() / cosAngle + clipRangeFix.length()))
             && (angle <= attAngle);
@@ -294,7 +294,7 @@ void DLight::updateFromCamera(Ogre::Camera* camera)
         mat->load();
     }
     Ogre::Technique* tech = mat->getBestTechnique();
-    Ogre::Vector3 farCorner = camera->getViewMatrix(true) * camera->getWorldSpaceCorners()[4];
+    const Ogre::Vector3 farCorner = camera->getViewMatrix(true) * camera->getWorldSpaceCorners()[4];
 
     for (auto* pass : tech->getPasses())
     {

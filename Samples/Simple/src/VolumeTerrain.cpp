@@ -147,11 +147,11 @@ bool Sample_VolumeTerrain::keyPressed(const KeyboardEvent& evt)
 void Sample_VolumeTerrain::shootRay(Ray ray, bool doUnion)
 {
     Vector3 intersection;
-    Real scale = mVolumeRoot->getChunkParameters()->scale;
-    bool intersects = mVolumeRoot->getChunkParameters()->src->getFirstRayIntersection(ray, intersection, scale);
+    const Real scale = mVolumeRoot->getChunkParameters()->scale;
+    const bool intersects = mVolumeRoot->getChunkParameters()->src->getFirstRayIntersection(ray, intersection, scale);
     if (intersects)
     {
-        Real radius = (Real)2.5;
+        const Real radius = (Real)2.5;
         CSGSphereSource sphere(radius, intersection);
         std::unique_ptr<CSGOperationSource> operation;
         if (doUnion)
@@ -171,7 +171,7 @@ void Sample_VolumeTerrain::shootRay(Ray ray, bool doUnion)
 
 bool Sample_VolumeTerrain::touchPressed(const TouchFingerEvent& evt)
 {
-    Ray ray = mCamera->getCameraToViewportRay(evt.x, evt.y);
+    const Ray ray = mCamera->getCameraToViewportRay(evt.x, evt.y);
     shootRay(ray, true);
 
     return SdkSample::touchPressed(evt);
@@ -231,7 +231,7 @@ bool Sample_VolumeTerrain::frameRenderingQueued(const Ogre::FrameEvent& evt)
         if (mMouseCountdown <= (Real)0.0)
         {
             mMouseCountdown = MOUSE_MODIFIER_TIME_LIMIT;
-            Ray ray = mCamera->getCameraToViewportRay(mMouseX, mMouseY);
+            const Ray ray = mCamera->getCameraToViewportRay(mMouseX, mMouseY);
             shootRay(ray, mMouseState == 1);
         }
     }

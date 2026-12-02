@@ -119,7 +119,7 @@ void HeatVisionListener::notifyMaterialRender(Ogre::uint32 pass_id, Ogre::Materi
         fpParams->setNamedConstant("random_fractions", Ogre::Vector4(Ogre::Math::RangeRandom(0.0, 1.0), Ogre::Math::RangeRandom(0, 1.0), 0, 0));
 
         // "depth_modulator" parameter
-        float inc = ((float)timer.getMilliseconds())/1000.0f;
+        const float inc = ((float)timer.getMilliseconds())/1000.0f;
         if ( (std::fabs(curr-end) <= 0.001) ) {
             // take a new value to reach
             end = Ogre::Math::RangeRandom(0.95, 1.0);
@@ -162,8 +162,8 @@ void HDRListener::notifyCompositor(Ogre::CompositorInstance* instance)
         {
             mBloomSize = (int)t->width; // should be square
             // Calculate gaussian texture offsets & weights
-            float deviation = 3.0f;
-            float texelSize = 1.0f / (float)mBloomSize;
+            const float deviation = 3.0f;
+            const float texelSize = 1.0f / (float)mBloomSize;
 
             // central sample, no offset
             mBloomTexOffsetsHorz[0][0] = 0.0f;
@@ -218,7 +218,7 @@ void HDRListener::notifyMaterialSetup(Ogre::uint32 pass_id, Ogre::MaterialPtr &m
         {
             // horizontal bloom
             mat->load();
-            Ogre::GpuProgramParametersSharedPtr fparams =
+            const Ogre::GpuProgramParametersSharedPtr fparams =
                 mat->getBestTechnique()->getPass(0)->getFragmentProgramParameters();
             fparams->setNamedConstant("sampleOffsets", mBloomTexOffsetsHorz[0], 15);
             fparams->setNamedConstant("sampleWeights", mBloomTexWeights[0], 15);
@@ -229,7 +229,7 @@ void HDRListener::notifyMaterialSetup(Ogre::uint32 pass_id, Ogre::MaterialPtr &m
         {
             // vertical bloom
             mat->load();
-            Ogre::GpuProgramParametersSharedPtr fparams =
+            const Ogre::GpuProgramParametersSharedPtr fparams =
                 mat->getTechnique(0)->getPass(0)->getFragmentProgramParameters();
             fparams->setNamedConstant("sampleOffsets", mBloomTexOffsetsVert[0], 15);
             fparams->setNamedConstant("sampleWeights", mBloomTexWeights[0], 15);
@@ -262,8 +262,8 @@ void GaussianListener::notifyViewportSize(int width, int height)
     mVpWidth = width;
     mVpHeight = height;
     // Calculate gaussian texture offsets & weights
-    float deviation = 3.0f;
-    float texelSize = 1.0f / (float)std::min(mVpWidth, mVpHeight);
+    const float deviation = 3.0f;
+    const float texelSize = 1.0f / (float)std::min(mVpWidth, mVpHeight);
 
     // central sample, no offset
     mBloomTexOffsetsHorz[0][0] = 0.0f;
@@ -308,7 +308,7 @@ void GaussianListener::notifyMaterialSetup(Ogre::uint32 pass_id, Ogre::MaterialP
         {
             // horizontal bloom
             mat->load();
-            Ogre::GpuProgramParametersSharedPtr fparams =
+            const Ogre::GpuProgramParametersSharedPtr fparams =
                 mat->getBestTechnique()->getPass(0)->getFragmentProgramParameters();
             fparams->setNamedConstant("sampleOffsets", mBloomTexOffsetsHorz[0], 15);
             fparams->setNamedConstant("sampleWeights", mBloomTexWeights[0], 15);
@@ -319,7 +319,7 @@ void GaussianListener::notifyMaterialSetup(Ogre::uint32 pass_id, Ogre::MaterialP
         {
             // vertical bloom
             mat->load();
-            Ogre::GpuProgramParametersSharedPtr fparams =
+            const Ogre::GpuProgramParametersSharedPtr fparams =
                 mat->getTechnique(0)->getPass(0)->getFragmentProgramParameters();
             fparams->setNamedConstant("sampleOffsets", mBloomTexOffsetsVert[0], 15);
             fparams->setNamedConstant("sampleWeights", mBloomTexWeights[0], 15);

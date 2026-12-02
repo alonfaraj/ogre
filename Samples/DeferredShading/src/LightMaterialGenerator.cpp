@@ -75,7 +75,7 @@ public:
         /// Create shader
         if (mMasterSource.empty())
         {
-            DataStreamPtr ptrMasterSource = ResourceGroupManager::getSingleton().openResource(
+            const DataStreamPtr ptrMasterSource = ResourceGroupManager::getSingleton().openResource(
                  "LightMaterial_ps.cg"
                 , RGN_DEFAULT);
             assert(ptrMasterSource);
@@ -85,10 +85,10 @@ public:
         assert(mMasterSource.empty()==false);
 
         // Create name
-        String name = mBaseName+StringConverter::toString(permutation)+"_ps";       
+        const String name = mBaseName+StringConverter::toString(permutation)+"_ps";       
 
         // Create shader object
-        HighLevelGpuProgramPtr ptrProgram = HighLevelGpuProgramManager::getSingleton().createProgram(
+        const HighLevelGpuProgramPtr ptrProgram = HighLevelGpuProgramManager::getSingleton().createProgram(
             name, RGN_DEFAULT,
             "hlsl", GPT_FRAGMENT_PROGRAM);
         ptrProgram->setSource(mMasterSource);
@@ -239,7 +239,7 @@ public:
         /// Create shader
         if (mMasterSource.empty())
         {
-            DataStreamPtr ptrMasterSource =
+            const DataStreamPtr ptrMasterSource =
                 ResourceGroupManager::getSingleton().openResource("LightMaterial_ps.glsl", RGN_DEFAULT);
 
             OgreAssert(ptrMasterSource, "could not find 'LightMaterial_ps'");
@@ -249,7 +249,7 @@ public:
         OgreAssert(!mMasterSource.empty(), "no source code");
 
         // Create name
-        String name = mBaseName+StringConverter::toString(permutation)+"_ps";
+        const String name = mBaseName+StringConverter::toString(permutation)+"_ps";
 
         // Create shader object
         HighLevelGpuProgramPtr ptrProgram;
@@ -271,7 +271,7 @@ public:
         setUpBaseParameters(ptrProgram->getDefaultParameters());
 
         // Bind samplers
-        GpuProgramParametersSharedPtr params = ptrProgram->getDefaultParameters();
+        const GpuProgramParametersSharedPtr params = ptrProgram->getDefaultParameters();
         int numSamplers = 0;
         params->setNamedConstant("Tex0", (int)numSamplers++);
         params->setNamedConstant("Tex1", (int)numSamplers++);

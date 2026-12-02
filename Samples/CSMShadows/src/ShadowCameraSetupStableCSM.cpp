@@ -30,10 +30,10 @@ void StableCSMShadowCameraSetup::calculateSplitPoints(size_t cascadeCount, Real 
 
     for (size_t i = 1; i <= mCascadeCount; i++)
     {
-        Real fraction = (Real)(i-1) / (mCascadeCount-1);
-        Real logDist = firstSplitDist * Math::Pow(farDist / firstSplitDist, fraction);
-        Real linDist = firstSplitDist + fraction * (farDist - firstSplitDist);
-        Real splitPoint = linDist + lambda * (logDist - linDist);
+        const Real fraction = (Real)(i-1) / (mCascadeCount-1);
+        const Real logDist = firstSplitDist * Math::Pow(farDist / firstSplitDist, fraction);
+        const Real linDist = firstSplitDist + fraction * (farDist - firstSplitDist);
+        const Real splitPoint = linDist + lambda * (logDist - linDist);
 
         mSplitPoints[i] = splitPoint;
     }
@@ -90,7 +90,7 @@ void StableCSMShadowCameraSetup::getShadowCameraForCascade (const SceneManager *
     // set easy FOV and near dist so that texture covers far dist
     texCam->setFOVy(Degree(90));
 
-    float nearClip = light->_deriveShadowNearClipDistance(cam);
+    const float nearClip = light->_deriveShadowNearClipDistance(cam);
     float farClip = light->_deriveShadowFarClipDistance();
 
     texCam->setNearClipDistance(nearClip);
@@ -118,8 +118,8 @@ void StableCSMShadowCameraSetup::getShadowCameraForCascade (const SceneManager *
 
     // Find minimum enclosing sphere for view frustum
     // We do this in local space so that we don't have slight precision variation between frames
-    float vertical = Math::Tan(cam->getFOVy()*0.5f);
-    float horizontal = Math::Tan(cam->getFOVy()*0.5f * cam->getAspectRatio());
+    const float vertical = Math::Tan(cam->getFOVy()*0.5f);
+    const float horizontal = Math::Tan(cam->getFOVy()*0.5f * cam->getAspectRatio());
 
     Vector3 topLeftFar;
     topLeftFar.x = horizontal * farSplit;
@@ -138,7 +138,7 @@ void StableCSMShadowCameraSetup::getShadowCameraForCascade (const SceneManager *
         dist = farSplit;
     }
 
-    Vector3 localPos(0, 0, -dist); // we have now found the point along frustum center which is equi-distant to the opposing corner positions
+    const Vector3 localPos(0, 0, -dist); // we have now found the point along frustum center which is equi-distant to the opposing corner positions
 
     Real diameter = 2.0f * topLeftFar.distance(-localPos);
     pos = cam->getDerivedPosition() + cam->getDerivedOrientation() * localPos;
@@ -153,7 +153,7 @@ void StableCSMShadowCameraSetup::getShadowCameraForCascade (const SceneManager *
 
     // Round local x/y position based on a world-space texel; this helps to reduce
     // jittering caused by the projection moving with the camera
-    Real worldTexelSize = (texCam->getOrthoWindowWidth()) / texCam->getViewport()->getActualWidth();
+    const Real worldTexelSize = (texCam->getOrthoWindowWidth()) / texCam->getViewport()->getActualWidth();
 
     //convert world space camera position into light space
     Vector3 lightSpacePos = rot.transpose() * pos;

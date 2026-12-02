@@ -36,7 +36,7 @@ void ThingRenderable::addTime(float t)
 {
     for(size_t x=0; x<mCount; x++)
     {
-        Quaternion dest = things[x] * orbits[x];
+        const Quaternion dest = things[x] * orbits[x];
         things[x] = Math::lerp(things[x], dest, t);
         things[x].normalise();
     }
@@ -47,7 +47,7 @@ void ThingRenderable::initialise()
     // Fill array with randomly oriented quads
     Vector3 ax, ay;
 
-    Quaternion q;
+    const Quaternion q;
     things.clear(); orbits.clear();
     for(size_t x=0; x<mCount; x++)
     {
@@ -61,7 +61,7 @@ void ThingRenderable::initialise()
     }
     
     // Create buffers
-    size_t nvertices = mCount*4; // n+1 planes
+    const size_t nvertices = mCount*4; // n+1 planes
     //size_t elemsize = 2*3; // position, normal
     //size_t dsize = elemsize*nvertices;
     
@@ -99,7 +99,7 @@ void ThingRenderable::initialise()
 
     //vbuf->writeData(0, vbuf->getSizeInBytes(), vertices, true);
     
-    HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+    const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
         createIndexBuffer(
             HardwareIndexBuffer::IT_16BIT, 
             mCount*6, 
@@ -121,19 +121,19 @@ void ThingRenderable::fillBuffer()
 {
     // Transfer vertices and normals
     float *vIdx = static_cast<float*>(vbuf->lock(Ogre::HardwareBuffer::HBL_DISCARD));
-    size_t elemsize = 1*3; // position only
-    size_t planesize = 4*elemsize; // four vertices per plane
+    const size_t elemsize = 1*3; // position only
+    const size_t planesize = 4*elemsize; // four vertices per plane
     for(size_t x=0; x<mCount; x++) 
     {
         Vector3 ax, ay, az;
         things[x].ToAxes(ax, ay, az);
-        Vector3 pos = az * mRadius; // scale to radius
+        const Vector3 pos = az * mRadius; // scale to radius
         ax *= mQSize;
         ay *= mQSize;
-        Vector3 pos1 = pos - ax - ay;
-        Vector3 pos2 = pos + ax - ay;
-        Vector3 pos3 = pos + ax + ay;
-        Vector3 pos4 = pos - ax + ay;
+        const Vector3 pos1 = pos - ax - ay;
+        const Vector3 pos2 = pos + ax - ay;
+        const Vector3 pos3 = pos + ax + ay;
+        const Vector3 pos4 = pos - ax + ay;
         vIdx[x*planesize + 0*elemsize + 0] = pos1.x;
         vIdx[x*planesize + 0*elemsize + 1] = pos1.y;
         vIdx[x*planesize + 0*elemsize + 2] = pos1.z;

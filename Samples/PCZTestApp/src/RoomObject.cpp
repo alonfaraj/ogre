@@ -50,7 +50,7 @@ PCZSceneNode * RoomObject::createTestBuilding(Ogre::SceneManager *scene, const S
     roomNode->attachObject(room);
 
     // room needs it's own zone
-    Ogre::String zoneType = "ZoneType_Default";
+    const Ogre::String zoneType = "ZoneType_Default";
     Ogre::String zoneName = name +"_room1_zone";
     PCZone * newZone = pczSM->createZone(zoneType, zoneName);
     newZone->setEnclosureNode(roomNode);
@@ -239,8 +239,8 @@ Ogre::ManualObject* RoomObject::createRoom(Ogre::SceneManager *scene,
     createPoints(dimensions, doorDimensions);
 
 //  Ogre::Real fade=.5;
-    Ogre::Real solid=.8;
-    Ogre::ColourValue color = ColourValue(0, 0, solid, solid);
+    const Ogre::Real solid=.8;
+    const Ogre::ColourValue color = ColourValue(0, 0, solid, solid);
 
     // copy to room
     for (auto & point : points)
@@ -266,7 +266,7 @@ void RoomObject::addMaterial(const Ogre::String &mat,
     else
         init=true;
 
-    Ogre::MaterialPtr matptr = Ogre::MaterialManager::getSingleton().create(mat, "General"); 
+    const Ogre::MaterialPtr matptr = Ogre::MaterialManager::getSingleton().create(mat, "General"); 
     matptr->setReceiveShadows(false); 
     matptr->getTechnique(0)->setLightingEnabled(true);
     matptr->getTechnique(0)->getPass(0)->setDiffuse(clr); 
@@ -280,9 +280,9 @@ void RoomObject::addMaterial(const Ogre::String &mat,
 void RoomObject::createPoints(Ogre::Vector3 dimensions,
                               Ogre::Vector3 doorDimensions)
 {
-    Ogre::Real l = dimensions.x/2;
-    Ogre::Real h = dimensions.y/2;
-    Ogre::Real w = dimensions.z/2;
+    const Ogre::Real l = dimensions.x/2;
+    const Ogre::Real h = dimensions.y/2;
+    const Ogre::Real w = dimensions.z/2;
     
 //           4       7
 //            *-------*
@@ -306,9 +306,9 @@ void RoomObject::createPoints(Ogre::Vector3 dimensions,
     points[7] = Ogre::Vector3(l, h, -w);//7
 
     // doors
-    Ogre::Real l2 = doorDimensions.x/2;
-    Ogre::Real h2 = doorDimensions.y/2;
-    Ogre::Real w2 = doorDimensions.z/2;
+    const Ogre::Real l2 = doorDimensions.x/2;
+    const Ogre::Real h2 = doorDimensions.y/2;
+    const Ogre::Real w2 = doorDimensions.z/2;
 
     // front door
     points[8] = Ogre::Vector3(-l2, h2, w);//8

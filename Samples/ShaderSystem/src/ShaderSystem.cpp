@@ -129,7 +129,7 @@ void Sample_ShaderSystem::itemSelected(SelectMenu* menu)
 {
     if (menu == mLightingModelMenu)
     {
-        int curModelIndex = menu->getSelectionIndex();
+        const int curModelIndex = menu->getSelectionIndex();
 
         if (curModelIndex >= SSLM_PerPixelLighting&& curModelIndex <= SSLM_NormalMapLightingObjectSpace)
         {
@@ -138,7 +138,7 @@ void Sample_ShaderSystem::itemSelected(SelectMenu* menu)
     }
     else if (menu == mFogModeMenu)
     {
-        int curModeIndex = menu->getSelectionIndex();
+        const int curModeIndex = menu->getSelectionIndex();
 
         if (curModeIndex >= FOG_NONE && curModeIndex <= FOG_LINEAR)
         {
@@ -147,7 +147,7 @@ void Sample_ShaderSystem::itemSelected(SelectMenu* menu)
     }
     else if (menu == mShadowMenu)
     {
-        int curShadowTypeIndex = menu->getSelectionIndex();
+        const int curShadowTypeIndex = menu->getSelectionIndex();
 
         applyShadowType(curShadowTypeIndex);        
     }
@@ -175,7 +175,7 @@ void Sample_ShaderSystem::sliderMoved(Slider* slider)
 {
     if (slider->getName() == REFLECTIONMAP_POWER_SLIDER && mReflectionMapSubRS)
     {
-        String luminance = std::to_string(slider->getValue());
+        const String luminance = std::to_string(slider->getValue());
 
         // Grab the instances set and update them with the new reflection power value.
         // The instances are the actual sub render states that have been assembled to create the final shaders.
@@ -193,7 +193,7 @@ void Sample_ShaderSystem::sliderMoved(Slider* slider)
     {
         if (mLayeredBlendingEntity != NULL)
         {
-            Ogre::Real val = mModifierValueSlider->getValue();
+            const Ogre::Real val = mModifierValueSlider->getValue();
             mLayeredBlendingEntity->getSubEntity(0)->setCustomParameter(2, Vector4f(val,val,val,0));
         }
     }
@@ -258,7 +258,7 @@ void Sample_ShaderSystem::setupContent()
     // Load sample meshes and generate tangent vectors.
     for (const auto & curMeshName : MESH_ARRAY)
     {
-        MeshPtr pMesh = MeshManager::getSingleton().load(curMeshName,
+        const MeshPtr pMesh = MeshManager::getSingleton().load(curMeshName,
             RGN_DEFAULT,
             HBU_CPU_TO_GPU,
             HBU_GPU_ONLY,
@@ -282,7 +282,7 @@ void Sample_ShaderSystem::setupContent()
     childNode->showBoundingBox(true);
 
     // Create reflection entity that will show the exported material.
-    MaterialPtr matMainEnt = mSceneMgr->getEntity(MAIN_ENTITY_NAME)->getSubEntity(0)->getMaterial()->clone("_RTSS_Export");
+    const MaterialPtr matMainEnt = mSceneMgr->getEntity(MAIN_ENTITY_NAME)->getSubEntity(0)->getMaterial()->clone("_RTSS_Export");
 
     entity = mSceneMgr->createEntity("ExportedMaterialEntity", MAIN_ENTITY_MESH);
     entity->setMaterial(matMainEnt);
@@ -546,7 +546,7 @@ void Sample_ShaderSystem::generateShaders(Entity* entity)
 {
     for (auto* curSubEntity : entity->getSubEntities())
     {
-        MaterialPtr curMaterial = curSubEntity->getMaterial();
+        const MaterialPtr curMaterial = curSubEntity->getMaterial();
         bool success;
 
         // Create the shader based technique of this material.
@@ -557,7 +557,7 @@ void Sample_ShaderSystem::generateShaders(Entity* entity)
         {                   
             Pass* curPass = curMaterial->getTechnique(0)->getPass(0);
 
-            bool cookTorrance = mCurLightingModel == SSLM_CookTorranceLighting || mCurLightingModel == SSLM_ImageBasedLighting;
+            const bool cookTorrance = mCurLightingModel == SSLM_CookTorranceLighting || mCurLightingModel == SSLM_ImageBasedLighting;
 
             if (mSpecularEnable)
             {
@@ -728,7 +728,7 @@ void Sample_ShaderSystem::addModelToScene(const String &  modelName)
     mNumberOfModelsAdded++;
     for(int i = 0 ; i < 8 ; i++)
     {
-        float scaleFactor = 30;
+        const float scaleFactor = 30;
         Entity* entity;
         SceneNode* childNode;
         entity = mSceneMgr->createEntity(modelName);
@@ -737,8 +737,8 @@ void Sample_ShaderSystem::addModelToScene(const String &  modelName)
         mLotsOfModelsNodes.push_back(childNode);
         childNode->setPosition(mNumberOfModelsAdded * scaleFactor, 15,  i * scaleFactor);
         childNode->attachObject(entity);
-        MeshPtr modelMesh = MeshManager::getSingleton().getByName(modelName, RGN_DEFAULT);
-        Vector3 modelSize = modelMesh->getBounds().getSize();
+        const MeshPtr modelMesh = MeshManager::getSingleton().getByName(modelName, RGN_DEFAULT);
+        const Vector3 modelSize = modelMesh->getBounds().getSize();
         childNode->scale(1 / modelSize.x * scaleFactor, 
                          1 / modelSize.y * scaleFactor, 
                          1 / modelSize.z * scaleFactor
@@ -972,14 +972,14 @@ void Sample_ShaderSystem::unloadResources()
 //-----------------------------------------------------------------------
 void Sample_ShaderSystem::pickTargetObject( const MouseButtonEvent &evt )
 {
-    int xPos   = evt.x;
-    int yPos   = evt.y;
+    const int xPos   = evt.x;
+    const int yPos   = evt.y;
     int width  = mWindow->getWidth(), height = mWindow->getHeight();
 
-    Ray mouseRay = mCamera->getCameraToViewportRay(xPos / float(width), yPos/float(height));
+    const Ray mouseRay = mCamera->getCameraToViewportRay(xPos / float(width), yPos/float(height));
     mRayQuery->setRay(mouseRay);
 
-    RaySceneQueryResult &result = mRayQuery->execute();
+    const RaySceneQueryResult &result = mRayQuery->execute();
 
     for (auto& curEntry : result)
     {
@@ -1012,7 +1012,7 @@ void Sample_ShaderSystem::updateTargetObjInfo()
 
     if (mViewport->getMaterialScheme() == MSN_SHADERGEN)
     {       
-        MaterialPtr matMainEnt        = MaterialManager::getSingleton().getByName(targetObjMaterialName);
+        const MaterialPtr matMainEnt        = MaterialManager::getSingleton().getByName(targetObjMaterialName);
 
         if (!matMainEnt == false)
         {
@@ -1148,7 +1148,7 @@ void Sample_ShaderSystem::createMaterialForTexture( const String & texName, bool
     MaterialManager * matMgr = MaterialManager::getSingletonPtr();
     if ( !matMgr->resourceExists(texName, RGN_DEFAULT) )
     {
-        MaterialPtr newMat = matMgr->create(texName, RGN_DEFAULT);
+        const MaterialPtr newMat = matMgr->create(texName, RGN_DEFAULT);
         newMat->getTechnique(0)->getPass(0)->setLightingEnabled(false);
         TextureUnitState* pState = newMat->getTechnique(0)->getPass(0)->createTextureUnitState(texName);
         if(isTextureAtlasTexture) 
@@ -1166,22 +1166,22 @@ ManualObject* Sample_ShaderSystem::createTextureAtlasObject()
         static_cast<TextureAtlasSamplerFactory *>(mShaderGenerator->getSubRenderStateFactory(TextureAtlasSampler::Type));
     auto textureAtlasTable = std::make_shared<TextureAtlasTable>();
 
-    DataStreamPtr taiFile = Ogre::ResourceGroupManager::getSingleton().openResource("TextureAtlasSampleWrap.tai");
+    const DataStreamPtr taiFile = Ogre::ResourceGroupManager::getSingleton().openResource("TextureAtlasSampleWrap.tai");
 
     textureAtlasSamplerFactory->addTexutreAtlasDefinition(taiFile, textureAtlasTable);
 
     //Generate the geometry that will seed the particle system
     ManualObject* textureAtlasObject = mSceneMgr->createManualObject("TextureAtlasObject");
 
-    int sliceSize = 30.0;
-    int wrapSize = 5.0;
+    const int sliceSize = 30.0;
+    const int wrapSize = 5.0;
 
     String curMatName;
 
     // create original texture geometry
     for( size_t i = 0 ; i < textureAtlasTable->size() ; i++ )
     {
-        bool changeMat = (curMatName != (*textureAtlasTable)[i].atlasTextureName);
+        const bool changeMat = (curMatName != (*textureAtlasTable)[i].atlasTextureName);
 
         if (changeMat)
         {
@@ -1220,7 +1220,7 @@ ManualObject* Sample_ShaderSystem::createTextureAtlasObject()
     // create texture atlas geometry
     for( size_t i = 0 ; i < (*textureAtlasTable).size() ; i++ )
     {
-        bool changeMat = (curMatName != (*textureAtlasTable)[i].atlasTextureName);
+        const bool changeMat = (curMatName != (*textureAtlasTable)[i].atlasTextureName);
 
         if (changeMat)
         {

@@ -50,7 +50,7 @@ struct FireworkParticle
     {
         mParticleSystem = std::make_unique<ProceduralManualObject>();
         mParticleSystem->_notifyManager(mSceneMgr);
-        MaterialPtr mat = MaterialManager::getSingleton().getByName("Ogre/ParticleGS/Display", "General");
+        const MaterialPtr mat = MaterialManager::getSingleton().getByName("Ogre/ParticleGS/Display", "General");
         mParticleSystem->setMaterial(mat);
 
         // Generate the geometry that will seed the particle system.
@@ -68,7 +68,7 @@ struct FireworkParticle
         r2vb->setRenderToBufferMaterialName("Ogre/ParticleGS/Generate");
 
         // Apply the random texture.
-        TexturePtr randomTexture = RandomTools::generateRandomVelocityTexture();
+        const TexturePtr randomTexture = RandomTools::generateRandomVelocityTexture();
         r2vb->getRenderToBufferMaterial()
             ->getTechnique(0)
             ->getPass(0)

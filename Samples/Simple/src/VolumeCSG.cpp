@@ -41,8 +41,8 @@ void Sample_VolumeCSG::setupContent(void)
 {
     setupControls();
     mViewport->setMaterialScheme(MSN_SHADERGEN);
-    Real size = (Real)31.0;
-    Vector3 to(size);
+    const Real size = (Real)31.0;
+    const Vector3 to(size);
             
     // Light
     Light* directionalLight0 = mSceneMgr->createLight("directionalLight0");
@@ -61,14 +61,14 @@ void Sample_VolumeCSG::setupContent(void)
     CSGSphereSource sphere4((Real)5.0, Vector3((Real)5.5, (Real)5.5, (Real)25.5));
 
     // Cubes
-    Real halfWidth = (Real)(2.5 / 2.0);
+    const Real halfWidth = (Real)(2.5 / 2.0);
     CSGCubeSource cube1(Vector3((Real)5.5 - halfWidth), Vector3((Real)25.5 + halfWidth, (Real)5.5 + halfWidth, (Real)25.5 + halfWidth));
     CSGCubeSource cube2(Vector3((Real)5.5 + halfWidth, (Real)0.0, (Real)5.5 + halfWidth), Vector3((Real)25.5 - halfWidth, to.y, (Real)25.5 - halfWidth));
     CSGDifferenceSource difference1(&cube1, &cube2);
 
     // Inner rounded cube
-    Real innerHalfWidth = (Real)(7.0 / 2.0);
-    Vector3 center((Real)15.5, (Real)5.5, (Real)15.5);
+    const Real innerHalfWidth = (Real)(7.0 / 2.0);
+    const Vector3 center((Real)15.5, (Real)5.5, (Real)15.5);
     CSGCubeSource cube3(center - innerHalfWidth, center + innerHalfWidth);
     CSGSphereSource sphere5(innerHalfWidth + (Real)0.75, center);
     CSGIntersectionSource intersection1(&cube3, &sphere5);
@@ -99,7 +99,7 @@ void Sample_VolumeCSG::setupContent(void)
 
     mVolumeRoot->load(volumeRootNode, Vector3::ZERO, to, 1, &parameters);
 
-    MaterialPtr mat = MaterialManager::getSingleton().getByName("Ogre/RTShader/TriplanarTexturing", "General");
+    const MaterialPtr mat = MaterialManager::getSingleton().getByName("Ogre/RTShader/TriplanarTexturing", "General");
     mVolumeRoot->setMaterial(mat);
 
     // Camera
@@ -145,7 +145,7 @@ Sample_VolumeCSG::Sample_VolumeCSG(void) : mVolumeRoot(0), mHideAll(false)
 
 bool Sample_VolumeCSG::keyPressed(const KeyboardEvent& evt)
 {
-	Keycode key = evt.keysym.sym;
+	const Keycode key = evt.keysym.sym;
     if (key == 'h')
     {
         if (mHideAll)
@@ -163,9 +163,9 @@ bool Sample_VolumeCSG::keyPressed(const KeyboardEvent& evt)
     
 bool Sample_VolumeCSG::frameRenderingQueued(const Ogre::FrameEvent& evt)
 {
-    Vector3 center((Real)15.5, (Real)5.5, (Real)15.5);
+    const Vector3 center((Real)15.5, (Real)5.5, (Real)15.5);
     mRotation += Radian(evt.timeSinceLastFrame * (Real)0.5);
-    Real r = (Real)35.0;
+    const Real r = (Real)35.0;
     mCameraNode->setPosition(
         Math::Sin(mRotation) * r + center.x,
         (Real)15.0 + center.y,

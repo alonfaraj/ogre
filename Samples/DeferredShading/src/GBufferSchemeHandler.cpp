@@ -26,7 +26,7 @@ Technique* GBufferSchemeHandler::handleSchemeNotFound(unsigned short schemeIndex
         const Renderable* rend)
 {
     Ogre::MaterialManager& matMgr = Ogre::MaterialManager::getSingleton();
-    String curSchemeName = matMgr.getActiveScheme();
+    const String curSchemeName = matMgr.getActiveScheme();
     matMgr.setActiveScheme(MSN_DEFAULT);
     Technique* originalTechnique = originalMaterial->getBestTechnique(lodIndex, rend);
     matMgr.setActiveScheme(curSchemeName);

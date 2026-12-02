@@ -47,7 +47,7 @@ MaterialGenerator::~MaterialGenerator()
 const MaterialPtr &MaterialGenerator::getMaterial(Perm permutation)
 {
     /// Check if material/shader permutation already was generated
-    MaterialMap::iterator i = mMaterials.find(permutation);
+    const MaterialMap::iterator i = mMaterials.find(permutation);
     if(i != mMaterials.end())
     {
         return i->second;
@@ -55,16 +55,16 @@ const MaterialPtr &MaterialGenerator::getMaterial(Perm permutation)
     else
     {
         /// Create it
-        MaterialPtr templ = getTemplateMaterial(permutation & matMask);
-        GpuProgramPtr vs = getVertexShader(permutation & vsMask);
-        GpuProgramPtr fs = getFragmentShader(permutation & fsMask);
+        const MaterialPtr templ = getTemplateMaterial(permutation & matMask);
+        const GpuProgramPtr vs = getVertexShader(permutation & vsMask);
+        const GpuProgramPtr fs = getFragmentShader(permutation & fsMask);
 
         /// Create material name
-        String name = materialBaseName + StringConverter::toString(permutation);
+        const String name = materialBaseName + StringConverter::toString(permutation);
 
         std::cerr << name << " " << vs->getName() << " " << fs->getName() << std::endl;
         /// Create material from template, and set shaders
-        MaterialPtr mat = templ->clone(name);
+        const MaterialPtr mat = templ->clone(name);
         Technique *tech = mat->getTechnique(0);
         Pass *pass = tech->getPass(0);
         pass->setFragmentProgram(fs->getName());
@@ -78,7 +78,7 @@ const MaterialPtr &MaterialGenerator::getMaterial(Perm permutation)
 
 const GpuProgramPtr &MaterialGenerator::getVertexShader(Perm permutation)
 {
-    ProgramMap::iterator i = mVs.find(permutation);
+    const ProgramMap::iterator i = mVs.find(permutation);
     if(i != mVs.end())
     {
         return i->second;
@@ -93,7 +93,7 @@ const GpuProgramPtr &MaterialGenerator::getVertexShader(Perm permutation)
 
 const GpuProgramPtr &MaterialGenerator::getFragmentShader(Perm permutation)
 {
-    ProgramMap::iterator i = mFs.find(permutation);
+    const ProgramMap::iterator i = mFs.find(permutation);
     if(i != mFs.end())
     {
         return i->second;
@@ -108,7 +108,7 @@ const GpuProgramPtr &MaterialGenerator::getFragmentShader(Perm permutation)
 
 const MaterialPtr &MaterialGenerator::getTemplateMaterial(Perm permutation)
 {
-    MaterialMap::iterator i = mTemplateMat.find(permutation);
+    const MaterialMap::iterator i = mTemplateMat.find(permutation);
     if(i != mTemplateMat.end())
     {
         return i->second;

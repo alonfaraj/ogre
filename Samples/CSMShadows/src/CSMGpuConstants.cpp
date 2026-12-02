@@ -32,18 +32,18 @@ void CSMGpuConstants::shadowTextureCasterPreViewProj(Light* light, Camera* texCa
         Matrix4 mat0 = mFirstCascadeViewMatrix;
         Matrix4 mat1 = texCam->getViewMatrix();
 
-        Real offsetX = mat1[0][3] - mat0[0][3];
-        Real offsetY = mat1[1][3] - mat0[1][3];
-        Real offsetZ = mat1[2][3] - mat0[2][3];
+        const Real offsetX = mat1[0][3] - mat0[0][3];
+        const Real offsetY = mat1[1][3] - mat0[1][3];
+        const Real offsetZ = mat1[2][3] - mat0[2][3];
 
-        Real width0 = mFirstCascadeCamWidth;
-        Real width1 = texCam->getOrthoWindowWidth();
+        const Real width0 = mFirstCascadeCamWidth;
+        const Real width1 = texCam->getOrthoWindowWidth();
 
-        Real oneOnWidth = 1.0f / width0;
-        Real offCenter = width1 / (2.0f * width0) - 0.5;
+        const Real oneOnWidth = 1.0f / width0;
+        const Real offCenter = width1 / (2.0f * width0) - 0.5;
 
         RenderSystem* rs = Root::getSingletonPtr()->getRenderSystem();
-        float depthRange = Math::Abs(rs->getMinimumDepthInputValue() - rs->getMaximumDepthInputValue());
+        const float depthRange = Math::Abs(rs->getMinimumDepthInputValue() - rs->getMaximumDepthInputValue());
 
         Vector4 result;
         result.x = offsetX * oneOnWidth + offCenter;

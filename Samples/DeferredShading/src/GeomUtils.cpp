@@ -28,7 +28,7 @@ void GeomUtils::createSphere(  const String& strName
                              , bool bNormals
                              , bool bTexCoords)
 {
-    MeshPtr pSphere = MeshManager::getSingleton().createManual(strName, RGN_DEFAULT);
+    const MeshPtr pSphere = MeshManager::getSingleton().createManual(strName, RGN_DEFAULT);
     SubMesh *pSphereVertex = pSphere->createSubMesh();
     pSphere->createVertexData();
 
@@ -76,7 +76,7 @@ void GeomUtils::createSphere(VertexData*& vertexData, IndexData*& indexData
 
     // allocate the vertex buffer
     vertexData->vertexCount = (nRings + 1) * (nSegments+1);
-    HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HBU_GPU_ONLY, false);
+    const HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HBU_GPU_ONLY, false);
     VertexBufferBinding* binding = vertexData->vertexBufferBinding;
     binding->setBinding(0, vBuf);
     float* pVertex = static_cast<float*>(vBuf->lock(HardwareBuffer::HBL_DISCARD));
@@ -84,22 +84,22 @@ void GeomUtils::createSphere(VertexData*& vertexData, IndexData*& indexData
     // allocate index buffer
     indexData->indexCount = 6 * nRings * (nSegments + 1);
     indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(HardwareIndexBuffer::IT_16BIT, indexData->indexCount, HBU_GPU_ONLY, false);
-    HardwareIndexBufferSharedPtr iBuf = indexData->indexBuffer;
+    const HardwareIndexBufferSharedPtr iBuf = indexData->indexBuffer;
     unsigned short* pIndices = static_cast<unsigned short*>(iBuf->lock(HardwareBuffer::HBL_DISCARD));
 
-    float fDeltaRingAngle = (Math::PI / nRings);
-    float fDeltaSegAngle = (2 * Math::PI / nSegments);
+    const float fDeltaRingAngle = (Math::PI / nRings);
+    const float fDeltaSegAngle = (2 * Math::PI / nSegments);
     unsigned short wVerticeIndex = 0 ;
 
     // Generate the group of rings for the sphere
     for( int ring = 0; ring <= nRings; ring++ ) {
-        float r0 = radius * sinf (ring * fDeltaRingAngle);
-        float y0 = radius * cosf (ring * fDeltaRingAngle);
+        const float r0 = radius * sinf (ring * fDeltaRingAngle);
+        const float y0 = radius * cosf (ring * fDeltaRingAngle);
 
         // Generate the group of segments for the current ring
         for(int seg = 0; seg <= nSegments; seg++) {
-            float x0 = r0 * sinf(seg * fDeltaSegAngle);
-            float z0 = r0 * cosf(seg * fDeltaSegAngle);
+            const float x0 = r0 * sinf(seg * fDeltaSegAngle);
+            const float z0 = r0 * cosf(seg * fDeltaSegAngle);
 
             // Add one vertex to the strip which makes up the sphere
             *pVertex++ = x0;
@@ -108,7 +108,7 @@ void GeomUtils::createSphere(VertexData*& vertexData, IndexData*& indexData
 
             if (bNormals)
             {
-                Vector3 vNormal = Vector3(x0, y0, z0).normalisedCopy();
+                const Vector3 vNormal = Vector3(x0, y0, z0).normalisedCopy();
                 *pVertex++ = vNormal.x;
                 *pVertex++ = vNormal.y;
                 *pVertex++ = vNormal.z;
@@ -150,7 +150,7 @@ void GeomUtils::createQuad(VertexData*& vertexData)
 
     vertexDecl->addElement(0, 0, VET_FLOAT3, VES_POSITION);
 
-    HardwareVertexBufferSharedPtr vbuf = 
+    const HardwareVertexBufferSharedPtr vbuf = 
         HardwareBufferManager::getSingleton().createVertexBuffer(
         vertexDecl->getVertexSize(0),
         vertexData->vertexCount,
@@ -169,7 +169,7 @@ void GeomUtils::createQuad(VertexData*& vertexData)
 
 void GeomUtils::createCone(const Ogre::String& strName , float radius , float height, int nVerticesInBase)
 {
-    MeshPtr pCone = MeshManager::getSingleton().createManual(strName, RGN_DEFAULT);
+    const MeshPtr pCone = MeshManager::getSingleton().createManual(strName, RGN_DEFAULT);
     SubMesh *pConeVertex = pCone->createSubMesh();
     pCone->createVertexData();
 
@@ -204,7 +204,7 @@ void GeomUtils::createCone(Ogre::VertexData*& vertexData, Ogre::IndexData*& inde
     
     // allocate the vertex buffer
     vertexData->vertexCount = nVerticesInBase + 1;
-    HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HBU_GPU_ONLY, false);
+    const HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HBU_GPU_ONLY, false);
     VertexBufferBinding* binding = vertexData->vertexBufferBinding;
     binding->setBinding(0, vBuf);
     float* pVertex = static_cast<float*>(vBuf->lock(HardwareBuffer::HBL_DISCARD));
@@ -212,7 +212,7 @@ void GeomUtils::createCone(Ogre::VertexData*& vertexData, Ogre::IndexData*& inde
     // allocate index buffer - cone and base
     indexData->indexCount = (3 * nVerticesInBase) + (3 * (nVerticesInBase - 2));
     indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(HardwareIndexBuffer::IT_16BIT, indexData->indexCount, HBU_GPU_ONLY, false);
-    HardwareIndexBufferSharedPtr iBuf = indexData->indexBuffer;
+    const HardwareIndexBufferSharedPtr iBuf = indexData->indexBuffer;
     unsigned short* pIndices = static_cast<unsigned short*>(iBuf->lock(HardwareBuffer::HBL_DISCARD));
 
     //Positions : cone head and base
@@ -220,10 +220,10 @@ void GeomUtils::createCone(Ogre::VertexData*& vertexData, Ogre::IndexData*& inde
         *pVertex++ = 0.0f;
 
     //Base :
-    float fDeltaBaseAngle = (2 * Math::PI) / nVerticesInBase;
+    const float fDeltaBaseAngle = (2 * Math::PI) / nVerticesInBase;
     for (int i=0; i<nVerticesInBase; i++)
     {
-        float angle = i * fDeltaBaseAngle;
+        const float angle = i * fDeltaBaseAngle;
         *pVertex++ = radius * cosf(angle);
         *pVertex++ = height;
         *pVertex++ = radius * sinf(angle);

@@ -49,7 +49,7 @@ static void UnSwizzle(Ogre::uint index, Ogre::uint sizeLog2[3], Ogre::uint * pPo
 
 MeshPtr ProceduralTools::generateTetrahedra()
 {
-    MeshPtr tetrahedraMesh = Ogre::MeshManager::getSingleton().createManual
+    const MeshPtr tetrahedraMesh = Ogre::MeshManager::getSingleton().createManual
         ("TetrahedraMesh", Ogre::RGN_DEFAULT);
 
     SubMesh* tetrahedraSubMesh = tetrahedraMesh->createSubMesh();
@@ -59,20 +59,20 @@ MeshPtr ProceduralTools::generateTetrahedra()
     //tetrahedraSubMesh->setMaterialName("BaseWhiteNoLighting");
     
     Ogre::uint sizeLog2[3] = { X_SIZE_LOG2, Y_SIZE_LOG2, Z_SIZE_LOG2 };
-    Ogre::uint nTotalBits = sizeLog2[0] + sizeLog2[1] + sizeLog2[2];
-    Ogre::uint nPointsTotal = 1 << nTotalBits;
+    const Ogre::uint nTotalBits = sizeLog2[0] + sizeLog2[1] + sizeLog2[2];
+    const Ogre::uint nPointsTotal = 1 << nTotalBits;
 
     tetrahedraSubMesh->createVertexData();
 
     tetrahedraSubMesh->vertexData->vertexDeclaration->addElement(0, 0, 
                                                                  VET_FLOAT4, VES_POSITION);
 
-    HardwareVertexBufferSharedPtr vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(
+    const HardwareVertexBufferSharedPtr vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(
         tetrahedraSubMesh->vertexData->vertexDeclaration->getVertexSize(0), 
         nPointsTotal, 
         HBU_GPU_ONLY);
 
-    HardwareIndexBufferSharedPtr indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
+    const HardwareIndexBufferSharedPtr indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
         HardwareIndexBuffer::IT_32BIT, 
         CELLS_COUNT * sizeof(Ogre::uint) * 24, 
         HBU_GPU_ONLY);

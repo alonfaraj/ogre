@@ -71,7 +71,7 @@ void AmbientLight::getWorldTransforms(Ogre::Matrix4* xform) const
 void AmbientLight::updateFromCamera(Ogre::Camera* camera)
 {
     Ogre::Technique* tech = getMaterial()->getBestTechnique();
-    Ogre::Vector3 farCorner = camera->getViewMatrix(true) * camera->getWorldSpaceCorners()[4];
+    const Ogre::Vector3 farCorner = camera->getViewMatrix(true) * camera->getWorldSpaceCorners()[4];
 
     for (auto* pass : tech->getPasses())
     {

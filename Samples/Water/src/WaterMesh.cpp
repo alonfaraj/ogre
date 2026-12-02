@@ -106,10 +106,10 @@ WaterMesh::WaterMesh(const String& inMeshName, Real planeSize, int inComplexity)
     for(y=0 ; y<complexity ; y++) {
         for(x=0 ; x<complexity ; x++) {
             unsigned short *twoface = faceVertexIndices + (y*complexity+x)*2*3;
-            int p0 = y*(complexity+1) + x ;
-            int p1 = y*(complexity+1) + x + 1 ;
-            int p2 = (y+1)*(complexity+1) + x ;
-            int p3 = (y+1)*(complexity+1) + x + 1 ;
+            const int p0 = y*(complexity+1) + x ;
+            const int p1 = y*(complexity+1) + x + 1 ;
+            const int p2 = (y+1)*(complexity+1) + x ;
+            const int p3 = (y+1)*(complexity+1) + x + 1 ;
             twoface[0]=p2; //first tri
             twoface[1]=p1;
             twoface[2]=p0;
@@ -132,7 +132,7 @@ WaterMesh::WaterMesh(const String& inMeshName, Real planeSize, int inComplexity)
         vertexBuffers[b].resize(numVertices * 3) ;
         for(y=0;y<=complexity;y++) {
             for(x=0;x<=complexity;x++) {
-                int numPoint = y*(complexity+1) + x ;
+                const int numPoint = y*(complexity+1) + x ;
                 float* vertex = vertexBuffers[b].data() + 3*numPoint ;
                 vertex[0]=(float)(x) / (float)(complexity) * (float) planeSize ;
                 vertex[1]= 0 ; // rand() % 30 ;
@@ -141,7 +141,7 @@ WaterMesh::WaterMesh(const String& inMeshName, Real planeSize, int inComplexity)
         }
     }
 
-    AxisAlignedBox meshBounds(0,0,0,
+    const AxisAlignedBox meshBounds(0,0,0,
         planeSize,0, planeSize);
     mesh->_setBounds(meshBounds);
 
@@ -189,13 +189,13 @@ Real WaterMesh::getHeight(Real x, Real y)
 {
 #define hat(_x,_y) buf[3*((int)_y*(complexity+1)+(int)(_x))]
     float *buf = vertexBuffers[currentBuffNumber].data() ;
-    Real xa = floor(x);
-    Real xb = xa + 1 ;
-    Real ya = floor(y);
-    Real yb = ya + 1 ;
-    Real yaxavg = hat(xa,ya) * (1.0f-std::fabs(xa-x)) + hat(xb,ya) * (1.0f-std::fabs(xb-x));
-    Real ybxavg = hat(xa,yb) * (1.0f-std::fabs(xa-x)) + hat(xb,yb) * (1.0f-std::fabs(xb-x));
-    Real yavg = yaxavg * (1.0f-std::fabs(ya-y)) + ybxavg * (1.0f-std::fabs(yb-y)) ;
+    const Real xa = floor(x);
+    const Real xb = xa + 1 ;
+    const Real ya = floor(y);
+    const Real yb = ya + 1 ;
+    const Real yaxavg = hat(xa,ya) * (1.0f-std::fabs(xa-x)) + hat(xb,ya) * (1.0f-std::fabs(xb-x));
+    const Real ybxavg = hat(xa,yb) * (1.0f-std::fabs(xa-x)) + hat(xb,yb) * (1.0f-std::fabs(xb-x));
+    const Real yavg = yaxavg * (1.0f-std::fabs(ya-y)) + ybxavg * (1.0f-std::fabs(yb-y)) ;
     return yavg ;
 }
 /* ========================================================================= */
@@ -211,8 +211,8 @@ void WaterMesh::calculateFakeNormals()
         float *rowup = buf + 3*(y-1)*(complexity+1) ;
         float *rowdown = buf + 3*(y+1)*(complexity+1) ;
         for(x=1;x<complexity;x++) {
-            Real xdiff = row[3*x+3] - row[3*x-3] ;
-            Real ydiff = rowup[3*x] - rowdown[3*x-3] ;
+            const Real xdiff = row[3*x+3] - row[3*x-3] ;
+            const Real ydiff = rowup[3*x] - rowdown[3*x-3] ;
             Vector3 norm(xdiff,30,ydiff);
             norm.normalise();
             nrow[3*x+0] = norm.x;
@@ -238,13 +238,13 @@ void WaterMesh::calculateNormals()
     float *pNormals = (float*) normVertexBuffer->lock(
         0, normVertexBuffer->getSizeInBytes(), HardwareBuffer::HBL_DISCARD);
     for(i=0;i<numFaces;i++) {
-        int p0 = vinds[3*i] ;
-        int p1 = vinds[3*i+1] ;
-        int p2 = vinds[3*i+2] ;
-        Vector3 v0(buf[3*p0], buf[3*p0+1], buf[3*p0+2]);
-        Vector3 v1(buf[3*p1], buf[3*p1+1], buf[3*p1+2]);
-        Vector3 v2(buf[3*p2], buf[3*p2+1], buf[3*p2+2]);
-        Vector3 fn = Math::calculateBasicFaceNormalWithoutNormalize(v1, v2, v0);
+        const int p0 = vinds[3*i] ;
+        const int p1 = vinds[3*i+1] ;
+        const int p2 = vinds[3*i+2] ;
+        const Vector3 v0(buf[3*p0], buf[3*p0+1], buf[3*p0+2]);
+        const Vector3 v1(buf[3*p1], buf[3*p1+1], buf[3*p1+2]);
+        const Vector3 v2(buf[3*p2], buf[3*p2+1], buf[3*p2+2]);
+        const Vector3 fn = Math::calculateBasicFaceNormalWithoutNormalize(v1, v2, v0);
         vNormals[p0] += fn ;
         vNormals[p1] += fn ;
         vNormals[p2] += fn ;
@@ -252,7 +252,7 @@ void WaterMesh::calculateNormals()
     // now normalize vertex normals
     for(y=0;y<=complexity;y++) {
         for(x=0;x<=complexity;x++) {
-            int numPoint = y*(complexity+1) + x ;
+            const int numPoint = y*(complexity+1) + x ;
             Vector3 n = vNormals[numPoint] ;
             n.normalise() ;
             float* normal = pNormals + 3*numPoint ;
@@ -285,13 +285,13 @@ void WaterMesh::updateMesh(Real timeSinceLastFrame)
          * http://collective.valve-erc.com/index.php?go=water_simulation
          * The params could be dynamically changed every frame of course
          */
-        Real C = PARAM_C; // ripple speed
-        Real D = PARAM_D; // distance
-        Real U = PARAM_U; // viscosity
-        Real T = PARAM_T; // time
-        Real TERM1 = ( 4.0f - 8.0f*C*C*T*T/(D*D) ) / (U*T+2) ;
-        Real TERM2 = ( U*T-2.0f ) / (U*T+2.0f) ;
-        Real TERM3 = ( 2.0f * C*C*T*T/(D*D) ) / (U*T+2) ;
+        const Real C = PARAM_C; // ripple speed
+        const Real D = PARAM_D; // distance
+        const Real U = PARAM_U; // viscosity
+        const Real T = PARAM_T; // time
+        const Real TERM1 = ( 4.0f - 8.0f*C*C*T*T/(D*D) ) / (U*T+2) ;
+        const Real TERM2 = ( U*T-2.0f ) / (U*T+2.0f) ;
+        const Real TERM3 = ( 2.0f * C*C*T*T/(D*D) ) / (U*T+2) ;
         for(y=1;y<complexity;y++) { // don't do anything with border values
             float *row = buf + 3*y*(complexity+1) ;
             float *row1 = buf1 + 3*y*(complexity+1) ;

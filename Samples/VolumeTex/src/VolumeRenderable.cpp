@@ -52,7 +52,7 @@ void VolumeRenderable::_notifyCurrentCamera( Camera* cam )
     MovableObject::_notifyCurrentCamera(cam);
 
     // Fake orientation toward camera
-    Vector3 zVec = getParentNode()->_getDerivedPosition() - cam->getDerivedPosition();
+    const Vector3 zVec = getParentNode()->_getDerivedPosition() - cam->getDerivedPosition();
     mFakeOrientation = Math::lookRotation(zVec.normalisedCopy(), cam->getDerivedOrientation().yAxis());
 
     Matrix3 tempMat;
@@ -93,9 +93,9 @@ void VolumeRenderable::getWorldTransforms( Matrix4* xform ) const
 void VolumeRenderable::initialise()
 {
     // Create geometry
-    size_t nvertices = mSlices*4; // n+1 planes
-    size_t elemsize = 3*3;
-    size_t dsize = elemsize*nvertices;
+    const size_t nvertices = mSlices*4; // n+1 planes
+    const size_t elemsize = 3*3;
+    const size_t dsize = elemsize*nvertices;
     
     mIndexData = std::make_unique<Ogre::IndexData>();
     mVertexData = std::make_unique<Ogre::VertexData>();
@@ -105,7 +105,7 @@ void VolumeRenderable::initialise()
     // Create  structures
     std::vector<float> vertices(dsize);
     
-    float coords[4][2] = {
+    const float coords[4][2] = {
         {0.0f, 0.0f},
         {0.0f, 1.0f},
         {1.0f, 0.0f},
@@ -115,9 +115,9 @@ void VolumeRenderable::initialise()
     {
         for(size_t y=0; y<4; y++)
         {
-            float xcoord = coords[y][0]-0.5f;
-            float ycoord = coords[y][1]-0.5f;
-            float zcoord = -((float)x/(float)(mSlices-1)  - 0.5f);
+            const float xcoord = coords[y][0]-0.5f;
+            const float ycoord = coords[y][1]-0.5f;
+            const float zcoord = -((float)x/(float)(mSlices-1)  - 0.5f);
             // 1.0f .. a/(a+1)
             // coordinate
             vertices[x*4*elemsize+y*elemsize+0] = xcoord*mSize;
@@ -155,7 +155,7 @@ void VolumeRenderable::initialise()
     offset += decl->addElement(0, offset, VET_FLOAT3, VES_NORMAL).getSize();
     offset += decl->addElement(0, offset, VET_FLOAT3, VES_TEXTURE_COORDINATES).getSize();
 
-    HardwareVertexBufferSharedPtr vbuf = 
+    const HardwareVertexBufferSharedPtr vbuf = 
     HardwareBufferManager::getSingleton().createVertexBuffer(
         offset, nvertices, HBU_GPU_ONLY);
 
@@ -163,7 +163,7 @@ void VolumeRenderable::initialise()
 
     vbuf->writeData(0, vbuf->getSizeInBytes(), vertices.data(), true);
     
-    HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+    const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
         createIndexBuffer(
             HardwareIndexBuffer::IT_16BIT, 
             mSlices*6, 
@@ -181,7 +181,7 @@ void VolumeRenderable::initialise()
     mRenderOp.useIndexes = true;
     
      // Create a brand new private material
-    MaterialPtr material = 
+    const MaterialPtr material = 
         MaterialManager::getSingleton().create(mTexture, "VolumeRenderable",
             false, 0); // Manual, loader
 

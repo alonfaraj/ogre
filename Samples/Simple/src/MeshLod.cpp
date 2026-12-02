@@ -82,7 +82,7 @@ void Sample_MeshLod::setupControls( int uimode /*= 0*/ )
     models->addItem("sibenik.mesh");
 
     // Add all meshes from popular:
-    StringVectorPtr meshes = ResourceGroupManager::getSingleton().findResourceNames("General", "*.mesh");
+    const StringVectorPtr meshes = ResourceGroupManager::getSingleton().findResourceNames("General", "*.mesh");
     for (const auto& mesh : *meshes) {
         models->addItem(mesh);
     }
@@ -158,7 +158,7 @@ void Sample_MeshLod::changeSelectedMesh( const String& name )
     mCamera->setNearClipDistance(mLodConfig.mesh->getBoundingSphereRadius() / 16);
     mCamera->setFarClipDistance(mLodConfig.mesh->getBoundingSphereRadius() * 256);
 
-    size_t vertexCount = getUniqueVertexCount(mLodConfig.mesh);
+    const size_t vertexCount = getUniqueVertexCount(mLodConfig.mesh);
     mReductionSlider->setRange(0,vertexCount,vertexCount+1,false);
     mOutsideWeightSlider->setValue(0, false);
     mOutsideWalkAngle->setValue(0, false);
@@ -333,7 +333,7 @@ void Sample_MeshLod::addLodLevel()
 {
     LodLevel lvl(mWorkLevel);
     lvl.distance = getCameraLODValue();
-    Real distepsilon = lvl.distance + lvl.distance * 0.001;
+    const Real distepsilon = lvl.distance + lvl.distance * 0.001;
     size_t i = 0;
     bool addLevel = true;
     for(; i < mLodConfig.levels.size(); i++){
@@ -369,14 +369,14 @@ void Sample_MeshLod::removeLodLevel()
     if(mLodConfig.levels.empty()){
         return;
     }
-    int selectedLevel = mLodLevelList->getSelectionIndex();
+    const int selectedLevel = mLodLevelList->getSelectionIndex();
     mLodConfig.levels.erase(mLodConfig.levels.begin() + selectedLevel);
     mLodLevelList->removeItem(selectedLevel);
 }
 
 void Sample_MeshLod::removeInitialLodLevel()
 {
-    Ogre::Real stripValue = mLodConfig.levels.empty() ? mWorkLevel.reductionValue : mLodConfig.levels[0].reductionValue;
+    const Ogre::Real stripValue = mLodConfig.levels.empty() ? mWorkLevel.reductionValue : mLodConfig.levels[0].reductionValue;
     if(mWorkLevel.reductionMethod == LodLevel::VRM_CONSTANT && stripValue > 0.0)
     {
         Lod0Stripifier stripifier;
@@ -409,7 +409,7 @@ Real Sample_MeshLod::getCameraLODValue()
 
 void Sample_MeshLod::moveCameraToPixelDistance( Real pixels )
 {
-    PixelCountLodStrategy& strategy = PixelCountLodStrategy::getSingleton();
+    const PixelCountLodStrategy& strategy = PixelCountLodStrategy::getSingleton();
     Real distance = mLodConfig.mesh->getBoundingSphereRadius() * 4;
     const Real epsilon = pixels * 0.000001;
     const int iterations = 64;
@@ -417,7 +417,7 @@ void Sample_MeshLod::moveCameraToPixelDistance( Real pixels )
     mCameraNode->translate(Vector3(0, 0, distance), Node::TS_LOCAL);
     // We need to find a distance, which is bigger then requested
     for(int i=0;i<iterations;i++){
-        Real curPixels = strategy.getValue(mMeshEntity, mCamera);
+        const Real curPixels = strategy.getValue(mMeshEntity, mCamera);
         if (curPixels > pixels) {
             distance *= 2.0;
             mCameraNode->translate(Vector3(0, 0, distance), Node::TS_LOCAL);
@@ -427,7 +427,7 @@ void Sample_MeshLod::moveCameraToPixelDistance( Real pixels )
     }
     // Binary search for distance
     for(int i=0;i<iterations;i++){
-        Real curPixels = strategy.getValue(mMeshEntity, mCamera);
+        const Real curPixels = strategy.getValue(mMeshEntity, mCamera);
         if(std::abs(curPixels - pixels) < epsilon){
             break;
         }
@@ -444,11 +444,11 @@ void Sample_MeshLod::moveCameraToPixelDistance( Real pixels )
 
 bool Sample_MeshLod::getResourceFullPath(MeshPtr& mesh, String& outPath)
 {
-    ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
-    String group = mesh->getGroup();
-    String name = mesh->getName();
+    const ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
+    const String group = mesh->getGroup();
+    const String name = mesh->getName();
     Ogre::FileInfo* info = NULL;
-    FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
+    const FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
     for (auto& fileInfo : *locPtr) {
         if (StringUtil::startsWith(name, fileInfo.filename)) {
             info = &fileInfo;
@@ -490,7 +490,7 @@ void Sample_MeshLod::addToProfile( Real cost )
     if(collapser->_getLastVertexPos(data.get(), pv.src)){
         collapser->_getLastVertexCollapseTo(data.get(), pv.dst);
         // Prevent duplicates if you edit the same vertex twice.
-        size_t size = mLodConfig.advanced.profile.size();
+        const size_t size = mLodConfig.advanced.profile.size();
         for(uint i=0;i<size;i++){
             ProfiledEdge& v = mLodConfig.advanced.profile[i];
             if(v.src == pv.src && v.dst == pv.dst){

@@ -59,7 +59,7 @@ void Sample_VolumeTex::setupContent()
     snode->attachObject(vrend.get());
 
     trend = std::make_unique<ThingRenderable>(90.0f, 32, 7.5f);
-    MaterialPtr mat = MaterialManager::getSingleton().getByName("Examples/VTDarkStuff", "General");
+    const MaterialPtr mat = MaterialManager::getSingleton().getByName("Examples/VTDarkStuff", "General");
     trend->setMaterial(mat);
     snode->attachObject(trend.get());
 
@@ -127,7 +127,7 @@ void Sample_VolumeTex::generate()
     const float vcut = 29.0f;
     const float vscale = 1.0f/vcut;
 
-    HardwarePixelBufferSharedPtr buffer = ptex->getBuffer(0, 0);
+    const HardwarePixelBufferSharedPtr buffer = ptex->getBuffer(0, 0);
     Ogre::StringStream d;
     d << "HardwarePixelBuffer " << buffer->getWidth() << " " << buffer->getHeight() << " " << buffer->getDepth();
     LogManager::getSingleton().logMessage(d.str());

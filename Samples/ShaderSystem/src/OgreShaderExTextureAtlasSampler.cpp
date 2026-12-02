@@ -92,8 +92,8 @@ bool TextureAtlasSampler::resolveParameters(ProgramSet* programSet)
     //
     // Define vertex shader parameters used to find the position of the textures in the atlas
     //
-    int indexContent = Parameter::SPC_TEXTURE_COORDINATE0 + mAtlasTexcoordPos;
-    GpuConstantType indexType = GCT_FLOAT4;
+    const int indexContent = Parameter::SPC_TEXTURE_COORDINATE0 + mAtlasTexcoordPos;
+    const GpuConstantType indexType = GCT_FLOAT4;
 
     mVSInpTextureTableIndex = vsMain->resolveInputParameter(indexContent, indexType);
         
@@ -166,16 +166,16 @@ bool TextureAtlasSampler::addFunctionInvocations(ProgramSet* programSet)
 
     groupOrder = (FFP_PS_SAMPLING + FFP_PS_TEXTURING) / 2;
 
-    ParameterPtr psAtlasTextureCoord = psMain->resolveLocalParameter(GCT_FLOAT2, "atlasCoord");
+    const ParameterPtr psAtlasTextureCoord = psMain->resolveLocalParameter(GCT_FLOAT2, "atlasCoord");
 
     for(ushort j = 0 ; j <  TAS_MAX_TEXTURES; ++j)
     {
         if (mIsAtlasTextureUnits[j] == true)
         {
             //Find the texture coordinates texel and sampler from the original FFPTexturing
-            ParameterPtr texcoord = psMain->getInputParameter(Parameter::SPC_TEXTURE_COORDINATE0 + j, GCT_FLOAT2);
-            ParameterPtr texel = psMain->getLocalParameter(c_ParamTexel + StringConverter::toString(j));
-            UniformParameterPtr sampler = psProgram->getParameterByType(GCT_SAMPLER2D, j);
+            const ParameterPtr texcoord = psMain->getInputParameter(Parameter::SPC_TEXTURE_COORDINATE0 + j, GCT_FLOAT2);
+            const ParameterPtr texel = psMain->getLocalParameter(c_ParamTexel + StringConverter::toString(j));
+            const UniformParameterPtr sampler = psProgram->getParameterByType(GCT_SAMPLER2D, j);
                 
             const char* addressUFuncName = getAdressingFunctionName(mTextureAddressings[j].u);
             const char* addressVFuncName = getAdressingFunctionName(mTextureAddressings[j].v);
@@ -254,14 +254,14 @@ void TextureAtlasSampler::updateGpuProgramsParams(Renderable* rend, const Pass* 
                 //
                 // Update the information of the size of the atlas textures 
                 //
-                std::pair< size_t, size_t > texSizeInt = pass->getTextureUnitState(j)->getTextureDimensions();
-                Vector2 texSize((Ogre::Real)texSizeInt.first, (Ogre::Real)texSizeInt.second);
+                const std::pair< size_t, size_t > texSizeInt = pass->getTextureUnitState(j)->getTextureDimensions();
+                const Vector2 texSize((Ogre::Real)texSizeInt.first, (Ogre::Real)texSizeInt.second);
                 mPSTextureSizes[j]->setGpuParameter(texSize); 
 
                 //
                 //Update the information of which texture exist where in the atlas
                 //
-                GpuProgramParametersSharedPtr vsGpuParams = pass->getVertexProgramParameters();
+                const GpuProgramParametersSharedPtr vsGpuParams = pass->getVertexProgramParameters();
                 std::vector<float> buffer(mAtlasTableDatas[j]->size() * 4);
                 for(size_t i = 0 ; i < mAtlasTableDatas[j]->size() ; ++i)
                 {
@@ -284,7 +284,7 @@ bool TextureAtlasSampler::preAddToRenderState(const RenderState* renderState, Pa
     const TextureAtlasSamplerFactory& factory = TextureAtlasSamplerFactory::getSingleton();
 
     bool hasAtlas = false;
-    unsigned short texCount = srcPass->getNumTextureUnitStates();
+    const unsigned short texCount = srcPass->getNumTextureUnitStates();
     for(unsigned short i = 0 ; i < texCount ; ++i)
     {
         TextureUnitState* pState = srcPass->getTextureUnitState(i);
@@ -369,7 +369,7 @@ bool TextureAtlasSamplerFactory::addTexutreAtlasDefinition( const DataStreamPtr&
         while (stream->eof() == false)
         {
             String line = stream->getLine(true);
-            size_t nonWhiteSpacePos = line.find_first_not_of(" \t\r\n");
+            const size_t nonWhiteSpacePos = line.find_first_not_of(" \t\r\n");
             //check this is a line with information
             if ((nonWhiteSpacePos != String::npos) && (line[nonWhiteSpacePos] != '#'))
             {
@@ -378,7 +378,7 @@ bool TextureAtlasSamplerFactory::addTexutreAtlasDefinition( const DataStreamPtr&
                 
                 if (strings.size() > 8)
                 {
-                    String textureName = strings[1];
+                    const String textureName = strings[1];
 
                     TextureAtlasMap::iterator it = tmpMap.find(textureName);
                     if (it == tmpMap.end())
@@ -388,7 +388,7 @@ bool TextureAtlasSamplerFactory::addTexutreAtlasDefinition( const DataStreamPtr&
                     
                     // file line format:  <original texture filename>/t/t<atlas filename>, <atlas idx>, <atlas type>, <woffset>, <hoffset>, <depth offset>, <width>, <height>
                     //                              0                           1              2            3             4          5          6               7        8
-                    TextureAtlasRecord newRecord(
+                    const TextureAtlasRecord newRecord(
                         strings[0], // original texture filename
                         strings[1], // atlas filename
                         (float)StringConverter::parseReal(strings[4]), // woffset
@@ -450,7 +450,7 @@ void TextureAtlasSamplerFactory::removeAllTextureAtlasTables()
 //-----------------------------------------------------------------------
 const TextureAtlasTablePtr& TextureAtlasSamplerFactory::getTextureAtlasTable(const String& textureName) const
 {
-    TextureAtlasMap::const_iterator it = mAtlases.find(textureName);
+    const TextureAtlasMap::const_iterator it = mAtlases.find(textureName);
     if (it != mAtlases.end())
     {
         return it->second;

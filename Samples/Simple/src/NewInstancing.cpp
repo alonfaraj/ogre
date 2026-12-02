@@ -88,11 +88,11 @@ bool Sample_NewInstancing::frameRenderingQueued(const FrameEvent& evt)
 //------------------------------------------------------------------------------
 bool Sample_NewInstancing::keyPressed(const KeyboardEvent& evt)
 {
-    Keycode key = evt.keysym.sym;
+    const Keycode key = evt.keysym.sym;
     //Toggle bounding boxes with B key unless the help dialog is visible
     if (key == 'b' && !mTrayMgr->isDialogVisible() && mCurrentManager)
     {
-        bool oldShow = mCurrentManager->getSetting( InstanceManager::SHOW_BOUNDINGBOX,
+        const bool oldShow = mCurrentManager->getSetting( InstanceManager::SHOW_BOUNDINGBOX,
             mCurrentMaterialSet[mInstancingTechnique] );
         mCurrentManager->setSetting( InstanceManager::SHOW_BOUNDINGBOX, !oldShow );
     }
@@ -384,7 +384,7 @@ void Sample_NewInstancing::createSceneNodes()
     {
         for( int j=0; j<NUM_INST_COLUMN; ++j )
         {
-            int idx = i * NUM_INST_COLUMN + j;
+            const int idx = i * NUM_INST_COLUMN + j;
             if ((mInstancingTechnique >= NUM_IM_TECHNIQUES) || (mUseSceneNodes->isChecked()))
             {
                 SceneNode *sceneNode = rootNode->createChildSceneNode();
@@ -402,7 +402,7 @@ void Sample_NewInstancing::createSceneNodes()
 void Sample_NewInstancing::clearScene()
 {
     std::vector<MovableObject*>::const_iterator itor = mEntities.begin();
-    std::vector<MovableObject*>::const_iterator end  = mEntities.end();
+    const std::vector<MovableObject*>::const_iterator end  = mEntities.end();
 
     //Note: Destroying the instance manager automatically destroys all instanced entities
     //created by this manager (beware of not leaving reference to those pointers)
@@ -452,7 +452,7 @@ void Sample_NewInstancing::animateUnits( float timeSinceLast )
     //Iterates through all AnimationSets and updates the animation being played. Demonstrates the
     //animation is unique and independent to each instance
     std::set<AnimationState*>::const_iterator itor = mAnimations.begin();
-    std::set<AnimationState*>::const_iterator end  = mAnimations.end();
+    const std::set<AnimationState*>::const_iterator end  = mAnimations.end();
 
     while( itor != end )
     {
@@ -473,7 +473,7 @@ void Sample_NewInstancing::moveUnits( float timeSinceLast )
     {
         //Randomly move the units along their normal, bouncing around invisible walls
         std::vector<SceneNode*>::const_iterator itor = mSceneNodes.begin();
-        std::vector<SceneNode*>::const_iterator end  = mSceneNodes.end();
+        const std::vector<SceneNode*>::const_iterator end  = mSceneNodes.end();
 
         while( itor != end )
         {
@@ -520,7 +520,7 @@ void Sample_NewInstancing::moveUnits( float timeSinceLast )
 
         //Randomly move the units along their normal, bouncing around invisible walls
         std::vector<InstancedEntity*>::const_iterator itor = mMovedInstances.begin();
-        std::vector<InstancedEntity*>::const_iterator end  = mMovedInstances.end();
+        const std::vector<InstancedEntity*>::const_iterator end  = mMovedInstances.end();
 
         while( itor != end )
         {
@@ -557,7 +557,7 @@ void Sample_NewInstancing::moveUnits( float timeSinceLast )
             }
 
             //Move along the direction we're looking to
-            Vector3 transAmount = Vector3::UNIT_X * timeSinceLast * fMovSpeed;
+            const Vector3 transAmount = Vector3::UNIT_X * timeSinceLast * fMovSpeed;
             pEnt->setPosition( pEnt->getPosition() + pEnt->getOrientation() * transAmount );
             ++itor;
         }

@@ -30,9 +30,9 @@ PerlinNoiseTerrainGenerator::PerlinNoiseTerrainGenerator(const Real& alpha, cons
     }
 
     for (int i = 0 ; i < B ; i++) {
-        int j = (int) Math::RangeRandom (0,B);
+        const int j = (int) Math::RangeRandom (0,B);
 
-        int k = p[i];
+        const int k = p[i];
         p[i] = p[j];
         p[j] = k;
     }
@@ -47,7 +47,7 @@ PerlinNoiseTerrainGenerator::PerlinNoiseTerrainGenerator(const Real& alpha, cons
 
 void PerlinNoiseTerrainGenerator::define( TerrainGroup* terrainGroup, long x, long y )
 {
-    uint16 terrainSize = terrainGroup->getTerrainSize();
+    const uint16 terrainSize = terrainGroup->getTerrainSize();
     float* heightMap = OGRE_ALLOC_T(float, terrainSize*terrainSize, MEMCATEGORY_GEOMETRY);
 
     Vector2 worldOffset( Real(x*(terrainSize-1)), Real(y*(terrainSize-1)) );
@@ -87,8 +87,8 @@ Real PerlinNoiseTerrainGenerator::noise(const Vector2& vec2)
     setup(vec2.x, bx0,bx1, rx0,rx1);
     setup(vec2.y, by0,by1, ry0,ry1);
 
-    int i = p[ bx0 ];
-    int j = p[ bx1 ];
+    const int i = p[ bx0 ];
+    const int j = p[ bx1 ];
 
     b00 = p[ i + by0 ];
     b10 = p[ j + by0 ];
@@ -111,7 +111,7 @@ Real PerlinNoiseTerrainGenerator::noise(const Vector2& vec2)
 
 void PerlinNoiseTerrainGenerator::setup( const Real& target, int& b0, int& b1, Real& r0, Real& r1)
 {
-    Real t = target + N;
+    const Real t = target + N;
     b0 = ((int)t) & BM;
     b1 = (b0+1) & BM;
     r0 = t - (int)t;

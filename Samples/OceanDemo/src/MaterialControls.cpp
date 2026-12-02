@@ -84,7 +84,7 @@ void loadMaterialControlsFile(MaterialControlsContainer& controlsContainer, cons
             {
                 materialName = cf.getSetting("material", secName);
                 
-                Ogre::MaterialPtr curMat = Ogre::MaterialManager::getSingleton().getByName(materialName);
+                const Ogre::MaterialPtr curMat = Ogre::MaterialManager::getSingleton().getByName(materialName);
                 curMat->load();
                 Ogre::Technique * curTec = curMat->getBestTechnique();
                 if (!curTec || !curTec->isSupported())
@@ -92,10 +92,10 @@ void loadMaterialControlsFile(MaterialControlsContainer& controlsContainer, cons
                     continue;
                 }
 
-                MaterialControls newMaaterialControls(secName, materialName);
+                const MaterialControls newMaaterialControls(secName, materialName);
                 controlsContainer.push_back(newMaaterialControls);
 
-                size_t idx = controlsContainer.size() - 1;
+                const size_t idx = controlsContainer.size() - 1;
 
                 for (const auto& setting : settings)
                 {
@@ -118,7 +118,7 @@ void loadMaterialControlsFile(MaterialControlsContainer& controlsContainer, cons
 
 void loadAllMaterialControlFiles(MaterialControlsContainer& controlsContainer)
 {
-    Ogre::StringVectorPtr fileStringVector = Ogre::ResourceGroupManager::getSingleton().findResourceNames( "General", "*.controls");
+    const Ogre::StringVectorPtr fileStringVector = Ogre::ResourceGroupManager::getSingleton().findResourceNames( "General", "*.controls");
     Ogre::StringVector::iterator controlsFileNameIterator = fileStringVector->begin();
 
     while ( controlsFileNameIterator != fileStringVector->end() )

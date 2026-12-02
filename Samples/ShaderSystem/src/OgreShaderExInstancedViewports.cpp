@@ -94,7 +94,7 @@ bool ShaderExInstancedViewports::createCpuSubPrograms(ProgramSet* programSet)
     Program* vsProgram = programSet->getCpuProgram(GPT_VERTEX_PROGRAM);
     Program* psProgram = programSet->getCpuProgram(GPT_FRAGMENT_PROGRAM);
 
-    bool isHLSL = ShaderGenerator::getSingleton().getTargetLanguage() == "hlsl";
+    const bool isHLSL = ShaderGenerator::getSingleton().getTargetLanguage() == "hlsl";
 
     if (isHLSL)
     {
@@ -102,7 +102,7 @@ bool ShaderExInstancedViewports::createCpuSubPrograms(ProgramSet* programSet)
         vsProgram->setUseColumnMajorMatrices(false);
     }
 
-    int numMonitors = mViewportGrid.x * mViewportGrid.y;
+    const int numMonitors = mViewportGrid.x * mViewportGrid.y;
     vsProgram->addPreprocessorDefines(StringUtil::format("NUM_MONITORS=%d", numMonitors));
 
     vsProgram->addDependency("SampleLib_InstancedViewports");
@@ -228,7 +228,7 @@ void ShaderExInstancedViewports::setMonitorsCount( const Vector2 monitorCount )
     Ogre::VertexDeclaration* vertexDeclaration = Ogre::HardwareBufferManager::getSingleton().createVertexDeclaration();
     vertexDeclaration->addElement(0, 0, Ogre::VET_FLOAT4, Ogre::VES_TEXTURE_COORDINATES, 1);
 
-    Ogre::HardwareVertexBufferSharedPtr vbuf =
+    const Ogre::HardwareVertexBufferSharedPtr vbuf =
         Ogre::HardwareBufferManager::getSingleton().createVertexBuffer(
         vertexDeclaration->getVertexSize(0), monitorCount.x * monitorCount.y, Ogre::HBU_GPU_ONLY);
     vbuf->setInstanceDataStepRate(1);

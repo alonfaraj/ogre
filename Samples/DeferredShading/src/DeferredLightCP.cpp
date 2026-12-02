@@ -82,7 +82,7 @@ void DeferredLightRenderOperation::execute(SceneManager *sm, RenderSystem *rs)
         //if (light->getType() != Light::LT_DIRECTIONAL) continue;
         //if (light->getDiffuseColour() != ColourValue::Red) continue;
 
-        LightsMap::iterator dLightIt = mLights.find(l);
+        const LightsMap::iterator dLightIt = mLights.find(l);
         DLight* dLight = 0;
         if (dLightIt == mLights.end())
         {

@@ -8,7 +8,7 @@ static const int NUM_RAND_VALUES = 1024;
 
 TexturePtr RandomTools::generateRandomVelocityTexture()
 {
-    TexturePtr texPtr = TextureManager::getSingleton().createManual(
+    const TexturePtr texPtr = TextureManager::getSingleton().createManual(
         "RandomVelocityTexture",
         RGN_DEFAULT,
         TEX_TYPE_1D, 
@@ -16,7 +16,7 @@ TexturePtr RandomTools::generateRandomVelocityTexture()
         0, 
         PF_FLOAT32_RGBA, HBU_CPU_TO_GPU);
 
-    HardwarePixelBufferSharedPtr pixelBuf = texPtr->getBuffer();
+    const HardwarePixelBufferSharedPtr pixelBuf = texPtr->getBuffer();
 
     // Lock the buffer so we can write to it.
     pixelBuf->lock(HardwareBuffer::HBL_DISCARD);
