@@ -90,7 +90,7 @@ namespace Ogre
                             // deal with attached objects, since they are not directly attached to nodes
                             if (m->getMovableType() == MOT_ENTITY)
                             {
-                                Entity* e2 = static_cast<Entity*>(m);
+                                const Entity* e2 = static_cast<Entity*>(m);
                                 for (auto c : e2->getAttachedObjects())
                                 {
                                     if (c->getQueryFlags() & mQueryMask && 
@@ -142,7 +142,7 @@ namespace Ogre
                     // deal with attached objects, since they are not directly attached to nodes
                     if (m->getMovableType() == MOT_ENTITY)
                     {
-                        Entity* e = static_cast<Entity*>(m);
+                        const Entity* e = static_cast<Entity*>(m);
                         for (auto c : e->getAttachedObjects())
                         {
                             if (c->getQueryFlags() & mQueryMask)
@@ -194,7 +194,7 @@ namespace Ogre
                         // deal with attached objects, since they are not directly attached to nodes
                         if (m->getMovableType() == MOT_ENTITY)
                         {
-                            Entity* e = static_cast<Entity*>(m);
+                            const Entity* e = static_cast<Entity*>(m);
                             for (auto c : e->getAttachedObjects())
                             {
                                 if (c->getQueryFlags() & mQueryMask)
@@ -250,7 +250,7 @@ namespace Ogre
                     // deal with attached objects, since they are not directly attached to nodes
                     if (m->getMovableType() == MOT_ENTITY)
                     {
-                        Entity* e = static_cast<Entity*>(m);
+                        const Entity* e = static_cast<Entity*>(m);
                         for (auto c : e->getAttachedObjects())
                         {
                             if (c->getQueryFlags() & mQueryMask &&
@@ -311,7 +311,7 @@ namespace Ogre
                         // deal with attached objects, since they are not directly attached to nodes
                         if (m->getMovableType() == MOT_ENTITY)
                         {
-                            Entity* e = static_cast<Entity*>(m);
+                            const Entity* e = static_cast<Entity*>(m);
                             for (auto c : e->getAttachedObjects())
                             {
                                 if (c->getQueryFlags() & mQueryMask &&

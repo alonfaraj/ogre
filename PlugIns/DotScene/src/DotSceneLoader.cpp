@@ -571,7 +571,7 @@ void DotSceneLoader::processLookTarget(pugi::xml_node& XMLNode, SceneNode* pPare
     {
         if (!nodeName.empty())
         {
-            SceneNode* pLookNode = mSceneMgr->getSceneNode(nodeName);
+            const SceneNode* pLookNode = mSceneMgr->getSceneNode(nodeName);
             position = pLookNode->_getDerivedPosition();
         }
 

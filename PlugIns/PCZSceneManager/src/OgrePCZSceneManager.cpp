@@ -760,7 +760,7 @@ namespace Ogre
             zone = z.second;
             AxisAlignedBox aabb;
             zone->getAABB(aabb);
-            SceneNode * enclosureNode = zone->getEnclosureNode();
+            const SceneNode * enclosureNode = zone->getEnclosureNode();
             if (enclosureNode != 0)
             {
                 // since this is the "local" AABB, add in world translation of the enclosure node

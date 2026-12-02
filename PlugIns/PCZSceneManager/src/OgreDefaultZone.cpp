@@ -350,7 +350,7 @@ namespace Ogre
 
             // Thirdly we check against portals in the target zone (and only if that target
             // zone is different from the home zone)
-            PCZone * tzone = p->getTargetZone();
+            const PCZone * tzone = p->getTargetZone();
             if (tzone != this)
             {
                 for (auto p3 : tzone->mPortals)
@@ -640,7 +640,7 @@ namespace Ogre
 
                 for (size_t j = i + 1; j < sortedPortalListCount; ++j)
                 {
-                    PortalBase* otherPortal = sortedPortalList[j];
+                    const PortalBase* otherPortal = sortedPortalList[j];
                     // Since this is an antiportal, we are doing the inverse of the test.
                     // Here if the portal is fully visible in the anti portal fustrum, it means it's hidden.
                     if (otherPortal && antiPortalFrustum.isFullyVisible(otherPortal))

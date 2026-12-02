@@ -128,7 +128,7 @@ namespace Ogre {
                         "STBIImageCodec::encode" ) ;
         }
 
-        Image* image = any_cast<Image*>(input);
+        const Image* image = any_cast<Image*>(input);
 
         // Convert image data to ABGR format for STBI (unless it's already compatible)
         Image converted;

@@ -501,7 +501,7 @@ namespace Ogre {
         const BspLevelPtr& lvl = ((BspSceneManager*)mParentSceneMgr)->getLevel();
         if (!lvl) return;
 
-        BspNode* leaf = lvl->getLeafStart();
+        const BspNode* leaf = lvl->getLeafStart();
         int numLeaves = lvl->getNumLeaves();
         
         while (numLeaves--)

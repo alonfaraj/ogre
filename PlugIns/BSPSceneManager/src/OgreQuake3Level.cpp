@@ -223,7 +223,7 @@ namespace Ogre {
         of << std::endl;
         of << "-= Entities =-";
         of << std::endl;
-        char* strEnt = strtok((char*)mEntities, "\0");
+        const char* strEnt = strtok((char*)mEntities, "\0");
         while (strEnt != 0)
         {
             of << strEnt << std::endl;

@@ -92,7 +92,7 @@ void OctreeIntersectionSceneQuery::execute(IntersectionSceneQueryListener* liste
                         // deal with attached objects, since they are not directly attached to nodes
                         if (m->getMovableType() == MOT_ENTITY)
                         {
-                            Entity* e2 = static_cast<Entity*>(m);
+                            const Entity* e2 = static_cast<Entity*>(m);
                             for(auto c : e2->getAttachedObjects())
                             {
                                 if (c->getQueryFlags() & mQueryMask && 
@@ -143,7 +143,7 @@ void OctreeAxisAlignedBoxSceneQuery::execute(SceneQueryListener* listener)
                 // deal with attached objects, since they are not directly attached to nodes
                 if (m->getMovableType() == MOT_ENTITY)
                 {
-                    Entity* e = static_cast<Entity*>(m);
+                    const Entity* e = static_cast<Entity*>(m);
                     for (auto c : e->getAttachedObjects())
                     {
                         if (c->getQueryFlags() & mQueryMask)
@@ -192,7 +192,7 @@ void OctreeRaySceneQuery::execute(RaySceneQueryListener* listener)
                     // deal with attached objects, since they are not directly attached to nodes
                     if (m->getMovableType() == MOT_ENTITY)
                     {
-                        Entity* e = static_cast<Entity*>(m);
+                        const Entity* e = static_cast<Entity*>(m);
                         for(auto c : e->getAttachedObjects())
                         {
                             if (c->getQueryFlags() & mQueryMask)
@@ -245,7 +245,7 @@ void OctreeSphereSceneQuery::execute(SceneQueryListener* listener)
                 // deal with attached objects, since they are not directly attached to nodes
                 if (m->getMovableType() == MOT_ENTITY)
                 {
-                    Entity* e = static_cast<Entity*>(m);
+                    const Entity* e = static_cast<Entity*>(m);
                     for(auto c : e->getAttachedObjects())
                     {
                         if (c->getQueryFlags() & mQueryMask &&
@@ -303,7 +303,7 @@ void OctreePlaneBoundedVolumeListSceneQuery::execute(SceneQueryListener* listene
                     // deal with attached objects, since they are not directly attached to nodes
                     if (m->getMovableType() == MOT_ENTITY)
                     {
-                        Entity* e = static_cast<Entity*>(m);
+                        const Entity* e = static_cast<Entity*>(m);
                         for(auto c : e->getAttachedObjects())
                         {
                             if (c->getQueryFlags() & mQueryMask &&

@@ -655,7 +655,7 @@ namespace Ogre
 
                 for (size_t j = i + 1; j < sortedPortalListCount; ++j)
                 {
-                    PortalBase* otherPortal = sortedPortalList[j];
+                    const PortalBase* otherPortal = sortedPortalList[j];
                     // Since this is an antiportal, we are doing the inverse of the test.
                     // Here if the portal is fully visible in the anti portal fustrum, it means it's hidden.
                     if (otherPortal && antiPortalFrustum.isFullyVisible(otherPortal))

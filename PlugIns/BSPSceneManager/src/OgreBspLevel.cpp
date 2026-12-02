@@ -414,7 +414,7 @@ namespace Ogre {
 
             // Copy face data
             StaticFaceGroup* dest = &mFaceGroups[face];
-            bsp_face_t* src = &q3lvl.mFaces[face];
+            const bsp_face_t* src = &q3lvl.mFaces[face];
 
             if (q3lvl.mShaders[src->shader].surface_flags & SURF_SKY)
             {
@@ -524,7 +524,7 @@ namespace Ogre {
             }
 
             BspNode* node = &mRootNode[i];
-            bsp_node_t* q3node = &q3lvl.mNodes[i];
+            const bsp_node_t* q3node = &q3lvl.mNodes[i];
 
             // Set non-leaf
             node->mIsLeaf = false;
@@ -598,7 +598,7 @@ namespace Ogre {
                 progressCountdown = NUM_BRUSHES_PER_PROGRESS_REPORT + 1; 
 
             }
-            bsp_brush_t* q3brush = &q3lvl.mBrushes[i];
+            const bsp_brush_t* q3brush = &q3lvl.mBrushes[i];
 
             // Create a new OGRE brush
             BspNode::Brush *pBrush = &(mBrushes[i]);
@@ -608,8 +608,8 @@ namespace Ogre {
             // Iterate over the sides and create plane for each
             while (numBrushSides--)
             {
-                bsp_brushside_t* q3brushside = &q3lvl.mBrushSides[brushSideIdx];
-                bsp_plane_t* q3brushplane = &q3lvl.mPlanes[q3brushside->planenum];
+                const bsp_brushside_t* q3brushside = &q3lvl.mBrushSides[brushSideIdx];
+                const bsp_plane_t* q3brushplane = &q3lvl.mPlanes[q3brushside->planenum];
                 // Notice how we normally invert Q3A plane distances, but here we do not
                 // Because we want plane normals pointing out of solid brushes, not in
                 const Plane brushSide(
@@ -656,7 +656,7 @@ namespace Ogre {
 
             }
             BspNode* node = &mRootNode[i + mLeafStart];
-            bsp_leaf_t* q3leaf = &q3lvl.mLeaves[i];
+            const bsp_leaf_t* q3leaf = &q3lvl.mLeaves[i];
 
             // Set leaf
             node->mIsLeaf = true;
@@ -679,10 +679,10 @@ namespace Ogre {
             while(brushCount--)
             {
                 realBrushIdx = q3lvl.mLeafBrushes[brushIdx];
-                bsp_brush_t* q3brush = &q3lvl.mBrushes[realBrushIdx];
+                const bsp_brush_t* q3brush = &q3lvl.mBrushes[realBrushIdx];
                 // Only load solid ones, we don't care about any other types
                 // Shader determines this
-                bsp_shader_t* brushShader = &q3lvl.mShaders[q3brush->shaderIndex];
+                const bsp_shader_t* brushShader = &q3lvl.mShaders[q3brush->shaderIndex];
                 if (brushShader->content_flags & CONTENTS_SOLID)
                 {
                     // Get brush 
@@ -743,7 +743,7 @@ namespace Ogre {
         }
 
         // Copy index data
-        unsigned int* pSrc = static_cast<unsigned int*>(mIndexes->lock(
+        const unsigned int* pSrc = static_cast<unsigned int*>(mIndexes->lock(
             idxStart * sizeof(unsigned int), numIdx * sizeof(unsigned int), HardwareBuffer::HBL_READ_ONLY));
         // Offset the indexes here
         // we have to do this now rather than up-front because the
@@ -792,7 +792,7 @@ namespace Ogre {
         while (face--)
         {
 
-            bsp_face_t* src = &q3lvl.mFaces[face];
+            const bsp_face_t* src = &q3lvl.mFaces[face];
 
             if (src->type == BSP_FACETYPE_PATCH)
             {
@@ -806,7 +806,7 @@ namespace Ogre {
                 // Reuse the vertex declaration 
                 // Copy control points into a buffer so we can convert their format
                 BspVertex* pControlPoints = OGRE_ALLOC_T(BspVertex, src->vert_count, MEMCATEGORY_GEOMETRY);
-                bsp_vertex_t* pSrc = q3lvl.mVertices + src->vert_start;
+                const bsp_vertex_t* pSrc = q3lvl.mVertices + src->vert_start;
                 for (int v = 0; v < src->vert_count; ++v)
                 {
                     quakeVertexToBspVertex(pSrc++, &pControlPoints[v]);
