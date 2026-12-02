@@ -303,7 +303,7 @@ namespace Ogre
         {
             const String& detailTexName = cfg.getSetting("DetailTexture");
             OgreAssert(!detailTexName.empty(), "DetailTexture must be given");
-            Real detailTile = StringConverter::parseReal(cfg.getSetting("DetailTile"), 1);
+            const Real detailTile = StringConverter::parseReal(cfg.getSetting("DetailTile"), 1);
             mDefaultImportData.layerList.resize(1);
             mDefaultImportData.layerList[0].worldSize =
                 (mTerrainWorldSize / mTerrainSize) * (mDefaultImportData.maxBatchSize / detailTile);
@@ -348,7 +348,7 @@ namespace Ogre
             // Use shared pool of buffers
             slot->instance->setGpuBufferAllocator(&mBufferAllocator);
 
-            std::pair<TerrainPrepareRequestMap::iterator, bool> ret = mTerrainPrepareRequests.emplace(slot, 0);
+            const std::pair<TerrainPrepareRequestMap::iterator, bool> ret = mTerrainPrepareRequests.emplace(slot, 0);
             assert(ret.second == true);
 
             if(synchronous)
@@ -436,8 +436,8 @@ namespace Ogre
     //---------------------------------------------------------------------
     void TerrainGroup::removeTerrain(long x, long y)
     {
-        uint32 key = packIndex(x, y);
-        TerrainSlotMap::iterator i = mTerrainSlots.find(key);
+        const uint32 key = packIndex(x, y);
+        const TerrainSlotMap::iterator i = mTerrainSlots.find(key);
         if (i != mTerrainSlots.end())
         {
             OGRE_DELETE i->second;
@@ -539,9 +539,9 @@ namespace Ogre
         offset /= mTerrainWorldSize;
         offset += 0.5f;
         // this is our counter moving away from the 'current' square
-        Vector3 inc(Math::Abs(localRayDir.x), Math::Abs(localRayDir.y), Math::Abs(localRayDir.z));
-        long xdir = localRayDir.x > 0.0f ? 1 : -1;
-        long zdir = localRayDir.z > 0.0f ? 1 : -1;
+        const Vector3 inc(Math::Abs(localRayDir.x), Math::Abs(localRayDir.y), Math::Abs(localRayDir.z));
+        const long xdir = localRayDir.x > 0.0f ? 1 : -1;
+        const long zdir = localRayDir.z > 0.0f ? 1 : -1;
 
         // We're always counting from 0 to 1 regardless of what direction we're heading
         if (xdir < 0)
@@ -567,16 +567,16 @@ namespace Ogre
                     break;
                 }
                 // find next slot
-                Vector3 oldoffset = offset;
+                const Vector3 oldoffset = offset;
                 while (offset.x < 1.0f && offset.z < 1.0f)
                     offset += inc;
                 if (offset.x >= 1.0f && offset.z >= 1.0f)
                 {
                     // We crossed a corner, need to figure out which we passed first
-                    Real diffz = 1.0f - oldoffset.z;
-                    Real diffx = 1.0f - oldoffset.x;
-                    Real distz = diffz / inc.z;
-                    Real distx = diffx / inc.x;
+                    const Real diffz = 1.0f - oldoffset.z;
+                    const Real diffx = 1.0f - oldoffset.x;
+                    const Real distz = diffz / inc.z;
+                    const Real distx = diffx / inc.x;
                     if (distx < distz)
                     {
                         curr_x += xdir;
@@ -615,7 +615,7 @@ namespace Ogre
             {
                 numGaps = 0;
                 // don't cascade into neighbours
-                std::pair<bool, Vector3> raypair = slot->instance->rayIntersects(ray, false, distanceLimit);
+                const std::pair<bool, Vector3> raypair = slot->instance->rayIntersects(ray, false, distanceLimit);
                 if (raypair.first)
                 {
                     keepSearching = false;
@@ -667,7 +667,7 @@ namespace Ogre
         // convert to standard xy base (z up), make relative to origin
         Terrain::convertWorldToTerrainAxes(mAlignment, pos - mOrigin, &terrainPos);
 
-        Real offset = mTerrainWorldSize * 0.5f;
+        const Real offset = mTerrainWorldSize * 0.5f;
         terrainPos.x += offset;
         terrainPos.y += offset;
 
@@ -679,7 +679,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void TerrainGroup::convertTerrainSlotToWorldPosition(long x, long y, Vector3* pos) const
     {
-        Vector3 terrainPos(x * mTerrainWorldSize, y * mTerrainWorldSize, 0);
+        const Vector3 terrainPos(x * mTerrainWorldSize, y * mTerrainWorldSize, 0);
 
         Terrain::convertTerrainToWorldAxes(mAlignment, terrainPos, pos);
         *pos += mOrigin;
@@ -735,7 +735,7 @@ namespace Ogre
         // No response data, just request
         auto slot = any_cast<TerrainSlot*>(res->getRequest()->getData());
 
-        TerrainPrepareRequestMap::iterator it = mTerrainPrepareRequests.find(slot);
+        const TerrainPrepareRequestMap::iterator it = mTerrainPrepareRequests.find(slot);
 
         // This slot was scheduled to be deleted.
         if (it == mTerrainPrepareRequests.end())
@@ -798,12 +798,12 @@ namespace Ogre
     uint32 TerrainGroup::packIndex(long x, long y) const
     {
         // Convert to signed 16-bit so sign bit is in bit 15
-        int16 xs16 = static_cast<int16>(x);
-        int16 ys16 = static_cast<int16>(y);
+        const int16 xs16 = static_cast<int16>(x);
+        const int16 ys16 = static_cast<int16>(y);
 
         // convert to unsigned because we do not want to propagate sign bit to 32-bits
-        uint16 x16 = static_cast<uint16>(xs16);
-        uint16 y16 = static_cast<uint16>(ys16);
+        const uint16 x16 = static_cast<uint16>(xs16);
+        const uint16 y16 = static_cast<uint16>(ys16);
 
         uint32 key = 0;
         key = (x16 << 16) | y16;
@@ -815,8 +815,8 @@ namespace Ogre
     {
         // inverse of packIndex
         // unsigned versions
-        uint16 y16 = static_cast<uint16>(key & 0xFFFF);
-        uint16 x16 = static_cast<uint16>((key >> 16) & 0xFFFF);
+        const uint16 y16 = static_cast<uint16>(key & 0xFFFF);
+        const uint16 x16 = static_cast<uint16>((key >> 16) & 0xFFFF);
 
         *x = static_cast<int16>(x16);
         *y = static_cast<int16>(y16);
@@ -842,8 +842,8 @@ namespace Ogre
     //---------------------------------------------------------------------
     TerrainGroup::TerrainSlot* TerrainGroup::getTerrainSlot(long x, long y, bool createIfMissing)
     {
-        uint32 key = packIndex(x, y);
-        TerrainSlotMap::iterator i = mTerrainSlots.find(key);
+        const uint32 key = packIndex(x, y);
+        const TerrainSlotMap::iterator i = mTerrainSlots.find(key);
         if (i != mTerrainSlots.end())
             return i->second;
         else if (createIfMissing)
@@ -857,8 +857,8 @@ namespace Ogre
     //---------------------------------------------------------------------
     TerrainGroup::TerrainSlot* TerrainGroup::getTerrainSlot(long x, long y) const
     {
-        uint32 key = packIndex(x, y);
-        TerrainSlotMap::const_iterator i = mTerrainSlots.find(key);
+        const uint32 key = packIndex(x, y);
+        const TerrainSlotMap::const_iterator i = mTerrainSlots.find(key);
         if (i != mTerrainSlots.end())
             return i->second;
         else
@@ -871,7 +871,7 @@ namespace Ogre
         if (!slot)
             return;
 
-        TerrainPrepareRequestMap::iterator it = mTerrainPrepareRequests.find(slot);
+        const TerrainPrepareRequestMap::iterator it = mTerrainPrepareRequests.find(slot);
 
         // Terrain was in load request so we need to schedule the deletion see handleResponse().
         if (it != mTerrainPrepareRequests.end())
@@ -934,7 +934,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void TerrainGroup::saveGroupDefinition(const String& filename)
     {
-        DataStreamPtr stream = Root::getSingleton().createFileStream(filename,
+        const DataStreamPtr stream = Root::getSingleton().createFileStream(filename,
             getResourceGroup(), true);
         StreamSerialiser ser(stream);
         saveGroupDefinition(ser);
@@ -952,7 +952,7 @@ namespace Ogre
         ser.write(&mResourceGroup);
         ser.write(&mOrigin);
 
-        uint32 autoUpdateLodStrategyId = (mAutoUpdateLod) ? mAutoUpdateLod->getStrategyId() : 0;
+        const uint32 autoUpdateLodStrategyId = (mAutoUpdateLod) ? mAutoUpdateLod->getStrategyId() : 0;
         ser.write(&autoUpdateLodStrategyId);
 
         // Default import settings (those not duplicated by the above)
@@ -970,7 +970,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void TerrainGroup::loadGroupDefinition(const String& filename)
     {
-        DataStreamPtr stream = Root::getSingleton().openFileStream(filename,
+        const DataStreamPtr stream = Root::getSingleton().openFileStream(filename,
             getResourceGroup());
         StreamSerialiser ser(stream);
         loadGroupDefinition(ser);

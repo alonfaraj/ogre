@@ -98,8 +98,8 @@ namespace Ogre
             mLightNode = mCompositeMapSM->getRootSceneNode()->createChildSceneNode();
             mLightNode->attachObject(mCompositeMapLight);
 
-            Real hOffset = rSys->getHorizontalTexelOffset() / (Real)size;
-            Real vOffset = rSys->getVerticalTexelOffset() / (Real)size;
+            const Real hOffset = rSys->getHorizontalTexelOffset() / (Real)size;
+            const Real vOffset = rSys->getVerticalTexelOffset() / (Real)size;
 
 
             // set up scene
@@ -113,7 +113,7 @@ namespace Ogre
 
         // update
         mCompositeMapPlane->setMaterial(mat);
-        TerrainGlobalOptions& globalopts = TerrainGlobalOptions::getSingleton();
+        const TerrainGlobalOptions& globalopts = TerrainGlobalOptions::getSingleton();
         mLightNode->setDirection(globalopts.getLightMapDirection(), Node::TS_WORLD);
         mCompositeMapLight->setDiffuseColour(globalopts.getCompositeMapDiffuse());
         mCompositeMapSM->setAmbientLight(globalopts.getCompositeMapAmbient());
@@ -155,7 +155,7 @@ namespace Ogre
         // That's because in non-update scenarios we don't want to keep an RTT
         // around. We use a single RTT to serve all terrain pages which is more
         // efficient.
-        Box box(rect);
+        const Box box(rect);
         destCompositeMap->getBuffer()->blit(mCompositeMapRTT->getBuffer(), box, box);
 
         
@@ -165,7 +165,7 @@ namespace Ogre
     void TerrainMaterialGenerator::updateCompositeMap(const Terrain* terrain, const Rect& rect)
     {
         // convert point-space rect into image space
-        int32 compSize = terrain->getCompositeMap()->getWidth();
+        const int32 compSize = terrain->getCompositeMap()->getWidth();
         Rect imgRect;
         Vector3 inVec, outVec;
         inVec.x = rect.left;

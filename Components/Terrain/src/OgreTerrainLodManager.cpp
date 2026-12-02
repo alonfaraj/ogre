@@ -88,7 +88,7 @@ namespace Ogre
 
     WorkQueue::Response* TerrainLodManager::handleRequest(const WorkQueue::Request* req, const WorkQueue* srcQ)
     {
-        LoadLodRequest lreq = any_cast<LoadLodRequest>(req->getData());
+        const LoadLodRequest lreq = any_cast<LoadLodRequest>(req->getData());
         // read data from file into temporary height & delta buffer
         try {
             if(lreq.currentPreparedLod>lreq.requestedLod)
@@ -100,7 +100,7 @@ namespace Ogre
         int lastTreeStart = -1;
         for( int level=lreq.currentLoadedLod-1; level>=lreq.requestedLod; --level )
         {
-            LodInfo& lodinfo = getLodInfo(level);
+            const LodInfo& lodinfo = getLodInfo(level);
             // skip re-assign
             if(lastTreeStart != (int)lodinfo.treeStart)
             {
@@ -116,7 +116,7 @@ namespace Ogre
     {
         const WorkQueue::Request* req = res->getRequest();
         // No response data, just request
-        LoadLodRequest lreq = any_cast<LoadLodRequest>(req->getData());
+        const LoadLodRequest lreq = any_cast<LoadLodRequest>(req->getData());
 
         mIncreaseLodLevelInProgress = false;
 
@@ -131,7 +131,7 @@ namespace Ogre
                 int lastTreeStart = -1;
                 for( int level = mHighestLodLoaded-1; level>=lreq.requestedLod && level>=mTargetLodLevel; --level )
                 {
-                    LodInfo& lodinfo = getLodInfo(level);
+                    const LodInfo& lodinfo = getLodInfo(level);
                     // skip re-load
                     if(lastTreeStart != (int)lodinfo.treeStart)
                     {
@@ -160,10 +160,10 @@ namespace Ogre
     }
     void TerrainLodManager::buildLodInfoTable()
     {
-        uint16 numLodLevels = mTerrain->getNumLodLevels();
+        const uint16 numLodLevels = mTerrain->getNumLodLevels();
         mLodInfoTable = OGRE_ALLOC_T(LodInfo, numLodLevels, MEMCATEGORY_GENERAL);
 
-        uint16 size = mTerrain->getSize();
+        const uint16 size = mTerrain->getSize();
         uint16 depth = mTerrain->mTreeDepth;
         uint16 prevdepth = depth;
         uint16 last = 0;
@@ -177,7 +177,7 @@ namespace Ogre
 
         while(depth-- && targetSplits)
         {
-            uint splits = 1 << depth;
+            const uint splits = 1 << depth;
             if (splits == targetSplits)
             {
                 for(uint level=0; level<numLodLevels; level++)
@@ -221,8 +221,8 @@ namespace Ogre
         lods.resize(numLodLevels);
         for (int level = numLodLevels - 1; level >= 0; level--)
         {
-            unsigned int inc = 1 << level;
-            unsigned int prev = 1 << (level + 1);
+            const unsigned int inc = 1 << level;
+            const unsigned int prev = 1 << (level + 1);
 
             for (uint16 y = 0; y < size; y += inc)
             {
@@ -257,7 +257,7 @@ namespace Ogre
             if (!mIncreaseLodLevelInProgress)
             {
                 mIncreaseLodLevelInProgress = true;
-                LoadLodRequest req(this,mHighestLodPrepared,mHighestLodLoaded,mTargetLodLevel);
+                const LoadLodRequest req(this,mHighestLodPrepared,mHighestLodLoaded,mTargetLodLevel);
 
                 auto r = new WorkQueue::Request(0, 0, req, 0, 0);
                 if(synchronous)
@@ -285,7 +285,7 @@ namespace Ogre
         {
             for( int level=mHighestLodLoaded; level<mTargetLodLevel; level++ )
             {
-                LodInfo& lod = getLodInfo(level);
+                const LodInfo& lod = getLodInfo(level);
                 if(lod.isLast)
                 {
                     mTerrain->getQuadTree()->unload(lod.treeStart, lod.treeEnd);
@@ -298,7 +298,7 @@ namespace Ogre
     // save each LOD level separately compressed so seek is possible
     void TerrainLodManager::saveLodData(StreamSerialiser& stream, Terrain* terrain)
     {
-        uint16 numLodLevels = terrain->getNumLodLevels();
+        const uint16 numLodLevels = terrain->getNumLodLevels();
 
         LodsData lods;
         separateData(terrain->mHeightData, terrain->getSize(), numLodLevels, lods);
@@ -319,7 +319,7 @@ namespace Ogre
         if(!mDataStream) // No file to read from
             return;
 
-        uint16 numLodLevels = mTerrain->getNumLodLevels();
+        const uint16 numLodLevels = mTerrain->getNumLodLevels();
         mDataStream->seek(mStreamOffset);
         StreamSerialiser stream(mDataStream);
 
@@ -339,13 +339,13 @@ namespace Ogre
             }
 
             // uncompress
-            uint maxSize = 2 * mTerrain->getGeoDataSizeAtLod(higherLodBound);
+            const uint maxSize = 2 * mTerrain->getGeoDataSizeAtLod(higherLodBound);
             float *lodData = OGRE_ALLOC_T(float, maxSize, MEMCATEGORY_GENERAL);
 
             for(int level=lowerLodBound; level>=higherLodBound; level-- )
             {
                 // both height data and delta data
-                uint dataSize = 2 * mTerrain->getGeoDataSizeAtLod(level);
+                const uint dataSize = 2 * mTerrain->getGeoDataSizeAtLod(level);
 
                 // reach and read the target lod data
                 const StreamSerialiser::Chunk *c = stream.readChunkBegin(TERRAINLODDATA_CHUNK_ID,
@@ -364,10 +364,10 @@ namespace Ogre
     }
     void TerrainLodManager::fillBufferAtLod(uint lodLevel, const float* data, uint dataSize )
     {
-        unsigned int inc = 1 << lodLevel;
-        unsigned int prev = 1 << (lodLevel + 1);
-        uint16 numLodLevels = mTerrain->getNumLodLevels();
-        uint16 size = mTerrain->getSize();
+        const unsigned int inc = 1 << lodLevel;
+        const unsigned int prev = 1 << (lodLevel + 1);
+        const uint16 numLodLevels = mTerrain->getNumLodLevels();
+        const uint16 size = mTerrain->getSize();
 
         const float* heightDataPtr = data;
         const float* deltaDataPtr = data+dataSize/2;

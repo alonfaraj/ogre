@@ -218,10 +218,10 @@ namespace Ogre
         if (!mParent->getManager()->getPagingOperationsEnabled())
             return;
 
-        PageMap::iterator i = mPages.find(pageID);
+        const PageMap::iterator i = mPages.find(pageID);
         if (i == mPages.end())
         {
-            std::list<PageID>::iterator it = find( mPagesInLoading.begin(), mPagesInLoading.end(), pageID);
+            const std::list<PageID>::iterator it = find( mPagesInLoading.begin(), mPagesInLoading.end(), pageID);
             if(it==mPagesInLoading.end())
             {
                 mPagesInLoading.push_back(pageID);
@@ -259,7 +259,7 @@ namespace Ogre
 
         PagedWorldSection::unloadPage(pageID, forceSynchronous);
 
-        std::list<PageID>::iterator it = find( mPagesInLoading.begin(), mPagesInLoading.end(), pageID);
+        const std::list<PageID>::iterator it = find( mPagesInLoading.begin(), mPagesInLoading.end(), pageID);
         // hasn't been loaded, just remove from the queue
         if(it!=mPagesInLoading.end())
         {
@@ -283,14 +283,14 @@ namespace Ogre
             return NULL;
         }
 
-        unsigned long currentTime = Root::getSingletonPtr()->getTimer()->getMilliseconds();
+        const unsigned long currentTime = Root::getSingletonPtr()->getTimer()->getMilliseconds();
         if(currentTime < mNextLoadingTime)
         {
             // Wait until the next page is to be loaded -> we are in background thread here
             OGRE_THREAD_SLEEP(mNextLoadingTime - currentTime);
         }
 
-        PageID pageID = mPagesInLoading.front();
+        const PageID pageID = mPagesInLoading.front();
 
         // call the TerrainDefiner from the background thread
         long x, y;
@@ -309,7 +309,7 @@ namespace Ogre
     {
         if(!mPagesInLoading.empty())
         {
-            PageID pageID = mPagesInLoading.front();
+            const PageID pageID = mPagesInLoading.front();
 
             // trigger terrain load
             long x, y;
@@ -318,7 +318,7 @@ namespace Ogre
             mTerrainGroup->loadTerrain(x, y, false);
             mPagesInLoading.pop_front();
 
-            unsigned long currentTime = Root::getSingletonPtr()->getTimer()->getMilliseconds();
+            const unsigned long currentTime = Root::getSingletonPtr()->getTimer()->getMilliseconds();
             mNextLoadingTime = currentTime + mLoadingIntervalMs;
 
             // Continue loading other pages

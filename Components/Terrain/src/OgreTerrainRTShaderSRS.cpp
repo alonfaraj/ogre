@@ -35,14 +35,14 @@ void TerrainTransform::updateParams()
 
     mPointTrans->setGpuParameter(mTerrain->getPointTransform());
 
-    float baseUVScale = 1.0f / (mTerrain->getSize() - 1);
+    const float baseUVScale = 1.0f / (mTerrain->getSize() - 1);
     mBaseUVScale->setGpuParameter(baseUVScale);
 }
 
 //-----------------------------------------------------------------------
 bool TerrainTransform::createCpuSubPrograms(ProgramSet* programSet)
 {
-    static Operand::OpMask heightAxis[3] = {Operand::OPM_Y, Operand::OPM_Z, Operand::OPM_X};
+    static const Operand::OpMask heightAxis[3] = {Operand::OPM_Y, Operand::OPM_Z, Operand::OPM_X};
 
     Program* vsProgram = programSet->getCpuProgram(GPT_VERTEX_PROGRAM);
     Function* vsEntry = vsProgram->getEntryPointFunction();
@@ -119,7 +119,7 @@ bool TerrainSurface::preAddToRenderState(const RenderState* renderState, Pass* s
 {
     mTerrain = any_cast<const Terrain*>(srcPass->getUserObjectBindings().getUserAny("Terrain"));
 
-    SamplerPtr clampSampler = TextureManager::getSingleton().createSampler();
+    const SamplerPtr clampSampler = TextureManager::getSingleton().createSampler();
     clampSampler->setAddressingMode(TAM_CLAMP);
     clampSampler->setFiltering(FT_MIP, FO_NONE);
 
@@ -165,7 +165,7 @@ void TerrainSurface::updateParams()
 {
     for (size_t i = 0; i < mUVMul.size(); i++)
     {
-        Vector4 uvMul(mTerrain->getLayerUVMultiplier(i + 0), mTerrain->getLayerUVMultiplier(i + 1),
+        const Vector4 uvMul(mTerrain->getLayerUVMultiplier(i + 0), mTerrain->getLayerUVMultiplier(i + 1),
                       mTerrain->getLayerUVMultiplier(i + 2), mTerrain->getLayerUVMultiplier(i + 3));
         mUVMul[i]->setGpuParameter(uvMul);
     }

@@ -278,7 +278,7 @@ namespace Ogre
         }
 
         {
-            DataStreamPtr stream = Root::createFileStream(filename, _getDerivedResourceGroup(), true);
+            const DataStreamPtr stream = Root::createFileStream(filename, _getDerivedResourceGroup(), true);
             StreamSerialiser ser(stream);
             save(ser);
         }
@@ -298,7 +298,7 @@ namespace Ogre
             // we never reduce them (since that would require re-examining more samples)
             // Since we now save this data in the file though, we need to make sure we've
             // calculated the optimal
-            Rect rect(0, 0, mSize, mSize);
+            const Rect rect(0, 0, mSize, mSize);
             calculateHeightDeltas(rect);
             finaliseHeightDeltas(rect, false);
         }
@@ -306,7 +306,7 @@ namespace Ogre
         stream.writeChunkBegin(TERRAIN_CHUNK_ID, TERRAIN_CHUNK_VERSION);
 
         stream.writeChunkBegin(TERRAINGENERALINFO_CHUNK_ID, TERRAINGENERALINFO_CHUNK_VERSION);
-        uint8 align = (uint8)mAlign;
+        const uint8 align = (uint8)mAlign;
         stream.write(&align);
 
         stream.write(&mSize);
@@ -325,7 +325,7 @@ namespace Ogre
 
         // Layers
         checkLayers(false);
-        uint8 numLayers = (uint8)mLayers.size();
+        const uint8 numLayers = (uint8)mLayers.size();
         writeLayerInstanceList(mLayers, stream);
 
         // Packed layer blend data
@@ -335,7 +335,7 @@ namespace Ogre
             stream.write(&mLayerBlendMapSize);
 
             // load packed CPU data
-            int numBlendTex = getBlendTextureCount(numLayers);
+            const int numBlendTex = getBlendTextureCount(numLayers);
             for (int i = 0; i < numBlendTex; ++i)
             {
                 stream.write(mCpuBlendMapStorage[i].getData(), mCpuBlendMapStorage[i].getSize());
@@ -364,7 +364,7 @@ namespace Ogre
 		if (mNormalMapRequired)
 		{
 			stream.writeChunkBegin(TERRAINDERIVEDDATA_CHUNK_ID, TERRAINDERIVEDDATA_CHUNK_VERSION);
-			String normalDataType("normalmap");
+			const String normalDataType("normalmap");
 			stream.write(&normalDataType);
 			stream.write(&mSize);
 			if (mCpuTerrainNormalMap.getData())
@@ -385,7 +385,7 @@ namespace Ogre
         if (mGlobalColourMapEnabled)
         {
             stream.writeChunkBegin(TERRAINDERIVEDDATA_CHUNK_ID, TERRAINDERIVEDDATA_CHUNK_VERSION);
-            String colourDataType("colourmap");
+            const String colourDataType("colourmap");
             stream.write(&colourDataType);
             stream.write(&mGlobalColourMapSize);
             if (mCpuColourMap.getData())
@@ -407,7 +407,7 @@ namespace Ogre
         if (mLightMapRequired)
         {
             stream.writeChunkBegin(TERRAINDERIVEDDATA_CHUNK_ID, TERRAINDERIVEDDATA_CHUNK_VERSION);
-            String lightmapDataType("lightmap");
+            const String lightmapDataType("lightmap");
             stream.write(&lightmapDataType);
             stream.write(&mLightmapSize);
             if (mCpuLightmap.getData())
@@ -428,7 +428,7 @@ namespace Ogre
         if (mCompositeMapRequired)
         {
             stream.writeChunkBegin(TERRAINDERIVEDDATA_CHUNK_ID, TERRAINDERIVEDDATA_CHUNK_VERSION);
-            String compositeMapDataType("compositemap");
+            const String compositeMapDataType("compositemap");
             stream.write(&compositeMapDataType);
             stream.write(&mCompositeMapSize);
             if (mCpuCompositeMap.getData())
@@ -464,18 +464,18 @@ namespace Ogre
         // Layer declaration
         stream.writeChunkBegin(TERRAINLAYERDECLARATION_CHUNK_ID, TERRAINLAYERDECLARATION_CHUNK_VERSION);
         //  samplers
-        uint8 numSamplers = (uint8)decl.size();
+        const uint8 numSamplers = (uint8)decl.size();
         stream.write(&numSamplers);
         for (const auto & sampler : decl)
         {
             stream.writeChunkBegin(TERRAINLAYERSAMPLER_CHUNK_ID, TERRAINLAYERSAMPLER_CHUNK_VERSION);
             stream.write(&sampler.alias);
-            uint8 pixFmt = (uint8)sampler.format;
+            const uint8 pixFmt = (uint8)sampler.format;
             stream.write(&pixFmt);
             stream.writeChunkEnd(TERRAINLAYERSAMPLER_CHUNK_ID);
         }
         //  elements
-        uint8 numElems = 0;
+        const uint8 numElems = 0;
         stream.write(&numElems);
         stream.writeChunkEnd(TERRAINLAYERDECLARATION_CHUNK_ID);
     }
@@ -521,7 +521,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Terrain::writeLayerInstanceList(const Terrain::LayerInstanceList& layers, StreamSerialiser& stream)
     {
-        uint8 numLayers = (uint8)layers.size();
+        const uint8 numLayers = (uint8)layers.size();
         stream.write(&numLayers);
         for (const auto & inst : layers)
         {
@@ -616,7 +616,7 @@ namespace Ogre
         if(mainChunk->version > 1)
             stream.readChunkEnd(Terrain::TERRAINGENERALINFO_CHUNK_ID);
 
-        size_t numVertices = mSize * mSize;
+        const size_t numVertices = mSize * mSize;
         mHeightData = OGRE_ALLOC_T(float, numVertices, MEMCATEGORY_GEOMETRY);
         mDeltaData = OGRE_ALLOC_T(float, numVertices, MEMCATEGORY_GEOMETRY);
         // As we may not load full data, so we should make it clean first
@@ -652,11 +652,11 @@ namespace Ogre
         deriveUVMultipliers();
 
         // Packed layer blend data
-        uint8 numLayers = (uint8)mLayers.size();
+        const uint8 numLayers = (uint8)mLayers.size();
         stream.read(&mLayerBlendMapSize);
         mLayerBlendMapSizeActual = mLayerBlendMapSize; // for now, until we check
         // load packed CPU data
-        int numBlendTex = getBlendTextureCount(numLayers);
+        const int numBlendTex = getBlendTextureCount(numLayers);
         for (int i = 0; i < numBlendTex; ++i)
         {
             mCpuBlendMapStorage.emplace_back(PF_BYTE_RGBA, mLayerBlendMapSize, mLayerBlendMapSize);
@@ -780,7 +780,7 @@ namespace Ogre
         updateBaseScale();
         determineLodLevels();
 
-        size_t numVertices = mSize * mSize;
+        const size_t numVertices = mSize * mSize;
 
         mHeightData = OGRE_ALLOC_T(float, numVertices, MEMCATEGORY_GEOMETRY);
 
@@ -812,7 +812,7 @@ namespace Ogre
             // a bottom-up fashion (ie ascending world coords), while Image is top-down
             for (uint16 i = 0; i < mSize; ++i)
             {
-                uint32 srcy = mSize - i - 1;
+                const uint32 srcy = mSize - i - 1;
                 float* pDst = mHeightData + i * mSize;
                 PixelUtil::bulkPixelConversion(img->getData(0, srcy), img->getFormat(), pDst, PF_FLOAT32_R,
                                                mSize);
@@ -850,7 +850,7 @@ namespace Ogre
         mQuadTree->prepare();
 
         // calculate entire terrain
-        Rect rect(0, 0, mSize, mSize);
+        const Rect rect(0, 0, mSize, mSize);
         calculateHeightDeltas(rect);
         finaliseHeightDeltas(rect, true);
 
@@ -868,7 +868,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Terrain::copyGlobalOptions()
     {
-        TerrainGlobalOptions& opts = TerrainGlobalOptions::getSingleton();
+        const TerrainGlobalOptions& opts = TerrainGlobalOptions::getSingleton();
         mSkirtSize = opts.getSkirtSize();
         mRenderQueueGroup = opts.getRenderQueueGroup();
         mVisibilityFlags = opts.getVisibilityFlags();
@@ -1006,7 +1006,7 @@ namespace Ogre
         uint16 targetSplits = (bakedresolution - 1) / (TERRAIN_MAX_BATCH_SIZE - 1);
         while(depth-- && targetSplits)
         {
-            uint splits = 1 << depth;
+            const uint splits = 1 << depth;
             if (splits == targetSplits)
             {
                 logMgr.stream(LML_TRIVIAL) << "  Assigning vertex data, resolution="
@@ -1015,7 +1015,7 @@ namespace Ogre
                 // vertex data goes at this level, at bakedresolution
                 // applies to all lower levels (except those with a closer vertex data)
                 // determine physical size (as opposed to resolution)
-                uint sz = ((bakedresolution-1) / splits) + 1;
+                const uint sz = ((bakedresolution-1) / splits) + 1;
                 mQuadTree->assignVertexData(depth, prevdepth, bakedresolution, sz);
 
                 // next set to look for
@@ -1128,18 +1128,18 @@ namespace Ogre
         x = std::min(x, mSize - 1u);
         y = std::min(y, mSize - 1u);
 
-        int highestLod = mLodManager->getHighestLodPrepared();
-        uint32 skip = 1 << (highestLod != -1 ? highestLod : 0);
+        const int highestLod = mLodManager->getHighestLodPrepared();
+        const uint32 skip = 1 << (highestLod != -1 ? highestLod : 0);
         if (x % skip == 0 && y % skip == 0)
         return *getHeightData(x, y);
 
-        uint32 x1 = std::min( (x/skip) * skip         , mSize - 1u );
-        uint32 x2 = std::min( ((x+skip) / skip) * skip, mSize - 1u );
-        uint32 y1 = std::min( (y/skip) * skip         , mSize - 1u );
-        uint32 y2 = std::min( ((y+skip) / skip) * skip, mSize - 1u );
+        const uint32 x1 = std::min( (x/skip) * skip         , mSize - 1u );
+        const uint32 x2 = std::min( ((x+skip) / skip) * skip, mSize - 1u );
+        const uint32 y1 = std::min( (y/skip) * skip         , mSize - 1u );
+        const uint32 y2 = std::min( ((y+skip) / skip) * skip, mSize - 1u );
 
-        float rx = (float(x % skip) / skip);
-        float ry = (float(y % skip) / skip);
+        const float rx = (float(x % skip) / skip);
+        const float ry = (float(y % skip) / skip);
 
         return *getHeightData(x1, y1) * (1.0f-rx) * (1.0f-ry)
             + *getHeightData(x2, y1) * rx * (1.0f-ry)
@@ -1167,28 +1167,28 @@ namespace Ogre
     float Terrain::getHeightAtTerrainPosition(Real x, Real y) const
     {
         // get left / bottom points (rounded down)
-        Real factor = (Real)mSize - 1.0f;
-        Real invFactor = 1.0f / factor;
+        const Real factor = (Real)mSize - 1.0f;
+        const Real invFactor = 1.0f / factor;
 
-        uint32 startX = static_cast<uint32>(x * factor);
-        uint32 startY = static_cast<uint32>(y * factor);
+        const uint32 startX = static_cast<uint32>(x * factor);
+        const uint32 startY = static_cast<uint32>(y * factor);
         uint32 endX = startX + 1;
         uint32 endY = startY + 1;
 
         // now get points in terrain space (effectively rounding them to boundaries)
         // note that we do not clamp! We need a valid plane
-        Real startXTS = startX * invFactor;
-        Real startYTS = startY * invFactor;
-        Real endXTS = endX * invFactor;
-        Real endYTS = endY * invFactor;
+        const Real startXTS = startX * invFactor;
+        const Real startYTS = startY * invFactor;
+        const Real endXTS = endX * invFactor;
+        const Real endYTS = endY * invFactor;
 
         // now clamp
         endX = std::min(endX, mSize-1u);
         endY = std::min(endY, mSize-1u);
 
         // get parametric from start coord to next point
-        Real xParam = (x - startXTS) / invFactor;
-        Real yParam = (y - startYTS) / invFactor;
+        const Real xParam = (x - startXTS) / invFactor;
+        const Real yParam = (y - startYTS) / invFactor;
 
 
         /* For even / odd tri strip rows, triangles are this shape:
@@ -1199,10 +1199,10 @@ namespace Ogre
         */
 
         // Build all 4 positions in terrain space, using point-sampled height
-        Vector3 v0 (startXTS, startYTS, getHeightAtPoint(startX, startY));
-        Vector3 v1 (endXTS, startYTS, getHeightAtPoint(endX, startY));
-        Vector3 v2 (endXTS, endYTS, getHeightAtPoint(endX, endY));
-        Vector3 v3 (startXTS, endYTS, getHeightAtPoint(startX, endY));
+        const Vector3 v0 (startXTS, startYTS, getHeightAtPoint(startX, startY));
+        const Vector3 v1 (endXTS, startYTS, getHeightAtPoint(endX, startY));
+        const Vector3 v2 (endXTS, endYTS, getHeightAtPoint(endX, endY));
+        const Vector3 v3 (startXTS, endYTS, getHeightAtPoint(startX, endY));
         // define a plane in terrain space
         // do not normalise as the normalization factor cancels out in the final
         // equation anyway
@@ -1210,7 +1210,7 @@ namespace Ogre
         if (startY % 2)
         {
             // odd row
-            bool secondTri = ((1.0 - yParam) > xParam);
+            const bool secondTri = ((1.0 - yParam) > xParam);
             if (secondTri)
                 plane = Math::calculateFaceNormalWithoutNormalize(v0, v1, v3);
             else
@@ -1219,7 +1219,7 @@ namespace Ogre
         else
         {
             // even row
-            bool secondTri = (yParam > xParam);
+            const bool secondTri = (yParam > xParam);
             if (secondTri)
                 plane = Math::calculateFaceNormalWithoutNormalize(v0, v2, v3);
             else
@@ -2012,7 +2012,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     Rect Terrain::calculateHeightDeltas(const Rect& rect)
     {
-        Rect clampedRect = rect.intersect(Rect(0, 0, mSize, mSize));
+        const Rect clampedRect = rect.intersect(Rect(0, 0, mSize, mSize));
         Rect finalRect(clampedRect);
 
         mQuadTree->preDeltaCalculation(clampedRect);
@@ -2020,8 +2020,8 @@ namespace Ogre
         /// Iterate over target levels, 
         for (int targetLevel = 1; targetLevel < mNumLodLevels; ++targetLevel)
         {
-            int sourceLevel = targetLevel - 1;
-            int step = 1 << targetLevel;
+            const int sourceLevel = targetLevel - 1;
+            const int step = 1 << targetLevel;
             // The step of the next higher LOD
 //          int higherstep = step >> 1;
 
@@ -2083,15 +2083,15 @@ namespace Ogre
                     }
 
                     // include the bottommost row of vertices if this is the last row
-                    int yubound = (j == (mSize - step)? step : step - 1);
+                    const int yubound = (j == (mSize - step)? step : step - 1);
                     for ( int y = 0; y <= yubound; y++ )
                     {
                         // include the rightmost col of vertices if this is the last col
-                        int xubound = (i == (mSize - step)? step : step - 1);
+                        const int xubound = (i == (mSize - step)? step : step - 1);
                         for ( int x = 0; x <= xubound; x++ )
                         {
-                            int fulldetailx = static_cast<int>(i + x);
-                            int fulldetaily = static_cast<int>(j + y);
+                            const int fulldetailx = static_cast<int>(i + x);
+                            const int fulldetaily = static_cast<int>(j + y);
                             if ( fulldetailx % step == 0 && 
                                 fulldetaily % step == 0 )
                             {
@@ -2099,8 +2099,8 @@ namespace Ogre
                                 continue;
                             }
 
-                            Real ypct = (Real)y / (Real)step;
-                            Real xpct = (Real)x / (Real)step;
+                            const Real ypct = (Real)y / (Real)step;
+                            const Real xpct = (Real)x / (Real)step;
 
                             //interpolated height
                             Vector3 actualPos;
@@ -2125,8 +2125,8 @@ namespace Ogre
                                     - t2.w) / t2.z;
                             }
 
-                            Real actual_h = actualPos.z;
-                            Real delta = interp_h - actual_h;
+                            const Real actual_h = actualPos.z;
+                            const Real delta = interp_h - actual_h;
 
                             // max(delta) is the worst case scenario at this LOD
                             // compared to the original heightmap
@@ -2140,7 +2140,7 @@ namespace Ogre
                             // it will need to make. Vertices to be removed at this LOD
                             // are halfway between the steps, but exclude those that
                             // would have been eliminated at earlier levels
-                            int halfStep = step / 2;
+                            const int halfStep = step / 2;
                             if (
                              ((fulldetailx % step) == halfStep && (fulldetaily % halfStep) == 0) ||
                              ((fulldetaily % step) == halfStep && (fulldetailx % halfStep) == 0))
@@ -2166,7 +2166,7 @@ namespace Ogre
     void Terrain::finaliseHeightDeltas(const Rect& rect, bool cpuData)
     {
 
-        Rect clampedRect = rect.intersect(Rect(0, 0, mSize, mSize));
+        const Rect clampedRect = rect.intersect(Rect(0, 0, mSize, mSize));
         // min/max information
         mQuadTree->finaliseDeltaValues(clampedRect);
         // delta vertex data
@@ -2182,8 +2182,8 @@ namespace Ogre
     //---------------------------------------------------------------------
     uint Terrain::getGeoDataSizeAtLod(uint16 lodLevel) const
     {
-        uint size = getResolutionAtLod(lodLevel);
-        uint prevSize = (lodLevel<mNumLodLevels-1) ? getResolutionAtLod(lodLevel+1) : 0;
+        const uint size = getResolutionAtLod(lodLevel);
+        const uint prevSize = (lodLevel<mNumLodLevels-1) ? getResolutionAtLod(lodLevel+1) : 0;
         return size*size - prevSize*prevSize;
     }
     //---------------------------------------------------------------------
@@ -2195,8 +2195,8 @@ namespace Ogre
             return;
 
         // check deferred updates
-        unsigned long currMillis = Root::getSingleton().getTimer()->getMilliseconds();
-        unsigned long elapsedMillis = currMillis - mLastMillis;
+        const unsigned long currMillis = Root::getSingleton().getTimer()->getMilliseconds();
+        const unsigned long elapsedMillis = currMillis - mLastMillis;
         if (mCompositeMapUpdateCountdown > 0 && elapsedMillis)
         {
             if (elapsedMillis > mCompositeMapUpdateCountdown)
@@ -2210,8 +2210,8 @@ namespace Ogre
         mLastMillis = currMillis;
         // only calculate LOD once per LOD camera, per frame, per viewport height
         const Camera* lodCamera = v->getCamera()->getLodCamera();
-        unsigned long frameNum = Root::getSingleton().getNextFrameNumber();
-        int vpHeight = v->getActualHeight();
+        const unsigned long frameNum = Root::getSingleton().getNextFrameNumber();
+        const int vpHeight = v->getActualHeight();
         if (mLastLODCamera != lodCamera || frameNum != mLastLODFrame
             || mLastViewportHeight != vpHeight)
         {
@@ -2240,14 +2240,14 @@ namespace Ogre
             // W. de Boer 2000 calculation
             // A = vp_near / abs(vp_top)
             // A = 1 / tan(fovy*0.5)    (== 1 for fovy=45*2)
-            Real A = 1.0f / Math::Tan(cam->getFOVy() * 0.5f);
+            const Real A = 1.0f / Math::Tan(cam->getFOVy() * 0.5f);
             // T = 2 * maxPixelError / vertRes
-            Real maxPixelError = TerrainGlobalOptions::getSingleton().getMaxPixelError() * cam->_getLodBiasInverse();
+            const Real maxPixelError = TerrainGlobalOptions::getSingleton().getMaxPixelError() * cam->_getLodBiasInverse();
             Viewport* lodVp = cam->getViewport();
-            Real T = 2.0f * maxPixelError / (Real)lodVp->getActualHeight();
+            const Real T = 2.0f * maxPixelError / (Real)lodVp->getActualHeight();
 
             // CFactor = A / T
-            Real cFactor = A / T;
+            const Real cFactor = A / T;
 
             mQuadTree->calculateCurrentLod(cam, cFactor);
         }
@@ -2299,14 +2299,14 @@ namespace Ogre
         rayDirection.x /= mScale;
         rayDirection.z /= mScale;
         rayDirection.normalise();
-        Ray localRay (rayOrigin, rayDirection);
+        const Ray localRay (rayOrigin, rayDirection);
 
         // test if the ray actually hits the terrain's bounds
-        Real maxHeight = getMaxHeight();
-        Real minHeight = getMinHeight();
+        const Real maxHeight = getMaxHeight();
+        const Real minHeight = getMinHeight();
 
-        AxisAlignedBox aabb (Vector3(0, minHeight, 0), Vector3(mSize, maxHeight, mSize));
-        std::pair<bool, Real> aabbTest = localRay.intersects(aabb);
+        const AxisAlignedBox aabb (Vector3(0, minHeight, 0), Vector3(mSize, maxHeight, mSize));
+        const std::pair<bool, Real> aabbTest = localRay.intersects(aabb);
         if (!aabbTest.first)
         {
             if (cascadeToNeighbours)
@@ -2324,13 +2324,13 @@ namespace Ogre
         // now check every quad the ray touches
         int quadX = Math::Clamp<int>(cur.x, 0, (int)mSize-2);
         int quadZ = Math::Clamp<int>(cur.z, 0, (int)mSize-2);
-        int flipX = (rayDirection.x < 0 ? 0 : 1);
-        int flipZ = (rayDirection.z < 0 ? 0 : 1);
-        int xDir = (rayDirection.x < 0 ? -1 : 1);
-        int zDir = (rayDirection.z < 0 ? -1 : 1);
+        const int flipX = (rayDirection.x < 0 ? 0 : 1);
+        const int flipZ = (rayDirection.z < 0 ? 0 : 1);
+        const int xDir = (rayDirection.x < 0 ? -1 : 1);
+        const int zDir = (rayDirection.z < 0 ? -1 : 1);
 
         Result result(true, Vector3::ZERO);
-        Real dummyHighValue = (Real)mSize * 10000.0f;
+        const Real dummyHighValue = (Real)mSize * 10000.0f;
 
 
         while (cur.y >= (minHeight - 1e-3) && cur.y <= (maxHeight + 1e-3))
@@ -2343,9 +2343,9 @@ namespace Ogre
                 break;
 
             // determine next quad to test
-            Real xDist = Math::RealEqual(rayDirection.x, 0.0) ? dummyHighValue : 
+            const Real xDist = Math::RealEqual(rayDirection.x, 0.0) ? dummyHighValue : 
                 (quadX - cur.x + flipX) / rayDirection.x;
-            Real zDist = Math::RealEqual(rayDirection.z, 0.0) ? dummyHighValue : 
+            const Real zDist = Math::RealEqual(rayDirection.z, 0.0) ? dummyHighValue : 
                 (quadZ - cur.z + flipZ) / rayDirection.z;
             if (xDist < zDist)
             {
@@ -2398,10 +2398,10 @@ namespace Ogre
     std::pair<bool, Vector3> Terrain::checkQuadIntersection(int x, int z, const Ray& ray) const
     {
         // build the two planes belonging to the quad's triangles
-        Vector3 v1 ((Real)x, *getHeightData(x,z), (Real)z);
-        Vector3 v2 ((Real)x+1, *getHeightData(x+1,z), (Real)z);
-        Vector3 v3 ((Real)x, *getHeightData(x,z+1), (Real)z+1);
-        Vector3 v4 ((Real)x+1, *getHeightData(x+1,z+1), (Real)z+1);
+        const Vector3 v1 ((Real)x, *getHeightData(x,z), (Real)z);
+        const Vector3 v2 ((Real)x+1, *getHeightData(x+1,z), (Real)z);
+        const Vector3 v3 ((Real)x, *getHeightData(x,z+1), (Real)z+1);
+        const Vector3 v4 ((Real)x+1, *getHeightData(x+1,z+1), (Real)z+1);
 
         Vector4 p1, p2;
         bool oddRow = false;
@@ -2434,8 +2434,8 @@ namespace Ogre
         RayTestResult planeInt = ray.intersects(Plane(p1));
         if (planeInt.first)
         {
-            Vector3 where = ray.getPoint(planeInt.second);
-            Vector3 rel = where - v1;
+            const Vector3 where = ray.getPoint(planeInt.second);
+            const Vector3 rel = where - v1;
             if (rel.x >= -0.01 && rel.x <= 1.01 && rel.z >= -0.01 && rel.z <= 1.01 // quad bounds
                 && ((rel.x >= rel.z && !oddRow) || (rel.x >= (1 - rel.z) && oddRow))) // triangle bounds
                 return std::pair<bool, Vector3>(true, where);
@@ -2443,8 +2443,8 @@ namespace Ogre
         planeInt = ray.intersects(Plane(p2));
         if (planeInt.first)
         {
-            Vector3 where = ray.getPoint(planeInt.second);
-            Vector3 rel = where - v1;
+            const Vector3 where = ray.getPoint(planeInt.second);
+            const Vector3 rel = where - v1;
             if (rel.x >= -0.01 && rel.x <= 1.01 && rel.z >= -0.01 && rel.z <= 1.01 // quad bounds
                 && ((rel.x <= rel.z && !oddRow) || (rel.x <= (1 - rel.z) && oddRow))) // triangle bounds
                 return std::pair<bool, Vector3>(true, where);
@@ -2539,7 +2539,7 @@ namespace Ogre
                 }
 
                 // Reset the layer to black
-                std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(index);
+                const std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(index);
                 clearGPUBlendChannel( layerPair.first, layerPair.second );
             }
 
@@ -2559,7 +2559,7 @@ namespace Ogre
         if (!worldSize)
             worldSize = TerrainGlobalOptions::getSingleton().getDefaultLayerTextureWorldSize();
 
-        uint8 blendIndex = std::max(index-1,0); 
+        const uint8 blendIndex = std::max(index-1,0); 
         if (index >= getLayerCount())
         {
             mLayers.push_back(LayerInstance());
@@ -2608,7 +2608,7 @@ namespace Ogre
     {
         if (index < mLayers.size())
         {
-            uint8 blendIndex = std::max(index-1,0); 
+            const uint8 blendIndex = std::max(index-1,0); 
 
             // Shift all GPU texture channels down one
             shiftDownGPUBlendChannels(blendIndex);
@@ -2653,7 +2653,7 @@ namespace Ogre
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, 
             "Invalid layer index", "Terrain::getLayerBlendMap");
 
-        uint8 idx = layerIndex - 1;
+        const uint8 idx = layerIndex - 1;
         if (!mLayerBlendMapList[idx])
         {
             if (mBlendTextureList.size() < static_cast<size_t>(idx / 4))
@@ -2682,17 +2682,17 @@ namespace Ogre
         //      Before: [1 2 3 4] [5]
         //      After:  [1 2 0 3] [4 5]
 
-        uint8 layerIndex = index + 1;
+        const uint8 layerIndex = index + 1;
         for (uint8 i=getLayerCount()-1; i > layerIndex; --i )
         {   
-            std::pair<uint8,uint8> destPair = getLayerBlendTextureIndex(i);
-            std::pair<uint8,uint8> srcPair = getLayerBlendTextureIndex(i - 1);
+            const std::pair<uint8,uint8> destPair = getLayerBlendTextureIndex(i);
+            const std::pair<uint8,uint8> srcPair = getLayerBlendTextureIndex(i - 1);
             
             copyBlendTextureChannel( srcPair.first, srcPair.second, destPair.first, destPair.second );
         }
 
         // Reset the layer to black
-        std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(layerIndex);
+        const std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(layerIndex);
         clearGPUBlendChannel( layerPair.first, layerPair.second );
     }
     //---------------------------------------------------------------------
@@ -2706,11 +2706,11 @@ namespace Ogre
         //      Before: [1 2 3 4] [5]
         //      After:  [1 2 4 5] [0]
 
-        uint8 layerIndex = index + 1;
+        const uint8 layerIndex = index + 1;
         for (uint8 i=layerIndex; i < getLayerCount() - 1; ++i )
         {   
-            std::pair<uint8,uint8> destPair = getLayerBlendTextureIndex(i);
-            std::pair<uint8,uint8> srcPair = getLayerBlendTextureIndex(i + 1);
+            const std::pair<uint8,uint8> destPair = getLayerBlendTextureIndex(i);
+            const std::pair<uint8,uint8> srcPair = getLayerBlendTextureIndex(i + 1);
             
             copyBlendTextureChannel( srcPair.first, srcPair.second, destPair.first, destPair.second );
         }
@@ -2718,23 +2718,23 @@ namespace Ogre
         // Reset the layer to black
         if ( getLayerCount() > 1 )
         {
-            std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(getLayerCount() - 1);
+            const std::pair<uint8,uint8> layerPair = getLayerBlendTextureIndex(getLayerCount() - 1);
             clearGPUBlendChannel( layerPair.first, layerPair.second );
         }
     }
     //---------------------------------------------------------------------
     void Terrain::copyBlendTextureChannel(uint8 srcIndex, uint8 srcChannel, uint8 destIndex, uint8 destChannel )
     {
-        HardwarePixelBufferSharedPtr srcBuffer = getLayerBlendTexture(srcIndex)->getBuffer();
-        HardwarePixelBufferSharedPtr destBuffer = getLayerBlendTexture(destIndex)->getBuffer();
+        const HardwarePixelBufferSharedPtr srcBuffer = getLayerBlendTexture(srcIndex)->getBuffer();
+        const HardwarePixelBufferSharedPtr destBuffer = getLayerBlendTexture(destIndex)->getBuffer();
 
         unsigned char rgbaShift[4];
-        Box box(0, 0, destBuffer->getWidth(), destBuffer->getHeight());
+        const Box box(0, 0, destBuffer->getWidth(), destBuffer->getHeight());
 
         uint8* pDestBase = destBuffer->lock(box, HardwareBuffer::HBL_NORMAL).data;
         PixelUtil::getBitShifts(destBuffer->getFormat(), rgbaShift);
         uint8* pDest = pDestBase + rgbaShift[destChannel] / 8;
-        size_t destInc = PixelUtil::getNumElemBytes(destBuffer->getFormat());
+        const size_t destInc = PixelUtil::getNumElemBytes(destBuffer->getFormat());
 
         size_t srcInc;
         uint8* pSrc;
@@ -2769,15 +2769,15 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Terrain::clearGPUBlendChannel(uint8 index, uint channel)
     {
-        HardwarePixelBufferSharedPtr buffer = getLayerBlendTexture(index)->getBuffer();
+        const HardwarePixelBufferSharedPtr buffer = getLayerBlendTexture(index)->getBuffer();
 
         unsigned char rgbaShift[4];
-        Box box(0, 0, buffer->getWidth(), buffer->getHeight());
+        const Box box(0, 0, buffer->getWidth(), buffer->getHeight());
 
         uint8* pData = buffer->lock(box, HardwareBuffer::HBL_NORMAL).data;
         PixelUtil::getBitShifts(buffer->getFormat(), rgbaShift);
         pData += rgbaShift[channel] / 8;
-        size_t inc = PixelUtil::getNumElemBytes(buffer->getFormat());
+        const size_t inc = PixelUtil::getNumElemBytes(buffer->getFormat());
 
         for (size_t y = box.top; y < box.bottom; ++y)
         {
@@ -2793,7 +2793,7 @@ namespace Ogre
     void Terrain::createGPUBlendTextures()
     {
         // Create enough RGBA textures to cope with blend layers
-        uint8 numTex = getBlendTextureCount(getLayerCount());
+        const uint8 numTex = getBlendTextureCount(getLayerCount());
         // delete extras
         TextureManager* tmgr = TextureManager::getSingletonPtr();
         if (!tmgr)
@@ -2805,7 +2805,7 @@ namespace Ogre
             mBlendTextureList.pop_back();
         }
 
-        uint8 currentTex = (uint8)mBlendTextureList.size();
+        const uint8 currentTex = (uint8)mBlendTextureList.size();
         mBlendTextureList.resize(numTex);
         // create new textures
         for (uint8 i = currentTex; i < numTex; ++i)
@@ -2910,7 +2910,7 @@ namespace Ogre
     std::pair<uint8,uint8> Terrain::getLayerBlendTextureIndex(uint8 layerIndex) const
     {
         assert(layerIndex > 0 && layerIndex < mLayers.size());
-        uint8 idx = layerIndex - 1;
+        const uint8 idx = layerIndex - 1;
         return std::pair<uint8, uint8>(idx / 4, idx % 4);
     }
     //---------------------------------------------------------------------
@@ -3062,7 +3062,7 @@ namespace Ogre
             newLightmapExtraRect.merge(mDirtyLightmapFromNeighboursRect);
             mDirtyLightmapFromNeighboursRect.setNull();
         }
-        uint8 newMask = ddres.remainingTypeMask | mDerivedUpdatePendingMask;
+        const uint8 newMask = ddres.remainingTypeMask | mDerivedUpdatePendingMask;
         if (newMask)
         {
             // trigger again
@@ -3127,7 +3127,7 @@ namespace Ogre
     {
         // Widen the rectangle by 1 element in all directions since height
         // changes affect neighbours normals
-        Rect widenedRect(
+        const Rect widenedRect(
             std::max(0, rect.left - 1),
             std::max(0, rect.top - 1),
             std::min((int32)mSize, rect.right + 1),
@@ -3176,8 +3176,8 @@ namespace Ogre
 
                 // encode as RGB, object space
                 // invert the Y to deal with image space
-                long storeX = x - widenedRect.left;
-                long storeY = widenedRect.bottom - y - 1;
+                const long storeX = x - widenedRect.left;
+                const long storeY = widenedRect.bottom - y - 1;
 
                 uint8* pStore = pData + ((storeY * widenedRect.width()) + storeX) * 3;
                 *pStore++ = static_cast<uint8>((cumulativeNormal.x + 1.0f) * 0.5f * 255.0f);
@@ -3248,13 +3248,13 @@ namespace Ogre
             p.redefine(Vector3::UNIT_X, Vector3(vec.x < 0.0 ? minHeight : maxHeight, 0, 0));
             break;
         }
-        float verticalVal = vec.dotProduct(p.normal);
+        const float verticalVal = vec.dotProduct(p.normal);
 
         if (Math::RealEqual(verticalVal, 0.0))
             return;
 
         Vector3 corners[4];
-        Real startHeight = verticalVal < 0.0 ? maxHeight : minHeight;
+        const Real startHeight = verticalVal < 0.0 ? maxHeight : minHeight;
         getPoint(inRect.left, inRect.top, startHeight, &corners[0]);
         getPoint(inRect.right-1, inRect.top, startHeight, &corners[1]);
         getPoint(inRect.left, inRect.bottom-1, startHeight, &corners[2]);
@@ -3262,17 +3262,17 @@ namespace Ogre
 
         for (auto & corner : corners)
         {
-            Ray ray(corner + mPos, vec);
-            std::pair<bool, Real> rayHit = ray.intersects(p);
+            const Ray ray(corner + mPos, vec);
+            const std::pair<bool, Real> rayHit = ray.intersects(p);
             if(rayHit.first)
             {
-                Vector3 pt = ray.getPoint(rayHit.second);
+                const Vector3 pt = ray.getPoint(rayHit.second);
                 // convert back to terrain point
                 Vector3 terrainHitPos;
                 getTerrainPosition(pt, &terrainHitPos);
                 // build rectangle which has rounded down & rounded up values
                 // remember right & bottom are exclusive
-                Rect mergeRect(
+                const Rect mergeRect(
                     (terrainHitPos.x * (mSize - 1)),
                     (terrainHitPos.y * (mSize - 1)),
                     (terrainHitPos.x * (float)(mSize - 1) + 0.5) + 1,
@@ -3301,7 +3301,7 @@ namespace Ogre
 
         // widenedRect now contains terrain point space version of the area we
         // need to calculate. However, we need to calculate in lightmap image space
-        float terrainToLightmapScale = (float)mLightmapSizeActual / (float)mSize;
+        const float terrainToLightmapScale = (float)mLightmapSizeActual / (float)mSize;
         widenedRect.left = (widenedRect.left * terrainToLightmapScale);
         widenedRect.right = (widenedRect.right * terrainToLightmapScale);
         widenedRect.top = (widenedRect.top * terrainToLightmapScale);
@@ -3319,7 +3319,7 @@ namespace Ogre
         PixelBox* pixbox = OGRE_NEW PixelBox(static_cast<uint32>(widenedRect.width()),
                                              static_cast<uint32>(widenedRect.height()), 1, PF_L8, pData);
 
-        Real heightPad = (getMaxHeight() - getMinHeight()) * 1.0e-3f;
+        const Real heightPad = (getMaxHeight() - getMinHeight()) * 1.0e-3f;
 
         for (long y = widenedRect.top; y < widenedRect.bottom; ++y)
         {
@@ -3328,8 +3328,8 @@ namespace Ogre
                 float litVal = 1.0f;
 
                 // convert to terrain space (not points, allow this to go between points)
-                float Tx = (float)x / (float)(mLightmapSizeActual-1);
-                float Ty = (float)y / (float)(mLightmapSizeActual-1);
+                const float Tx = (float)x / (float)(mLightmapSizeActual-1);
+                const float Ty = (float)y / (float)(mLightmapSizeActual-1);
 
                 // get world space point
                 // add a little height padding to stop shadowing self
@@ -3337,19 +3337,19 @@ namespace Ogre
                 getPosition(Tx, Ty, getHeightAtTerrainPosition(Tx, Ty) + heightPad, &wpos);
                 wpos += getPosition();
                 // build ray, cast backwards along light direction
-                Ray ray(wpos, -lightVec);
+                const Ray ray(wpos, -lightVec);
 
                 // Cascade into neighbours when casting, but don't travel further
                 // than world size
-                std::pair<bool, Vector3> rayHit = rayIntersects(ray, true, mWorldSize);
+                const std::pair<bool, Vector3> rayHit = rayIntersects(ray, true, mWorldSize);
 
                 if (rayHit.first)
                     litVal = 0.0f;
 
                 // encode as L8
                 // invert the Y to deal with image space
-                long storeX = x - widenedRect.left;
-                long storeY = widenedRect.bottom - y - 1;
+                const long storeX = x - widenedRect.left;
+                const long storeY = widenedRect.bottom - y - 1;
 
                 uint8* pStore = pData + ((storeY * widenedRect.width()) + storeX);
                 *pStore = (unsigned char)(litVal * 255.0);
@@ -3512,8 +3512,8 @@ namespace Ogre
             else
             {
                 // initialise to full-bright
-                Box box(0, 0, mLightmapSizeActual, mLightmapSizeActual);
-                HardwarePixelBufferSharedPtr buf = mLightmap->getBuffer();
+                const Box box(0, 0, mLightmapSizeActual, mLightmapSizeActual);
+                const HardwarePixelBufferSharedPtr buf = mLightmap->getBuffer();
                 uint8* pInit = buf->lock(box, HardwarePixelBuffer::HBL_DISCARD).data;
                 memset(pInit, 255, mLightmapSizeActual * mLightmapSizeActual);
                 buf->unlock();
@@ -3553,8 +3553,8 @@ namespace Ogre
             else
             {
                 // initialise to black
-                Box box(0, 0, mCompositeMapSizeActual, mCompositeMapSizeActual);
-                HardwarePixelBufferSharedPtr buf = mCompositeMap->getBuffer();
+                const Box box(0, 0, mCompositeMapSizeActual, mCompositeMapSizeActual);
+                const HardwarePixelBufferSharedPtr buf = mCompositeMap->getBuffer();
                 uint8* pInit = buf->lock(box, HardwarePixelBuffer::HBL_DISCARD).data;
                 memset(pInit, 0, mCompositeMapSizeActual * mCompositeMapSizeActual * 4);
                 buf->unlock();
@@ -3651,7 +3651,7 @@ namespace Ogre
 
         if (!mDirtyGeometryRectForNeighbours.isNull())
         {
-            Rect dirtyRectForNeighbours(mDirtyGeometryRectForNeighbours);
+            const Rect dirtyRectForNeighbours(mDirtyGeometryRectForNeighbours);
             mDirtyGeometryRectForNeighbours.setNull();
             // calculate light update rectangle
             const Vector3& lightVec = TerrainGlobalOptions::getSingleton().getLightMapDirection();
@@ -3660,7 +3660,7 @@ namespace Ogre
 
             for (int i = 0; i < (int)NEIGHBOUR_COUNT; ++i)
             {
-                NeighbourIndex ni = static_cast<NeighbourIndex>(i);
+                const NeighbourIndex ni = static_cast<NeighbourIndex>(i);
                 Terrain* neighbour = getNeighbour(ni);
                 if (!neighbour)
                     continue;
@@ -3668,8 +3668,8 @@ namespace Ogre
                 // Intersect the incoming rectangles with the edge regions related to this neighbour
                 Rect edgeRect;
                 getEdgeRect(ni, 2, &edgeRect);
-                Rect heightEdgeRect = edgeRect.intersect(dirtyRectForNeighbours);
-                Rect lightmapEdgeRect = edgeRect.intersect(lightmapRect);
+                const Rect heightEdgeRect = edgeRect.intersect(dirtyRectForNeighbours);
+                const Rect lightmapEdgeRect = edgeRect.intersect(lightmapRect);
 
                 if (!heightEdgeRect.isNull() || !lightmapRect.isNull())
                 {
@@ -3715,7 +3715,7 @@ namespace Ogre
                 {
                     uint32 nx, ny;
                     getNeighbourPoint(index, x, y, &nx, &ny);
-                    float neighbourHeight = neighbour->getHeightAtPoint(nx, ny); 
+                    const float neighbourHeight = neighbour->getHeightAtPoint(nx, ny); 
                     if (!Math::RealEqual(neighbourHeight, getHeightAtPoint(x, y), 1e-3f))
                     {
                         setHeightAtPoint(x, y, neighbourHeight);
@@ -3995,7 +3995,7 @@ namespace Ogre
         if (Math::RealEqual(tDir.x, 0.0f, 1e-4) && Math::RealEqual(tDir.y, 0.0f, 1e-4))
             return 0;
 
-        Ray terrainRay(tPos, tDir);
+        const Ray terrainRay(tPos, tDir);
         // Intersect with boundary planes 
         // Only collide with the positive (exit) side of the plane, because we may be
         // querying from a point outside ourselves if we've cascaded more than once
@@ -4031,11 +4031,11 @@ namespace Ogre
         if (dist * mWorldSize > distanceLimit)
             return 0;
 
-        Vector3 terrainIntersectPos = terrainRay.getPoint(dist);
-        Real x = terrainIntersectPos.x;
-        Real y = terrainIntersectPos.y;
-        Real dx = tDir.x;
-        Real dy = tDir.y;
+        const Vector3 terrainIntersectPos = terrainRay.getPoint(dist);
+        const Real x = terrainIntersectPos.x;
+        const Real y = terrainIntersectPos.y;
+        const Real dx = tDir.x;
+        const Real dy = tDir.y;
 
         // Never return diagonal directions, we will navigate those recursively anyway
         if (Math::RealEqual(x, 1.0f, 1e-4f) && dx > 0)
@@ -4145,13 +4145,13 @@ namespace Ogre
     //---------------------------------------------------------------------
     size_t Terrain::_getNumIndexesForBatchSize(uint16 batchSize)
     {
-        size_t mainIndexesPerRow = batchSize * 2 + 1;
-        size_t numRows = batchSize - 1;
-        size_t mainIndexCount = mainIndexesPerRow * numRows;
+        const size_t mainIndexesPerRow = batchSize * 2 + 1;
+        const size_t numRows = batchSize - 1;
+        const size_t mainIndexCount = mainIndexesPerRow * numRows;
         // skirts share edges, so they take 1 less row per side than batchSize, 
         // but with 2 extra at the end (repeated) to finish the strip
         // * 2 for the vertical line, * 4 for the sides, +2 to finish
-        size_t skirtIndexCount = (batchSize - 1) * 2 * 4 + 2;
+        const size_t skirtIndexCount = (batchSize - 1) * 2 * 4 + 2;
         return mainIndexCount + skirtIndexCount;
 
     }
@@ -4184,15 +4184,15 @@ namespace Ogre
         // and one extra index, which is the degenerate triangle and also turning
         // around the winding
 
-        uint16 rowSize = vdatasize * vertexIncrement;
-        uint16 numRows = batchSize - 1;
+        const uint16 rowSize = vdatasize * vertexIncrement;
+        const uint16 numRows = batchSize - 1;
 
         // Start on the right
         uint16 currentVertex = (batchSize - 1) * vertexIncrement;
         // but, our quad area might not start at 0 in this vertex data
         // offsets are at main terrain resolution, remember
-        uint16 columnStart = xoffset;
-        uint16 rowStart = yoffset;
+        const uint16 columnStart = xoffset;
+        const uint16 rowStart = yoffset;
         currentVertex += rowStart * vdatasize + columnStart;
         bool rightToLeft = true;
         for (uint16 r = 0; r < numRows; ++r)
@@ -4270,11 +4270,11 @@ namespace Ogre
         uint16 numSkirtRowsCols, uint16 skirtRowColSkip)
     {
         // row / col in main vertex resolution
-        uint16 row = mainIndex / vdatasize;
-        uint16 col = mainIndex % vdatasize;
+        const uint16 row = mainIndex / vdatasize;
+        const uint16 col = mainIndex % vdatasize;
 
         // skirts are after main vertices, so skip them
-        uint16 base = vdatasize * vdatasize;
+        const uint16 base = vdatasize * vdatasize;
 
         // The layout in vertex data is:
         // 1. row skirts
@@ -4286,13 +4286,13 @@ namespace Ogre
         // which is already relative
         if (isCol)
         {
-            uint16 skirtNum = col / skirtRowColSkip;
-            uint16 colbase = numSkirtRowsCols * vdatasize;
+            const uint16 skirtNum = col / skirtRowColSkip;
+            const uint16 colbase = numSkirtRowsCols * vdatasize;
             return base + colbase + vdatasize * skirtNum + row;
         }
         else
         {
-            uint16 skirtNum = row / skirtRowColSkip;
+            const uint16 skirtNum = row / skirtRowColSkip;
             return base + vdatasize * skirtNum + col;
         }
 
@@ -4314,7 +4314,7 @@ namespace Ogre
 
             if(mIsLoaded)
             {
-                Rect dRect(0, 0, mSize, mSize);
+                const Rect dRect(0, 0, mSize, mSize);
                 dirtyRect(dRect);
                 update();
             }
@@ -4331,13 +4331,13 @@ namespace Ogre
             // load full HeightData
             load(0,true);
 
-            size_t numVertices = newSize * newSize;
+            const size_t numVertices = newSize * newSize;
 
-            PixelBox src(mSize, mSize, 1, Ogre::PF_FLOAT32_R, (void*)getHeightData());
+            const PixelBox src(mSize, mSize, 1, Ogre::PF_FLOAT32_R, (void*)getHeightData());
 
             float* tmpData = OGRE_ALLOC_T(float, numVertices, MEMCATEGORY_GENERAL);
 
-            PixelBox dst(newSize, newSize, 1, Ogre::PF_FLOAT32_R, tmpData);
+            const PixelBox dst(newSize, newSize, 1, Ogre::PF_FLOAT32_R, tmpData);
 
             Image::scale(src, dst, Image::FILTER_BILINEAR);
 
@@ -4405,7 +4405,7 @@ namespace Ogre
     HardwareVertexBufferSharedPtr Terrain::DefaultGpuBufferAllocator::getVertexBuffer(
         VBufList& list, size_t vertexSize, size_t numVertices)
     {
-        size_t sz = vertexSize * numVertices;
+        const size_t sz = vertexSize * numVertices;
         for (VBufList::iterator i = list.begin(); i != list.end(); ++i)
         {
             if ((*i)->getSizeInBytes() == sz)
@@ -4433,14 +4433,14 @@ namespace Ogre
         uint16 vdatasize, size_t vertexIncrement, uint16 xoffset, uint16 yoffset, uint16 numSkirtRowsCols, 
         uint16 skirtRowColSkip)
     {
-        uint32 hsh = hashIndexBuffer(batchSize, vdatasize, vertexIncrement, xoffset, yoffset, 
+        const uint32 hsh = hashIndexBuffer(batchSize, vdatasize, vertexIncrement, xoffset, yoffset, 
             numSkirtRowsCols, skirtRowColSkip);
 
-        IBufMap::iterator i = mSharedIBufMap.find(hsh);
+        const IBufMap::iterator i = mSharedIBufMap.find(hsh);
         if (i == mSharedIBufMap.end())
         {
             // create new
-            size_t indexCount = Terrain::_getNumIndexesForBatchSize(batchSize);
+            const size_t indexCount = Terrain::_getNumIndexesForBatchSize(batchSize);
             HardwareIndexBufferSharedPtr ret = HardwareBufferManager::getSingleton()
                 .createIndexBuffer(HardwareIndexBuffer::IT_16BIT, indexCount, 
                 HardwareBuffer::HBU_STATIC_WRITE_ONLY);
@@ -4497,7 +4497,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Terrain::decreaseLodLevel()
     {
-        int lodLevel = mLodManager->getTargetLodLevel() + 1;
+        const int lodLevel = mLodManager->getTargetLodLevel() + 1;
         if( lodLevel>0 && lodLevel<mNumLodLevels )
             mLodManager->updateToLodLevel(lodLevel);
     }
@@ -4508,7 +4508,7 @@ namespace Ogre
         OGRE_LOCK_RW_MUTEX_READ(mNeighbourMutex);
         for (int i = 0; i < (int)NEIGHBOUR_COUNT; ++i)
         {
-            NeighbourIndex ni = static_cast<NeighbourIndex>(i);
+            const NeighbourIndex ni = static_cast<NeighbourIndex>(i);
             Terrain* neighbour = getNeighbour(ni);
             if (!neighbour)
                 continue;

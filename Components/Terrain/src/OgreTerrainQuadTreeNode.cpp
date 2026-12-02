@@ -68,10 +68,10 @@ namespace Ogre
     {
         if (terrain->getMaxBatchSize() < size)
         {
-            uint16 childSize = (uint16)(((size - 1) * 0.5f) + 1);
-            uint16 childOff = childSize - 1;
-            uint16 childLod = lod - 1; // LOD levels decrease down the tree (higher detail)
-            uint16 childDepth = depth + 1;
+            const uint16 childSize = (uint16)(((size - 1) * 0.5f) + 1);
+            const uint16 childOff = childSize - 1;
+            const uint16 childLod = lod - 1; // LOD levels decrease down the tree (higher detail)
+            const uint16 childDepth = depth + 1;
             // create children
             mChildren[0] = OGRE_NEW TerrainQuadTreeNode(terrain, this, xoff, yoff, childSize, childLod, childDepth);
             mChildren[1] = OGRE_NEW TerrainQuadTreeNode(terrain, this, xoff + childOff, yoff, childSize, childLod, childDepth);
@@ -118,9 +118,9 @@ namespace Ogre
 
         // Local centre calculation
         // Because of pow2 + 1 there is always a middle point
-        uint16 midoffset = (size - 1) / 2;
-        uint16 midpointx = mOffsetX + midoffset;
-        uint16 midpointy = mOffsetY + midoffset;
+        const uint16 midoffset = (size - 1) / 2;
+        const uint16 midpointx = mOffsetX + midoffset;
+        const uint16 midpointy = mOffsetY + midoffset;
         // derive the local centre, but give it a height of 0
         // TODO - what if we actually centred this at the terrain height at this point?
         // would this be better?
@@ -388,7 +388,7 @@ namespace Ogre
 
                     child->postDeltaCalculation(rect);
 
-                    Real childDelta = child->getLodLevel(child->getLodCount()-1)->calcMaxHeightDelta;
+                    const Real childDelta = child->getLodLevel(child->getLodCount()-1)->calcMaxHeightDelta;
                     if (childDelta > maxChildDelta)
                     {
                         childWithMaxHeightDelta = child;
@@ -499,7 +499,7 @@ namespace Ogre
         const Rect& rect, bool cpuData)
     {
         //Check that we really intersect the dirty rect. This avoid assertion errors further down the line.
-        Rect updateRect = rect.intersect(Rect(mOffsetX, mOffsetY, mBoundaryX, mBoundaryY));
+        const Rect updateRect = rect.intersect(Rect(mOffsetX, mOffsetY, mBoundaryX, mBoundaryY));
         if (!updateRect.isNull())
         {
             // Do we have vertex data?
@@ -536,7 +536,7 @@ namespace Ogre
                     // merge bounds from children
                     AxisAlignedBox childBox = mChildren[i]->getBoundingBox();
                     // this box is relative to child centre
-                    Vector3 boxoffset = mChildren[i]->getLocalCentre() - getLocalCentre();
+                    const Vector3 boxoffset = mChildren[i]->getLocalCentre() - getLocalCentre();
                     childBox.setMinimum(childBox.getMinimum() + boxoffset);
                     childBox.setMaximum(childBox.getMaximum() + boxoffset);
                     mAABB.merge(childBox);
@@ -602,7 +602,7 @@ namespace Ogre
 
             // Calculate number of vertices
             // Base geometry size * size
-            size_t baseNumVerts = (size_t)Math::Sqr(mVertexDataRecord->size);
+            const size_t baseNumVerts = (size_t)Math::Sqr(mVertexDataRecord->size);
             size_t numVerts = baseNumVerts;
             // Now add space for skirts
             // Skirts will be rendered as copies of the edge vertices translated downwards
@@ -611,7 +611,7 @@ namespace Ogre
             // more unnecessary overdraw, so we'll use more vertices
             // You need 2^levels + 1 rows of full resolution (max 129) vertex copies, plus
             // the same number of columns. There are common vertices at intersections
-            uint16 levels = mVertexDataRecord->treeLevels;
+            const uint16 levels = mVertexDataRecord->treeLevels;
             mVertexDataRecord->numSkirtRowsCols = (uint16)(Math::Pow(2, levels) + 1);
             mVertexDataRecord->skirtRowColSkip = (mVertexDataRecord->size - 1) / (mVertexDataRecord->numSkirtRowsCols - 1);
             numVerts += mVertexDataRecord->size * mVertexDataRecord->numSkirtRowsCols;
@@ -628,7 +628,7 @@ namespace Ogre
             mVertexDataRecord->cpuVertexData->vertexStart = 0;
             mVertexDataRecord->cpuVertexData->vertexCount = numVerts;
 
-            Rect updateRect(mOffsetX, mOffsetY, mBoundaryX, mBoundaryY);
+            const Rect updateRect(mOffsetX, mOffsetY, mBoundaryX, mBoundaryY);
             updateVertexBuffer(posbuf, deltabuf, updateRect);
             bufbind->setBinding(POSITION_BUFFER, posbuf);
             bufbind->setBinding(DELTA_BUFFER, deltabuf);
@@ -646,9 +646,9 @@ namespace Ogre
         resetBounds(rect);
 
         // Main data
-        uint16 inc = (mTerrain->getSize()-1) / (mVertexDataRecord->resolution-1);
-        long destOffsetX = rect.left <= mOffsetX ? 0 : (rect.left - mOffsetX) / inc;
-        long destOffsetY = rect.top <= mOffsetY ? 0 : (rect.top - mOffsetY) / inc;
+        const uint16 inc = (mTerrain->getSize()-1) / (mVertexDataRecord->resolution-1);
+        const long destOffsetX = rect.left <= mOffsetX ? 0 : (rect.left - mOffsetX) / inc;
+        const long destOffsetY = rect.top <= mOffsetY ? 0 : (rect.top - mOffsetY) / inc;
         // Fill the buffers
 
         HardwareBuffer::LockOptions lockMode;
@@ -662,10 +662,10 @@ namespace Ogre
             lockMode = HardwareBuffer::HBL_DISCARD;
         }
 
-        Real uvScale = 1.0f / (mTerrain->getSize() - 1);
+        const Real uvScale = 1.0f / (mTerrain->getSize() - 1);
         const float* pBaseHeight = mTerrain->getHeightData(rect.left, rect.top);
         const float* pBaseDelta = mTerrain->getDeltaData(rect.left, rect.top);
-        uint16 rowskip = mTerrain->getSize() * inc;
+        const uint16 rowskip = mTerrain->getSize() * inc;
         uint16 destPosRowSkip = 0, destDeltaRowSkip = 0;
         unsigned char* pRootPosBuf = 0;
         unsigned char* pRootDeltaBuf = 0;
@@ -690,7 +690,7 @@ namespace Ogre
         }
         Vector3 pos;
 
-        bool vcompress = mTerrain->_getUseVertexCompression();
+        const bool vcompress = mTerrain->_getUseVertexCompression();
 
         for (uint16 y = rect.top; y < rect.bottom; y += inc)
         {
@@ -741,7 +741,7 @@ namespace Ogre
 
         // Skirts now
         // skirt spacing based on top-level resolution (* inc to cope with resolution which is not the max)
-        uint16 skirtSpacing = mVertexDataRecord->skirtRowColSkip * inc;
+        const uint16 skirtSpacing = mVertexDataRecord->skirtRowColSkip * inc;
         Vector3 skirtOffset;
         mTerrain->getVector(0, 0, -mTerrain->getSkirtSize(), &skirtOffset);
 
@@ -849,7 +849,7 @@ namespace Ogre
             {
                 if (pPosBuf)
                 {
-                    float height = mTerrain->getHeightAtPoint(x, y);
+                    const float height = mTerrain->getHeightAtPoint(x, y);
                     mTerrain->getPoint(x, y, height, &pos);
                     // relative to local centre
                     pos -= mLocalCentre;
@@ -918,11 +918,11 @@ namespace Ogre
     {
         const VertexDataRecord* vdr = getVertexDataRecord();
         // row / col in main vertex resolution
-        uint16 row = mainIndex / vdr->size;
-        uint16 col = mainIndex % vdr->size;
+        const uint16 row = mainIndex / vdr->size;
+        const uint16 col = mainIndex % vdr->size;
 
         // skrits are after main vertices, so skip them
-        uint16 base = vdr->size * vdr->size;
+        const uint16 base = vdr->size * vdr->size;
 
         // The layout in vertex data is:
         // 1. row skirts
@@ -934,13 +934,13 @@ namespace Ogre
         // which is already relative
         if (isCol)
         {
-            uint16 skirtNum = col / vdr->skirtRowColSkip;
-            uint16 colbase = vdr->numSkirtRowsCols * vdr->size;
+            const uint16 skirtNum = col / vdr->skirtRowColSkip;
+            const uint16 colbase = vdr->numSkirtRowsCols * vdr->size;
             return base + colbase + vdr->size * skirtNum + row;
         }
         else
         {
-            uint16 skirtNum = row / vdr->skirtRowColSkip;
+            const uint16 skirtNum = row / vdr->skirtRowColSkip;
             return base + vdr->size * skirtNum + col;
         }
 
@@ -971,14 +971,14 @@ namespace Ogre
         const VertexDataRecord* vdr = getVertexDataRecord();
 
         // Ratio of the main terrain resolution in relation to this vertex data resolution
-        uint16 resolutionRatio = (mTerrain->getSize() - 1) / (vdr->resolution - 1);
+        const uint16 resolutionRatio = (mTerrain->getSize() - 1) / (vdr->resolution - 1);
         // At what frequency do we sample the vertex data we're using?
         // mSize is the coverage in terms of the original terrain data (not split to fit in 16-bit)
         uint16 vertexIncrement = (mSize-1) / (batchSize-1);
         // however, the vertex data we're referencing may not be at the full resolution anyway
         vertexIncrement /= resolutionRatio;
-        uint16 vdatasizeOffsetX = (mOffsetX - mNodeWithVertexData->mOffsetX) / resolutionRatio;
-        uint16 vdatasizeOffsetY = (mOffsetY - mNodeWithVertexData->mOffsetY) / resolutionRatio;
+        const uint16 vdatasizeOffsetX = (mOffsetX - mNodeWithVertexData->mOffsetX) / resolutionRatio;
+        const uint16 vdatasizeOffsetY = (mOffsetY - mNodeWithVertexData->mOffsetY) / resolutionRatio;
 
         destData->indexBuffer = mTerrain->getGpuBufferAllocator()->getSharedIndexBuffer(batchSize, vdr->size,
             vertexIncrement, vdatasizeOffsetX, vdatasizeOffsetY,
@@ -1090,7 +1090,7 @@ namespace Ogre
     {
         if (pointIntersectsNode(x, y))
         {
-            Vector3 localPos = pos - mLocalCentre;
+            const Vector3 localPos = pos - mLocalCentre;
             mAABB.merge(localPos);
             mBoundingRadius = std::max(mBoundingRadius, localPos.length());
 
@@ -1205,7 +1205,7 @@ namespace Ogre
         {
 
             // no children were within their LOD ranges, so we should consider our own
-            Vector3 localPos = cam->getDerivedPosition() - mLocalCentre - mTerrain->getPosition();
+            const Vector3 localPos = cam->getDerivedPosition() - mLocalCentre - mTerrain->getPosition();
             Real dist;
             if (TerrainGlobalOptions::getSingleton().getUseRayBoxDistanceCalculation())
             {
@@ -1213,8 +1213,8 @@ namespace Ogre
                 // head towards centre of the box (note, box may not cover mLocalCentre because of height)
                 Vector3 dir(mAABB.getCenter() - localPos);
                 dir.normalise();
-                Ray ray(localPos, dir);
-                std::pair<bool, Real> intersectRes = Math::intersects(ray, mAABB);
+                const Ray ray(localPos, dir);
+                const std::pair<bool, Real> intersectRes = Math::intersects(ray, mAABB);
 
                 // ray will always intersect, we just want the distance
                 dist = intersectRes.second;
@@ -1229,9 +1229,9 @@ namespace Ogre
             }
 
             // Do material LOD
-            MaterialPtr material = getMaterial();
+            const MaterialPtr material = getMaterial();
             const LodStrategy *materialStrategy = material->getLodStrategy();
-            Real lodValue = materialStrategy->getValue(this, cam);
+            const Real lodValue = materialStrategy->getValue(this, cam);
             // Get the index at this biased depth
             mMaterialLodIndex = material->getLodIndex(lodValue);
 
@@ -1290,7 +1290,7 @@ namespace Ogre
                                 // Any higher LODs?
                                 if (i != mLodLevels.begin())
                                 {
-                                    LodLevelList::iterator prev = i - 1;
+                                    const LodLevelList::iterator prev = i - 1;
                                     distTotal -= (*prev)->lastTransitionDist;
                                 }
                             }
@@ -1302,8 +1302,8 @@ namespace Ogre
                                 distTotal -= childLod->lastTransitionDist;
                             }
                             // fade from 0 to 1 in the last 25% of the distance
-                            Real distMorphRegion = distTotal * 0.25f;
-                            Real distRemain = distTransition - dist;
+                            const Real distMorphRegion = distTotal * 0.25f;
+                            const Real distRemain = distTransition - dist;
 
                             mLodTransition = 1.0f - (distRemain / distMorphRegion);
                             mLodTransition = std::min(1.0f, mLodTransition);
