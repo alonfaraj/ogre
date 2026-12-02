@@ -265,7 +265,7 @@ namespace Ogre {
     void ParticleSystem::removeEmitter(unsigned short index)
     {
         assert(index < mEmitters.size() && "Emitter index out of bounds!");
-        ParticleEmitterList::iterator ei = mEmitters.begin() + index;
+        const ParticleEmitterList::iterator ei = mEmitters.begin() + index;
         ParticleSystemManager::getSingleton()._destroyEmitter(*ei);
         mEmitters.erase(ei);
     }
@@ -310,7 +310,7 @@ namespace Ogre {
     void ParticleSystem::removeAffector(unsigned short index)
     {
         assert(index < mAffectors.size() && "Affector index out of bounds!");
-        ParticleAffectorList::iterator ai = mAffectors.begin() + index;
+        const ParticleAffectorList::iterator ai = mAffectors.begin() + index;
         ParticleSystemManager::getSingleton()._destroyAffector(*ai);
         mAffectors.erase(ai);
     }
@@ -386,7 +386,7 @@ namespace Ogre {
     void ParticleSystem::setParticleQuota(size_t size)
     {
         // Never shrink below size()
-        size_t currSize = mParticlePool.size();
+        const size_t currSize = mParticlePool.size();
 
         if( currSize < size )
         {
@@ -436,14 +436,14 @@ namespace Ogre {
         if (!mParentNode)
             return;
 
-        Real nonvisibleTimeout = mNonvisibleTimeoutSet ?
+        const Real nonvisibleTimeout = mNonvisibleTimeoutSet ?
             mNonvisibleTimeout : msDefaultNonvisibleTimeout;
 
         if (nonvisibleTimeout > 0)
         {
             // Check whether it's been more than one frame (update is ahead of
             // camera notification by one frame because of the ordering)
-            long frameDiff = Root::getSingleton().getNextFrameNumber() - mLastVisibleFrame;
+            const long frameDiff = Root::getSingleton().getNextFrameNumber() - mLastVisibleFrame;
             if (frameDiff > 1 || frameDiff < 0) // < 0 if wrap only
             {
                 mTimeSinceLastVisible += timeElapsed;
@@ -464,7 +464,7 @@ namespace Ogre {
         // Initialise emitted emitters list if not done already
         initialiseEmittedEmitters();
 
-        Real iterationInterval = mIterationIntervalSet ? 
+        const Real iterationInterval = mIterationIntervalSet ? 
             mIterationInterval : msDefaultIterationInterval;
         if (iterationInterval > 0)
         {
@@ -635,14 +635,14 @@ namespace Ogre {
         if(!requested) 
             return;
 
-        Real timeInc = timeElapsed / requested;
+        const Real timeInc = timeElapsed / requested;
 
         for (unsigned int j = 0; j < requested; ++j)
         {
             // Create a new particle & init using emitter
             // The particle is a visual particle if the emit_emitter property of the emitter isn't set 
             Particle* p = 0;
-            String  emitterName = emitter->getEmittedEmitter();
+            const String  emitterName = emitter->getEmittedEmitter();
             if (emitterName.empty())
                 p = createParticle();
             else
@@ -698,7 +698,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ParticleSystem::increasePool(size_t size)
     {
-        size_t oldSize = mParticlePool.size();
+        const size_t oldSize = mParticlePool.size();
 
         // Increase size
         mParticlePool.resize(size);
@@ -865,10 +865,10 @@ namespace Ogre {
                     min.x = min.y = min.z = Math::POS_INFINITY;
                     max.x = max.y = max.z = Math::NEG_INFINITY;
                 }
-                Vector3 halfScale = Vector3::UNIT_SCALE * 0.5;
+                const Vector3 halfScale = Vector3::UNIT_SCALE * 0.5;
                 for (auto p : mActiveParticles)
                 {
-                    Vector3 padding = halfScale * std::max(p->mWidth, p->mHeight);
+                    const Vector3 padding = halfScale * std::max(p->mWidth, p->mHeight);
                     min.makeFloor(p->mPosition - padding);
                     max.makeCeil(p->mPosition + padding);
                 }
@@ -909,7 +909,7 @@ namespace Ogre {
     void ParticleSystem::fastForward(Real time, Real interval)
     {
         // First make sure all transforms are up to date
-        size_t steps = std::lround(time/interval);
+        const size_t steps = std::lround(time/interval);
         for (size_t i = 0; i < steps; i++)
         {
             _update(interval);
@@ -1013,7 +1013,7 @@ namespace Ogre {
 
             // Create time controller when attached
             ControllerManager& mgr = ControllerManager::getSingleton(); 
-            ControllerValueRealPtr updValue(OGRE_NEW ParticleSystemUpdateValue(this));
+            const ControllerValueRealPtr updValue(OGRE_NEW ParticleSystemUpdateValue(this));
             mTimeController = mgr.createFrameTimePassthroughController(updValue);
         }
         else if (!parent && mTimeController)
@@ -1086,8 +1086,8 @@ namespace Ogre {
     void ParticleSystem::configureRenderer(void)
     {
         // Actual allocate particles
-        size_t currSize = mParticlePool.size();
-        size_t size = mPoolSize;
+        const size_t currSize = mParticlePool.size();
+        const size_t size = mPoolSize;
         if( currSize < size )
         {
             this->increasePool(size);
@@ -1189,7 +1189,7 @@ namespace Ogre {
         static RadixSort<ParticlePool, Particle*, float> mRadixSorter;
         if (mRenderer)
         {
-            SortMode sortMode =
+            const SortMode sortMode =
                 cam->getSortMode() == SM_DIRECTION ? SM_DIRECTION : mRenderer->_getSortMode();
 
             if (sortMode == SM_DIRECTION)
@@ -1261,7 +1261,7 @@ namespace Ogre {
             }
         }
 
-        size_t size = mEmittedEmitterPoolSize;
+        const size_t size = mEmittedEmitterPoolSize;
         if( currSize < size && !mEmittedEmitterPool.empty())
         {
             // Increase the pool. Equally distribute over all vectors in the map
@@ -1308,7 +1308,7 @@ namespace Ogre {
             return;
 
         ParticleEmitter* clonedEmitter = 0;
-        size_t maxNumberOfEmitters = size / mEmittedEmitterPool.size(); // equally distribute the number for each emitted emitter list
+        const size_t maxNumberOfEmitters = size / mEmittedEmitterPool.size(); // equally distribute the number for each emitted emitter list
     
         // Run through mEmittedEmitterPool and search for every key (=name) its corresponding emitter in mEmitters
         for (auto& kv : mEmittedEmitterPool)
@@ -1322,7 +1322,7 @@ namespace Ogre {
                 if (name == emitter->getName())
                 {
                     // Found the right emitter, clone each emitter a number of times
-                    size_t oldSize = e.size();
+                    const size_t oldSize = e.size();
                     for (size_t t = oldSize; t < maxNumberOfEmitters; ++t)
                     {
                         clonedEmitter = ParticleSystemManager::getSingleton()._createEmitter(emitter->getType(), this);

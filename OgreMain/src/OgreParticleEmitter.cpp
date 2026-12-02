@@ -235,7 +235,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     static float sampleSphereUniform(const float& maxAngle)
     {
-        float cosMax = -std::cos(maxAngle) + 1; // for maxAngle = pi, cosMax = 2
+        const float cosMax = -std::cos(maxAngle) + 1; // for maxAngle = pi, cosMax = 2
         // see https://corysimon.github.io/articles/uniformdistn-on-sphere/
         return std::acos(1 - cosMax * Math::UnitRandom());
     }
@@ -250,7 +250,7 @@ namespace Ogre
             if (mAngle != Radian(0))
             {
                 // Randomise angle
-                Radian angle(sampleSphereUniform(mAngle.valueRadians()));
+                const Radian angle(sampleSphereUniform(mAngle.valueRadians()));
 
                 // Randomise direction
                 destVector = particleDir.randomDeviant( angle );
@@ -266,7 +266,7 @@ namespace Ogre
             if (mAngle != Radian(0))
             {
                 // Randomise angle
-                Radian angle(sampleSphereUniform(mAngle.valueRadians()));
+                const Radian angle(sampleSphereUniform(mAngle.valueRadians()));
 
                 // Randomise direction
                 destVector = mDirection.randomDeviant(angle, mUp);
@@ -320,7 +320,7 @@ namespace Ogre
                 return mEmissionRate;
             }
 
-            unsigned short intRequest = (unsigned short)mRemainder;
+            const unsigned short intRequest = (unsigned short)mRemainder;
             mRemainder -= intRequest;
 
             // Keep fractions, otherwise a high frame rate will result in zero emissions!
@@ -369,7 +369,7 @@ namespace Ogre
         if (mColourRangeStart != mColourRangeEnd)
         {
             // Randomise
-            ColourValue t(Math::UnitRandom(), Math::UnitRandom(), Math::UnitRandom(), Math::UnitRandom());
+            const ColourValue t(Math::UnitRandom(), Math::UnitRandom(), Math::UnitRandom(), Math::UnitRandom());
             destColour = Math::lerp(mColourRangeStart, mColourRangeEnd, t).getAsBYTE();
         }
         else

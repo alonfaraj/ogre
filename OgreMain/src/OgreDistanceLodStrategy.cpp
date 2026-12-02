@@ -52,13 +52,13 @@ namespace Ogre {
             Viewport *viewport = camera->getViewport();
 
             // Get viewport area
-            Real viewportArea = static_cast<Real>(viewport->getActualWidth() * viewport->getActualHeight());
+            const Real viewportArea = static_cast<Real>(viewport->getActualWidth() * viewport->getActualHeight());
 
             // Get projection matrix (this is done to avoid computation of tan(FOV / 2))
             const Matrix4& projectionMatrix = camera->getProjectionMatrix();
 
             // Compute bias value (note that this is similar to the method used for PixelCountLodStrategy)
-            Real biasValue = viewportArea * projectionMatrix[0][0] * projectionMatrix[1][1];
+            const Real biasValue = viewportArea * projectionMatrix[0][0] * projectionMatrix[1][1];
 
             // Scale squared distance appropriately
             squaredDist *= (mReferenceViewValue / biasValue);
@@ -115,10 +115,10 @@ namespace Ogre {
     void DistanceLodStrategyBase::setReferenceView(Real viewportWidth, Real viewportHeight, Radian fovY)
     {
         // Determine x FOV based on aspect ratio
-        Radian fovX = fovY * (viewportWidth / viewportHeight);
+        const Radian fovX = fovY * (viewportWidth / viewportHeight);
 
         // Determine viewport area
-        Real viewportArea = viewportHeight * viewportWidth;
+        const Real viewportArea = viewportHeight * viewportWidth;
 
         // Compute reference view value based on viewport area and FOVs
         mReferenceViewValue = viewportArea * Math::Tan(fovX * 0.5f) * Math::Tan(fovY * 0.5f);

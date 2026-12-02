@@ -96,8 +96,8 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Viewport::_updateDimensions(void)
     {
-        Real height = (Real) mTarget->getHeight();
-        Real width = (Real) mTarget->getWidth();
+        const Real height = (Real) mTarget->getHeight();
+        const Real width = (Real) mTarget->getWidth();
 
         mActRect = Rect(mRelRect.left * width, mRelRect.top * height, mRelRect.right * width, mRelRect.bottom * height);
 
@@ -216,7 +216,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Viewport::removeListener(Listener* l)
     {
-        ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
+        const ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
         if (i != mListeners.end())
             mListeners.erase(i);
     }

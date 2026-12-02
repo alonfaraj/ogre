@@ -437,9 +437,9 @@ namespace Ogre {
             if (mReflect)
             {
                 // Calculate reflected orientation, use up-vector as fallback axis.
-                Vector3 dir = -mRealOrientation.zAxis();
-                Vector3 rdir = dir.reflect(mReflectPlane.normal);
-                Vector3 up = mRealOrientation.yAxis();
+                const Vector3 dir = -mRealOrientation.zAxis();
+                const Vector3 rdir = dir.reflect(mReflectPlane.normal);
+                const Vector3 up = mRealOrientation.yAxis();
                 mDerivedOrientation = dir.getRotationTo(rdir, up) * mRealOrientation;
 
                 // Calculate reflected position.
@@ -511,7 +511,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Camera::removeListener(Listener* l)
     {
-        ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
+        const ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
         if (i != mListeners.end())
             mListeners.erase(i);
     }
@@ -666,13 +666,13 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Camera::getCameraToViewportRay(Real screenX, Real screenY, Ray* outRay) const
     {
-        Matrix4 inverseVP = (getProjectionMatrix() * getViewMatrix(true)).inverse();
+        const Matrix4 inverseVP = (getProjectionMatrix() * getViewMatrix(true)).inverse();
 
-        Real nx = (2.0f * screenX) - 1.0f;
-        Real ny = 1.0f - (2.0f * screenY);
-        Vector3 nearPoint(nx, ny, -1.f);
+        const Real nx = (2.0f * screenX) - 1.0f;
+        const Real ny = 1.0f - (2.0f * screenY);
+        const Vector3 nearPoint(nx, ny, -1.f);
         // Use midPoint rather than far point to avoid issues with infinite projection
-        Vector3 midPoint (nx, ny,  0.0f);
+        const Vector3 midPoint (nx, ny,  0.0f);
 
         // Get ray origin and ray target on near plane in world space
         Vector3 rayOrigin, rayTarget;
@@ -707,10 +707,10 @@ namespace Ogre {
         {
 
             // Use the corner rays to generate planes
-            Ray ul = getCameraToViewportRay(screenLeft, screenTop);
-            Ray ur = getCameraToViewportRay(screenRight, screenTop);
-            Ray bl = getCameraToViewportRay(screenLeft, screenBottom);
-            Ray br = getCameraToViewportRay(screenRight, screenBottom);
+            const Ray ul = getCameraToViewportRay(screenLeft, screenTop);
+            const Ray ur = getCameraToViewportRay(screenRight, screenTop);
+            const Ray bl = getCameraToViewportRay(screenLeft, screenBottom);
+            const Ray br = getCameraToViewportRay(screenRight, screenBottom);
 
 
             Vector3 normal;
@@ -743,8 +743,8 @@ namespace Ogre {
         {
             // ortho planes are parallel to frustum planes
 
-            Ray ul = getCameraToViewportRay(screenLeft, screenTop);
-            Ray br = getCameraToViewportRay(screenRight, screenBottom);
+            const Ray ul = getCameraToViewportRay(screenLeft, screenTop);
+            const Ray br = getCameraToViewportRay(screenRight, screenBottom);
 
             updateFrustumPlanes();
             outVolume->planes.push_back(
@@ -787,32 +787,32 @@ namespace Ogre {
             return;
 
         // Calculate general projection parameters
-        RealRect vp = calcProjectionParameters();
+        const RealRect vp = calcProjectionParameters();
 
-        Real vpWidth = vp.width();
-        Real vpHeight = -vp.height();
+        const Real vpWidth = vp.width();
+        const Real vpHeight = -vp.height();
 
-        Real wvpLeft   = vp.left + mWLeft * vpWidth;
-        Real wvpRight  = vp.left + mWRight * vpWidth;
-        Real wvpTop    = vp.top - mWTop * vpHeight;
-        Real wvpBottom = vp.top - mWBottom * vpHeight;
+        const Real wvpLeft   = vp.left + mWLeft * vpWidth;
+        const Real wvpRight  = vp.left + mWRight * vpWidth;
+        const Real wvpTop    = vp.top - mWTop * vpHeight;
+        const Real wvpBottom = vp.top - mWBottom * vpHeight;
 
-        Vector3 vp_ul (wvpLeft, wvpTop, -mNearDist);
-        Vector3 vp_ur (wvpRight, wvpTop, -mNearDist);
-        Vector3 vp_bl (wvpLeft, wvpBottom, -mNearDist);
-        Vector3 vp_br (wvpRight, wvpBottom, -mNearDist);
+        const Vector3 vp_ul (wvpLeft, wvpTop, -mNearDist);
+        const Vector3 vp_ur (wvpRight, wvpTop, -mNearDist);
+        const Vector3 vp_bl (wvpLeft, wvpBottom, -mNearDist);
+        const Vector3 vp_br (wvpRight, wvpBottom, -mNearDist);
 
         Affine3 inv = mViewMatrix.inverse();
 
-        Vector3 vw_ul = inv * vp_ul;
-        Vector3 vw_ur = inv * vp_ur;
-        Vector3 vw_bl = inv * vp_bl;
-        Vector3 vw_br = inv * vp_br;
+        const Vector3 vw_ul = inv * vp_ul;
+        const Vector3 vw_ur = inv * vp_ur;
+        const Vector3 vw_bl = inv * vp_bl;
+        const Vector3 vw_br = inv * vp_br;
 
         mWindowClipPlanes.clear();
         if (mProjType == PT_PERSPECTIVE)
         {
-            Vector3 position = getPositionForViewUpdate();
+            const Vector3 position = getPositionForViewUpdate();
             mWindowClipPlanes.push_back(Plane(position, vw_bl, vw_ul));
             mWindowClipPlanes.push_back(Plane(position, vw_ul, vw_ur));
             mWindowClipPlanes.push_back(Plane(position, vw_ur, vw_br));
@@ -1003,20 +1003,20 @@ namespace Ogre {
 
         // find how much the anchor point must be displaced in the plane's
         // constant variable
-        Real delta = planeOffset - anchor.z;
+        const Real delta = planeOffset - anchor.z;
 
         // now set the intersection point and note whether it is a 
         // point at infinity or straddles infinity
         unsigned int i;
         for (i=0; i<4; i++)
         {
-            Real test = dir[i].z * delta;
+            const Real test = dir[i].z * delta;
             if (test == 0.0) {
                 vec[i] = dir[i];
                 infpt[i] = 1;
             }
             else {
-                Real lambda = delta / dir[i].z;
+                const Real lambda = delta / dir[i].z;
                 vec[i] = anchor + (lambda * dir[i]);
                 if(test < 0.0)
                     infpt[i] = 2;
@@ -1033,8 +1033,8 @@ namespace Ogre {
                 // handle the infinite points of intersection;
                 // cases split up into the possible frustum planes 
                 // pieces which may contain a finite intersection point
-                int nextind = (i+1) % 4;
-                int prevind = (i+3) % 4;
+                const int nextind = (i+1) % 4;
+                const int prevind = (i+3) % 4;
                 if ((infpt[prevind] == 0) || (infpt[nextind] == 0))
                 {
                     if (infpt[i] == 1)
@@ -1044,12 +1044,12 @@ namespace Ogre {
                         // handle the intersection points that straddle infinity (back-project)
                         if(infpt[prevind] == 0) 
                         {
-                            Vector3 temp = vec[prevind] - vec[i];
+                            const Vector3 temp = vec[prevind] - vec[i];
                             res.push_back(Vector4(temp.x, temp.y, temp.z, 0.0));
                         }
                         if(infpt[nextind] == 0)
                         {
-                            Vector3 temp = vec[nextind] - vec[i];
+                            const Vector3 temp = vec[nextind] - vec[i];
                             res.push_back(Vector4(temp.x, temp.y, temp.z, 0.0));
                         }
                     }
@@ -1079,10 +1079,10 @@ namespace Ogre {
         if(!intersect3d)
             return;
 
-        Vector3 trCorner = getWorldSpaceCorners()[0];
-        Vector3 tlCorner = getWorldSpaceCorners()[1];
-        Vector3 blCorner = getWorldSpaceCorners()[2];
-        Vector3 brCorner = getWorldSpaceCorners()[3];
+        const Vector3 trCorner = getWorldSpaceCorners()[0];
+        const Vector3 tlCorner = getWorldSpaceCorners()[1];
+        const Vector3 blCorner = getWorldSpaceCorners()[2];
+        const Vector3 brCorner = getWorldSpaceCorners()[3];
 
         // need some sort of rotation that will bring the plane normal to the z axis
         Plane pval = worldPlane;
@@ -1091,10 +1091,10 @@ namespace Ogre {
             pval.normal *= -1.0;
             pval.d *= -1.0;
         }
-        Quaternion invPlaneRot = pval.normal.getRotationTo(Vector3::UNIT_Z);
+        const Quaternion invPlaneRot = pval.normal.getRotationTo(Vector3::UNIT_Z);
 
         // get rotated light
-        Vector3 lPos = invPlaneRot * getDerivedPosition();
+        const Vector3 lPos = invPlaneRot * getDerivedPosition();
         Vector3 vec[4];
         vec[0] = invPlaneRot * trCorner - lPos;
         vec[1] = invPlaneRot * tlCorner - lPos; 
@@ -1102,17 +1102,17 @@ namespace Ogre {
         vec[3] = invPlaneRot * brCorner - lPos; 
 
         // compute intersection points on plane
-        std::vector<Vector4> iPnt = getRayForwardIntersect(lPos, vec, -pval.d);
+        const std::vector<Vector4> iPnt = getRayForwardIntersect(lPos, vec, -pval.d);
 
 
         // return wanted data
         if(intersect3d) 
         {
-            Quaternion planeRot = invPlaneRot.Inverse();
+            const Quaternion planeRot = invPlaneRot.Inverse();
             (*intersect3d).clear();
             for(auto & i : iPnt)
             {
-                Vector3 intersection = planeRot * Vector3(i.x, i.y, i.z);
+                const Vector3 intersection = planeRot * Vector3(i.x, i.y, i.z);
                 (*intersect3d).push_back(Vector4(intersection.x, intersection.y, intersection.z, i.w));
             }
         }

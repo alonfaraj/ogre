@@ -73,30 +73,30 @@ void DefaultDebugDrawer::drawWireBox(const AxisAlignedBox& aabb, const ColourVal
 {
     beginLines();
 
-    int base = mLines.getCurrentVertexCount();
+    const int base = mLines.getCurrentVertexCount();
     for (const auto& corner : aabb.getAllCorners())
     {
         mLines.position(corner);
         mLines.colour(colour);
     }
     // see AxisAlignedBox::getAllCorners
-    int idx[] = {0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 6, 1, 5, 2, 4, 3, 7};
-    for (int i : idx)
+    const int idx[] = {0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 6, 1, 5, 2, 4, 3, 7};
+    for (const int i : idx)
         mLines.index(base + i);
 }
 void DefaultDebugDrawer::drawFrustum(const Frustum* frust)
 {
     beginLines();
 
-    int base = mLines.getCurrentVertexCount();
+    const int base = mLines.getCurrentVertexCount();
     for (const auto& corner : frust->getWorldSpaceCorners())
     {
         mLines.position(corner);
         mLines.colour(frust->getDebugColour());
     }
     // see ConvexBody::define
-    int idx[] = {0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 2, 6, 1, 5, 0, 4, 3, 7};
-    for (int i : idx)
+    const int idx[] = {0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 2, 6, 1, 5, 0, 4, 3, 7};
+    for (const int i : idx)
         mLines.index(base + i);
 }
 void DefaultDebugDrawer::drawSphere(const Sphere & sphere)
@@ -107,29 +107,29 @@ void DefaultDebugDrawer::drawSphere(const Sphere & sphere)
     }
 
     const Vector3 & center = sphere.getCenter();
-    float radius = sphere.getRadius();
+    const float radius = sphere.getRadius();
 
     const Vector3 & camPos = mCameraNode->_getDerivedPosition();
     Vector3 axis = camPos - center;
-    float distance = axis.normalise();
+    const float distance = axis.normalise();
 
     // Unlike std's, Ogre's ACos tolerates domain errors
     const Radian facetAngle = 2 * Math::ACos(1.0f - (0.001f * distance / radius));
-    int facetCount = (int)std::ceil(Math::TWO_PI / facetAngle.valueRadians());
+    const int facetCount = (int)std::ceil(Math::TWO_PI / facetAngle.valueRadians());
 
     // TODO: figure out how this works with non-perspective projection and custom matrices
     // TODO: only draw visible arcs (very big or close spheres could have very many facets)
 
     // Calculate an arbitrary radial orthogonal to the axis
-    Vector3 notParallel = mCameraNode->_getDerivedOrientation().xAxis();
-    Vector3 radial = radius * notParallel.crossProduct(axis).normalisedCopy();
+    const Vector3 notParallel = mCameraNode->_getDerivedOrientation().xAxis();
+    const Vector3 radial = radius * notParallel.crossProduct(axis).normalisedCopy();
 
     beginLines();
-    int base = mLines.getCurrentVertexCount();
+    const int base = mLines.getCurrentVertexCount();
 
     for (int i = 0; i < facetCount; ++i)
     {
-        Radian angle(Math::TWO_PI * i / (float)facetCount);
+        const Radian angle(Math::TWO_PI * i / (float)facetCount);
         mLines.position(center + Quaternion(angle , axis) * radial);
         mLines.colour(ColourValue::White);
         mLines.index(base + i);
@@ -142,7 +142,7 @@ void DefaultDebugDrawer::drawAxis2D(const Affine3& pose, const Matrix3& rot, flo
      *   .------------|\
      *   '------------|/
      */
-     static Vector3 basepos[7] =
+     static const Vector3 basepos[7] =
      {
          // stalk
          Vector3(0, 0.05, 0),
@@ -155,7 +155,7 @@ void DefaultDebugDrawer::drawAxis2D(const Affine3& pose, const Matrix3& rot, flo
          Vector3(0.7, 0.15, 0)
      };
 
-     uint32 base = mAxes.getCurrentVertexCount();
+     const uint32 base = mAxes.getCurrentVertexCount();
      // vertices
      for (const auto& p : basepos)
      {
@@ -171,7 +171,7 @@ void DefaultDebugDrawer::drawAxes(const Affine3& pose, float size)
 {
     beginAxes();
 
-    ColourValue col[3] = {ColourValue(1, 0, 0, 0.8), ColourValue(0, 1, 0, 0.8), ColourValue(0, 0, 1, 0.8)};
+    const ColourValue col[3] = {ColourValue(1, 0, 0, 0.8), ColourValue(0, 1, 0, 0.8), ColourValue(0, 0, 1, 0.8)};
 
     Matrix3 rot[6];
 
@@ -199,8 +199,8 @@ void DefaultDebugDrawer::drawBone(const Node* node, const Affine3& transform)
 {
     beginAxes();
 
-    ColourValue col(0.5, 0, 1, 0.9);
-    Affine3 pose = transform * node->_getFullTransform();
+    const ColourValue col(0.5, 0, 1, 0.9);
+    const Affine3 pose = transform * node->_getFullTransform();
 
     Matrix3 rot[2];
     // x-axis
@@ -212,7 +212,7 @@ void DefaultDebugDrawer::drawBone(const Node* node, const Affine3& transform)
         if(dynamic_cast<const TagPoint*>(child))
             continue;
 
-        float size = child->getPosition().length(); // we can assume relative to parent position
+        const float size = child->getPosition().length(); // we can assume relative to parent position
 
         Matrix3 crot;
         Vector3::UNIT_X.getRotationTo(child->getPosition()).ToRotationMatrix(crot);

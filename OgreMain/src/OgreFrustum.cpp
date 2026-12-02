@@ -199,9 +199,9 @@ namespace Ogre {
         updateFrustumPlanes();
 
         // Get centre of the box
-        Vector3 centre = bound.getCenter();
+        const Vector3 centre = bound.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = bound.getHalfSize();
+        const Vector3 halfSize = bound.getHalfSize();
 
         // For each plane, see if all points are on the negative side
         // If so, object is not visible
@@ -211,7 +211,7 @@ namespace Ogre {
             if (plane == FRUSTUM_PLANE_FAR && mFarDist == 0)
                 continue;
 
-            Plane::Side side = mFrustumPlanes[plane].getSide(centre, halfSize);
+            const Plane::Side side = mFrustumPlanes[plane].getSide(centre, halfSize);
             if (side == Plane::NEGATIVE_SIDE)
             {
                 // ALL corners on negative side therefore out of view
@@ -290,7 +290,7 @@ namespace Ogre {
         if (mCustomProjMatrix)
         {
             // Convert clipspace corners to camera space
-            Matrix4 invProj = mProjMatrix.inverse();
+            const Matrix4 invProj = mProjMatrix.inverse();
             Vector4 topLeft(-1.0f, 1.0f, -1.0f, 1.0f);
             Vector4 bottomRight(1.0f, -1.0f, -1.0f, 1.0f);
 
@@ -311,15 +311,15 @@ namespace Ogre {
             // Calculate general projection parameters
             else if (mProjType == PT_PERSPECTIVE)
             {
-                Radian thetaY (mFOVy * 0.5f);
-                Real tanThetaY = Math::Tan(thetaY);
-                Real tanThetaX = tanThetaY * mAspect;
+                const Radian thetaY (mFOVy * 0.5f);
+                const Real tanThetaY = Math::Tan(thetaY);
+                const Real tanThetaX = tanThetaY * mAspect;
 
-                Real nearFocal = mNearDist / mFocalLength;
-                Real nearOffsetX = mFrustumOffset.x * nearFocal;
-                Real nearOffsetY = mFrustumOffset.y * nearFocal;
-                Real half_w = tanThetaX * mNearDist;
-                Real half_h = tanThetaY * mNearDist;
+                const Real nearFocal = mNearDist / mFocalLength;
+                const Real nearOffsetX = mFrustumOffset.x * nearFocal;
+                const Real nearOffsetY = mFrustumOffset.y * nearFocal;
+                const Real half_w = tanThetaX * mNearDist;
+                const Real half_h = tanThetaY * mNearDist;
 
                 mExtents = RealRect(-half_w + nearOffsetX, +half_h + nearOffsetY,
                                     +half_w + nearOffsetX, -half_h + nearOffsetY);
@@ -327,8 +327,8 @@ namespace Ogre {
             else
             {
                 // Unknown how to apply frustum offset to orthographic camera, just ignore here
-                Real half_w = getOrthoWindowWidth() * 0.5f;
-                Real half_h = getOrthoWindowHeight() * 0.5f;
+                const Real half_w = getOrthoWindowWidth() * 0.5f;
+                const Real half_h = getOrthoWindowHeight() * 0.5f;
 
                 mExtents = RealRect(-half_w, +half_h, +half_w, -half_h);
             }
@@ -340,7 +340,7 @@ namespace Ogre {
     void Frustum::updateFrustumImpl(void) const
     {
         // Common calcs
-        RealRect rect = calcProjectionParameters();
+        const RealRect rect = calcProjectionParameters();
         Real left = rect.left, right = rect.right, top = rect.top, bottom = rect.bottom;
 
         if (!mCustomProjMatrix)
@@ -357,7 +357,7 @@ namespace Ogre {
                     // Don't use getViewMatrix here, incase overrided by 
                     // camera and return a cull frustum view matrix
                     updateView();
-                    Plane plane = mViewMatrix * mObliqueProjPlane;
+                    const Plane plane = mViewMatrix * mObliqueProjPlane;
 
                     // Thanks to Eric Lenyel for posting this calculation 
                     // at www.terathon.com
@@ -380,8 +380,8 @@ namespace Ogre {
                     qVec.w = (1 + mProjMatrix[2][2]) / mProjMatrix[2][3];
 
                     // Calculate the scaled plane vector
-                    Vector4 clipPlane4d(plane.normal.x, plane.normal.y, plane.normal.z, plane.d);
-                    Vector4 c = clipPlane4d * (2 / (clipPlane4d.dotProduct(qVec)));
+                    const Vector4 clipPlane4d(plane.normal.x, plane.normal.y, plane.normal.z, plane.d);
+                    const Vector4 c = clipPlane4d * (2 / (clipPlane4d.dotProduct(qVec)));
 
                     // Replace the third row of the projection matrix
                     mProjMatrix[2][0] = c.x;
@@ -397,14 +397,14 @@ namespace Ogre {
                 // Doesn't optimise manually except division operator, so the
                 // code more self-explaining.
 
-                Real inv_w = 1 / (right - left);
-                Real inv_h = 1 / (top - bottom);
-                Real inv_d = 1 / (mFarDist - mNearDist);
+                const Real inv_w = 1 / (right - left);
+                const Real inv_h = 1 / (top - bottom);
+                const Real inv_d = 1 / (mFarDist - mNearDist);
 
-                Real A = 2 * inv_w;
-                Real B = 2 * inv_h;
-                Real C = - (right + left) * inv_w;
-                Real D = - (top + bottom) * inv_h;
+                const Real A = 2 * inv_w;
+                const Real B = 2 * inv_h;
+                const Real C = - (right + left) * inv_w;
+                const Real D = - (top + bottom) * inv_h;
                 Real q, qn;
                 if (mFarDist == 0)
                 {
@@ -459,7 +459,7 @@ namespace Ogre {
         // Calculate bounding box (local)
         // Box is from 0, down -Z, max dimensions as determined from far plane
         // If infinite view frustum just pick a far value
-        Real farDist = (mFarDist == 0) ? 100000 : mFarDist;
+        const Real farDist = (mFarDist == 0) ? 100000 : mFarDist;
         // Near plane bounds
         Vector3 min(left, bottom, -farDist);
         Vector3 max(right, top, 0);
@@ -468,7 +468,7 @@ namespace Ogre {
         {
             // Some custom projection matrices can have unusual inverted settings
             // So make sure the AABB is the right way around to start with
-            Vector3 tmp = min;
+            const Vector3 tmp = min;
             min.makeFloor(max);
             max.makeCeil(tmp);
         }
@@ -476,7 +476,7 @@ namespace Ogre {
         if (mProjType == PT_PERSPECTIVE)
         {
             // Merge with far plane bounds
-            Real radio = farDist / mNearDist;
+            const Real radio = farDist / mNearDist;
             min.makeFloor(Vector3(left * radio, bottom * radio, -farDist));
             max.makeCeil(Vector3(right * radio, top * radio, 0));
         }
@@ -559,7 +559,7 @@ namespace Ogre {
 
         if (!mCustomViewMatrix)
         {
-            Matrix3 rot;
+            const Matrix3 rot;
             const Quaternion& orientation = getOrientationForViewUpdate();
             const Vector3& position = getPositionForViewUpdate();
 
@@ -637,7 +637,7 @@ namespace Ogre {
         // Renormalise any normals which were not unit length
         for(auto & p : mFrustumPlanes)
         {
-            Real length = p.normal.normalise();
+            const Real length = p.normal.normalise();
             p.d /= length;
         }
 
@@ -657,25 +657,25 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Frustum::updateWorldSpaceCornersImpl(void) const
     {
-        Affine3 eyeToWorld = mViewMatrix.inverse();
+        const Affine3 eyeToWorld = mViewMatrix.inverse();
 
         // Note: Even though we can dealing with general projection matrix here,
         //       but because it's incompatibly with infinite far plane, thus, we
         //       still need to working with projection parameters.
 
         // Calc near plane corners
-        RealRect vp = calcProjectionParameters();
+        const RealRect vp = calcProjectionParameters();
         Real nearLeft = vp.left, nearRight = vp.right, nearBottom = vp.bottom, nearTop = vp.top;
 
         // Treat infinite fardist as some arbitrary far value
-        Real farDist = (mFarDist == 0) ? 100000 : mFarDist;
+        const Real farDist = (mFarDist == 0) ? 100000 : mFarDist;
 
         // Calc far palne corners
-        Real radio = mProjType == PT_PERSPECTIVE ? farDist / mNearDist : 1;
-        Real farLeft = nearLeft * radio;
-        Real farRight = nearRight * radio;
-        Real farBottom = nearBottom * radio;
-        Real farTop = nearTop * radio;
+        const Real radio = mProjType == PT_PERSPECTIVE ? farDist / mNearDist : 1;
+        const Real farLeft = nearLeft * radio;
+        const Real farRight = nearRight * radio;
+        const Real farBottom = nearBottom * radio;
+        const Real farTop = nearTop * radio;
 
         // near
         mWorldSpaceCorners[0] = eyeToWorld * Vector3(nearRight, nearTop, -mNearDist);
@@ -827,7 +827,7 @@ namespace Ogre {
         // Transform light position into camera space
 
         updateView();
-        Vector3 eyeSpacePos = mViewMatrix * sphere.getCenter();
+        const Vector3 eyeSpacePos = mViewMatrix * sphere.getCenter();
 
         // initialise
         *left = *bottom = -1.0f;
@@ -837,15 +837,15 @@ namespace Ogre {
         {
             updateFrustum();
             const Matrix4& projMatrix = getProjectionMatrix();
-            Real r = sphere.getRadius();
-            Real rsq = r * r;
+            const Real r = sphere.getRadius();
+            const Real rsq = r * r;
 
             // early-exit
             if (eyeSpacePos.squaredLength() <= rsq)
                 return false;
 
-            Real Lxz = Math::Sqr(eyeSpacePos.x) + Math::Sqr(eyeSpacePos.z);
-            Real Lyz = Math::Sqr(eyeSpacePos.y) + Math::Sqr(eyeSpacePos.z);
+            const Real Lxz = Math::Sqr(eyeSpacePos.x) + Math::Sqr(eyeSpacePos.z);
+            const Real Lyz = Math::Sqr(eyeSpacePos.y) + Math::Sqr(eyeSpacePos.z);
 
             // Find the tangent planes to the sphere
             // XZ first
@@ -862,28 +862,28 @@ namespace Ogre {
             // two roots?
             if (D > 0)
             {
-                Real sqrootD = Math::Sqrt(D);
+                const Real sqrootD = Math::Sqrt(D);
                 // solve the quadratic to get the components of the normal
-                Real Nx0 = (-b + sqrootD) / (2 * a);
-                Real Nx1 = (-b - sqrootD) / (2 * a);
+                const Real Nx0 = (-b + sqrootD) / (2 * a);
+                const Real Nx1 = (-b - sqrootD) / (2 * a);
                 
                 // Derive Z from this
-                Real Nz0 = (r - Nx0 * eyeSpacePos.x) / eyeSpacePos.z;
-                Real Nz1 = (r - Nx1 * eyeSpacePos.x) / eyeSpacePos.z;
+                const Real Nz0 = (r - Nx0 * eyeSpacePos.x) / eyeSpacePos.z;
+                const Real Nz1 = (r - Nx1 * eyeSpacePos.x) / eyeSpacePos.z;
 
                 // Get the point of tangency
                 // Only consider points of tangency in front of the camera
-                Real Pz0 = (Lxz - rsq) / (eyeSpacePos.z - ((Nz0 / Nx0) * eyeSpacePos.x));
+                const Real Pz0 = (Lxz - rsq) / (eyeSpacePos.z - ((Nz0 / Nx0) * eyeSpacePos.x));
                 if (Pz0 < 0)
                 {
                     // Project point onto near plane in worldspace
-                    Real nearx0 = (Nz0 * mNearDist) / Nx0;
+                    const Real nearx0 = (Nz0 * mNearDist) / Nx0;
                     // now we need to map this to viewport coords
                     // use projection matrix since that will take into account all factors
-                    Vector3 relx0 = projMatrix * Vector3(nearx0, 0, -mNearDist);
+                    const Vector3 relx0 = projMatrix * Vector3(nearx0, 0, -mNearDist);
 
                     // find out whether this is a left side or right side
-                    Real Px0 = -(Pz0 * Nz0) / Nx0;
+                    const Real Px0 = -(Pz0 * Nz0) / Nx0;
                     if (Px0 > eyeSpacePos.x)
                     {
                         *right = std::min(*right, relx0.x);
@@ -893,17 +893,17 @@ namespace Ogre {
                         *left = std::max(*left, relx0.x);
                     }
                 }
-                Real Pz1 = (Lxz - rsq) / (eyeSpacePos.z - ((Nz1 / Nx1) * eyeSpacePos.x));
+                const Real Pz1 = (Lxz - rsq) / (eyeSpacePos.z - ((Nz1 / Nx1) * eyeSpacePos.x));
                 if (Pz1 < 0)
                 {
                     // Project point onto near plane in worldspace
-                    Real nearx1 = (Nz1 * mNearDist) / Nx1;
+                    const Real nearx1 = (Nz1 * mNearDist) / Nx1;
                     // now we need to map this to viewport coords
                     // use projection matrix since that will take into account all factors
-                    Vector3 relx1 = projMatrix * Vector3(nearx1, 0, -mNearDist);
+                    const Vector3 relx1 = projMatrix * Vector3(nearx1, 0, -mNearDist);
 
                     // find out whether this is a left side or right side
-                    Real Px1 = -(Pz1 * Nz1) / Nx1;
+                    const Real Px1 = -(Pz1 * Nz1) / Nx1;
                     if (Px1 > eyeSpacePos.x)
                     {
                         *right = std::min(*right, relx1.x);
@@ -930,28 +930,28 @@ namespace Ogre {
             // two roots?
             if (D > 0)
             {
-                Real sqrootD = Math::Sqrt(D);
+                const Real sqrootD = Math::Sqrt(D);
                 // solve the quadratic to get the components of the normal
-                Real Ny0 = (-b + sqrootD) / (2 * a);
-                Real Ny1 = (-b - sqrootD) / (2 * a);
+                const Real Ny0 = (-b + sqrootD) / (2 * a);
+                const Real Ny1 = (-b - sqrootD) / (2 * a);
 
                 // Derive Z from this
-                Real Nz0 = (r - Ny0 * eyeSpacePos.y) / eyeSpacePos.z;
-                Real Nz1 = (r - Ny1 * eyeSpacePos.y) / eyeSpacePos.z;
+                const Real Nz0 = (r - Ny0 * eyeSpacePos.y) / eyeSpacePos.z;
+                const Real Nz1 = (r - Ny1 * eyeSpacePos.y) / eyeSpacePos.z;
 
                 // Get the point of tangency
                 // Only consider points of tangency in front of the camera
-                Real Pz0 = (Lyz - rsq) / (eyeSpacePos.z - ((Nz0 / Ny0) * eyeSpacePos.y));
+                const Real Pz0 = (Lyz - rsq) / (eyeSpacePos.z - ((Nz0 / Ny0) * eyeSpacePos.y));
                 if (Pz0 < 0)
                 {
                     // Project point onto near plane in worldspace
-                    Real neary0 = (Nz0 * mNearDist) / Ny0;
+                    const Real neary0 = (Nz0 * mNearDist) / Ny0;
                     // now we need to map this to viewport coords
                     // use projection matriy since that will take into account all factors
-                    Vector3 rely0 = projMatrix * Vector3(0, neary0, -mNearDist);
+                    const Vector3 rely0 = projMatrix * Vector3(0, neary0, -mNearDist);
 
                     // find out whether this is a top side or bottom side
-                    Real Py0 = -(Pz0 * Nz0) / Ny0;
+                    const Real Py0 = -(Pz0 * Nz0) / Ny0;
                     if (Py0 > eyeSpacePos.y)
                     {
                         *top = std::min(*top, rely0.y);
@@ -961,17 +961,17 @@ namespace Ogre {
                         *bottom = std::max(*bottom, rely0.y);
                     }
                 }
-                Real Pz1 = (Lyz - rsq) / (eyeSpacePos.z - ((Nz1 / Ny1) * eyeSpacePos.y));
+                const Real Pz1 = (Lyz - rsq) / (eyeSpacePos.z - ((Nz1 / Ny1) * eyeSpacePos.y));
                 if (Pz1 < 0)
                 {
                     // Project point onto near plane in worldspace
-                    Real neary1 = (Nz1 * mNearDist) / Ny1;
+                    const Real neary1 = (Nz1 * mNearDist) / Ny1;
                     // now we need to map this to viewport coords
                     // use projection matriy since that will take into account all factors
-                    Vector3 rely1 = projMatrix * Vector3(0, neary1, -mNearDist);
+                    const Vector3 rely1 = projMatrix * Vector3(0, neary1, -mNearDist);
 
                     // find out whether this is a top side or bottom side
-                    Real Py1 = -(Pz1 * Nz1) / Ny1;
+                    const Real Py1 = -(Pz1 * Nz1) / Ny1;
                     if (Py1 > eyeSpacePos.y)
                     {
                         *top = std::min(*top, rely1.y);

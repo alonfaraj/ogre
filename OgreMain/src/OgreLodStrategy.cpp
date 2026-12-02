@@ -61,7 +61,7 @@ namespace Ogre {
         Real prev = (*it);
         for (++it; it != values.end(); ++it)
         {
-            Real cur = (*it);
+            const Real cur = (*it);
             if (cur < prev)
                 return false;
             prev = cur;
@@ -76,7 +76,7 @@ namespace Ogre {
         Real prev = (*it);
         for (++it; it != values.end(); ++it)
         {
-            Real cur = (*it);
+            const Real cur = (*it);
             if (cur > prev)
                 return false;
             prev = cur;

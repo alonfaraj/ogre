@@ -54,7 +54,7 @@ namespace Ogre {
     {
         // Destroy all remaining instances
         // Really should have shutdown and unregistered by now, but catch here in case
-        Instances instancesCopy = mInstances;
+        const Instances instancesCopy = mInstances;
         for (auto& i : instancesCopy)
         {
             // destroy instances
@@ -91,7 +91,7 @@ namespace Ogre {
             if (instance->getTypeName() == fact->getTypeName())
             {
                 fact->destroyInstance(instance);
-                Instances::iterator deli = i++;
+                const Instances::iterator deli = i++;
                 mInstances.erase(deli);
             }
             else
@@ -166,7 +166,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     SceneManager* SceneManagerEnumerator::getSceneManager(const String& instanceName) const
     {
-        Instances::const_iterator i = mInstances.find(instanceName);
+        const Instances::const_iterator i = mInstances.find(instanceName);
         if(i != mInstances.end())
         {
             return i->second;

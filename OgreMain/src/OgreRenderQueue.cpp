@@ -91,8 +91,8 @@ namespace Ogre {
             // Use default base white, with lighting only if vertices has normals
             RenderOperation op;
             pRend->getRenderOperation(op);
-            bool useLighting = (NULL != op.vertexData->vertexDeclaration->findElementBySemantic(VES_NORMAL));
-            MaterialPtr defaultMat = MaterialManager::getSingleton().getDefaultMaterial(useLighting);
+            const bool useLighting = (NULL != op.vertexData->vertexDeclaration->findElementBySemantic(VES_NORMAL));
+            const MaterialPtr defaultMat = MaterialManager::getSingleton().getDefaultMaterial(useLighting);
             defaultMat->prepare();
             pTech = defaultMat->getBestTechnique();
         }
@@ -256,7 +256,7 @@ namespace Ogre {
     {
         // receiveShadows is a material property, so we can query it before LOD
         // only needed for shadows; getReceivesShadows visits all renderables of the object
-        bool receiveShadows = cam->getSceneManager()->isShadowTechniqueInUse() &&
+        const bool receiveShadows = cam->getSceneManager()->isShadowTechniqueInUse() &&
                               getQueueGroup(mo->getRenderQueueGroup())->getShadowsEnabled() &&
                               mo->getReceivesShadows();
 

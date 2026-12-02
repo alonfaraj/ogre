@@ -95,7 +95,7 @@ namespace Ogre
         }
 
         // get chain index
-        size_t chainIndex = mFreeChains.back();
+        const size_t chainIndex = mFreeChains.back();
         mFreeChains.pop_back();
         mNodeToChainSegment.push_back(chainIndex);
         mNodeToSegMap[n] = chainIndex;
@@ -110,7 +110,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     size_t RibbonTrail::getChainIndexForNode(const Node* n)
     {
-        NodeToChainSegmentMap::const_iterator i = mNodeToSegMap.find(n);
+        const NodeToChainSegmentMap::const_iterator i = mNodeToSegMap.find(n);
         if (i == mNodeToSegMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, 
@@ -121,14 +121,14 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void RibbonTrail::removeNode(const Node* n)
     {
-        NodeList::iterator i = std::find(mNodeList.begin(), mNodeList.end(), n);
+        const NodeList::iterator i = std::find(mNodeList.begin(), mNodeList.end(), n);
         if (i != mNodeList.end())
         {
             // also get matching chain segment
-            size_t index = std::distance(mNodeList.begin(), i);
+            const size_t index = std::distance(mNodeList.begin(), i);
             IndexVector::iterator mi = mNodeToChainSegment.begin();
             std::advance(mi, index);
-            size_t chainIndex = *mi;
+            const size_t chainIndex = *mi;
             BillboardChain::clearChain(chainIndex);
             // mark as free now
             mFreeChains.push_back(chainIndex);
@@ -167,7 +167,7 @@ namespace Ogre
     {
         OgreAssert(numChains >= mNodeList.size(),
                    "Can't shrink the number of chains less than number of tracking nodes");
-        size_t oldChains = getNumberOfChains();
+        const size_t oldChains = getNumberOfChains();
 
         BillboardChain::setNumberOfChains(numChains);
 
@@ -201,10 +201,10 @@ namespace Ogre
         BillboardChain::clearChain(chainIndex);
 
         // Reset if we are tracking for this chain
-        IndexVector::iterator i = std::find(mNodeToChainSegment.begin(), mNodeToChainSegment.end(), chainIndex);
+        const IndexVector::iterator i = std::find(mNodeToChainSegment.begin(), mNodeToChainSegment.end(), chainIndex);
         if (i != mNodeToChainSegment.end())
         {
-            size_t nodeIndex = std::distance(mNodeToChainSegment.begin(), i);
+            const size_t nodeIndex = std::distance(mNodeToChainSegment.begin(), i);
             resetTrail(*i, mNodeList[nodeIndex]);
         }
     }
@@ -270,7 +270,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void RibbonTrail::nodeUpdated(const Node* node)
     {
-        size_t chainIndex = getChainIndexForNode(node);
+        const size_t chainIndex = getChainIndexForNode(node);
         updateTrail(chainIndex, node);
     }
     //-----------------------------------------------------------------------
@@ -287,13 +287,13 @@ namespace Ogre
         while (!done)
         {
             // Node has changed somehow, we're only interested in the derived position
-            ChainSegment& seg = mChainSegmentList[index];
+            const ChainSegment& seg = mChainSegmentList[index];
             Element& headElem = mChainElementList[seg.start + seg.head];
             size_t nextElemIdx = seg.head + 1;
             // wrap
             if (nextElemIdx == mMaxElementsPerChain)
                 nextElemIdx = 0;
-            Element& nextElem = mChainElementList[seg.start + nextElemIdx];
+            const Element& nextElem = mChainElementList[seg.start + nextElemIdx];
 
             // Vary the head elem, but bake new version if that exceeds element len
             Vector3 newPos = node->_getDerivedPosition();
@@ -303,14 +303,14 @@ namespace Ogre
                 newPos = mParentNode->convertWorldToLocalPosition(newPos);
             }
             Vector3 diff = newPos - nextElem.position;
-            Real sqlen = diff.squaredLength();
+            const Real sqlen = diff.squaredLength();
             if (sqlen >= mSquaredElemLength)
             {
                 // Move existing head to mElemLength
-                Vector3 scaledDiff = diff * (mElemLength / Math::Sqrt(sqlen));
+                const Vector3 scaledDiff = diff * (mElemLength / Math::Sqrt(sqlen));
                 headElem.position = nextElem.position + scaledDiff;
                 // Add a new element to be the new head
-                Element newElem( newPos, mInitialWidth[index], 0.0f,
+                const Element newElem( newPos, mInitialWidth[index], 0.0f,
                                  mInitialColour[index], node->_getDerivedOrientation() );
                 addChainElement(index, newElem);
                 // alter diff to represent new head size
@@ -337,14 +337,14 @@ namespace Ogre
                     preTailIdx = mMaxElementsPerChain - 1;
                 else
                     preTailIdx = seg.tail - 1;
-                Element& preTailElem = mChainElementList[seg.start + preTailIdx];
+                const Element& preTailElem = mChainElementList[seg.start + preTailIdx];
 
                 // Measure tail diff from pretail to tail
                 Vector3 taildiff = tailElem.position - preTailElem.position;
-                Real taillen = taildiff.length();
+                const Real taillen = taildiff.length();
                 if (taillen > 1e-06)
                 {
-                    Real tailsize = mElemLength - diff.length();
+                    const Real tailsize = mElemLength - diff.length();
                     taildiff *= tailsize / taillen;
                     tailElem.position = preTailElem.position + taildiff;
                 }
@@ -369,7 +369,7 @@ namespace Ogre
         // Apply all segment effects
         for (size_t s = 0; s < mChainSegmentList.size(); ++s)
         {
-            ChainSegment& seg = mChainSegmentList[s];
+            const ChainSegment& seg = mChainSegmentList[s];
             if (seg.head != SEGMENT_EMPTY && seg.head != seg.tail)
             {
                 
@@ -405,7 +405,7 @@ namespace Ogre
         {
             position = mParentNode->convertWorldToLocalPosition(position);
         }
-        Element e(position,
+        const Element e(position,
             mInitialWidth[index], 0.0f, mInitialColour[index], node->_getDerivedOrientation());
         // Add the start position
         addChainElement(index, e);

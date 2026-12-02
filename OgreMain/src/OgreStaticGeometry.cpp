@@ -82,7 +82,7 @@ namespace Ogre {
             {
                 for (ushort z = minz; z <= maxz; ++z)
                 {
-                    Real vol = getVolumeIntersection(bounds, x, y, z);
+                    const Real vol = getVolumeIntersection(bounds, x, y, z);
                     if (vol > maxVolume)
                     {
                         maxVolume = vol;
@@ -106,13 +106,13 @@ namespace Ogre {
         ushort x, ushort y, ushort z)
     {
         // Get bounds of indexed region
-        AxisAlignedBox regionBounds = getRegionBounds(x, y, z);
+        const AxisAlignedBox regionBounds = getRegionBounds(x, y, z);
         AxisAlignedBox intersectBox = regionBounds.intersection(box);
         // return a 'volume' which ignores zero dimensions
         // since we only use this for relative comparisons of the same bounds
         // this will still be internally consistent
-        Vector3 boxdiff = box.getMaximum() - box.getMinimum();
-        Vector3 intersectDiff = intersectBox.getMaximum() - intersectBox.getMinimum();
+        const Vector3 boxdiff = box.getMaximum() - box.getMinimum();
+        const Vector3 intersectDiff = intersectBox.getMaximum() - intersectBox.getMinimum();
 
         return (boxdiff.x == 0 ? 1 : intersectDiff.x) *
             (boxdiff.y == 0 ? 1 : intersectDiff.y) *
@@ -122,12 +122,12 @@ namespace Ogre {
     //--------------------------------------------------------------------------
     AxisAlignedBox StaticGeometry::getRegionBounds(ushort x, ushort y, ushort z)
     {
-        Vector3 min(
+        const Vector3 min(
             ((Real)x - REGION_HALF_RANGE) * mRegionDimensions.x + mOrigin.x,
             ((Real)y - REGION_HALF_RANGE) * mRegionDimensions.y + mOrigin.y,
             ((Real)z - REGION_HALF_RANGE) * mRegionDimensions.z + mOrigin.z
             );
-        Vector3 max = min + mRegionDimensions;
+        const Vector3 max = min + mRegionDimensions;
         return AxisAlignedBox(min, max);
     }
     //--------------------------------------------------------------------------
@@ -146,7 +146,7 @@ namespace Ogre {
     StaticGeometry::Region* StaticGeometry::getRegion(
             ushort x, ushort y, ushort z, bool autoCreate)
     {
-        uint32 index = packIndex(x, y, z);
+        const uint32 index = packIndex(x, y, z);
         Region* ret = getRegion(index);
         if (!ret && autoCreate)
         {
@@ -154,7 +154,7 @@ namespace Ogre {
             StringStream str;
             str << mName << ":" << index;
             // Calculate the region centre
-            Vector3 centre = getRegionCentre(x, y, z);
+            const Vector3 centre = getRegionCentre(x, y, z);
             ret = OGRE_NEW Region(this, str.str(), mOwner, index, centre);
             mOwner->injectMovableObject(ret);
             ret->setVisible(mVisible);
@@ -170,7 +170,7 @@ namespace Ogre {
     //--------------------------------------------------------------------------
     StaticGeometry::Region* StaticGeometry::getRegion(uint32 index)
     {
-        RegionMap::iterator i = mRegionMap.find(index);
+        const RegionMap::iterator i = mRegionMap.find(index);
         if (i != mRegionMap.end())
         {
             return i->second;
@@ -186,12 +186,12 @@ namespace Ogre {
         ushort& x, ushort& y, ushort& z)
     {
         // Scale the point into multiples of region and adjust for origin
-        Vector3 scaledPoint = (point - mOrigin) / mRegionDimensions;
+        const Vector3 scaledPoint = (point - mOrigin) / mRegionDimensions;
 
         // Round down to 'bottom left' point which represents the cell index
-        int ix = Math::IFloor(scaledPoint.x);
-        int iy = Math::IFloor(scaledPoint.y);
-        int iz = Math::IFloor(scaledPoint.z);
+        const int ix = Math::IFloor(scaledPoint.x);
+        const int iy = Math::IFloor(scaledPoint.y);
+        const int iz = Math::IFloor(scaledPoint.z);
 
         // Check bounds
         if (ix < REGION_MIN_INDEX || ix > REGION_MAX_INDEX
@@ -231,9 +231,9 @@ namespace Ogre {
         const VertexElement* posElem =
             vertexData->vertexDeclaration->findElementBySemantic(
                 VES_POSITION);
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             vertexData->vertexBufferBinding->getBuffer(posElem->getSource());
-        HardwareBufferLockGuard vbufLock(vbuf, vertexData->vertexStart * vbuf->getVertexSize(),
+        const HardwareBufferLockGuard vbufLock(vbuf, vertexData->vertexStart * vbuf->getVertexSize(),
                                          vertexData->vertexCount * vbuf->getVertexSize(),
                                          HardwareBuffer::HBL_READ_ONLY);
         unsigned char* vertex = static_cast<unsigned char*>(vbufLock.pData);
@@ -308,7 +308,7 @@ namespace Ogre {
     {
         OgreAssert(sm->indexData->indexBuffer, "currently only works with indexed geometry");
         // First, determine if we've already seen this submesh before
-        SubMeshGeometryLookup::iterator i =
+        const SubMeshGeometryLookup::iterator i =
             mSubMeshGeometryLookup.find(sm);
         if (i != mSubMeshGeometryLookup.end())
         {
@@ -317,7 +317,7 @@ namespace Ogre {
         // Otherwise, we have to create a new one
         SubMeshLodGeometryLinkList* lodList = OGRE_NEW_T(SubMeshLodGeometryLinkList, MEMCATEGORY_GEOMETRY)();
         mSubMeshGeometryLookup[sm] = lodList;
-        ushort numLods = sm->parent->hasManualLodLevel() ? 1 :
+        const ushort numLods = sm->parent->hasManualLodLevel() ? 1 :
             sm->parent->getNumLodLevels();
         lodList->resize(numLods);
         for (ushort lod = 0; lod < numLods; ++lod)
@@ -375,7 +375,7 @@ namespace Ogre {
     {
         // Firstly we need to scan to see how many vertices are being used
         // and while we're at it, build the remap we can use later
-        bool use32bitIndexes =
+        const bool use32bitIndexes =
             id->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT;
         IndexRemap indexRemap;
         HardwareBufferLockGuard indexLock(id->indexBuffer,
@@ -409,15 +409,15 @@ namespace Ogre {
         newvd->vertexStart = 0;
         newvd->vertexCount = indexRemap.size();
 
-        size_t numvbufs = vd->vertexBufferBinding->getBufferCount();
+        const size_t numvbufs = vd->vertexBufferBinding->getBufferCount();
         // Copy buffers from old to new
         for (unsigned short b = 0; b < numvbufs; ++b)
         {
             // Lock old buffer
-            HardwareVertexBufferSharedPtr oldBuf =
+            const HardwareVertexBufferSharedPtr oldBuf =
                 vd->vertexBufferBinding->getBuffer(b);
             // Create new buffer
-            HardwareVertexBufferSharedPtr newBuf =
+            const HardwareVertexBufferSharedPtr newBuf =
                 HardwareBufferManager::getSingleton().createVertexBuffer(
                     oldBuf->getVertexSize(),
                     indexRemap.size(),
@@ -430,11 +430,11 @@ namespace Ogre {
             // to the new ones. By nature of the map the remap is in order of
             // indexes in the old buffer, but note that we're not guaranteed to
             // address every vertex (which is kinda why we're here)
-            size_t vertexSize = oldBuf->getVertexSize();
+            const size_t vertexSize = oldBuf->getVertexSize();
             // indexes are relative to vertexStart
-            HardwareBufferLockGuard oldBufLock(oldBuf, vd->vertexStart * vertexSize, vd->vertexCount * vertexSize,
+            const HardwareBufferLockGuard oldBufLock(oldBuf, vd->vertexStart * vertexSize, vd->vertexCount * vertexSize,
                                                HardwareBuffer::HBL_READ_ONLY);
-            HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_DISCARD);
             // Buffers should be the same size
             assert (vertexSize == newBuf->getVertexSize());
 
@@ -450,7 +450,7 @@ namespace Ogre {
         }
 
         // Now create a new index buffer
-        HardwareIndexBufferSharedPtr ibuf =
+        const HardwareIndexBufferSharedPtr ibuf =
             HardwareBufferManager::getSingleton().createIndexBuffer(
                 id->indexBuffer->getType(), id->indexCount,
                 HardwareBuffer::HBU_STATIC);
@@ -628,7 +628,7 @@ namespace Ogre {
         if(mRegionMap.empty())
             return MovableObject::getDefaultVisibilityFlags();
 
-        RegionMap::const_iterator ri = mRegionMap.begin();
+        const RegionMap::const_iterator ri = mRegionMap.begin();
         return ri->second->getVisibilityFlags();
     }
     //--------------------------------------------------------------------------
@@ -734,7 +734,7 @@ namespace Ogre {
         }
 
         // update LOD values
-        ushort lodLevels = qmesh->submesh->parent->getNumLodLevels();
+        const ushort lodLevels = qmesh->submesh->parent->getNumLodLevels();
         assert(qmesh->geometryLodList->size() == lodLevels);
 
         while(mLodValues.size() < lodLevels)
@@ -752,7 +752,7 @@ namespace Ogre {
 
         // update bounds
         // Transform world bounds relative to our centre
-        AxisAlignedBox localBounds(
+        const AxisAlignedBox localBounds(
             qmesh->worldBounds.getMinimum() - mCentre,
             qmesh->worldBounds.getMaximum() - mCentre);
         mAABB.merge(localBounds);
@@ -807,11 +807,11 @@ namespace Ogre {
         // Determine whether to still render
         mBeyondFarDistance = false;
 
-        Real renderingDist = mParent->getRenderingDistance();
+        const Real renderingDist = mParent->getRenderingDistance();
         if (renderingDist > 0 && cam->getUseRenderingDistance())
         {
             // Max distance to still render
-            Real maxDist = renderingDist + mBoundingRadius;
+            const Real maxDist = renderingDist + mBoundingRadius;
             if (mSquaredViewDepth > Math::Sqr(maxDist))
             {
                 mBeyondFarDistance = true;
@@ -823,7 +823,7 @@ namespace Ogre {
         assert(!mLodValues.empty());
 
         // Calculate LOD value
-        Real lodValue = mLodStrategy->getValue(this, cam);
+        const Real lodValue = mLodStrategy->getValue(this, cam);
 
         // Store LOD value for this strategy
         mLodValue = lodValue;
@@ -882,9 +882,9 @@ namespace Ogre {
     {
         // Calculate the object space light details
         Vector4 lightPos = light->getAs4DVector();
-        Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
+        const Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
         lightPos = world2Obj * lightPos;
-        Matrix3 world2Obj3x3 = world2Obj.linear();
+        const Matrix3 world2Obj3x3 = world2Obj.linear();
         extrusionDistance *= Math::Sqrt(std::min(std::min(world2Obj3x3.GetColumn(0).squaredLength(), world2Obj3x3.GetColumn(1).squaredLength()), world2Obj3x3.GetColumn(2).squaredLength()));
 
         // per-LOD shadow lists & edge data
@@ -973,7 +973,7 @@ namespace Ogre {
         }
         // Locate a material bucket
         MaterialBucket* mbucket = 0;
-        MaterialBucketMap::iterator m =
+        const MaterialBucketMap::iterator m =
             mMaterialBucketMap.find(qmesh->material->getName());
         if (m != mMaterialBucketMap.end())
         {
@@ -1092,8 +1092,8 @@ namespace Ogre {
         OgreAssert(mEdgeList, "You enabled stencil shadows after the build process!");
 
         // Init shadow renderable list if required
-        bool init = mShadowRenderables.empty();
-        bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
+        const bool init = mShadowRenderables.empty();
+        const bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
 
         EdgeData::EdgeGroupList::iterator egi;
         ShadowCaster::ShadowRenderableList::iterator si, siend;
@@ -1169,8 +1169,8 @@ namespace Ogre {
     void StaticGeometry::MaterialBucket::assign(QueuedGeometry* qgeom)
     {
         // Look up any current geometry
-        uint32 hash = getHash(qgeom->geometry);
-        CurrentGeometryMap::iterator gi = mCurrentGeometryMap.find(hash);
+        const uint32 hash = getHash(qgeom->geometry);
+        const CurrentGeometryMap::iterator gi = mCurrentGeometryMap.find(hash);
         bool newBucket = true;
         if (gi != mCurrentGeometryMap.end())
         {
@@ -1303,7 +1303,7 @@ namespace Ogre {
             assert(blendIndices->getSource() == blendWeights->getSource()
                 && "Blend indices and weights should be in the same buffer");
             // Get the source
-            ushort source = blendIndices->getSource();
+            const ushort source = blendIndices->getSource();
             assert(blendIndices->getSize() + blendWeights->getSize() ==
                 mVertexData->vertexBufferBinding->getBuffer(source)->getVertexSize()
                 && "Blend indices and blend buffers should have buffer to themselves!");
@@ -1432,7 +1432,7 @@ namespace Ogre {
         std::vector<VertexDeclaration::VertexElementList> bufferElements;
         for (b = 0; b < binds->getBufferCount(); ++b)
         {
-            HardwareVertexBufferSharedPtr vbuf =
+            const HardwareVertexBufferSharedPtr vbuf =
                 HardwareBufferManager::getSingleton().createVertexBuffer(
                     dcl->getVertexSize(b),
                     mVertexData->vertexCount,
@@ -1450,7 +1450,7 @@ namespace Ogre {
         uint32 indexOffset = 0;
         QueuedGeometryList::iterator gi, giend;
         giend = mQueuedGeometry.end();
-        Vector3 regionCentre = mParent->getParent()->getParent()->getCentre();
+        const Vector3 regionCentre = mParent->getParent()->getParent()->getCentre();
         for (gi = mQueuedGeometry.begin(); gi != giend; ++gi)
         {
             QueuedGeometry* geom = *gi;
@@ -1482,8 +1482,8 @@ namespace Ogre {
             for (b = 0; b < binds->getBufferCount(); ++b)
             {
                 // lock source
-                HardwareVertexBufferSharedPtr srcBuf = srcBinds->getBuffer(b);
-                HardwareBufferLockGuard srcBufLock(srcBuf, srcVData->vertexStart * srcBuf->getVertexSize(),
+                const HardwareVertexBufferSharedPtr srcBuf = srcBinds->getBuffer(b);
+                const HardwareBufferLockGuard srcBufLock(srcBuf, srcVData->vertexStart * srcBuf->getVertexSize(),
                                                    srcVData->vertexCount * srcBuf->getVertexSize(),
                                                    HardwareBuffer::HBL_READ_ONLY);
                 uchar* pSrcBase = static_cast<uchar*>(srcBufLock.pData);
@@ -1492,8 +1492,8 @@ namespace Ogre {
                 // the source may be prepared for shadow volumes and therefore
                 // have a padded position buffer; advance the destination by
                 // the stride of the buffer we are writing to
-                size_t srcInc = srcBuf->getVertexSize();
-                size_t dstInc = dcl->getVertexSize(b);
+                const size_t srcInc = srcBuf->getVertexSize();
+                const size_t dstInc = dcl->getVertexSize(b);
 
                 // Iterate over vertices
                 float *pSrcReal, *pDstReal;
@@ -1506,7 +1506,7 @@ namespace Ogre {
                     VertexDeclaration::VertexElementList::iterator ei;
                     for (ei = elems.begin(); ei != elems.end(); ++ei)
                     {
-                        VertexElement& elem = *ei;
+                        const VertexElement& elem = *ei;
                         elem.baseVertexPointerToElement(pSrcBase, &pSrcReal);
                         elem.baseVertexPointerToElement(pDstBase, &pDstReal);
                         switch (elem.getSemantic())

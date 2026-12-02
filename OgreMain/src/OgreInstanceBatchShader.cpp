@@ -50,7 +50,7 @@ namespace Ogre
         Technique *technique = mMaterial->getBestTechnique();
         if( technique )
         {
-            GpuProgramParametersSharedPtr vertexParam = technique->getPass(0)->getVertexProgramParameters();
+            const GpuProgramParametersSharedPtr vertexParam = technique->getPass(0)->getVertexProgramParameters();
             for(auto& it : vertexParam->getConstantDefinitions().map)
             {
                 const GpuConstantDefinition &constDef = it.second;
@@ -149,7 +149,7 @@ namespace Ogre
         for( uint16 i=0; i<thisVertexData->vertexDeclaration->getMaxSource(); ++i )
         {
             //Create our own vertex buffer
-            HardwareVertexBufferSharedPtr vertexBuffer =
+            const HardwareVertexBufferSharedPtr vertexBuffer =
                                             HardwareBufferManager::getSingleton().createVertexBuffer(
                                             thisVertexData->vertexDeclaration->getVertexSize(i),
                                             thisVertexData->vertexCount,
@@ -157,11 +157,11 @@ namespace Ogre
             thisVertexData->vertexBufferBinding->setBinding( i, vertexBuffer );
 
             //Grab the base submesh data
-            HardwareVertexBufferSharedPtr baseVertexBuffer =
+            const HardwareVertexBufferSharedPtr baseVertexBuffer =
                                                     baseVertexData->vertexBufferBinding->getBuffer(i);
 
-            HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
-            HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisLock.pData);
             char* baseBuf = static_cast<char*>(baseLock.pData) +
                             baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
@@ -178,14 +178,14 @@ namespace Ogre
         {
             //Now create the vertices "index ID" to individualize each instance
             const unsigned short lastSource = thisVertexData->vertexDeclaration->getMaxSource();
-            HardwareVertexBufferSharedPtr vertexBuffer =
+            const HardwareVertexBufferSharedPtr vertexBuffer =
                                             HardwareBufferManager::getSingleton().createVertexBuffer(
                                             thisVertexData->vertexDeclaration->getVertexSize( lastSource ),
                                             thisVertexData->vertexCount,
                                             HardwareBuffer::HBU_STATIC_WRITE_ONLY );
             thisVertexData->vertexBufferBinding->setBinding( lastSource, vertexBuffer );
 
-            HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
             char* thisBuf = static_cast<char*>(thisLock.pData);
             for( uint8 j=0; j<uint8(mInstancesPerBatch); ++j )
             {
@@ -219,11 +219,11 @@ namespace Ogre
         thisIndexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
             indexType, thisIndexData->indexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY );
 
-        HardwareBufferLockGuard thisLock(thisIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
-        HardwareBufferLockGuard baseLock(baseIndexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard thisLock(thisIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard baseLock(baseIndexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
         uint16 *thisBuf16 = static_cast<uint16*>(thisLock.pData);
         uint32 *thisBuf32 = static_cast<uint32*>(thisLock.pData);
-        bool baseIndex16bit = baseIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT;
+        const bool baseIndex16bit = baseIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT;
 
         for( size_t i=0; i<mInstancesPerBatch; ++i )
         {
@@ -234,7 +234,7 @@ namespace Ogre
 
             for( size_t j=0; j<baseIndexData->indexCount; ++j )
             {
-                uint32 originalVal = baseIndex16bit ? *initBuf16++ : *initBuf32++;
+                const uint32 originalVal = baseIndex16bit ? *initBuf16++ : *initBuf32++;
 
                 if( indexType == HardwareIndexBuffer::IT_16BIT )
                     *thisBuf16++ = static_cast<uint16>(originalVal + vertexOffset);
@@ -253,22 +253,22 @@ namespace Ogre
         for( uint16 i=0; i<=thisVertexData->vertexDeclaration->getMaxSource(); ++i )
         {
             //Create our own vertex buffer
-            HardwareVertexBufferSharedPtr vertexBuffer =
+            const HardwareVertexBufferSharedPtr vertexBuffer =
                                             HardwareBufferManager::getSingleton().createVertexBuffer(
                                             thisVertexData->vertexDeclaration->getVertexSize(i),
                                             thisVertexData->vertexCount,
                                             HardwareBuffer::HBU_STATIC_WRITE_ONLY );
             thisVertexData->vertexBufferBinding->setBinding( i, vertexBuffer );
 
-            VertexDeclaration::VertexElementList veList =
+            const VertexDeclaration::VertexElementList veList =
                                             thisVertexData->vertexDeclaration->findElementsBySource(i);
 
             //Grab the base submesh data
-            HardwareVertexBufferSharedPtr baseVertexBuffer =
+            const HardwareVertexBufferSharedPtr baseVertexBuffer =
                                                     baseVertexData->vertexBufferBinding->getBuffer(i);
 
-            HardwareBufferLockGuard thisVertexLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
-            HardwareBufferLockGuard baseVertexLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard thisVertexLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard baseVertexLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisVertexLock.pData);
             char* baseBuf = static_cast<char*>(baseVertexLock.pData);
             char *startBuf = baseBuf + baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();

@@ -62,10 +62,10 @@ void SceneManager::SkyPlaneRenderer::create(
                                int xsegments, int ysegments,
                                const String& groupName)
 {
-    String meshName = mSceneManager->mName + "SkyPlane";
+    const String meshName = mSceneManager->mName + "SkyPlane";
     mSkyPlane = plane;
 
-    MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
+    const MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
     if (!m)
     {
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -137,7 +137,7 @@ void SceneManager::SkyBoxRenderer::create(
                              const Quaternion& orientation,
                              const String& groupName)
 {
-    MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
+    const MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
     if (!m)
     {
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -214,7 +214,7 @@ void SceneManager::SkyDomeRenderer::create(
                               int xsegments, int ysegments, int ySegmentsToKeep,
                               const String& groupName)
 {
-    MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
+    const MaterialPtr m = MaterialManager::getSingleton().getByName(materialName, groupName);
     if (!m)
     {
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -232,11 +232,11 @@ void SceneManager::SkyDomeRenderer::create(
     // Set up the dome (5 planes)
     for (int i = 0; i < 5; ++i)
     {
-        MeshPtr planeMesh = createSkydomePlane((BoxPlane)i, curvature,
+        const MeshPtr planeMesh = createSkydomePlane((BoxPlane)i, curvature,
             tiling, distance, orientation, xsegments, ysegments,
             i!=BP_UP ? ySegmentsToKeep : -1, groupName);
 
-        String entName = "SkyDomePlane" + StringConverter::toString(i);
+        const String entName = "SkyDomePlane" + StringConverter::toString(i);
 
         // Create entity
         if (mSkyDomeEntity[i])
@@ -332,7 +332,7 @@ MeshPtr SceneManager::SkyDomeRenderer::createSkydomePlane(
         mm.remove(planeMesh->getHandle());
     }
     // Create new
-    Real planeSize = distance * 2;
+    const Real planeSize = distance * 2;
     planeMesh = mm.createCurvedIllusionPlane(meshName, groupName, plane,
         planeSize, planeSize, curvature,
         xsegments, ysegments, false, 1, tiling, tiling, up,

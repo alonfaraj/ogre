@@ -96,7 +96,7 @@ namespace Ogre {
     Real PixelCountLodStrategyBase::getValueImpl(const MovableObject *movableObject, const Ogre::Camera *camera) const
     {
         // Get area of unprojected circle with object bounding radius
-        Real boundingArea = Math::PI * Math::Sqr(movableObject->getBoundingRadiusScaled());
+        const Real boundingArea = Math::PI * Math::Sqr(movableObject->getBoundingRadiusScaled());
 
         // Base computation on projection type
         switch (camera->getProjectionType())
@@ -104,7 +104,7 @@ namespace Ogre {
         case PT_PERSPECTIVE:
             {
                 // Get camera distance
-                Real distanceSquared = movableObject->getParentNode()->getSquaredViewDepth(camera);
+                const Real distanceSquared = movableObject->getParentNode()->getSquaredViewDepth(camera);
 
                 // Check for 0 distance
                 if (distanceSquared <= std::numeric_limits<Real>::epsilon())
@@ -123,7 +123,7 @@ namespace Ogre {
         case PT_ORTHOGRAPHIC:
             {
                 // Compute orthographic area
-                Real orthoArea = camera->getOrthoWindowHeight() * camera->getOrthoWindowWidth();
+                const Real orthoArea = camera->getOrthoWindowHeight() * camera->getOrthoWindowWidth();
 
                 // Check for 0 orthographic area
                 if (orthoArea <= std::numeric_limits<Real>::epsilon())
@@ -143,11 +143,11 @@ namespace Ogre {
     Real AbsolutePixelCountLodStrategy::getValueImpl(const MovableObject *movableObject, const Ogre::Camera *camera) const
     {
         // Get ratio of screen size to absolutely covered pixel count
-        Real absoluteValue = PixelCountLodStrategyBase::getValueImpl(movableObject, camera);
+        const Real absoluteValue = PixelCountLodStrategyBase::getValueImpl(movableObject, camera);
 
         // Get viewport area
         const Viewport *viewport = camera->getViewport();
-        Real viewportArea = static_cast<Real>(viewport->getActualWidth() * viewport->getActualHeight());
+        const Real viewportArea = static_cast<Real>(viewport->getActualWidth() * viewport->getActualHeight());
 
         // Return absolute pixel count
         return absoluteValue * viewportArea;

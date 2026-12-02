@@ -101,7 +101,7 @@ namespace Ogre {
         }
         void doSet(void* target, const String& val) override
         {
-            Vector2 tmp = StringConverter::parseVector2(val);
+            const Vector2 tmp = StringConverter::parseVector2(val);
             static_cast<BillboardParticleRenderer*>(target)->setTextureStacksAndSlices(tmp.x, tmp.y);
         }
     } msStacksAndSlicesCmd;
@@ -252,7 +252,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     String CmdBillboardType::doGet(const void* target) const
     {
-        BillboardType t = static_cast<const BillboardParticleRenderer*>(target)->getBillboardType();
+        const BillboardType t = static_cast<const BillboardParticleRenderer*>(target)->getBillboardType();
         switch(t)
         {
         case BBT_POINT:
@@ -307,7 +307,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     String CmdBillboardOrigin::doGet(const void* target) const
     {
-        BillboardOrigin o = static_cast<const BillboardParticleRenderer*>(target)->getBillboardOrigin();
+        const BillboardOrigin o = static_cast<const BillboardParticleRenderer*>(target)->getBillboardOrigin();
         switch (o)
         {
         case BBO_TOP_LEFT:
@@ -365,7 +365,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     String CmdBillboardRotationType::doGet(const void* target) const
     {
-        BillboardRotationType r = static_cast<const BillboardParticleRenderer*>(target)->getBillboardRotationType();
+        const BillboardRotationType r = static_cast<const BillboardParticleRenderer*>(target)->getBillboardRotationType();
         switch(r)
         {
         case BBR_VERTEX:

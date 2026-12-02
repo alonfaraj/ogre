@@ -82,7 +82,7 @@ namespace Ogre {
     {
         assert(!mParentNode || !parent);
 
-        bool different = (parent != mParentNode);
+        const bool different = (parent != mParentNode);
 
         mParentNode = parent;
         mParentIsTagPoint = isTagPoint;
@@ -185,11 +185,11 @@ namespace Ogre {
 
             if (cam->getUseRenderingDistance() && mUpperDistance > 0)
             {
-                Real rad = getBoundingRadiusScaled();
-                Real squaredDist = mParentNode->getSquaredViewDepth(cam->getLodCamera());
+                const Real rad = getBoundingRadiusScaled();
+                const Real squaredDist = mParentNode->getSquaredViewDepth(cam->getLodCamera());
 
                 // Max distance to still render
-                Real maxDist = mUpperDistance + rad;
+                const Real maxDist = mUpperDistance + rad;
                 if (squaredDist > Math::Sqr(maxDist))
                 {
                     mBeyondFarDistance = true;
@@ -199,7 +199,7 @@ namespace Ogre {
             if (!mBeyondFarDistance && cam->getUseMinPixelSize() && mMinPixelSize > 0)
             {
 
-                Real pixelRatio = cam->getPixelDisplayRatio();
+                const Real pixelRatio = cam->getPixelDisplayRatio();
                 
                 //if ratio is relative to distance than the distance at which the object should be displayed
                 //is the size of the radius divided by the ratio
@@ -215,7 +215,7 @@ namespace Ogre {
                 objBound.x = Math::Sqr(objBound.x);
                 objBound.y = Math::Sqr(objBound.y);
                 objBound.z = Math::Sqr(objBound.z);
-                float sqrObjMedianSize = std::max(std::max(
+                const float sqrObjMedianSize = std::max(std::max(
                                     std::min(objBound.x,objBound.y),
                                     std::min(objBound.x,objBound.z)),
                                     std::min(objBound.y,objBound.z));
@@ -277,7 +277,7 @@ namespace Ogre {
     Real MovableObject::getBoundingRadiusScaled() const
     {
         const Vector3& scl = mParentNode->_getDerivedScale();
-        Real factor = std::max(std::max(std::abs(scl.x), std::abs(scl.y)), std::abs(scl.z));
+        const Real factor = std::max(std::max(std::abs(scl.x), std::abs(scl.y)), std::abs(scl.z));
         return getBoundingRadius() * factor;
     }
 
@@ -329,7 +329,7 @@ namespace Ogre {
             SceneNode* sn = static_cast<SceneNode*>(mParentNode);
 
             // Make sure we only update this only if need.
-            ulong frame = sn->getCreator()->_getLightsDirtyCounter();
+            const ulong frame = sn->getCreator()->_getLightsDirtyCounter();
             if (mLightListUpdated != frame)
             {
                 mLightListUpdated = frame;
@@ -356,10 +356,10 @@ namespace Ogre {
             
             // Take into account that extrusion would be done in object-space,
             // and non-uniformly scaled objects would cast non-uniformly scaled shadows.
-            Matrix3 m3 = _getParentNodeFullTransform().linear();
+            const Matrix3 m3 = _getParentNodeFullTransform().linear();
             Real c0 = m3.GetColumn(0).squaredLength(), c1 = m3.GetColumn(1).squaredLength(), c2 = m3.GetColumn(2).squaredLength();
-            Real minScale = Math::Sqrt(std::min(std::min(c0, c1), c2));
-            Real maxScale = Math::Sqrt(std::max(std::max(c0, c1), c2));
+            const Real minScale = Math::Sqrt(std::min(std::min(c0, c1), c2));
+            const Real maxScale = Math::Sqrt(std::max(std::max(c0, c1), c2));
             if(minScale > 0.0)
                 extrusionDistance *= (maxScale / minScale);
             
@@ -401,7 +401,7 @@ namespace Ogre {
         void visit(Renderable* rend, ushort lodIndex, bool isDebug, Any* pAny = 0) override
         {
             const auto& mat = rend->getMaterial();
-            bool techReceivesShadows = !mat || mat->getReceiveShadows();
+            const bool techReceivesShadows = !mat || mat->getReceiveShadows();
             anyReceiveShadows = anyReceiveShadows || techReceivesShadows;
         }
     };

@@ -81,7 +81,7 @@ namespace Ogre {
     LodStrategy *LodStrategyManager::removeStrategy(const String& name)
     {
         // Find strategy with specified name
-        StrategyMap::iterator it = mStrategies.find(name);
+        const StrategyMap::iterator it = mStrategies.find(name);
 
         // If not found, return null
         if (it == mStrategies.end())
@@ -117,7 +117,7 @@ namespace Ogre {
             return getStrategy("pixel_count"); // Backward compatibility for loading old meshes.
         }
         // Find strategy with specified name
-        StrategyMap::iterator it = mStrategies.find(name);
+        const StrategyMap::iterator it = mStrategies.find(name);
 
         // If not found, return null
         if (it == mStrategies.end())

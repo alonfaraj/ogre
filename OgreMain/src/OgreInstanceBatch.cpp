@@ -139,7 +139,7 @@ namespace Ogre
             }
         }
 
-        Real addToBound = maxScale * _getMeshReference()->getBoundingSphereRadius();
+        const Real addToBound = maxScale * _getMeshReference()->getBoundingSphereRadius();
         mFullBoundingBox.setMaximum(mFullBoundingBox.getMaximum() + addToBound);
         mFullBoundingBox.setMinimum(mFullBoundingBox.getMinimum() - addToBound);
 
@@ -158,7 +158,7 @@ namespace Ogre
         mVisible = false;
 
         InstancedEntityVec::const_iterator itor = mInstancedEntities.begin();
-        InstancedEntityVec::const_iterator end  = mInstancedEntities.end();
+        const InstancedEntityVec::const_iterator end  = mInstancedEntities.end();
 
         while( itor != end && !mVisible )
         {
@@ -287,8 +287,8 @@ namespace Ogre
                                                 CustomParamsVec &usedParams )
     {
         const size_t maxInstancesToCopy = std::min( mInstancesPerBatch, usedEntities.size() );
-        InstancedEntityVec::iterator first = usedEntities.end() - maxInstancesToCopy;
-        CustomParamsVec::iterator firstParams = usedParams.end() - maxInstancesToCopy *
+        const InstancedEntityVec::iterator first = usedEntities.end() - maxInstancesToCopy;
+        const CustomParamsVec::iterator firstParams = usedParams.end() - maxInstancesToCopy *
                                                                     mCreator->getNumCustomParams();
 
         //Copy from the back to front, into m_instancedEntities
@@ -304,7 +304,7 @@ namespace Ogre
     {
         //Get the the entity closest to the minimum bbox edge and put into "first"
         InstancedEntityVec::const_iterator itor   = usedEntities.begin();
-        InstancedEntityVec::const_iterator end   = usedEntities.end();
+        const InstancedEntityVec::const_iterator end   = usedEntities.end();
 
         Vector3 vMinPos = Vector3::ZERO, firstPos = Vector3::ZERO;
         InstancedEntity *first = 0;
@@ -337,7 +337,7 @@ namespace Ogre
         {
             InstancedEntityVec::iterator closest   = usedEntities.begin();
             InstancedEntityVec::iterator it         = usedEntities.begin();
-            InstancedEntityVec::iterator e          = usedEntities.end();
+            const InstancedEntityVec::iterator e          = usedEntities.end();
 
             Vector3 closestPos;
             closestPos = (*closest)->_getDerivedPosition();
@@ -443,7 +443,7 @@ namespace Ogre
 		Real depth = Math::Sqrt(getSquaredViewDepth(cam)) - getBoundingRadius();          
         depth = std::max( depth, Real(0) );
 
-        Real lodValue = depth * cam->_getLodBiasInverse();
+        const Real lodValue = depth * cam->_getLodBiasInverse();
 
         //Now calculate Material LOD
         /*const LodStrategy *materialStrategy = m_material->getLodStrategy();
@@ -452,7 +452,7 @@ namespace Ogre
         Real lodValue = materialStrategy->getValue( this, cam );*/
 
         //Get the index at this depth
-        unsigned short idx = mMaterial->getLodIndex( lodValue );
+        const unsigned short idx = mMaterial->getLodIndex( lodValue );
 
         //TODO: Replace subEntity for MovableObject
         // Construct event object
@@ -479,14 +479,14 @@ namespace Ogre
 
         if (!mBeyondFarDistance && cam->getUseMinPixelSize() && mMinPixelSize > 0)
         {
-            Real pixelRatio = cam->getPixelDisplayRatio();
+            const Real pixelRatio = cam->getPixelDisplayRatio();
 
             Ogre::Vector3 objBound =
                 getBoundingBox().getSize() * getParentNode()->_getDerivedScale();
             objBound.x = Math::Sqr(objBound.x);
             objBound.y = Math::Sqr(objBound.y);
             objBound.z = Math::Sqr(objBound.z);
-            float sqrObjMedianSize = std::max(
+            const float sqrObjMedianSize = std::max(
                 std::max(std::min(objBound.x, objBound.y), std::min(objBound.x, objBound.z)),
                 std::min(objBound.y, objBound.z));
 
@@ -526,7 +526,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     Real InstanceBatch::getSquaredViewDepth( const Camera* cam ) const
     {
-        unsigned long currentFrameNumber = Root::getSingleton().getNextFrameNumber();
+        const unsigned long currentFrameNumber = Root::getSingleton().getNextFrameNumber();
 
         if (mCameraDistLastUpdateFrameNumber != currentFrameNumber || mCachedCamera != cam)
         {

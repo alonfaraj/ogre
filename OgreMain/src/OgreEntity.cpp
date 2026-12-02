@@ -297,7 +297,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     SubEntity* Entity::getSubEntity(const String& name) const
     {
-        ushort index = mMesh->_getSubMeshIndex(name);
+        const ushort index = mMesh->_getSubMeshIndex(name);
         return getSubEntity(index);
     }
     //-----------------------------------------------------------------------
@@ -354,9 +354,9 @@ namespace Ogre {
             // Get mesh lod strategy
             const LodStrategy *meshStrategy = mMesh->getLodStrategy();
             // Get the appropriate LOD value
-            Real lodValue = meshStrategy->getValue(this, cam);
+            const Real lodValue = meshStrategy->getValue(this, cam);
             // Bias the LOD value
-            Real biasedMeshLodValue = lodValue * mMeshLodFactorTransformed;
+            const Real biasedMeshLodValue = lodValue * mMeshLodFactorTransformed;
 
 
             // Get the index at this biased depth
@@ -451,7 +451,7 @@ namespace Ogre {
                 Real maxScale = Real(0);
                 bool boneHasVerts[ OGRE_MAX_NUM_BONES ] = { false };
                 // for each bone that has vertices weighted to it,
-                for (uint16 iBone : mMesh->sharedBlendIndexToBoneIndexMap)
+                for (const uint16 iBone : mMesh->sharedBlendIndexToBoneIndexMap)
                 {
                     // record which bones have vertices assigned
                     boneHasVerts[ iBone ] = true;
@@ -464,7 +464,7 @@ namespace Ogre {
                     if ( ! submesh->useSharedVertices )
                     {
                         // record which bones have vertices assigned
-                        for (uint16 iBone : submesh->blendIndexToBoneIndexMap)
+                        for (const uint16 iBone : submesh->blendIndexToBoneIndexMap)
                         {
                             boneHasVerts[ iBone ] = true;
                         }
@@ -475,8 +475,8 @@ namespace Ogre {
                 {
                     if ( boneHasVerts[ bone->getHandle() ] )
                     {
-                        Vector3 scaleVec = bone->_getDerivedScale();
-                        Real scale = std::max( std::max( Math::Abs(scaleVec.x), Math::Abs(scaleVec.y)), Math::Abs(scaleVec.z) );
+                        const Vector3 scaleVec = bone->_getDerivedScale();
+                        const Real scale = std::max( std::max( Math::Abs(scaleVec.x), Math::Abs(scaleVec.y)), Math::Abs(scaleVec.z) );
                         maxScale = std::max( maxScale, scale );
                         // only include bones that aren't scaled to zero
                         if (scale > Real(0))
@@ -489,8 +489,8 @@ namespace Ogre {
                 if (! bbox.isNull())
                 {
                     // inflate the bounding box
-                    float r = mMesh->getBoneBoundingRadius() * maxScale;  // adjust bone bounding radius by max scale of any bone
-                    Vector3 expansion(r, r, r);
+                    const float r = mMesh->getBoneBoundingRadius() * maxScale;  // adjust bone bounding radius by max scale of any bone
+                    const Vector3 expansion(r, r, r);
                     bbox.setExtents( bbox.getMinimum() - expansion, bbox.getMaximum() + expansion );
                 }
                 bbox.merge(getChildObjectsBoundingBox());
@@ -758,20 +758,20 @@ namespace Ogre {
         if (!mInitialised)
             return;
 
-        Root& root = Root::getSingleton();
-        bool hwAnimation = isHardwareAnimationEnabled();
-        bool isNeedUpdateHardwareAnim = hwAnimation && !mCurrentHWAnimationState;
-        bool forcedSwAnimation = getSoftwareAnimationRequests()>0;
-        bool forcedNormals = getSoftwareAnimationNormalsRequests()>0;
+        const Root& root = Root::getSingleton();
+        const bool hwAnimation = isHardwareAnimationEnabled();
+        const bool isNeedUpdateHardwareAnim = hwAnimation && !mCurrentHWAnimationState;
+        const bool forcedSwAnimation = getSoftwareAnimationRequests()>0;
+        const bool forcedNormals = getSoftwareAnimationNormalsRequests()>0;
         bool stencilShadows = false;
         if (getCastShadows() && hasEdgeList() && root._getCurrentSceneManager())
             stencilShadows =  root._getCurrentSceneManager()->isShadowTechniqueStencilBased();
-        bool softwareAnimation = !hwAnimation || stencilShadows || forcedSwAnimation;
+        const bool softwareAnimation = !hwAnimation || stencilShadows || forcedSwAnimation;
         // Blend normals in s/w only if we're not using h/w animation,
         // since shadows only require positions
-        bool blendNormals = !hwAnimation || forcedNormals;
+        const bool blendNormals = !hwAnimation || forcedNormals;
         // Animation dirty if animation state modified or manual bones modified
-        bool animationDirty =
+        const bool animationDirty =
             (mFrameAnimationLastUpdated != mAnimationState->getDirtyFrameNumber()) ||
             (hasSkeleton() && getSkeleton()->getManualBonesDirty());
 
@@ -793,7 +793,7 @@ namespace Ogre {
                     if (mSoftwareVertexAnimVertexData
                         && mMesh->getSharedVertexDataAnimationType() != VAT_NONE)
                     {
-                        bool useNormals = mMesh->getSharedVertexDataAnimationIncludesNormals();
+                        const bool useNormals = mMesh->getSharedVertexDataAnimationIncludesNormals();
                         mTempVertexAnimInfo.checkoutTempCopies(true, useNormals);
                         // NB we suppress hardware upload while doing blend if we're
                         // hardware animation, because the only reason for doing this
@@ -807,7 +807,7 @@ namespace Ogre {
                         if (se->isVisible() && se->mSoftwareVertexAnimVertexData
                             && se->getSubMesh()->getVertexAnimationType() != VAT_NONE)
                         {
-                            bool useNormals = se->getSubMesh()->getVertexAnimationIncludesNormals();
+                            const bool useNormals = se->getSubMesh()->getVertexAnimationIncludesNormals();
                             se->mTempVertexAnimInfo.checkoutTempCopies(true, useNormals);
                             se->mTempVertexAnimInfo.bindTempCopies(se->mSoftwareVertexAnimVertexData.get(),
                                                                    hwAnimation);
@@ -942,7 +942,7 @@ namespace Ogre {
     void Entity::applyVertexAnimation(bool hardwareAnimation, bool stencilShadows)
     {
         const MeshPtr& msh = getMesh();
-        bool swAnim = !hardwareAnimation || stencilShadows || (mSoftwareAnimationRequests>0);
+        const bool swAnim = !hardwareAnimation || stencilShadows || (mSoftwareAnimationRequests>0);
 
         // make sure we have enough hardware animation elements to play with
         if (hardwareAnimation)
@@ -950,7 +950,7 @@ namespace Ogre {
             if (mHardwareVertexAnimVertexData
                 && msh->getSharedVertexDataAnimationType() != VAT_NONE)
             {
-                ushort supportedCount =
+                const ushort supportedCount =
                     initHardwareAnimationElements(mHardwareVertexAnimVertexData.get(),
                                                   (msh->getSharedVertexDataAnimationType() == VAT_POSE)
                                                   ? mHardwarePoseCount : 1,
@@ -973,7 +973,7 @@ namespace Ogre {
                 if (sub->getSubMesh()->getVertexAnimationType() != VAT_NONE &&
                     !sub->getSubMesh()->useSharedVertices)
                 {
-                    ushort supportedCount = initHardwareAnimationElements(
+                    const ushort supportedCount = initHardwareAnimationElements(
                         sub->_getHardwareVertexAnimVertexData(),
                         (sub->getSubMesh()->getVertexAnimationType() == VAT_POSE)
                         ? sub->mHardwarePoseCount : 1,
@@ -1004,7 +1004,7 @@ namespace Ogre {
             {
                 const VertexElement* elem = mSoftwareVertexAnimVertexData
                     ->vertexDeclaration->findElementBySemantic(VES_POSITION);
-                HardwareVertexBufferSharedPtr buf = mSoftwareVertexAnimVertexData
+                const HardwareVertexBufferSharedPtr buf = mSoftwareVertexAnimVertexData
                     ->vertexBufferBinding->getBuffer(elem->getSource());
                 buf->suppressHardwareUpdate(true);
 
@@ -1019,7 +1019,7 @@ namespace Ogre {
                     VertexData* data = sub->_getSoftwareVertexAnimVertexData();
                     const VertexElement* elem = data->vertexDeclaration
                         ->findElementBySemantic(VES_POSITION);
-                    HardwareVertexBufferSharedPtr buf = data
+                    const HardwareVertexBufferSharedPtr buf = data
                         ->vertexBufferBinding->getBuffer(elem->getSource());
                     buf->suppressHardwareUpdate(true);
                     // if we're animating normals, we need to start with zeros
@@ -1034,7 +1034,7 @@ namespace Ogre {
         // Note - you should only apply one morph animation to each set of vertex data
         // at once; if you do more, only the last one will actually apply
         markBuffersUnusedForAnimation();
-        EnabledAnimationStateList::const_iterator animIt;
+        const EnabledAnimationStateList::const_iterator animIt;
         for(auto *state : mAnimationState->getEnabledAnimationStates())
         {
             Animation* anim = msh->_getAnimationImpl(state->getAnimationName());
@@ -1059,7 +1059,7 @@ namespace Ogre {
 
                 const VertexElement* elem = mSoftwareVertexAnimVertexData
                     ->vertexDeclaration->findElementBySemantic(VES_POSITION);
-                HardwareVertexBufferSharedPtr buf = mSoftwareVertexAnimVertexData
+                const HardwareVertexBufferSharedPtr buf = mSoftwareVertexAnimVertexData
                     ->vertexBufferBinding->getBuffer(elem->getSource());
                 buf->suppressHardwareUpdate(false);
             }
@@ -1075,7 +1075,7 @@ namespace Ogre {
 
                     const VertexElement* elem = data->vertexDeclaration
                         ->findElementBySemantic(VES_POSITION);
-                    HardwareVertexBufferSharedPtr buf = data
+                    const HardwareVertexBufferSharedPtr buf = data
                         ->vertexBufferBinding->getBuffer(elem->getSource());
                     buf->suppressHardwareUpdate(false);
                 }
@@ -1113,7 +1113,7 @@ namespace Ogre {
             // then these will be re-bound too (buffers must be shared)
             const VertexElement* srcPosElem =
                 mMesh->sharedVertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-            HardwareVertexBufferSharedPtr srcBuf =
+            const HardwareVertexBufferSharedPtr srcBuf =
                 mMesh->sharedVertexData->vertexBufferBinding->getBuffer(
                     srcPosElem->getSource());
 
@@ -1152,7 +1152,7 @@ namespace Ogre {
         // Get the original position source, we'll use this to fill gaps
         const VertexElement* srcPosElem =
             srcData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-        HardwareVertexBufferSharedPtr srcBuf =
+        const HardwareVertexBufferSharedPtr srcBuf =
             srcData->vertexBufferBinding->getBuffer(
                 srcPosElem->getSource());
 
@@ -1179,9 +1179,9 @@ namespace Ogre {
             srcData->vertexDeclaration->findElementBySemantic(VES_POSITION);
         const VertexElement* destelem =
             destData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-        HardwareVertexBufferSharedPtr origBuffer =
+        const HardwareVertexBufferSharedPtr origBuffer =
             srcData->vertexBufferBinding->getBuffer(origelem->getSource());
-        HardwareVertexBufferSharedPtr destBuffer =
+        const HardwareVertexBufferSharedPtr destBuffer =
             destData->vertexBufferBinding->getBuffer(destelem->getSource());
         destBuffer->copyData(*origBuffer.get(), 0, 0, destBuffer->getSizeInBytes(), true);
 
@@ -1193,9 +1193,9 @@ namespace Ogre {
 
             if (normElem)
             {
-                HardwareVertexBufferSharedPtr buf =
+                const HardwareVertexBufferSharedPtr buf =
                     destData->vertexBufferBinding->getBuffer(normElem->getSource());
-                HardwareBufferLockGuard vertexLock(buf, HardwareBuffer::HBL_NORMAL);
+                const HardwareBufferLockGuard vertexLock(buf, HardwareBuffer::HBL_NORMAL);
                 char* pBase = static_cast<char*>(vertexLock.pData) + destData->vertexStart * buf->getVertexSize();
 
                 for (size_t v = 0; v < destData->vertexCount; ++v)
@@ -1224,7 +1224,7 @@ namespace Ogre {
             auto srcbuf = srcData->vertexBufferBinding->getBuffer(srcNormElem->getSource());
             auto dstbuf = destData->vertexBufferBinding->getBuffer(destNormElem->getSource());
 
-            HardwareBufferLockGuard dstLock(dstbuf, HardwareBuffer::HBL_NORMAL);
+            const HardwareBufferLockGuard dstLock(dstbuf, HardwareBuffer::HBL_NORMAL);
             char* pDstBase = static_cast<char*>(dstLock.pData) + destData->vertexStart * dstbuf->getVertexSize();
             char* pSrcBase = pDstBase;
 
@@ -1244,12 +1244,12 @@ namespace Ogre {
                 float* pDstNorm;
                 destNormElem->baseVertexPointerToElement(pDstBase, &pDstNorm);
                 Vector3 norm(pDstNorm[0], pDstNorm[1], pDstNorm[2]);
-                Real len = norm.length();
+                const Real len = norm.length();
                 if (len + 1e-4f < 1.0f)
                 {
                     // Poses did not completely fill in this normal
                     // Apply base mesh
-                    float baseWeight = 1.0f - (float)len;
+                    const float baseWeight = 1.0f - (float)len;
                     float* pSrcNorm;
                     srcNormElem->baseVertexPointerToElement(pSrcBase, &pSrcNorm);
                     norm.x += *pSrcNorm++ * baseWeight;
@@ -1314,8 +1314,8 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool Entity::cacheBoneMatrices(void)
     {
-        Root& root = Root::getSingleton();
-        unsigned long currentFrameNumber = root.getNextFrameNumber();
+        const Root& root = Root::getSingleton();
+        const unsigned long currentFrameNumber = root.getNextFrameNumber();
         if ((*mFrameBonesLastUpdated != currentFrameNumber) ||
             (hasSkeleton() && getSkeleton()->getManualBonesDirty()))
         {
@@ -1423,7 +1423,7 @@ namespace Ogre {
 
     TagPoint* Entity::attachObjectToBone(const String &boneName, MovableObject *pMovable, const Quaternion &offsetOrientation, const Vector3 &offsetPosition)
     {
-        MovableObjectNameExists pred = {pMovable->getName()};
+        const MovableObjectNameExists pred = {pMovable->getName()};
         auto it = std::find_if(mChildObjectList.begin(), mChildObjectList.end(), pred);
         if (it != mChildObjectList.end())
         {
@@ -1467,7 +1467,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     MovableObject* Entity::detachObjectFromBone(const String &name)
     {
-        MovableObjectNameExists pred = {name};
+        const MovableObjectNameExists pred = {name};
         auto it = std::find_if(mChildObjectList.begin(), mChildObjectList.end(), pred);
 
         if (it == mChildObjectList.end())
@@ -1598,12 +1598,12 @@ namespace Ogre {
     bool Entity::isHardwareAnimationEnabled(void)
     {
         //find whether the entity has hardware animation for the current active sceme
-        unsigned short schemeIndex = MaterialManager::getSingleton()._getActiveSchemeIndex();
+        const unsigned short schemeIndex = MaterialManager::getSingleton()._getActiveSchemeIndex();
         for(const auto& p : mSchemeHardwareAnim)
         {
             if(p.first == schemeIndex) return p.second;
         }
-        bool ret = calcVertexProcessing();
+        const bool ret = calcVertexProcessing();
         mSchemeHardwareAnim.emplace_back(schemeIndex, ret);
         return ret;
     }
@@ -1648,7 +1648,7 @@ namespace Ogre {
 
                     // If shadow renderables already created create their light caps
                     ShadowRenderableList::iterator si = mShadowRenderables.begin();
-                    ShadowRenderableList::iterator siend = mShadowRenderables.end();
+                    const ShadowRenderableList::iterator siend = mShadowRenderables.end();
                     for (si = mShadowRenderables.begin(); si != siend; ++si)
                     {
                         static_cast<EntityShadowRenderable*>(*si)->_createSeparateLightCap();
@@ -1796,7 +1796,7 @@ namespace Ogre {
         }
 
 
-        bool hasAnimation = (hasSkeleton() || hasVertexAnimation());
+        const bool hasAnimation = (hasSkeleton() || hasVertexAnimation());
 
         // Update any animation
         if (hasAnimation)
@@ -1806,9 +1806,9 @@ namespace Ogre {
 
         // Calculate the object space light details
         Vector4 lightPos = light->getAs4DVector();
-        Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
+        const Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
         lightPos = world2Obj * lightPos;
-        Matrix3 world2Obj3x3 = world2Obj.linear();
+        const Matrix3 world2Obj3x3 = world2Obj.linear();
         extrusionDistance *= Math::Sqrt(std::min(std::min(world2Obj3x3.GetColumn(0).squaredLength(), world2Obj3x3.GetColumn(1).squaredLength()), world2Obj3x3.GetColumn(2).squaredLength()));
 
         // We need to search the edge list for silhouette edges
@@ -1822,16 +1822,16 @@ namespace Ogre {
         }
 
         // Init shadow renderable list if required
-        bool init = mShadowRenderables.empty();
+        const bool init = mShadowRenderables.empty();
 
         EdgeData::EdgeGroupList::iterator egi;
         ShadowRenderableList::iterator si, siend;
         if (init)
             mShadowRenderables.resize(edgeList->edgeGroups.size());
 
-        bool isAnimated = hasAnimation;
+        const bool isAnimated = hasAnimation;
         bool updatedSharedGeomNormals = false;
-        bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
+        const bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
         siend = mShadowRenderables.end();
         egi = edgeList->edgeGroups.begin();
         for (si = mShadowRenderables.begin(); si != siend; ++si, ++egi)
@@ -1870,7 +1870,7 @@ namespace Ogre {
 
             }
             // Get shadow renderable
-            HardwareVertexBufferSharedPtr esrPositionBuffer = (*si)->getPositionBuffer();
+            const HardwareVertexBufferSharedPtr esrPositionBuffer = (*si)->getPositionBuffer();
             // For animated entities we need to recalculate the face normals
             if (hasAnimation)
             {
@@ -1884,7 +1884,7 @@ namespace Ogre {
                     if (!extrude)
                     {
                         // Lock, we'll be locking the (suppressed hardware update) shadow buffer
-                        HardwareBufferLockGuard posLock(esrPositionBuffer, HardwareBuffer::HBL_NORMAL);
+                        const HardwareBufferLockGuard posLock(esrPositionBuffer, HardwareBuffer::HBL_NORMAL);
                         float* pSrc = static_cast<float*>(posLock.pData);
                         float* pDest = pSrc + (egi->vertexData->vertexCount * 3);
                         memcpy(pDest, pSrc, sizeof(float) * 3 * egi->vertexData->vertexCount);
@@ -1918,7 +1918,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     const VertexData* Entity::findBlendedVertexData(const VertexData* orig)
     {
-        bool skel = hasSkeleton();
+        const bool skel = hasSkeleton();
 
         if (orig == mMesh->sharedVertexData)
         {
@@ -2159,7 +2159,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     VertexData* Entity::getVertexDataForBinding(void)
     {
-        Entity::VertexDataBindChoice c =
+        const Entity::VertexDataBindChoice c =
             chooseVertexDataForBinding(mMesh->getSharedVertexDataAnimationType() != VAT_NONE);
         switch(c)
         {
@@ -2231,7 +2231,7 @@ namespace Ogre {
         for (auto& e : mLodEntityList)
         {
             if(e != this) {
-                size_t nsub = e->getNumSubEntities();
+                const size_t nsub = e->getNumSubEntities();
                 for (uint s = 0; s < nsub; ++s)
                 {
                     visitor->visit(e->getSubEntity(s), lodi, false);

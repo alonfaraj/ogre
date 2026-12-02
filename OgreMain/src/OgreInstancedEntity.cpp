@@ -140,7 +140,7 @@ namespace Ogre
         {
             //Tell the ones sharing skeleton with us to use their own
             InstancedEntityVec::const_iterator itor = mSharingPartners.begin();
-            InstancedEntityVec::const_iterator end  = mSharingPartners.end();
+            const InstancedEntityVec::const_iterator end  = mSharingPartners.end();
             while( itor != end )
             {
                 (*itor)->stopSharingTransformAsSlave( false );
@@ -172,7 +172,7 @@ namespace Ogre
                 Affine3* matrices = mBatchOwner->useBoneWorldMatrices() ? mBoneWorldMatrices : mBoneMatrices;
                 const Mesh::IndexMap *indexMap = mBatchOwner->_getIndexToBoneMap();
                 Mesh::IndexMap::const_iterator itor = indexMap->begin();
-                Mesh::IndexMap::const_iterator end  = indexMap->end();
+                const Mesh::IndexMap::const_iterator end  = indexMap->end();
 
                 while( itor != end )
                     *xform++ = matrices[*itor++];
@@ -325,7 +325,7 @@ namespace Ogre
     {
         //Find the slave and remove it
         InstancedEntityVec::iterator itor = mSharingPartners.begin();
-        InstancedEntityVec::iterator end  = mSharingPartners.end();
+        const InstancedEntityVec::iterator end  = mSharingPartners.end();
         while( itor != end )
         {
             if( *itor == slave )
@@ -481,8 +481,8 @@ namespace Ogre
                     const Quaternion& parentOrientation = mParentNode->_getDerivedOrientation();
                     const Vector3& parentScale = mParentNode->_getDerivedScale();
 
-                    Quaternion derivedOrientation = parentOrientation * mOrientation;
-                    Vector3 derivedScale = parentScale * mScale;
+                    const Quaternion derivedOrientation = parentOrientation * mOrientation;
+                    const Vector3 derivedScale = parentScale * mScale;
                     mDerivedLocalPosition = parentOrientation * (parentScale * mPosition) + parentPosition;
 
                     mFullLocalTransform.makeTransform(mDerivedLocalPosition, derivedScale, derivedOrientation);

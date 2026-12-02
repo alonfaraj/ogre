@@ -120,12 +120,12 @@ namespace Ogre
                 const String &casterName        = casterMat->getName();
 
                 //Was this material already cloned?
-                MatMap::const_iterator itor = clonedMaterials.find(casterName);
+                const MatMap::const_iterator itor = clonedMaterials.find(casterName);
 
                 if( itor == clonedMaterials.end() )
                 {
                     //No? Clone it and track it
-                    MaterialPtr cloned = casterMat->clone( mName + "/VTFMaterialCaster" +
+                    const MaterialPtr cloned = casterMat->clone( mName + "/VTFMaterialCaster" +
                                                     StringConverter::toString(clonedMaterials.size()) );
                     technique->setShadowCasterMaterial( cloned );
                     clonedMaterials[casterName] = cloned;
@@ -142,8 +142,8 @@ namespace Ogre
                                                             findElementBySemantic( VES_BLEND_INDICES );
         const VertexElement *veWeights = baseVertexData->vertexDeclaration->findElementBySemantic( VES_BLEND_WEIGHTS );
         
-        HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
-        HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
+        const HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
         char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData) +
                                  baseVertexData->vertexStart * buff->getVertexSize();
 
@@ -170,8 +170,8 @@ namespace Ogre
         const VertexElement *ve = baseVertexData->vertexDeclaration->findElementBySemantic( VES_BLEND_INDICES );
         const VertexElement *veWeights = baseVertexData->vertexDeclaration->findElementBySemantic( VES_BLEND_WEIGHTS );
         
-        HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
-        HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareVertexBufferSharedPtr buff = baseVertexData->vertexBufferBinding->getBuffer(ve->getSource());
+        const HardwareBufferLockGuard baseVertexLock(buff, HardwareBuffer::HBL_READ_ONLY);
         char const *baseBuffer = static_cast<char const*>(baseVertexLock.pData) +
                                  baseVertexData->vertexStart * buff->getVertexSize();
 
@@ -250,7 +250,7 @@ namespace Ogre
         //Calculate the width & height required to hold all the matrices. Start by filling the width
         //first (i.e. 4096x1 4096x2 4096x3, etc)
         
-        size_t texWidth         = std::min<size_t>( mNumWorldMatrices * mRowLength, c_maxTexWidth );
+        const size_t texWidth         = std::min<size_t>( mNumWorldMatrices * mRowLength, c_maxTexWidth );
         size_t maxUsableWidth   = texWidth;
         if( matricesTogetherPerRow() )
         {
@@ -276,7 +276,7 @@ namespace Ogre
             texHeight += 1;
 
         //Don't use 1D textures, as OGL goes crazy because the shader should be calling texture1D()...
-        TextureType texType = TEX_TYPE_2D;
+        const TextureType texType = TEX_TYPE_2D;
 
         mMatrixTexture = TextureManager::getSingleton().createManual(
                                         mName + "/VTF", mMeshReference->getGroup(), texType,
@@ -313,13 +313,13 @@ namespace Ogre
     void BaseInstanceBatchVTF::updateVertexTexture(void)
     {
         //Now lock the texture and copy the 4x3 matrices!
-        HardwareBufferLockGuard matTexLock(mMatrixTexture->getBuffer(), HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard matTexLock(mMatrixTexture->getBuffer(), HardwareBuffer::HBL_DISCARD);
         const PixelBox &pixelBox = mMatrixTexture->getBuffer()->getCurrentLock();
 
         float *pDest = reinterpret_cast<float*>(pixelBox.data);
 
         InstancedEntityVec::const_iterator itor = mInstancedEntities.begin();
-        InstancedEntityVec::const_iterator end  = mInstancedEntities.end();
+        const InstancedEntityVec::const_iterator end  = mInstancedEntities.end();
 
         Matrix3x4f* transforms;
 
@@ -503,7 +503,7 @@ namespace Ogre
         for( unsigned short i=0; i<thisVertexData->vertexDeclaration->getMaxSource()+1; ++i )
         {
             //Create our own vertex buffer
-            HardwareVertexBufferSharedPtr vertexBuffer =
+            const HardwareVertexBufferSharedPtr vertexBuffer =
                 HardwareBufferManager::getSingleton().createVertexBuffer(
                 thisVertexData->vertexDeclaration->getVertexSize(i),
                 thisVertexData->vertexCount,
@@ -511,11 +511,11 @@ namespace Ogre
             thisVertexData->vertexBufferBinding->setBinding( i, vertexBuffer );
 
             //Grab the base submesh data
-            HardwareVertexBufferSharedPtr baseVertexBuffer =
+            const HardwareVertexBufferSharedPtr baseVertexBuffer =
                 baseVertexData->vertexBufferBinding->getBuffer(i);
 
-            HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
-            HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisLock.pData);
             char* baseBuf = static_cast<char*>(baseLock.pData) +
                             baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
@@ -551,11 +551,11 @@ namespace Ogre
         thisIndexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
             indexType, thisIndexData->indexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY );
 
-        HardwareBufferLockGuard thisLock(thisIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
-        HardwareBufferLockGuard baseLock(baseIndexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard thisLock(thisIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard baseLock(baseIndexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
         uint16 *thisBuf16 = static_cast<uint16*>(thisLock.pData);
         uint32 *thisBuf32 = static_cast<uint32*>(thisLock.pData);
-        bool baseIndex16bit = baseIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT;
+        const bool baseIndex16bit = baseIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT;
 
         for( size_t i=0; i<mInstancesPerBatch; ++i )
         {
@@ -566,7 +566,7 @@ namespace Ogre
 
             for( size_t j=0; j<baseIndexData->indexCount; ++j )
             {
-                uint32 originalVal = baseIndex16bit ? *initBuf16++ : *initBuf32++;
+                const uint32 originalVal = baseIndex16bit ? *initBuf16++ : *initBuf32++;
 
                 if( indexType == HardwareIndexBuffer::IT_16BIT )
                     *thisBuf16++ = static_cast<uint16>(originalVal + vertexOffset);
@@ -592,7 +592,7 @@ namespace Ogre
         //Only one weight per vertex is supported. It would not only be complex, but prohibitively slow.
         //Put them in a new buffer, since it's 32 bytes aligned :-)
         const unsigned short newSource = thisVertexData->vertexDeclaration->getMaxSource() + 1;
-        size_t maxFloatsPerVector = 4;
+        const size_t maxFloatsPerVector = 4;
         size_t offset = 0;
 
         for(size_t i = 0; i < mWeightCount; i += maxFloatsPerVector / mRowLength)
@@ -613,14 +613,14 @@ namespace Ogre
         }
 
         //Create our own vertex buffer
-        HardwareVertexBufferSharedPtr vertexBuffer =
+        const HardwareVertexBufferSharedPtr vertexBuffer =
             HardwareBufferManager::getSingleton().createVertexBuffer(
             thisVertexData->vertexDeclaration->getVertexSize(newSource),
             thisVertexData->vertexCount,
             HardwareBuffer::HBU_STATIC_WRITE_ONLY );
         thisVertexData->vertexBufferBinding->setBinding( newSource, vertexBuffer );
 
-        HardwareBufferLockGuard vertexLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vertexLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
         float *thisFloat = static_cast<float*>(vertexLock.pData);
         
         //Copy and repeat
@@ -634,7 +634,7 @@ namespace Ogre
                 {
                     for( size_t k=0; k < mRowLength; ++k)
                     {
-                        size_t instanceIdx = (hwBoneIdx[j+wgtIdx] + i * mMatricesPerInstance) * mRowLength + k;
+                        const size_t instanceIdx = (hwBoneIdx[j+wgtIdx] + i * mMatricesPerInstance) * mRowLength + k;
                         //x
                         *thisFloat++ = ((instanceIdx % texWidth) / (float)texWidth) - (float)texelOffsets.x;
                         //y
@@ -703,8 +703,8 @@ namespace Ogre
                 //Do the same as in createVertexTexture()
                 const size_t numWorldMatrices = instancesPerBatch * numBones;
 
-                size_t texWidth  = std::min<size_t>( numWorldMatrices * mRowLength, c_maxTexWidth );
-                size_t texHeight = numWorldMatrices * mRowLength / c_maxTexWidth;
+                const size_t texWidth  = std::min<size_t>( numWorldMatrices * mRowLength, c_maxTexWidth );
+                const size_t texHeight = numWorldMatrices * mRowLength / c_maxTexWidth;
 
                 const size_t remainder = (numWorldMatrices * mRowLength) % c_maxTexWidth;
 

@@ -79,7 +79,7 @@ namespace Ogre {
     void ParticleSystemManager::addEmitterFactory(ParticleEmitterFactory* factory)
     {
         OGRE_LOCK_AUTO_MUTEX;
-        String name = factory->getName();
+        const String name = factory->getName();
         mEmitterFactories[name] = factory;
         LogManager::getSingleton().logMessage("Particle Emitter Type '" + name + "' registered");
     }
@@ -87,7 +87,7 @@ namespace Ogre {
     void ParticleSystemManager::addAffectorFactory(ParticleAffectorFactory* factory)
     {
         OGRE_LOCK_AUTO_MUTEX;
-        String name = factory->getName();
+        const String name = factory->getName();
         mAffectorFactories[name] = factory;
         LogManager::getSingleton().logMessage("Particle Affector Type '" + name + "' registered");
     }
@@ -95,7 +95,7 @@ namespace Ogre {
     void ParticleSystemManager::addRendererFactory(ParticleSystemRendererFactory* factory)
     {
         OGRE_LOCK_AUTO_MUTEX ;
-        String name = factory->getType();
+        const String name = factory->getType();
         mRendererFactories[name] = factory;
         LogManager::getSingleton().logMessage("Particle Renderer Type '" + name + "' registered");
     }
@@ -117,7 +117,7 @@ namespace Ogre {
     void ParticleSystemManager::removeTemplate(const String& name, bool deleteTemplate)
     {
         OGRE_LOCK_AUTO_MUTEX;
-        ParticleTemplateMap::iterator itr = mSystemTemplates.find(name);
+        const ParticleTemplateMap::iterator itr = mSystemTemplates.find(name);
         if (itr == mSystemTemplates.end())
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
                 "ParticleSystem template with name '" + name + "' cannot be found.",
@@ -149,7 +149,7 @@ namespace Ogre {
         ParticleTemplateMap::iterator i = mSystemTemplates.begin();
         while (i != mSystemTemplates.end())
         {
-            ParticleTemplateMap::iterator icur = i++;
+            const ParticleTemplateMap::iterator icur = i++;
 
             if(icur->second->getResourceGroupName() == resourceGroup)
             {
@@ -185,7 +185,7 @@ namespace Ogre {
     ParticleSystem* ParticleSystemManager::getTemplate(const String& name)
     {
         OGRE_LOCK_AUTO_MUTEX;
-        ParticleTemplateMap::iterator i = mSystemTemplates.find(name);
+        const ParticleTemplateMap::iterator i = mSystemTemplates.find(name);
         if (i != mSystemTemplates.end())
         {
             return i->second;
@@ -227,7 +227,7 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
         // Locate emitter type
-        ParticleEmitterFactoryMap::iterator pFact = mEmitterFactories.find(emitterType);
+        const ParticleEmitterFactoryMap::iterator pFact = mEmitterFactories.find(emitterType);
 
         if (pFact == mEmitterFactories.end())
         {
@@ -244,7 +244,7 @@ namespace Ogre {
 
         OGRE_LOCK_AUTO_MUTEX;
         // Destroy using the factory which created it
-        ParticleEmitterFactoryMap::iterator pFact = mEmitterFactories.find(emitter->getType());
+        const ParticleEmitterFactoryMap::iterator pFact = mEmitterFactories.find(emitter->getType());
 
         if (pFact == mEmitterFactories.end())
         {
@@ -260,7 +260,7 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
         // Locate affector type
-        ParticleAffectorFactoryMap::iterator pFact = mAffectorFactories.find(affectorType);
+        const ParticleAffectorFactoryMap::iterator pFact = mAffectorFactories.find(affectorType);
 
         if (pFact == mAffectorFactories.end())
         {
@@ -278,7 +278,7 @@ namespace Ogre {
 
         OGRE_LOCK_AUTO_MUTEX;
         // Destroy using the factory which created it
-        ParticleAffectorFactoryMap::iterator pFact = mAffectorFactories.find(affector->getType());
+        const ParticleAffectorFactoryMap::iterator pFact = mAffectorFactories.find(affector->getType());
 
         if (pFact == mAffectorFactories.end())
         {
@@ -293,7 +293,7 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
         // Locate affector type
-        ParticleSystemRendererFactoryMap::iterator pFact = mRendererFactories.find(rendererType);
+        const ParticleSystemRendererFactoryMap::iterator pFact = mRendererFactories.find(rendererType);
 
         if (pFact == mRendererFactories.end())
         {
@@ -311,7 +311,7 @@ namespace Ogre {
 
         OGRE_LOCK_AUTO_MUTEX;
         // Destroy using the factory which created it
-        ParticleSystemRendererFactoryMap::iterator pFact = mRendererFactories.find(renderer->getType());
+        const ParticleSystemRendererFactoryMap::iterator pFact = mRendererFactories.find(renderer->getType());
 
         if (pFact == mRendererFactories.end())
         {
@@ -361,10 +361,10 @@ namespace Ogre {
     {
         if (params != 0)
         {
-            NameValuePairList::const_iterator ni = params->find("templateName");
+            const NameValuePairList::const_iterator ni = params->find("templateName");
             if (ni != params->end())
             {
-                String templateName = ni->second;
+                const String templateName = ni->second;
                 // create using manager
                 return ParticleSystemManager::getSingleton().createSystemImpl(
                         name, templateName);

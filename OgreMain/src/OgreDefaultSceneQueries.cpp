@@ -171,7 +171,7 @@ namespace Ogre {
                 if ((a->getQueryFlags() & mQueryMask) && a->isInScene())
                 {
                     // Do ray / box test
-                    std::pair<bool, Real> result = mRay.intersects(a->getWorldBoundingBox());
+                    const std::pair<bool, Real> result = mRay.intersects(a->getWorldBoundingBox());
 
                     if (result.first)
                     {

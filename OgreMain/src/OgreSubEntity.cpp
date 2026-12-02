@@ -124,7 +124,7 @@ namespace Ogre {
         }
         else
         {
-            Entity::VertexDataBindChoice c = 
+            const Entity::VertexDataBindChoice c = 
                 mParentEntity->chooseVertexDataForBinding(
                     mSubMesh->getVertexAnimationType() != VAT_NONE);
             switch(c)
@@ -218,15 +218,15 @@ namespace Ogre {
         Real dist;
         if (!mSubMesh->extremityPoints.empty())
         {
-            bool euclidean = cam->getSortMode() == SM_DISTANCE;
-            Vector3 zAxis = cam->getDerivedDirection();
+            const bool euclidean = cam->getSortMode() == SM_DISTANCE;
+            const Vector3 zAxis = cam->getDerivedDirection();
             const Vector3 &cp = cam->getDerivedPosition();
             const Affine3 &l2w = mParentEntity->_getParentNodeFullTransform();
             dist = std::numeric_limits<Real>::infinity();
             for (const Vector3& v : mSubMesh->extremityPoints)
             {
-                Vector3 diff = l2w * v - cp;
-                Real d = euclidean ? diff.squaredLength() : Math::Sqr(zAxis.dotProduct(diff));
+                const Vector3 diff = l2w * v - cp;
+                const Real d = euclidean ? diff.squaredLength() : Math::Sqr(zAxis.dotProduct(diff));
 
                 dist = std::min(d, dist);
             }
@@ -365,7 +365,7 @@ namespace Ogre {
             // then these will be re-bound too (buffers must be shared)
             const VertexElement* srcPosElem = 
                 mSubMesh->vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-            HardwareVertexBufferSharedPtr srcBuf = 
+            const HardwareVertexBufferSharedPtr srcBuf = 
                 mSubMesh->vertexData->vertexBufferBinding->getBuffer(
                 srcPosElem->getSource());
 

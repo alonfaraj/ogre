@@ -109,9 +109,9 @@ namespace Ogre {
 
     void Rectangle2D::setCorners(float left, float top, float right, float bottom, bool updateAABB)
     {
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(POSITION_BINDING);
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pFloat = static_cast<float*>(vbufLock.pData);
 
         *pFloat++ = left;
@@ -141,9 +141,9 @@ namespace Ogre {
     void Rectangle2D::setNormals(const Vector3& topLeft, const Vector3& bottomLeft, const Vector3& topRight,
                                  const Vector3& bottomRight)
     {
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(NORMAL_BINDING);
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pFloat = static_cast<float*>(vbufLock.pData);
 
         *pFloat++ = topLeft.x;
@@ -169,9 +169,9 @@ namespace Ogre {
         OgreAssert(mRenderOp.vertexData->vertexDeclaration->getElementCount() > TEXCOORD_BINDING,
                    "Vertex data wasn't built with UV buffer");
 
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(TEXCOORD_BINDING);
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pFloat = static_cast<float*>(vbufLock.pData);
 
         *pFloat++ = topLeft.x;

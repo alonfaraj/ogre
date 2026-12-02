@@ -99,8 +99,8 @@ namespace Ogre {
         OgreAssert(!obj->isAttached(), "Object already attached to a SceneNode or a Bone");
 
         // Also add to name index
-        MovableObjectNameExists pred = {obj->getName()};
-        ObjectMap::iterator it = std::find_if(mObjectsByName.begin(), mObjectsByName.end(), pred);
+        const MovableObjectNameExists pred = {obj->getName()};
+        const ObjectMap::iterator it = std::find_if(mObjectsByName.begin(), mObjectsByName.end(), pred);
         if (it != mObjectsByName.end())
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM,
                         "An object named '" + obj->getName() + "' already attached to this SceneNode");
@@ -115,7 +115,7 @@ namespace Ogre {
     MovableObject* SceneNode::getAttachedObject(const String& name) const
     {
         // Look up 
-        MovableObjectNameExists pred = {name};
+        const MovableObjectNameExists pred = {name};
         auto i = std::find_if(mObjectsByName.begin(), mObjectsByName.end(), pred);
 
         if (i == mObjectsByName.end())
@@ -147,8 +147,8 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     MovableObject* SceneNode::detachObject(const String& name)
     {
-        MovableObjectNameExists pred = {name};
-        ObjectMap::iterator it = std::find_if(mObjectsByName.begin(), mObjectsByName.end(), pred);
+        const MovableObjectNameExists pred = {name};
+        const ObjectMap::iterator it = std::find_if(mObjectsByName.begin(), mObjectsByName.end(), pred);
 
         if (it == mObjectsByName.end())
         {
@@ -488,7 +488,7 @@ namespace Ogre {
         if( mYawFixed )
         {
             // Calculate the quaternion for rotate local Z to target direction
-            Quaternion unitZToTarget = Math::lookRotation(targetDir, mYawFixedAxis);
+            const Quaternion unitZToTarget = Math::lookRotation(targetDir, mYawFixedAxis);
 
             if (localDirectionVector == Vector3::NEGATIVE_UNIT_Z)
             {
@@ -499,7 +499,7 @@ namespace Ogre {
             else
             {
                 // Calculate the quaternion for rotate local direction to target direction
-                Quaternion localToUnitZ = localDirectionVector.getRotationTo(Vector3::UNIT_Z);
+                const Quaternion localToUnitZ = localDirectionVector.getRotationTo(Vector3::UNIT_Z);
                 targetOrientation = unitZToTarget * localToUnitZ;
             }
         }
@@ -508,7 +508,7 @@ namespace Ogre {
             const Quaternion& currentOrient = getOrientation();
 
             // Get current local direction relative to parent space
-            Vector3 currentDir = currentOrient * localDirectionVector;
+            const Vector3 currentDir = currentOrient * localDirectionVector;
 
             if ((currentDir+targetDir).squaredLength() < 0.00005f)
             {
@@ -520,7 +520,7 @@ namespace Ogre {
             else
             {
                 // Derive shortest arc to new direction
-                Quaternion rotQuat = currentDir.getRotationTo(targetDir);
+                const Quaternion rotQuat = currentDir.getRotationTo(targetDir);
                 targetOrientation = rotQuat * currentOrient;
             }
         }

@@ -101,7 +101,7 @@ namespace Ogre
                                                                                     (VES_BLEND_INDICES);
             if (pElement) 
             {
-                unsigned short skelDataSource = pElement->getSource();
+                const unsigned short skelDataSource = pElement->getSource();
                 thisVertexData->vertexDeclaration->removeElement( VES_BLEND_INDICES );
                 thisVertexData->vertexDeclaration->removeElement( VES_BLEND_WEIGHTS );
                 if (thisVertexData->vertexDeclaration->findElementsBySource(skelDataSource).empty())
@@ -139,7 +139,7 @@ namespace Ogre
 
         size_t offset = 0;
 
-        size_t maxFloatsPerVector = 4;
+        const size_t maxFloatsPerVector = 4;
 
         //Can fit two dual quaternions in every float4, but only one 3x4 matrix
         for(size_t i = 0; i < mWeightCount; i += maxFloatsPerVector / mRowLength)
@@ -156,7 +156,7 @@ namespace Ogre
         }
         
         //Create our own vertex buffer
-        HardwareVertexBufferSharedPtr vertexBuffer =
+        const HardwareVertexBufferSharedPtr vertexBuffer =
             HardwareBufferManager::getSingleton().createVertexBuffer(
             thisVertexData->vertexDeclaration->getVertexSize(newSource),
             thisVertexData->vertexStart + thisVertexData->vertexCount,
@@ -180,7 +180,7 @@ namespace Ogre
                 {
                     //Only calculate U (not V) since all matrices are in the same row. We use the instanced
                     //(repeated) buffer to tell how much U & V we need to offset
-                    size_t instanceIdx = hwBoneIdx[j+i] * mRowLength + k;
+                    const size_t instanceIdx = hwBoneIdx[j+i] * mRowLength + k;
                     *thisFloat++ = instanceIdx / texWidth;
                 }
 
@@ -254,7 +254,7 @@ namespace Ogre
     size_t InstanceBatchHW_VTF::updateInstanceDataBuffer(bool isFirstTime, Camera* currentCamera)
     {
         size_t visibleEntityCount = 0;
-        bool useMatrixLookup = useBoneMatrixLookup();
+        const bool useMatrixLookup = useBoneMatrixLookup();
         if (isFirstTime ^ useMatrixLookup)
         {
             //update the mTransformLookupNumber value in the entities if needed 
@@ -270,7 +270,7 @@ namespace Ogre
             texelOffsets.x = /*renderSystem->getHorizontalTexelOffset()*/ -0.5f / texWidth;
             texelOffsets.y = /*renderSystem->getHorizontalTexelOffset()*/ -0.5f / texHeight;
 
-            HardwareBufferLockGuard instanceVertexLock(mInstanceVertexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard instanceVertexLock(mInstanceVertexBuffer, HardwareBuffer::HBL_DISCARD);
             float *thisVec = static_cast<float*>(instanceVertexLock.pData);
 
             const size_t maxPixelsPerLine = std::min( static_cast<size_t>(mMatrixTexture->getWidth()), mMaxFloatsPerLine >> 2 );
@@ -286,8 +286,8 @@ namespace Ogre
                     //and static mode).
                     (entity->findVisible(currentCamera)))
                 {
-                    size_t matrixIndex = useMatrixLookup ? entity->mTransformLookupNumber : i;
-                    size_t instanceIdx = matrixIndex * mMatricesPerInstance * mRowLength;
+                    const size_t matrixIndex = useMatrixLookup ? entity->mTransformLookupNumber : i;
+                    const size_t instanceIdx = matrixIndex * mMatricesPerInstance * mRowLength;
                     *thisVec = ((instanceIdx % maxPixelsPerLine) / texWidth) - (float)(texelOffsets.x);
                     *(thisVec + 1) = ((instanceIdx / maxPixelsPerLine) / texHeight) - (float)(texelOffsets.y);
                     thisVec += 2;
@@ -379,8 +379,8 @@ namespace Ogre
                 //Do the same as in createVertexTexture(), but changing c_maxTexWidthHW for maxUsableWidth
                 const size_t numWorldMatrices = instancesPerBatch * numBones;
 
-                size_t texWidth  = std::min<size_t>( numWorldMatrices * mRowLength, maxUsableWidth );
-                size_t texHeight = numWorldMatrices * mRowLength / maxUsableWidth;
+                const size_t texWidth  = std::min<size_t>( numWorldMatrices * mRowLength, maxUsableWidth );
+                const size_t texHeight = numWorldMatrices * mRowLength / maxUsableWidth;
 
                 const size_t remainder = (numWorldMatrices * mRowLength) % maxUsableWidth;
 
@@ -395,7 +395,7 @@ namespace Ogre
     size_t InstanceBatchHW_VTF::updateVertexTexture( Camera *currentCamera )
     {
         size_t renderedInstances = 0;
-        bool useMatrixLookup = useBoneMatrixLookup();
+        const bool useMatrixLookup = useBoneMatrixLookup();
         if (useMatrixLookup)
         {
             //if we are using bone matrix look up we have to update the instance buffer for the 
@@ -410,7 +410,7 @@ namespace Ogre
         mDirtyAnimation = false;
 
         //Now lock the texture and copy the 4x3 matrices!
-        HardwareBufferLockGuard matTexLock(mMatrixTexture->getBuffer(), HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard matTexLock(mMatrixTexture->getBuffer(), HardwareBuffer::HBL_DISCARD);
         const PixelBox &pixelBox = mMatrixTexture->getBuffer()->getCurrentLock();
 
         float *pSource = reinterpret_cast<float*>(pixelBox.data);
@@ -419,10 +419,10 @@ namespace Ogre
         
         std::vector<bool> writtenPositions(getMaxLookupTableInstances(), false);
 
-        size_t floatPerEntity = mMatricesPerInstance * mRowLength * 4;
-        size_t entitiesPerPadding = (size_t)(mMaxFloatsPerLine / floatPerEntity);
+        const size_t floatPerEntity = mMatricesPerInstance * mRowLength * 4;
+        const size_t entitiesPerPadding = (size_t)(mMaxFloatsPerLine / floatPerEntity);
         
-        size_t instanceCount = mInstancedEntities.size();
+        const size_t instanceCount = mInstancedEntities.size();
         size_t updatedInstances = 0;
 
         Matrix3x4f* transforms = NULL;
@@ -458,7 +458,7 @@ namespace Ogre
                 if( mMeshReference->hasSkeleton() )
                     mDirtyAnimation |= entity->_updateAnimation();
 
-                size_t floatsWritten = entity->getTransforms3x4( transforms );
+                const size_t floatsWritten = entity->getTransforms3x4( transforms );
 
                 if( !useMatrixLookup && mManager->getCameraRelativeRendering() )
                     makeMatrixCameraRelative3x4( transforms, floatsWritten / 12 );

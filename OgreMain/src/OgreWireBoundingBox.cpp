@@ -59,7 +59,7 @@ namespace Ogre {
         decl->addElement(POSITION_BINDING, 0, VET_FLOAT3, VES_POSITION);
 
 
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             HardwareBufferManager::getSingleton().createVertexBuffer(
                 decl->getVertexSize(POSITION_BINDING),
                 mRenderOp.vertexData->vertexCount,
@@ -97,28 +97,28 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void WireBoundingBox::setupBoundingBoxVertices(const AxisAlignedBox& aab) {
 
-        Vector3 vmax = aab.getMaximum();
-        Vector3 vmin = aab.getMinimum();
+        const Vector3 vmax = aab.getMaximum();
+        const Vector3 vmin = aab.getMinimum();
 
-        Real sqLen = std::max(vmax.squaredLength(), vmin.squaredLength());
+        const Real sqLen = std::max(vmax.squaredLength(), vmin.squaredLength());
         mRadius = Math::Sqrt(sqLen);
         
 
         
         
-        Real maxx = vmax.x;
-        Real maxy = vmax.y;
-        Real maxz = vmax.z;
+        const Real maxx = vmax.x;
+        const Real maxy = vmax.y;
+        const Real maxz = vmax.z;
         
-        Real minx = vmin.x;
-        Real miny = vmin.y;
-        Real minz = vmin.z;
+        const Real minx = vmin.x;
+        const Real miny = vmin.y;
+        const Real minz = vmin.z;
         
         // fill in the Vertex buffer: 12 lines with 2 endpoints each make up a box
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             mRenderOp.vertexData->vertexBufferBinding->getBuffer(POSITION_BINDING);     
 
-        HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pPos = static_cast<float*>(vbufLock.pData);
 
         // line 0

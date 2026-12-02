@@ -91,7 +91,7 @@ namespace Ogre
                                                                 uint16 flags )
     {
         //Get the material
-        MaterialPtr mat = MaterialManager::getSingleton().getByName( materialName,
+        const MaterialPtr mat = MaterialManager::getSingleton().getByName( materialName,
                                                                     mMeshReference->getGroup() );
         InstanceBatch *batch = 0;
 
@@ -154,7 +154,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     inline InstanceBatch* InstanceManager::getFreeBatch( const String &materialName )
     {
-        InstanceBatchVec &batchVec = mInstanceBatches[materialName];
+        const InstanceBatchVec &batchVec = mInstanceBatches[materialName];
         for (auto *b : batchVec)
         {
             if(!b->isBatchFull())
@@ -172,7 +172,7 @@ namespace Ogre
         idxMap = idxMap.empty() ? mMeshReference->sharedBlendIndexToBoneIndexMap : idxMap;
 
         //Get the material
-        MaterialPtr mat = MaterialManager::getSingleton().getByName( materialName,
+        const MaterialPtr mat = MaterialManager::getSingleton().getByName( materialName,
                                                                     mMeshReference->getGroup() );
 
         //Get the array of batches grouped by this material
@@ -260,7 +260,7 @@ namespace Ogre
         _updateDirtyBatches();
 
         InstanceBatchMap::iterator itor = mInstanceBatches.begin();
-        InstanceBatchMap::iterator end  = mInstanceBatches.end();
+        const InstanceBatchMap::iterator end  = mInstanceBatches.end();
 
         while( itor != end )
         {
@@ -273,7 +273,7 @@ namespace Ogre
                 {
                     OGRE_DELETE *it;
                     //Remove it from the list swapping with the last element and popping back
-                    size_t idx = it - itor->second.begin();
+                    const size_t idx = it - itor->second.begin();
                     *it = itor->second.back();
                     itor->second.pop_back();
 
@@ -300,7 +300,7 @@ namespace Ogre
                                                 InstanceBatchVec &fragmentedBatches )
     {
         InstanceBatchVec::iterator itor = fragmentedBatches.begin();
-        InstanceBatchVec::iterator end  = fragmentedBatches.end();
+        const InstanceBatchVec::iterator end  = fragmentedBatches.end();
 
         while( itor != end && !usedEntities.empty() )
         {
@@ -379,7 +379,7 @@ namespace Ogre
             //Setup a given material
             mBatchSettings[materialName].setting[id] = value;
 
-            InstanceBatchMap::const_iterator itor = mInstanceBatches.find( materialName );
+            const InstanceBatchMap::const_iterator itor = mInstanceBatches.find( materialName );
             //Don't crash or throw if the batch with that material hasn't been created yet
             if( itor != mInstanceBatches.end() )
                 applySettingToBatches( id, value, itor->second );
@@ -390,7 +390,7 @@ namespace Ogre
     {
         assert( id < NUM_SETTINGS );
 
-        BatchSettingsMap::const_iterator itor = mBatchSettings.find( materialName );
+        const BatchSettingsMap::const_iterator itor = mBatchSettings.find( materialName );
         if( itor != mBatchSettings.end() )
             return itor->second.setting[id]; //Return current setting
 
@@ -456,7 +456,7 @@ namespace Ogre
     template< typename TIndexType >
     void collectUsedIndices(IndicesMap& indicesMap, IndexData* idxData)
     {
-        HardwareBufferLockGuard indexLock(idxData->indexBuffer,
+        const HardwareBufferLockGuard indexLock(idxData->indexBuffer,
                                           idxData->indexStart * sizeof(TIndexType),
                                           idxData->indexCount * sizeof(TIndexType),
                                           HardwareBuffer::HBL_READ_ONLY);
@@ -468,7 +468,7 @@ namespace Ogre
             if (indicesMap.find(index) == indicesMap.end())
             {
                 //We need to guarantee that the size is read before an entry is added, hence these are on separate lines.
-                uint32 size = (uint32)(indicesMap.size());
+                const uint32 size = (uint32)(indicesMap.size());
                 indicesMap[index] = size;
             }
         }
@@ -477,14 +477,14 @@ namespace Ogre
     template< typename TIndexType >
     void copyIndexBuffer(IndexData* idxData, const IndicesMap& indicesMap, uint32 indexStart)
     {
-        size_t start = std::max(indexStart, idxData->indexStart);
-        size_t count = idxData->indexCount - (start - idxData->indexStart);
+        const size_t start = std::max(indexStart, idxData->indexStart);
+        const size_t count = idxData->indexCount - (start - idxData->indexStart);
 
         //We get errors if we try to lock a zero size buffer.
         if (count == 0) {
             return;
         }
-        HardwareBufferLockGuard indexLock(idxData->indexBuffer,
+        const HardwareBufferLockGuard indexLock(idxData->indexBuffer,
                                           start * sizeof(TIndexType),
                                           count * sizeof(TIndexType),
                                           HardwareBuffer::HBL_NORMAL);
@@ -513,7 +513,7 @@ namespace Ogre
             SubMesh *subMesh = mesh->getSubMesh(subMeshIdx);
 
             IndexData *indexData = subMesh->indexData;
-            HardwareIndexBuffer::IndexType idxType = indexData->indexBuffer->getType();
+            const HardwareIndexBuffer::IndexType idxType = indexData->indexBuffer->getType();
             IndicesMap indicesMap;
             if (idxType == HardwareIndexBuffer::IT_16BIT) {
                 collectUsedIndices<uint16>(indicesMap, indexData);
@@ -537,14 +537,14 @@ namespace Ogre
 
             for (uint16 bufIdx = 0; bufIdx < uint16(sharedVertexData->vertexBufferBinding->getBufferCount()); bufIdx++)
             {
-                HardwareVertexBufferSharedPtr sharedVertexBuffer = sharedVertexData->vertexBufferBinding->getBuffer(bufIdx);
-                size_t vertexSize = sharedVertexBuffer->getVertexSize();                
+                const HardwareVertexBufferSharedPtr sharedVertexBuffer = sharedVertexData->vertexBufferBinding->getBuffer(bufIdx);
+                const size_t vertexSize = sharedVertexBuffer->getVertexSize();                
 
-                HardwareVertexBufferSharedPtr newVertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer
+                const HardwareVertexBufferSharedPtr newVertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer
                     (vertexSize, newVertexData->vertexCount, sharedVertexBuffer->getUsage(), sharedVertexBuffer->hasShadowBuffer());
 
-                HardwareBufferLockGuard oldLock(sharedVertexBuffer, 0, sharedVertexData->vertexCount * vertexSize, HardwareBuffer::HBL_READ_ONLY);
-                HardwareBufferLockGuard newLock(newVertexBuffer, 0, newVertexData->vertexCount * vertexSize, HardwareBuffer::HBL_NORMAL);
+                const HardwareBufferLockGuard oldLock(sharedVertexBuffer, 0, sharedVertexData->vertexCount * vertexSize, HardwareBuffer::HBL_READ_ONLY);
+                const HardwareBufferLockGuard newLock(newVertexBuffer, 0, newVertexData->vertexCount * vertexSize, HardwareBuffer::HBL_NORMAL);
 
                 for (auto& id : indicesMap)
                 {
@@ -590,10 +590,10 @@ namespace Ogre
             subMesh->resetVertexData(newVertexData);
 
             // Transfer bone assignments to the submesh
-            size_t offset = curVertexOffset + newVertexData->vertexCount;
+            const size_t offset = curVertexOffset + newVertexData->vertexCount;
             for (auto& b : boneAssignments)
             {
-                size_t vertexIdx = b.first;
+                const size_t vertexIdx = b.first;
                 if (vertexIdx > offset)
                     break;
 
@@ -617,7 +617,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     InstanceManager::InstanceBatchIterator InstanceManager::getInstanceBatchIterator( const String &materialName ) const
     {
-        InstanceBatchMap::const_iterator it = mInstanceBatches.find( materialName );
+        const InstanceBatchMap::const_iterator it = mInstanceBatches.find( materialName );
         if(it != mInstanceBatches.end())
             return InstanceBatchIterator( it->second.begin(), it->second.end() );
 

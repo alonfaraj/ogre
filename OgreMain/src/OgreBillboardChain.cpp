@@ -146,7 +146,7 @@ namespace Ogre {
         if (mBuffersNeedRecreating)
         {
             // Create the vertex buffer (always dynamic due to the camera adjust)
-            HardwareVertexBufferSharedPtr pBuffer =
+            const HardwareVertexBufferSharedPtr pBuffer =
                 HardwareBufferManager::getSingleton().createVertexBuffer(
                 mVertexData->vertexDeclaration->getVertexSize(0),
                 mVertexData->vertexCount,
@@ -326,7 +326,7 @@ namespace Ogre {
     void BillboardChain::updateChainElement(size_t chainIndex, size_t elementIndex,
         const BillboardChain::Element& dtls)
     {
-        ChainSegment& seg = mChainSegmentList.at(chainIndex);
+        const ChainSegment& seg = mChainSegmentList.at(chainIndex);
         OgreAssert(seg.head != SEGMENT_EMPTY, "Chain segment is empty");
 
         size_t idx = seg.head + elementIndex;
@@ -429,12 +429,12 @@ namespace Ogre {
         if (!mVertexContentDirty && !mAutoUpdate)
             return;
 
-        HardwareVertexBufferSharedPtr pBuffer =
+        const HardwareVertexBufferSharedPtr pBuffer =
             mVertexData->vertexBufferBinding->getBuffer(0);
-        HardwareBufferLockGuard vertexLock(pBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vertexLock(pBuffer, HardwareBuffer::HBL_DISCARD);
 
         const Vector3& camPos = cam->getDerivedPosition();
-        Vector3 eyePos = mParentNode->convertWorldToLocalPosition(camPos);
+        const Vector3 eyePos = mParentNode->convertWorldToLocalPosition(camPos);
 
         Vector3 chainTangent;
         for (auto& seg : mChainSegmentList)
@@ -449,9 +449,9 @@ namespace Ogre {
                     if (e == mMaxElementsPerChain)
                         e = 0;
 
-                    Element& elem = mChainElementList[e + seg.start];
+                    const Element& elem = mChainElementList[e + seg.start];
                     assert (((e + seg.start) * 2) < 65536 && "Too many elements!");
-                    uint16 baseIdx = static_cast<uint16>((e + seg.start) * 2);
+                    const uint16 baseIdx = static_cast<uint16>((e + seg.start) * 2);
 
                     // Determine base pointer to vertex #1
                     float* pFloat = reinterpret_cast<float*>(
@@ -491,8 +491,8 @@ namespace Ogre {
                     vPerpendicular.normalise();
                     vPerpendicular *= (elem.width * 0.5f);
 
-                    Vector3 pos0 = elem.position - vPerpendicular;
-                    Vector3 pos1 = elem.position + vPerpendicular;
+                    const Vector3 pos0 = elem.position - vPerpendicular;
+                    const Vector3 pos1 = elem.position + vPerpendicular;
 
                     // pos1
                     *pFloat++ = pos0.x;
@@ -564,7 +564,7 @@ namespace Ogre {
         setupBuffers();
         if (mIndexContentDirty)
         {
-            HardwareBufferLockGuard indexLock(mIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard indexLock(mIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
             uint16* pShort = static_cast<uint16*>(indexLock.pData);
             mIndexData->indexCount = 0;
             // indexes
@@ -584,8 +584,8 @@ namespace Ogre {
                         // indexes of this element are (e * 2) and (e * 2) + 1
                         // indexes of the last element are the same, -2
                         assert (((e + seg.start) * 2) < 65536 && "Too many elements!");
-                        uint16 baseIdx = static_cast<uint16>((e + seg.start) * 2);
-                        uint16 lastBaseIdx = static_cast<uint16>((laste + seg.start) * 2);
+                        const uint16 baseIdx = static_cast<uint16>((e + seg.start) * 2);
+                        const uint16 lastBaseIdx = static_cast<uint16>((laste + seg.start) * 2);
                         *pShort++ = lastBaseIdx;
                         *pShort++ = lastBaseIdx + 1;
                         *pShort++ = baseIdx;

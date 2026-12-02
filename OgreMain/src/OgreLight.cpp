@@ -311,18 +311,18 @@ namespace Ogre {
         mNearClipVolume.planes.clear();
         mNearClipVolume.outside = Plane::NEGATIVE_SIDE;
 
-        Real n = cam->getNearClipDistance();
+        const Real n = cam->getNearClipDistance();
         // Homogenous position
-        Vector4 lightPos = getAs4DVector();
+        const Vector4 lightPos = getAs4DVector();
         // 3D version (not the same as _getDerivedPosition, is -direction for
         // directional lights)
-        Vector3 lightPos3 = Vector3(lightPos.x, lightPos.y, lightPos.z);
+        const Vector3 lightPos3 = Vector3(lightPos.x, lightPos.y, lightPos.z);
 
         // Get eye-space light position
         // use 4D vector so directional lights still work
-        Vector4 eyeSpaceLight = cam->getViewMatrix() * lightPos;
+        const Vector4 eyeSpaceLight = cam->getViewMatrix() * lightPos;
         // Find distance to light, project onto -Z axis
-        Real d = eyeSpaceLight.dotProduct(
+        const Real d = eyeSpaceLight.dotProduct(
             Vector4(0, 0, -1, -n) );
         #define THRESHOLD 1e-6
         if (d > THRESHOLD || d < -THRESHOLD)
@@ -330,7 +330,7 @@ namespace Ogre {
             // light is not too close to the near plane
             // First find the worldspace positions of the corners of the viewport
             const Vector3 *corner = cam->getWorldSpaceCorners();
-            int winding = (d < 0) ^ cam->isReflected() ? +1 : -1;
+            const int winding = (d < 0) ^ cam->isReflected() ? +1 : -1;
             // Iterate over world points and form side planes
             Vector3 normal;
             Vector3 lightDir;
@@ -379,24 +379,24 @@ namespace Ogre {
     {
 
         // Homogenous light position
-        Vector4 lightPos = getAs4DVector();
+        const Vector4 lightPos = getAs4DVector();
         // 3D version (not the same as _getDerivedPosition, is -direction for
         // directional lights)
-        Vector3 lightPos3 = Vector3(lightPos.x, lightPos.y, lightPos.z);
+        const Vector3 lightPos3 = Vector3(lightPos.x, lightPos.y, lightPos.z);
 
         const Vector3 *clockwiseVerts[4];
 
         // Get worldspace frustum corners
         const Vector3* corners = cam->getWorldSpaceCorners();
-        int windingPt0 = cam->isReflected() ? 1 : 0;
-        int windingPt1 = cam->isReflected() ? 0 : 1;
+        const int windingPt0 = cam->isReflected() ? 1 : 0;
+        const int windingPt1 = cam->isReflected() ? 0 : 1;
 
-        bool infiniteViewDistance = (cam->getFarClipDistance() == 0);
+        const bool infiniteViewDistance = (cam->getFarClipDistance() == 0);
 
         Vector3 notSoFarCorners[4];
         if(infiniteViewDistance)
         {
-            Vector3 camPosition = cam->getRealPosition();
+            const Vector3 camPosition = cam->getRealPosition();
             notSoFarCorners[0] = corners[0] + corners[0] - camPosition;
             notSoFarCorners[1] = corners[1] + corners[1] - camPosition;
             notSoFarCorners[2] = corners[2] + corners[2] - camPosition;
@@ -411,9 +411,9 @@ namespace Ogre {
                 continue;
 
             const Plane& plane = cam->getFrustumPlane(n);
-            Vector4 planeVec(plane.normal.x, plane.normal.y, plane.normal.z, plane.d);
+            const Vector4 planeVec(plane.normal.x, plane.normal.y, plane.normal.z, plane.d);
             // planes face inwards, we need to know if light is on negative side
-            Real d = planeVec.dotProduct(lightPos);
+            const Real d = planeVec.dotProduct(lightPos);
             if (d < -1e-06)
             {
                 // Ok, this is a valid one
@@ -466,12 +466,12 @@ namespace Ogre {
                 // Iterate over world points and form side planes
                 Vector3 normal;
                 Vector3 lightDir;
-                unsigned int infiniteViewDistanceInt = infiniteViewDistance ? 1 : 0;
+                const unsigned int infiniteViewDistanceInt = infiniteViewDistance ? 1 : 0;
                 for (unsigned int i = 0; i < 4 - infiniteViewDistanceInt; ++i)
                 {
                     // Figure out light dir
                     lightDir = lightPos3 - (*(clockwiseVerts[i]) * lightPos.w);
-                    Vector3 edgeDir = *(clockwiseVerts[(i+windingPt1)%4]) - *(clockwiseVerts[(i+windingPt0)%4]);
+                    const Vector3 edgeDir = *(clockwiseVerts[(i+windingPt1)%4]) - *(clockwiseVerts[(i+windingPt0)%4]);
                     // Cross with anticlockwise corner, therefore normal points in
                     normal = edgeDir.crossProduct(lightDir);
                     normal.normalise();
@@ -765,7 +765,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     const Vector4f &Light::getCustomParameter(uint16 index) const
     {
-        CustomParameterMap::const_iterator i = mCustomParameters.find(index);
+        const CustomParameterMap::const_iterator i = mCustomParameters.find(index);
         if (i != mCustomParameters.end())
         {
             return i->second;
@@ -780,7 +780,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Light::_updateCustomGpuParameter(uint16 paramIndex, const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters *params) const
     {
-        CustomParameterMap::const_iterator i = mCustomParameters.find(paramIndex);
+        const CustomParameterMap::const_iterator i = mCustomParameters.find(paramIndex);
         if (i != mCustomParameters.end())
         {
             params->_writeRawConstant(constantEntry.physicalIndex, i->second, 
@@ -811,11 +811,11 @@ namespace Ogre {
                 if (!isIntersect)
                 {
                     //Calculate the cone that exists between the sphere and the center position of the light
-                    Ogre::Vector3 lightSphereConeDirection = container.getCenter() - mDerivedPosition;
-                    Ogre::Radian halfLightSphereConeAngle = Math::ASin(container.getRadius() / lightSphereConeDirection.length());
+                    const Ogre::Vector3 lightSphereConeDirection = container.getCenter() - mDerivedPosition;
+                    const Ogre::Radian halfLightSphereConeAngle = Math::ASin(container.getRadius() / lightSphereConeDirection.length());
 
                     //Check that the light cone and the light-position-to-sphere cone intersect)
-                    Radian angleBetweenConeDirections = lightSphereConeDirection.angleBetween(mDerivedDirection);
+                    const Radian angleBetweenConeDirections = lightSphereConeDirection.angleBetween(mDerivedDirection);
                     isIntersect = angleBetweenConeDirections <=  halfLightSphereConeAngle + mSpotOuter * 0.5;
                 }
             }
@@ -834,16 +834,16 @@ namespace Ogre {
         //Check the 2 simple / obvious situations. Light is directional or light source is inside the container
         if ((mLightType != LT_DIRECTIONAL) && (container.intersects(mDerivedPosition) == false))
         {
-            float range = mAttenuation[0];
+            const float range = mAttenuation[0];
             //Check that the container is within the sphere of the light
             isIntersect = Math::intersects(Sphere(mDerivedPosition, range),container);
             //If this is a spotlight, do a more specific check
             if ((isIntersect) && (mLightType == LT_SPOTLIGHT) && (mSpotOuter.valueRadians() <= Math::PI))
             {
                 //Create a rough bounding box around the light and check if
-                Quaternion localToWorld = Vector3::NEGATIVE_UNIT_Z.getRotationTo(mDerivedDirection);
+                const Quaternion localToWorld = Vector3::NEGATIVE_UNIT_Z.getRotationTo(mDerivedDirection);
 
-                Real boxOffset = Math::Sin(mSpotOuter * 0.5) * range;
+                const Real boxOffset = Math::Sin(mSpotOuter * 0.5) * range;
                 AxisAlignedBox lightBoxBound;
                 lightBoxBound.merge(Vector3::ZERO);
                 lightBoxBound.merge(localToWorld * Vector3(boxOffset, boxOffset, -range));
@@ -915,7 +915,7 @@ namespace Ogre {
 
             if ((ni = params->find("attenuation")) != params->end())
             {
-                Vector4 attenuation = StringConverter::parseVector4(ni->second);
+                const Vector4 attenuation = StringConverter::parseVector4(ni->second);
                 light->setAttenuation(attenuation.x, attenuation.y, attenuation.z, attenuation.w);
             }
 

@@ -158,7 +158,7 @@ SceneManager::SpecialCaseRenderQueueMode SceneManager::getSpecialCaseRenderQueue
 //-----------------------------------------------------------------------
 bool SceneManager::isRenderQueueToBeProcessed(uint8 qid)
 {
-    bool inList = mSpecialCaseQueueList.find(qid) != mSpecialCaseQueueList.end();
+    const bool inList = mSpecialCaseQueueList.find(qid) != mSpecialCaseQueueList.end();
     return (inList && mSpecialCaseQueueMode == SCRQM_INCLUDE)
         || (!inList && mSpecialCaseQueueMode == SCRQM_EXCLUDE);
 }
@@ -186,7 +186,7 @@ Camera* SceneManager::createCamera(const String& name)
 //-----------------------------------------------------------------------
 Camera* SceneManager::getCamera(const String& name) const
 {
-    CameraList::const_iterator i = mCameras.find(name);
+    const CameraList::const_iterator i = mCameras.find(name);
     if (i == mCameras.end())
     {
         OGRE_EXCEPT( Exception::ERR_ITEM_NOT_FOUND,
@@ -215,11 +215,11 @@ void SceneManager::destroyCamera(Camera *cam)
 void SceneManager::destroyCamera(const String& name)
 {
     // Find in list
-    CameraList::iterator i = mCameras.find(name);
+    const CameraList::iterator i = mCameras.find(name);
     if (i != mCameras.end())
     {
         // Remove visible boundary AAB entry
-        CamVisibleObjectsMap::iterator camVisObjIt = mCamVisibleObjectsMap.find( i->second );
+        const CamVisibleObjectsMap::iterator camVisObjIt = mCamVisibleObjectsMap.find( i->second );
         if ( camVisObjIt != mCamVisibleObjectsMap.end() )
             mCamVisibleObjectsMap.erase( camVisObjIt );
 
@@ -272,7 +272,7 @@ Light* SceneManager::createLight(const String& name)
 //-----------------------------------------------------------------------
 Light* SceneManager::createLight()
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createLight(name);
 }
 //-----------------------------------------------------------------------
@@ -296,7 +296,7 @@ void SceneManager::_populateLightList(const Vector3& position, Real radius, Ligh
     destList.reserve(mLightsAffectingFrustum.size());
 
     size_t lightIndex = 0;
-    size_t numShadowTextures = isShadowTechniqueTextureBased() ? getShadowTextureConfigList().size() : 0;
+    const size_t numShadowTextures = isShadowTechniqueTextureBased() ? getShadowTextureConfigList().size() : 0;
     size_t numShadowCastingLights = 0;
 
     // Pick up the lights that affecting frustum only, which should has been
@@ -359,14 +359,14 @@ Entity* SceneManager::createEntity(const String& entityName, const MeshPtr& pMes
 //---------------------------------------------------------------------
 Entity* SceneManager::createEntity(const String& meshName)
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     // note, we can't allow groupName to be passes, it would be ambiguous (2 string params)
     return createEntity(name, meshName, ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME);
 }
 //---------------------------------------------------------------------
 Entity* SceneManager::createEntity(const MeshPtr& pMesh)
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createEntity(name, pMesh);
 }
 //-----------------------------------------------------------------------
@@ -382,7 +382,7 @@ ManualObject* SceneManager::createManualObject(const String& name)
 //-----------------------------------------------------------------------
 ManualObject* SceneManager::createManualObject()
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createManualObject(name);
 }
 //-----------------------------------------------------------------------
@@ -414,7 +414,7 @@ BillboardChain* SceneManager::createBillboardChain(const String& name)
 //-----------------------------------------------------------------------
 BillboardChain* SceneManager::createBillboardChain()
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createBillboardChain(name);
 }
 //-----------------------------------------------------------------------
@@ -430,7 +430,7 @@ RibbonTrail* SceneManager::createRibbonTrail(const String& name)
 //-----------------------------------------------------------------------
 RibbonTrail* SceneManager::createRibbonTrail()
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createRibbonTrail(name);
 }
 //-----------------------------------------------------------------------
@@ -458,7 +458,7 @@ ParticleSystem* SceneManager::createParticleSystem(const String& name, size_t qu
 //-----------------------------------------------------------------------
 ParticleSystem* SceneManager::createParticleSystem(size_t quota, const String& group)
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createParticleSystem(name, quota, group);
 }
 
@@ -560,7 +560,7 @@ void SceneManager::_destroySceneNode(SceneNodeList::iterator i)
     for (ai = mAutoTrackingSceneNodes.begin(); ai != aiend; )
     {
         // Pre-increment incase we delete
-        AutoTrackingSceneNodes::iterator curri = ai++;
+        const AutoTrackingSceneNodes::iterator curri = ai++;
         SceneNode* n = *curri;
         // Tracking this node
         if (n->getAutoTrackTarget() == *i)
@@ -659,7 +659,7 @@ const Pass* SceneManager::_setPass(const Pass* pass, bool shadowDerivation)
     GpuProgram* vprog = pass->hasVertexProgram() ? pass->getVertexProgram().get() : 0;
     GpuProgram* fprog = pass->hasFragmentProgram() ? pass->getFragmentProgram().get() : 0;
 
-    bool passSurfaceAndLightParams = !vprog || vprog->getPassSurfaceAndLightStates();
+    const bool passSurfaceAndLightParams = !vprog || vprog->getPassSurfaceAndLightStates();
 
     if (vprog)
     {
@@ -782,7 +782,7 @@ const Pass* SceneManager::_setPass(const Pass* pass, bool shadowDerivation)
     // Texture unit settings
     size_t unit = 0;
     // Reset the shadow texture index for each pass
-    size_t startLightIndex = pass->getStartLight();
+    const size_t startLightIndex = pass->getStartLight();
     size_t shadowTexUnitIndex = 0;
     size_t shadowTexIndex = mTextureShadowRenderer.getShadowTexIndex(startLightIndex);
     for(auto *pTex : pass->getTextureUnitStates())
@@ -828,7 +828,7 @@ const Pass* SceneManager::_setPass(const Pass* pass, bool shadowDerivation)
                             "Current CompositorChain does not contain compositor named " + compName);
 
             auto texName = pTex->getReferencedTextureName();
-            TexturePtr refTex = refComp->getTextureInstance(texName, pTex->getReferencedMRTIndex());
+            const TexturePtr refTex = refComp->getTextureInstance(texName, pTex->getReferencedMRTIndex());
 
             if (!refTex)
                 OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -876,7 +876,7 @@ static void updateShadowSplitOptions(const SceneManager* sceneManager, RenderQue
     if(!sceneManager->getCurrentViewport()->getShadowsEnabled())
         shadowTechnique = SHADOWTYPE_NONE;
 
-    bool notIntegrated = (shadowTechnique & SHADOWDETAILTYPE_INTEGRATED) == 0;
+    const bool notIntegrated = (shadowTechnique & SHADOWDETAILTYPE_INTEGRATED) == 0;
 
     // Stencil Casters can always be receivers
     queue->setShadowCastersCannotBeReceivers(!(shadowTechnique & SHADOWDETAILTYPE_STENCIL) &&
@@ -925,7 +925,7 @@ void SceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOverla
 
     // preserve the previous scheme, in case this is a RTT update with an outer _renderScene pending
     MaterialManager& matMgr = MaterialManager::getSingleton();
-    String prevMaterialScheme = matMgr.getActiveScheme();
+    const String prevMaterialScheme = matMgr.getActiveScheme();
 
     // Also set the internal viewport pointer at this point, for calls that need it
     // However don't call setViewport just yet (see below)
@@ -956,7 +956,7 @@ void SceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOverla
     ControllerManager::getSingleton().updateAllControllers();
 
     // Update the scene, only do this once per frame
-    unsigned long thisFrameNumber = Root::getSingleton().getNextFrameNumber();
+    const unsigned long thisFrameNumber = Root::getSingleton().getNextFrameNumber();
     if (thisFrameNumber != mLastFrameNumber)
     {
         // Update animations
@@ -1050,7 +1050,7 @@ void SceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOverla
 
             // Assemble an AAB on the fly which contains the scene elements visible
             // by the camera.
-            CamVisibleObjectsMap::iterator camVisObjIt = mCamVisibleObjectsMap.find( camera );
+            const CamVisibleObjectsMap::iterator camVisObjIt = mCamVisibleObjectsMap.find( camera );
 
             assert (camVisObjIt != mCamVisibleObjectsMap.end() &&
                 "Should never fail to find a visible object bound for a camera, "
@@ -1346,7 +1346,7 @@ void SceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p, Rendera
     SubMesh* lastsm = 0;
     RenderableList instances;
 
-    bool useInstancing = mUsedPass->hasVertexProgram() && mUsedPass->getVertexProgram()->isInstancingIncluded();
+    const bool useInstancing = mUsedPass->hasVertexProgram() && mUsedPass->getVertexProgram()->isInstancingIncluded();
 
     for (Renderable* r : rs)
     {
@@ -1492,7 +1492,7 @@ bool SceneManager::validateRenderableForRendering(const Pass* pass, const Render
 void SceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
                                            QueuedRenderableCollection::OrganisationMode om)
 {
-    bool doShadows = pGroup->getShadowsEnabled() && mCurrentViewport->getShadowsEnabled();
+    const bool doShadows = pGroup->getShadowsEnabled() && mCurrentViewport->getShadowsEnabled();
 
     // Modulative texture shadows in use
     if (isShadowTechniqueTextureBased() && mIlluminationStage == IRS_RENDER_TO_TEXTURE)
@@ -1616,7 +1616,7 @@ static PolygonMode derivePolygonMode(const Pass* pass, const Renderable* rend, c
     PolygonMode reqMode = pass->getPolygonMode();
     if (pass->getPolygonModeOverrideable() && rend->getPolygonModeOverrideable())
     {
-        PolygonMode camPolyMode = cam->getPolygonMode();
+        const PolygonMode camPolyMode = cam->getPolygonMode();
         // check camera detial only when render detail is overridable
         if (reqMode > camPolyMode)
         {
@@ -1704,7 +1704,7 @@ void SceneManager::renderInstancedObject(const RenderableList& rends, const Pass
 
     // fill instance data
     {
-        HardwareBufferLockGuard lock(mInstanceBuffer, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard lock(mInstanceBuffer, HardwareBuffer::HBL_DISCARD);
         auto instanceData = static_cast<Matrix3x4f*>(lock.pData);
 
         auto camPos = mAutoParamDataSource->getCurrentCamera()->getDerivedPosition();
@@ -1802,7 +1802,7 @@ void SceneManager::renderSingleObject(Renderable* rend, const Pass* pass,
     // loop
     const LightList& rendLightList = msPerRenderableLights ? rend->getLights() : mLightsAffectingFrustum;
 
-    bool iteratePerLight = pass->getIteratePerLight();
+    const bool iteratePerLight = pass->getIteratePerLight();
 
     // deliberately unsigned in case start light exceeds number of lights
     // in which case this pass would be skipped
@@ -1858,12 +1858,12 @@ void SceneManager::renderSingleObject(Renderable* rend, const Pass* pass,
 
                 // potentially need to update content_type shadow texunit
                 // corresponding to this light
-                size_t textureCountPerLight = mTextureShadowRenderer.mShadowTextureCountPerType[currLight->getType()];
+                const size_t textureCountPerLight = mTextureShadowRenderer.mShadowTextureCountPerType[currLight->getType()];
                 unsigned short numShadowTextureLights = 0;
                 for (size_t j = 0; j < textureCountPerLight && shadowTexIndex < mTextureShadowRenderer.mShadowTextures.size(); ++j)
                 {
                     // link the numShadowTextureLights'th shadow texture unit
-                    ushort tuindex = pass->_getTextureUnitWithContentTypeIndex(
+                    const ushort tuindex = pass->_getTextureUnitWithContentTypeIndex(
                         TextureUnitState::CONTENT_SHADOW, numShadowTextureLights);
                     if (tuindex > pass->getNumTextureUnitStates()) break;
 
@@ -1934,7 +1934,7 @@ void SceneManager::renderSingleObject(Renderable* rend, const Pass* pass,
         // We might need to update the depth bias each iteration
         if (pass->getIterationDepthBias() != 0.0f)
         {
-            float depthBiasBase =
+            const float depthBiasBase =
                 pass->getDepthBiasConstant() + pass->getIterationDepthBias() * depthInc;
             // depthInc deals with light iteration
 
@@ -2025,7 +2025,7 @@ BillboardSet* SceneManager::createBillboardSet(const String& name, unsigned int 
 //-----------------------------------------------------------------------
 BillboardSet* SceneManager::createBillboardSet(unsigned int poolSize)
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createBillboardSet(name, poolSize);
 }
 //-----------------------------------------------------------------------
@@ -2062,7 +2062,7 @@ Animation* SceneManager::getAnimation(const String& name) const
 {
     OGRE_LOCK_MUTEX(mAnimationsListMutex);
 
-    AnimationList::const_iterator i = mAnimationsList.find(name);
+    const AnimationList::const_iterator i = mAnimationsList.find(name);
     if (i == mAnimationsList.end())
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -2095,7 +2095,7 @@ void SceneManager::removeAnimation(const String& name)
     // Also destroy any animation states referencing this animation
     mAnimationStates.removeAnimationState(name);
 
-    AnimationList::iterator i = mAnimationsList.find(name);
+    const AnimationList::iterator i = mAnimationsList.find(name);
     if (i == mAnimationsList.end())
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "Cannot find animation with name " + name);
@@ -2298,7 +2298,7 @@ void SceneManager::addListener(Listener* newListener)
 //---------------------------------------------------------------------
 void SceneManager::removeListener(Listener* delListener)
 {
-    ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), delListener);
+    const ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), delListener);
     if (i != mListeners.end())
         mListeners.erase(i);
 }
@@ -2364,7 +2364,7 @@ void SceneManager::fireRenderSingleObject(Renderable* rend, const Pass* pass,
 //---------------------------------------------------------------------
 void SceneManager::firePreUpdateSceneGraph(Camera* camera)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->preUpdateSceneGraph(this, camera);
@@ -2373,7 +2373,7 @@ void SceneManager::firePreUpdateSceneGraph(Camera* camera)
 //---------------------------------------------------------------------
 void SceneManager::firePostUpdateSceneGraph(Camera* camera)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->postUpdateSceneGraph(this, camera);
@@ -2383,7 +2383,7 @@ void SceneManager::firePostUpdateSceneGraph(Camera* camera)
 //---------------------------------------------------------------------
 void SceneManager::firePreFindVisibleObjects(Viewport* v)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->preFindVisibleObjects(this, mIlluminationStage, v);
@@ -2393,7 +2393,7 @@ void SceneManager::firePreFindVisibleObjects(Viewport* v)
 //---------------------------------------------------------------------
 void SceneManager::firePostFindVisibleObjects(Viewport* v)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->postFindVisibleObjects(this, mIlluminationStage, v);
@@ -2402,7 +2402,7 @@ void SceneManager::firePostFindVisibleObjects(Viewport* v)
 //---------------------------------------------------------------------
 void SceneManager::fireSceneManagerDestroyed()
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->sceneManagerDestroyed(this);
@@ -2542,7 +2542,7 @@ void SceneManager::findLightsAffectingFrustum(const Camera* camera)
                     // Just see if the lights attenuation range is within the frustum
                     lightInfo.range = l->getAttenuationRange();
                     lightInfo.position = l->getDerivedPosition();
-                    Sphere sphere(lightInfo.position, lightInfo.range);
+                    const Sphere sphere(lightInfo.position, lightInfo.range);
                     if (camera->isVisible(sphere))
                     {
                         mTestLightInfos.push_back(lightInfo);
@@ -2558,7 +2558,7 @@ void SceneManager::findLightsAffectingFrustum(const Camera* camera)
 static void buildScissor(const Light* light, const Camera* cam, RealRect& rect)
 {
     // Project the sphere onto the camera
-    Sphere sphere(light->getDerivedPosition(), light->getAttenuationRange());
+    const Sphere sphere(light->getDerivedPosition(), light->getAttenuationRange());
     cam->Frustum::projectSphere(sphere, rect);
 }
 const RealRect& SceneManager::getLightScissorRect(Light* l, const Camera* cam)
@@ -2566,7 +2566,7 @@ const RealRect& SceneManager::getLightScissorRect(Light* l, const Camera* cam)
     checkCachedLightClippingInfo();
 
     // Re-use calculations if possible
-    LightClippingInfoMap::iterator ci = mLightClippingInfoMap.emplace(l, LightClippingInfo()).first;
+    const LightClippingInfoMap::iterator ci = mLightClippingInfoMap.emplace(l, LightClippingInfo()).first;
     if (!ci->second.scissorValid)
     {
 
@@ -2614,9 +2614,9 @@ ClipResult SceneManager::buildAndSetScissor(const LightList& ll, const Camera* c
         finalRect.bottom > -1.0f || finalRect.top < 1.0f)
     {
         // Turn normalised device coordinates into pixels
-        Rect vp = mCurrentViewport->getActualDimensions();
+        const Rect vp = mCurrentViewport->getActualDimensions();
 
-        Rect scissor(vp.left + ((finalRect.left + 1) * 0.5 * vp.width()),
+        const Rect scissor(vp.left + ((finalRect.left + 1) * 0.5 * vp.width()),
                      vp.top + ((-finalRect.top + 1) * 0.5 * vp.height()),
                      vp.left + ((finalRect.right + 1) * 0.5 * vp.width()),
                      vp.top + ((-finalRect.bottom + 1) * 0.5 * vp.height()));
@@ -2641,7 +2641,7 @@ void SceneManager::invalidatePerFrameScissorRectCache()
 //---------------------------------------------------------------------
 void SceneManager::checkCachedLightClippingInfo(bool forceScissorRectsInvalidation)
 {
-    unsigned long frame = Root::getSingleton().getNextFrameNumber();
+    const unsigned long frame = Root::getSingleton().getNextFrameNumber();
     if (frame != mLightClippingInfoMapFrameNumber)
     {
         // reset cached clip information
@@ -2660,7 +2660,7 @@ const PlaneList& SceneManager::getLightClippingPlanes(Light* l)
     checkCachedLightClippingInfo();
 
     // Try to re-use clipping info if already calculated
-    LightClippingInfoMap::iterator ci = mLightClippingInfoMap.emplace(l, LightClippingInfo()).first;
+    const LightClippingInfoMap::iterator ci = mLightClippingInfoMap.emplace(l, LightClippingInfo()).first;
 
     if (!ci->second.clipPlanesValid)
     {
@@ -2716,8 +2716,8 @@ void SceneManager::buildLightClip(const Light* l, PlaneList& planes)
 
     planes.clear();
 
-    Vector3 pos = l->getDerivedPosition();
-    Real r = l->getAttenuationRange();
+    const Vector3 pos = l->getDerivedPosition();
+    const Real r = l->getAttenuationRange();
     switch(l->getType())
     {
     case Light::LT_POINT:
@@ -2732,7 +2732,7 @@ void SceneManager::buildLightClip(const Light* l, PlaneList& planes)
         break;
     case Light::LT_SPOTLIGHT:
         {
-            Vector3 dir = l->getDerivedDirection();
+            const Vector3 dir = l->getDerivedDirection();
             // near & far planes
             planes.push_back(Plane(dir, pos + dir * l->getSpotlightNearClipDistance()));
             planes.push_back(Plane(-dir, pos + dir * r));
@@ -2745,11 +2745,11 @@ void SceneManager::buildLightClip(const Light* l, PlaneList& planes)
                 up = Vector3::UNIT_Z;
             }
             // Derive rotation from axes (negate dir since -Z)
-            Matrix3 q = Math::lookRotation(-dir, up);
+            const Matrix3 q = Math::lookRotation(-dir, up);
 
             // derive pyramid corner vectors in world orientation
             Vector3 tl, tr, bl, br;
-            Real d = Math::Tan(l->getSpotlightOuterAngle() * 0.5) * r;
+            const Real d = Math::Tan(l->getSpotlightOuterAngle() * 0.5) * r;
             tl = q * Vector3(-d, d, -r);
             tr = q * Vector3(d, d, -r);
             bl = q * Vector3(-d, -d, -r);
@@ -2852,7 +2852,7 @@ bool SceneManager::isShadowTextureConfigDirty() const
 void SceneManager::updateShadowTextures(Camera* cam, Viewport* vp, const LightList* lightList)
 {
         // Set the illumination stage, prevents recursive calls
-    IlluminationRenderStage savedStage = mIlluminationStage;
+    const IlluminationRenderStage savedStage = mIlluminationStage;
     mIlluminationStage = IRS_RENDER_TO_TEXTURE;
 
     if (lightList == 0)
@@ -2935,7 +2935,7 @@ StaticGeometry* SceneManager::createStaticGeometry(const String& name)
 //---------------------------------------------------------------------
 StaticGeometry* SceneManager::getStaticGeometry(const String& name) const
 {
-    StaticGeometryMap::const_iterator i = mStaticGeometryList.find(name);
+    const StaticGeometryMap::const_iterator i = mStaticGeometryList.find(name);
     if (i == mStaticGeometryList.end())
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -2964,7 +2964,7 @@ void SceneManager::destroyStaticGeometry(StaticGeometry* geom)
 //---------------------------------------------------------------------
 void SceneManager::destroyStaticGeometry(const String& name)
 {
-    StaticGeometryMap::iterator i = mStaticGeometryList.find(name);
+    const StaticGeometryMap::iterator i = mStaticGeometryList.find(name);
     if (i != mStaticGeometryList.end())
     {
         OGRE_DELETE i->second;
@@ -3004,7 +3004,7 @@ InstanceManager* SceneManager::createInstanceManager( const String &customName, 
 //---------------------------------------------------------------------
 InstanceManager* SceneManager::getInstanceManager( const String &managerName ) const
 {
-    InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
+    const InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
 
     if (itor == mInstanceManagerMap.end())
     {
@@ -3018,7 +3018,7 @@ InstanceManager* SceneManager::getInstanceManager( const String &managerName ) c
 //---------------------------------------------------------------------
 bool SceneManager::hasInstanceManager( const String &managerName ) const
 {
-    InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
+    const InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
     return itor != mInstanceManagerMap.end();
 }
 //---------------------------------------------------------------------
@@ -3028,7 +3028,7 @@ void SceneManager::destroyInstanceManager( const String &name )
     //while we haven't yet rendered a frame. Update now to avoid a dangling ptr
     updateDirtyInstanceManagers();
 
-    InstanceManagerMap::iterator i = mInstanceManagerMap.find(name);
+    const InstanceManagerMap::iterator i = mInstanceManagerMap.find(name);
     if (i != mInstanceManagerMap.end())
     {
         OGRE_DELETE i->second;
@@ -3066,7 +3066,7 @@ size_t SceneManager::getNumInstancesPerBatch( const String &meshName, const Stri
 //---------------------------------------------------------------------
 InstancedEntity* SceneManager::createInstancedEntity( const String &materialName, const String &managerName )
 {
-    InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
+    const InstanceManagerMap::const_iterator itor = mInstanceManagerMap.find(managerName);
 
     if (itor == mInstanceManagerMap.end())
     {
@@ -3175,7 +3175,7 @@ SceneManager::getMovableObjectCollection(const String& typeName)
     // lock collection mutex
     OGRE_LOCK_MUTEX(mMovableObjectCollectionMapMutex);
 
-    MovableObjectCollectionMap::iterator i =
+    const MovableObjectCollectionMap::iterator i =
         mMovableObjectCollectionMap.find(typeName);
     if (i == mMovableObjectCollectionMap.end())
     {
@@ -3196,7 +3196,7 @@ SceneManager::getMovableObjectCollection(const String& typeName) const
     // lock collection mutex
     OGRE_LOCK_MUTEX(mMovableObjectCollectionMapMutex);
 
-    MovableObjectCollectionMap::const_iterator i =
+    const MovableObjectCollectionMap::const_iterator i =
         mMovableObjectCollectionMap.find(typeName);
     if (i == mMovableObjectCollectionMap.end())
     {
@@ -3243,7 +3243,7 @@ MovableObject* SceneManager::createMovableObject(const String& name,
 //---------------------------------------------------------------------
 MovableObject* SceneManager::createMovableObject(const String& typeName, const NameValuePairList* params /* = 0 */)
 {
-    String name = mMovableNameGenerator.generate();
+    const String name = mMovableNameGenerator.generate();
     return createMovableObject(name, typeName, params);
 }
 //---------------------------------------------------------------------
@@ -3262,7 +3262,7 @@ void SceneManager::destroyMovableObject(const String& name, const String& typeNa
     {
             OGRE_LOCK_MUTEX(objectMap->mutex);
 
-        MovableObjectMap::iterator mi = objectMap->map.find(name);
+        const MovableObjectMap::iterator mi = objectMap->map.find(name);
         if (mi != objectMap->map.end())
         {
             factory->destroyInstance(mi->second);
@@ -3337,7 +3337,7 @@ MovableObject* SceneManager::getMovableObject(const String& name, const String& 
 
     {
             OGRE_LOCK_MUTEX(objectMap->mutex);
-        MovableObjectMap::const_iterator mi = objectMap->map.find(name);
+        const MovableObjectMap::const_iterator mi = objectMap->map.find(name);
         if (mi == objectMap->map.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -3358,7 +3358,7 @@ bool SceneManager::hasMovableObject(const String& name, const String& typeName) 
     }
     OGRE_LOCK_MUTEX(mMovableObjectCollectionMapMutex);
 
-    MovableObjectCollectionMap::const_iterator i =
+    const MovableObjectCollectionMap::const_iterator i =
         mMovableObjectCollectionMap.find(typeName);
     if (i == mMovableObjectCollectionMap.end())
         return false;
@@ -3405,7 +3405,7 @@ void SceneManager::extractMovableObject(const String& name, const String& typeNa
     MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
     {
             OGRE_LOCK_MUTEX(objectMap->mutex);
-        MovableObjectMap::iterator mi = objectMap->map.find(name);
+        const MovableObjectMap::iterator mi = objectMap->map.find(name);
         if (mi != objectMap->map.end())
         {
             // no delete
@@ -3453,9 +3453,9 @@ uint32 SceneManager::_getCombinedVisibilityMask(void) const
 const VisibleObjectsBoundsInfo&
 SceneManager::getVisibleObjectsBoundsInfo(const Camera* cam) const
 {
-    static VisibleObjectsBoundsInfo nullBox;
+    static const VisibleObjectsBoundsInfo nullBox;
 
-    CamVisibleObjectsMap::const_iterator camVisObjIt = mCamVisibleObjectsMap.find( cam );
+    const CamVisibleObjectsMap::const_iterator camVisObjIt = mCamVisibleObjectsMap.find( cam );
 
     if ( camVisObjIt == mCamVisibleObjectsMap.end() )
         return nullBox;
@@ -3483,7 +3483,7 @@ void SceneManager::addLodListener(LodListener *listener)
 //---------------------------------------------------------------------
 void SceneManager::removeLodListener(LodListener *listener)
 {
-    LodListenerSet::iterator it = mLodListeners.find(listener);
+    const LodListenerSet::iterator it = mLodListeners.find(listener);
     if (it != mLodListeners.end())
         mLodListeners.erase(it);
 }
@@ -3576,7 +3576,7 @@ void SceneManager::_markGpuParamsDirty(uint16 mask)
 //---------------------------------------------------------------------
 void SceneManager::updateGpuProgramParameters(const Pass* pass)
 {
-    uint16 mask = mAutoParamDataSource->getGpuParamsDirty();
+    const uint16 mask = mAutoParamDataSource->getGpuParamsDirty();
     if (!mask)
         return;
 
@@ -3586,7 +3586,7 @@ void SceneManager::updateGpuProgramParameters(const Pass* pass)
 
         for (int i = 0; i < GPT_COMPUTE_PROGRAM; i++) // compute program is bound via RSComputeOperation
         {
-            GpuProgramType t = (GpuProgramType)i;
+            const GpuProgramType t = (GpuProgramType)i;
             if (pass->hasGpuProgram(t))
             {
                 mDestRenderSystem->bindGpuProgramParameters(t, pass->getGpuProgramParameters(t),
@@ -3645,8 +3645,8 @@ void VisibleObjectsBoundsInfo::merge(const AxisAlignedBox& boxBounds, const Sphe
     if (receiver)
         receiverAabb.merge(boxBounds);
     // use view matrix to determine distance, works with custom view matrices
-    Vector3 vsSpherePos = cam->getViewMatrix(true) * sphereBounds.getCenter();
-    Real camDistToCenter = vsSpherePos.length();
+    const Vector3 vsSpherePos = cam->getViewMatrix(true) * sphereBounds.getCenter();
+    const Real camDistToCenter = vsSpherePos.length();
     minDistance = Math::Clamp(camDistToCenter - sphereBounds.getRadius(), Real(0), minDistance);
     maxDistance = std::max(maxDistance, camDistToCenter + sphereBounds.getRadius());
     minDistanceInFrustum = Math::Clamp(camDistToCenter - sphereBounds.getRadius(), Real(0), minDistanceInFrustum);
@@ -3657,8 +3657,8 @@ void VisibleObjectsBoundsInfo::mergeNonRenderedButInFrustum(const AxisAlignedBox
 {
     (void)boxBounds;
     // use view matrix to determine distance, works with custom view matrices
-    Vector3 vsSpherePos = cam->getViewMatrix(true) * sphereBounds.getCenter();
-    Real camDistToCenter = vsSpherePos.length();
+    const Vector3 vsSpherePos = cam->getViewMatrix(true) * sphereBounds.getCenter();
+    const Real camDistToCenter = vsSpherePos.length();
     minDistanceInFrustum = Math::Clamp(camDistToCenter - sphereBounds.getRadius(), Real(0), minDistanceInFrustum);
     maxDistanceInFrustum = std::max(maxDistanceInFrustum, camDistToCenter + sphereBounds.getRadius());
 

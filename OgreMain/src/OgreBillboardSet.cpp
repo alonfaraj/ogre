@@ -148,10 +148,10 @@ namespace Ogre {
         newBill->resetDimensions();
 
         // Merge into bounds
-        Real adjust = std::max(mDefaultWidth, mDefaultHeight);
-        Vector3 vecAdjust(adjust, adjust, adjust);
-        Vector3 newMin = position - vecAdjust;
-        Vector3 newMax = position + vecAdjust;
+        const Real adjust = std::max(mDefaultWidth, mDefaultHeight);
+        const Vector3 vecAdjust(adjust, adjust, adjust);
+        const Vector3 newMin = position - vecAdjust;
+        const Vector3 newMax = position + vecAdjust;
 
         mAABB.merge(newMin);
         mAABB.merge(newMax);
@@ -387,8 +387,8 @@ namespace Ogre {
         {
             // If it has own dimensions, or self-oriented, gen offsets
             Vector3 vOwnOffset[4];
-            Real width = bb.mOwnDimensions ? bb.mWidth : mDefaultWidth;
-            Real height = bb.mOwnDimensions ? bb.mHeight : mDefaultHeight;
+            const Real width = bb.mOwnDimensions ? bb.mWidth : mDefaultWidth;
+            const Real height = bb.mOwnDimensions ? bb.mHeight : mDefaultHeight;
             genVertOffsets(mLeftOff, mRightOff, mTopOff, mBottomOff,
                 width, height, mCamX, mCamY, vOwnOffset);
             genQuadVertices(vOwnOffset, bb);
@@ -424,7 +424,7 @@ namespace Ogre {
             mAABB.setNull();
             auto iend = mBillboardPool.begin() + mActiveBillboards;
             Affine3 invWorld;
-            bool invert = mWorldSpace && getParentSceneNode();
+            const bool invert = mWorldSpace && getParentSceneNode();
             if (invert)
                 invWorld = getParentSceneNode()->_getFullTransform().inverse();
 
@@ -438,8 +438,8 @@ namespace Ogre {
                 mAABB.merge(pos);
             }
             // Adjust for billboard size
-            Real adjust = std::max(mDefaultWidth, mDefaultHeight);
-            Vector3 vecAdjust(adjust, adjust, adjust);
+            const Real adjust = std::max(mDefaultWidth, mDefaultHeight);
+            const Vector3 vecAdjust(adjust, adjust, adjust);
 
             mAABB.setExtents(mAABB.getMinimum() - vecAdjust, mAABB.getMaximum() + vecAdjust);
             mBoundingRadius = Math::boundingRadiusFromAABB(mAABB);
@@ -541,7 +541,7 @@ namespace Ogre {
         if (!mExternalData)
         {
             // Never shrink below size()
-            size_t currSize = mBillboardPool.size();
+            const size_t currSize = mBillboardPool.size();
             if (currSize >= size)
                 return;
 
@@ -633,7 +633,7 @@ namespace Ogre {
                 2-----3
             */
 
-            HardwareBufferLockGuard indexLock(mIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard indexLock(mIndexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
 
             if (mIndexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT)
                 generateBillboardIndices(static_cast<uint32*>(indexLock.pData), mPoolSize);
@@ -751,7 +751,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void BillboardSet::increasePool(size_t size)
     {
-        size_t oldSize = mBillboardPool.size();
+        const size_t oldSize = mBillboardPool.size();
 
         // Increase size
         mBillboardPool.resize(size);
@@ -868,7 +868,7 @@ namespace Ogre {
             if (mRotationType == BBR_VERTEX)
             {
                 // TODO: Cache axis when billboard type is BBT_POINT or BBT_PERPENDICULAR_COMMON
-                Vector3 axis = (offsets[3] - offsets[0]).crossProduct(offsets[2] - offsets[1]).normalisedCopy();
+                const Vector3 axis = (offsets[3] - offsets[0]).crossProduct(offsets[2] - offsets[1]).normalisedCopy();
 
                 Matrix3 rotation;
                 rotation.FromAngleAxis(axis, bb.mRotation);
@@ -882,15 +882,15 @@ namespace Ogre {
                 const Real      cos_rot  ( Math::Cos(bb.mRotation)   );
                 const Real      sin_rot  ( Math::Sin(bb.mRotation)   );
 
-                float width = (r.right-r.left)/2;
-                float height = (r.bottom-r.top)/2;
-                float mid_u = r.left+width;
-                float mid_v = r.top+height;
+                const float width = (r.right-r.left)/2;
+                const float height = (r.bottom-r.top)/2;
+                const float mid_u = r.left+width;
+                const float mid_v = r.top+height;
 
-                float cos_rot_w = cos_rot * width;
-                float cos_rot_h = cos_rot * height;
-                float sin_rot_w = sin_rot * width;
-                float sin_rot_h = sin_rot * height;
+                const float cos_rot_w = cos_rot * width;
+                const float cos_rot_h = cos_rot * height;
+                const float sin_rot_w = sin_rot * width;
+                const float sin_rot_h = sin_rot * height;
 
                 u[0] = mid_u - cos_rot_w + sin_rot_h;
                 v[0] = mid_v - sin_rot_w - cos_rot_h;
@@ -988,8 +988,8 @@ namespace Ogre {
         for(uint v = 0; v < stacks; ++v) {
             //  (float)X / X is guaranteed to be == 1.0f for X up to 8 million, so
             //  our range of 1..256 is quite enough to guarantee perfect coverage.
-            float top = (float)v / (float)stacks;
-            float bottom = ((float)v + 1) / (float)stacks;
+            const float top = (float)v / (float)stacks;
+            const float bottom = ((float)v + 1) / (float)stacks;
             for(uint u = 0; u < slices; ++u) {
                 Ogre::FloatRect & r = mTextureCoords[coordIndex];
                 r.left = (float)u / (float)slices;

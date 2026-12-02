@@ -71,7 +71,7 @@ namespace Ogre {
         if (mQueuedForUpdate)
         {
             // Erase from queued updates
-            QueuedUpdates::iterator it =
+            const QueuedUpdates::iterator it =
                 std::find(msQueuedUpdates.begin(), msQueuedUpdates.end(), this);
             assert(it != msQueuedUpdates.end());
             if (it != msQueuedUpdates.end())
@@ -87,7 +87,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Node::setParent(Node* parent)
     {
-        bool different = (parent != mParent);
+        const bool different = (parent != mParent);
 
         mParent = parent;
         // Request update from parent
@@ -320,7 +320,7 @@ namespace Ogre {
     {
         if (child)
         {
-            ChildNodeMap::iterator i = std::find(mChildren.begin(), mChildren.end(), child);
+            const ChildNodeMap::iterator i = std::find(mChildren.begin(), mChildren.end(), child);
             if(i != mChildren.end() && *i == child)
             {
                 // cancel any pending update
@@ -620,8 +620,8 @@ namespace Ogre {
     };
     Node* Node::getChild(const String& name) const
     {
-        NodeNameExists pred = {name};
-        ChildNodeMap::const_iterator i = std::find_if(mChildren.begin(), mChildren.end(), pred);
+        const NodeNameExists pred = {name};
+        const ChildNodeMap::const_iterator i = std::find_if(mChildren.begin(), mChildren.end(), pred);
 
         if (i == mChildren.end())
         {
@@ -635,8 +635,8 @@ namespace Ogre {
     Node* Node::removeChild(const String& name)
     {
         OgreAssert(!name.empty(), "");
-        NodeNameExists pred = {name};
-        ChildNodeMap::iterator i = std::find_if(mChildren.begin(), mChildren.end(), pred);
+        const NodeNameExists pred = {name};
+        const ChildNodeMap::iterator i = std::find_if(mChildren.begin(), mChildren.end(), pred);
 
         if (i == mChildren.end())
         {
@@ -669,8 +669,8 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Real Node::getSquaredViewDepth(const Camera* cam) const
     {
-        Vector3 diff = _getDerivedPosition() - cam->getDerivedPosition();
-        Vector3 zAxis = cam->getDerivedDirection();
+        const Vector3 diff = _getDerivedPosition() - cam->getDerivedPosition();
+        const Vector3 zAxis = cam->getDerivedDirection();
 
         // NB use squared length to avoid square root
         return cam->getSortMode() == SM_DISTANCE ? diff.squaredLength() : Math::Sqr(zAxis.dotProduct(diff));
