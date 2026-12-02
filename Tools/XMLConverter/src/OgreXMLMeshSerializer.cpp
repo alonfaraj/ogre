@@ -66,7 +66,7 @@ namespace Ogre {
 
         pugi::xml_node elem;
 
-        pugi::xml_node rootElem = mXMLDoc.document_element();
+        const pugi::xml_node rootElem = mXMLDoc.document_element();
 
         // shared geometry
         elem = rootElem.child("sharedgeometry");
@@ -222,7 +222,7 @@ namespace Ogre {
         subMeshNode.append_attribute("usesharedvertices") =
             StringConverter::toString(s->useSharedVertices).c_str();
         // bool use32BitIndexes
-        bool use32BitIndexes = (s->indexData->indexBuffer && 
+        const bool use32BitIndexes = (s->indexData->indexBuffer && 
             s->indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
         subMeshNode.append_attribute("use32bitindexes") =
             StringConverter::toString( use32BitIndexes ).c_str();
@@ -295,7 +295,7 @@ namespace Ogre {
             size_t i;
             unsigned int* pInt = 0;
             unsigned short* pShort = 0;
-            HardwareIndexBufferSharedPtr ibuf = s->indexData->indexBuffer;
+            const HardwareIndexBufferSharedPtr ibuf = s->indexData->indexBuffer;
             if (use32BitIndexes)
             {
                 pInt = static_cast<unsigned int*>(
@@ -382,7 +382,7 @@ namespace Ogre {
         {
             vbNode = mParentNode.append_child("vertexbuffer");
             const HardwareVertexBufferSharedPtr vbuf = b->second;
-            unsigned short bufferIdx = b->first;
+            const unsigned short bufferIdx = b->first;
             // Get all the elements that relate to this buffer          
             VertexDeclaration::VertexElementList elems = decl->findElementsBySource(bufferIdx);
             VertexDeclaration::VertexElementList::iterator i, iend;
@@ -402,7 +402,7 @@ namespace Ogre {
             unsigned short numTextureCoords = 0;
             for (i = elems.begin(); i != iend; ++i)
             {
-                VertexElement& elem = *i;
+                const VertexElement& elem = *i;
                 switch(elem.getSemantic())
                 {
                 case VES_POSITION:
@@ -501,7 +501,7 @@ namespace Ogre {
                 // Iterate over the elements
                 for (i = elems.begin(); i != iend; ++i)
                 {
-                    VertexElement& elem = *i;
+                    const VertexElement& elem = *i;
                     auto dims = VertexElement::getTypeCount(elem.getType());
                     switch(elem.getSemantic())
                     {
@@ -648,7 +648,7 @@ namespace Ogre {
     {
         LogManager::getSingleton().logMessage("Reading submeshes...");
         assert(mMesh->getNumSubMeshes() == 0);
-        for (pugi::xml_node& smElem : mSubmeshesNode.children())
+        for (const pugi::xml_node& smElem : mSubmeshesNode.children())
         {
             // All children should be submeshes 
             SubMesh* sm = mMesh->createSubMesh();
@@ -719,13 +719,13 @@ namespace Ogre {
             }
 
             sm->useSharedVertices = StringConverter::parseBool(smElem.attribute("usesharedvertices").value());
-            bool use32BitIndexes = StringConverter::parseBool(smElem.attribute("use32bitindexes").value());
+            const bool use32BitIndexes = StringConverter::parseBool(smElem.attribute("use32bitindexes").value());
             
             // Faces
             if (readFaces)
             {
-                pugi::xml_node faces = smElem.child("faces");
-                int actualCount = std::distance(faces.begin(), faces.end());
+                const pugi::xml_node faces = smElem.child("faces");
+                const int actualCount = std::distance(faces.begin(), faces.end());
                 const char *claimedCount_ = faces.attribute("count").value();
                 if (StringConverter::parseInt(claimedCount_)!=actualCount)
                 {
@@ -761,7 +761,7 @@ namespace Ogre {
                     }
 
                     // Allocate space
-                    HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+                    const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
                         createIndexBuffer(
                             use32BitIndexes? HardwareIndexBuffer::IT_32BIT : HardwareIndexBuffer::IT_16BIT, 
                             sm->indexData->indexCount, 
@@ -847,7 +847,7 @@ namespace Ogre {
         uint8 *pChar;
         ARGB *pCol;
 
-        ptrdiff_t claimedVertexCount =
+        const ptrdiff_t claimedVertexCount =
             StringConverter::parseInt(mGeometryNode.attribute("vertexcount").value());
 
         // Skip empty 
@@ -865,7 +865,7 @@ namespace Ogre {
         bool first = true;
 
         // Iterate over all children (vertexbuffer entries) 
-        for (pugi::xml_node& vbElem : mGeometryNode.children("vertexbuffer"))
+        for (const pugi::xml_node& vbElem : mGeometryNode.children("vertexbuffer"))
         {
             size_t offset = 0;
             if (StringConverter::parseBool(vbElem.attribute("positions").value()))
@@ -879,7 +879,7 @@ namespace Ogre {
             if (StringConverter::parseBool(vbElem.attribute("tangents").value()))
             {
                 VertexElementType tangentType = VET_FLOAT3;
-                unsigned int dims = StringConverter::parseUnsignedInt(vbElem.attribute("tangent_dimensions").value());
+                const unsigned int dims = StringConverter::parseUnsignedInt(vbElem.attribute("tangent_dimensions").value());
                 if (dims == 4)
                     tangentType = VET_FLOAT4;
 
@@ -900,7 +900,7 @@ namespace Ogre {
             }
             if (StringConverter::parseInt(vbElem.attribute("texture_coords").value()))
             {
-                unsigned short numTexCoords = StringConverter::parseInt(vbElem.attribute("texture_coords").value());
+                const unsigned short numTexCoords = StringConverter::parseInt(vbElem.attribute("texture_coords").value());
                 for (unsigned short tx = 0; tx < numTexCoords; ++tx)
                 {
                     // NB set is local to this buffer, but will be translated into a 
@@ -964,7 +964,7 @@ namespace Ogre {
             } 
 
             // calculate how many vertexes there actually are
-            int actualVertexCount = std::distance(vbElem.begin(), vbElem.end());
+            const int actualVertexCount = std::distance(vbElem.begin(), vbElem.end());
             if (actualVertexCount!=claimedVertexCount)
             {
                 LogManager::getSingleton().stream(LML_WARNING)
@@ -974,7 +974,7 @@ namespace Ogre {
 
             vertexData->vertexCount = actualVertexCount;
             // Now create the vertex buffer
-            HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().
+            const HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton().
                 createVertexBuffer(offset, vertexData->vertexCount, 
                     HardwareBuffer::HBU_STATIC_WRITE_ONLY, false);
             // Bind it
@@ -986,7 +986,7 @@ namespace Ogre {
             // Get the element list for this buffer alone
             VertexDeclaration::VertexElementList elems = decl->findElementsBySource(bufCount);
             // Now the buffer is set up, parse all the vertices
-            for (pugi::xml_node& vertexElem : vbElem.children())
+            for (const pugi::xml_node& vertexElem : vbElem.children())
             {
                 // Now parse the elements, ensure they are all matched
                 VertexDeclaration::VertexElementList::const_iterator ielem, ielemend;
@@ -1158,7 +1158,7 @@ namespace Ogre {
                         case VET_UBYTE4_NORM:
                             {
                                 elem.baseVertexPointerToElement(pVert, &pCol);
-                                ColourValue cv = StringConverter::parseColourValue(xmlElem.attribute("u").value());
+                                const ColourValue cv = StringConverter::parseColourValue(xmlElem.attribute("u").value());
                                 *pCol++ = cv.getAsABGR();
                             }
                             break;
@@ -1179,7 +1179,7 @@ namespace Ogre {
 
         // Set bounds
         const AxisAlignedBox& currBox = mMesh->getBounds();
-        Real currRadius = mMesh->getBoundingSphereRadius();
+        const Real currRadius = mMesh->getBoundingSphereRadius();
         if (currBox.isNull())
         {
         //do not pad the bounding box
@@ -1201,7 +1201,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void XMLMeshSerializer::readSkeletonLink(pugi::xml_node& mSkelNode)
     {
-        String name = mSkelNode.attribute("name").value();
+        const String name = mSkelNode.attribute("name").value();
         // create dummy, because we do not load external resources
         auto skel = SkeletonManager::getSingleton().create(name, mMesh->getGroup());
         mMesh->_notifySkeleton(skel);
@@ -1212,7 +1212,7 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("Reading bone assignments...");
 
         // Iterate over all children (vertexboneassignment entries)
-        for (pugi::xml_node& elem : mBoneAssignmentsNode.children())
+        for (const pugi::xml_node& elem : mBoneAssignmentsNode.children())
         {
             VertexBoneAssignment vba;
             vba.vertexIndex = StringConverter::parseInt(elem.attribute("vertexindex").value());
@@ -1230,10 +1230,10 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("Reading mesh names...");
 
         // Iterate over all children (vertexboneassignment entries)
-        for (pugi::xml_node& elem : mMeshNamesNode.children())
+        for (const pugi::xml_node& elem : mMeshNamesNode.children())
         {
-            String meshName = elem.attribute("name").value();
-            int index = StringConverter::parseInt(elem.attribute("index").value());
+            const String meshName = elem.attribute("name").value();
+            const int index = StringConverter::parseInt(elem.attribute("index").value());
 
             sm->nameSubMesh(meshName, index);
         }
@@ -1245,7 +1245,7 @@ namespace Ogre {
     {
         LogManager::getSingleton().logMessage("Reading bone assignments...");
         // Iterate over all children (vertexboneassignment entries)
-        for (pugi::xml_node& elem : mBoneAssignmentsNode.children())
+        for (const pugi::xml_node& elem : mBoneAssignmentsNode.children())
         {
             VertexBoneAssignment vba;
             vba.vertexIndex = StringConverter::parseInt(elem.attribute("vertexindex").value());
@@ -1262,8 +1262,8 @@ namespace Ogre {
         pugi::xml_node lodNode = mMeshNode.append_child("levelofdetail");
 
         const LodStrategy *strategy = pMesh->getLodStrategy();
-        unsigned short numLvls = pMesh->getNumLodLevels();
-        bool manual = pMesh->hasManualLodLevel();
+        const unsigned short numLvls = pMesh->getNumLodLevels();
+        const bool manual = pMesh->hasManualLodLevel();
         lodNode.append_attribute("strategy") = strategy->getName().c_str();
         lodNode.append_attribute("numlevels") = StringConverter::toString(numLvls).c_str();
         lodNode.append_attribute("manual") = StringConverter::toString(manual).c_str();
@@ -1324,7 +1324,7 @@ namespace Ogre {
             StringConverter::toString(usage.userValue).c_str();
 
         // Iterate over submeshes at this level
-        size_t numsubs = pMesh->getNumSubMeshes();
+        const size_t numsubs = pMesh->getNumSubMeshes();
 
         for (size_t subi = 0; subi < numsubs; ++subi)
         {
@@ -1338,12 +1338,12 @@ namespace Ogre {
             if (facedata->indexCount > 0)
             {
                 // Write each face in turn
-                bool use32BitIndexes = (facedata->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
+                const bool use32BitIndexes = (facedata->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
 
                 // Write each face in turn
                 unsigned int* pInt = 0;
                 unsigned short* pShort = 0;
-                HardwareIndexBufferSharedPtr ibuf = facedata->indexBuffer;
+                const HardwareIndexBufferSharedPtr ibuf = facedata->indexBuffer;
                 if (use32BitIndexes)
                 {
                     pInt = static_cast<unsigned int*>(
@@ -1386,7 +1386,7 @@ namespace Ogre {
     void XMLMeshSerializer::writeExtremes(pugi::xml_node& mMeshNode, const Mesh* m)
     {
         pugi::xml_node extremesNode;
-        size_t submeshCount = m->getNumSubMeshes();
+        const size_t submeshCount = m->getNumSubMeshes();
         for (size_t idx = 0; idx < submeshCount; ++idx)
         {
             SubMesh *sm = m->getSubMesh(idx);
@@ -1420,13 +1420,13 @@ namespace Ogre {
         // This attribute is optional to maintain backwards compatibility
         if (val)
         {
-            String strategyName = val;
+            const String strategyName = val;
             LodStrategy *strategy = LodStrategyManager::getSingleton().getStrategy(strategyName);
             mMesh->setLodStrategy(strategy);
         }
 
         val = lodNode.attribute("numlevels").value();
-        unsigned short numLevels = static_cast<unsigned short>(
+        const unsigned short numLevels = static_cast<unsigned short>(
             StringConverter::parseUnsignedInt(val));
 
         val = lodNode.attribute("manual").value();
@@ -1515,18 +1515,18 @@ namespace Ogre {
         // Read submesh face lists
 
         HardwareIndexBufferSharedPtr ibuf;
-        for (pugi::xml_node faceListElem : genNode.children("lodfacelist"))
+        for (const pugi::xml_node faceListElem : genNode.children("lodfacelist"))
         {
             val = faceListElem.attribute("submeshindex").value();
-            unsigned short subidx = StringConverter::parseUnsignedInt(val);
+            const unsigned short subidx = StringConverter::parseUnsignedInt(val);
             val = faceListElem.attribute("numfaces").value();
-            unsigned short numFaces = StringConverter::parseUnsignedInt(val);
+            const unsigned short numFaces = StringConverter::parseUnsignedInt(val);
             if (numFaces)
             {
                 // use of 32bit indexes depends on submesh
-                HardwareIndexBuffer::IndexType itype = 
+                const HardwareIndexBuffer::IndexType itype = 
                     mMesh->getSubMesh(subidx)->indexData->indexBuffer->getType();
-                bool use32bitindexes = (itype == HardwareIndexBuffer::IT_32BIT);
+                const bool use32bitindexes = (itype == HardwareIndexBuffer::IT_32BIT);
 
                 // Assign memory: this will be deleted by the submesh 
                 ibuf = HardwareBufferManager::getSingleton().
@@ -1586,13 +1586,13 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("Reading extremes...");
 
         // Iterate over all children (submesh_extreme list)
-        for (pugi::xml_node& elem : extremesNode.children())
+        for (const pugi::xml_node& elem : extremesNode.children())
         {
-            int index = StringConverter::parseInt(elem.attribute("index").value());
+            const int index = StringConverter::parseInt(elem.attribute("index").value());
 
             SubMesh *sm = m->getSubMesh(index);
             sm->extremityPoints.clear ();
-            for (pugi::xml_node& vert : elem.children())
+            for (const pugi::xml_node& vert : elem.children())
             {
                 Vector3 v;
                 v.x = StringConverter::parseReal(vert.attribute("x").value());
@@ -1609,7 +1609,7 @@ namespace Ogre {
     {
 
 
-        for (pugi::xml_node poseNode : posesNode.children("pose"))
+        for (const pugi::xml_node poseNode : posesNode.children("pose"))
         {
             const char* target = poseNode.attribute("target").as_string(NULL);
             if (!target)
@@ -1633,7 +1633,7 @@ namespace Ogre {
                         "Required attribute 'index' missing on pose", 
                         "XMLMeshSerializer::readPoses");
                 }
-                unsigned short submeshIndex = static_cast<unsigned short>(
+                const unsigned short submeshIndex = static_cast<unsigned short>(
                     StringConverter::parseUnsignedInt(val));
 
                 targetID = submeshIndex + 1;
@@ -1645,9 +1645,9 @@ namespace Ogre {
                 name = val;
             Pose* pose = m->createPose(targetID, name);
 
-            for (pugi::xml_node poseOffsetNode : poseNode.children("poseoffset"))
+            for (const pugi::xml_node poseOffsetNode : poseNode.children("poseoffset"))
             {
-                uint index = StringConverter::parseUnsignedInt(poseOffsetNode.attribute("index").value());
+                const uint index = StringConverter::parseUnsignedInt(poseOffsetNode.attribute("index").value());
                 Vector3f offset;
                 offset[0] = StringConverter::parseReal(poseOffsetNode.attribute("x").value());
                 offset[1] = StringConverter::parseReal(poseOffsetNode.attribute("y").value());
@@ -1676,18 +1676,18 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void XMLMeshSerializer::readAnimations(pugi::xml_node& mAnimationsNode, Mesh *pMesh)
     {
-        for (pugi::xml_node animElem : mAnimationsNode.children("animation"))
+        for (const pugi::xml_node animElem : mAnimationsNode.children("animation"))
         {
-            String name = animElem.attribute("name").value();
-            Real len = StringConverter::parseReal(animElem.attribute("length").value());
+            const String name = animElem.attribute("name").value();
+            const Real len = StringConverter::parseReal(animElem.attribute("length").value());
 
             Animation* anim = pMesh->createAnimation(name, len);
 
-            pugi::xml_node baseInfoNode = animElem.child("baseinfo");
+            const pugi::xml_node baseInfoNode = animElem.child("baseinfo");
             if (baseInfoNode)
             {
-                String baseName = baseInfoNode.attribute("baseanimationname").value();
-                Real baseTime = StringConverter::parseReal(baseInfoNode.attribute("basekeyframetime").value());
+                const String baseName = baseInfoNode.attribute("baseanimationname").value();
+                const Real baseTime = StringConverter::parseReal(baseInfoNode.attribute("basekeyframetime").value());
                 anim->setUseBaseKeyFrame(true, baseTime, baseName);
             }
             
@@ -1703,9 +1703,9 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void XMLMeshSerializer::readTracks(pugi::xml_node& tracksNode, Mesh *m, Animation* anim)
     {
-        for (pugi::xml_node trackNode : tracksNode.children("track"))
+        for (const pugi::xml_node trackNode : tracksNode.children("track"))
         {
-            String target = trackNode.attribute("target").value();
+            const String target = trackNode.attribute("target").value();
             unsigned short targetID;
             VertexData* vertexData = 0;
             if(target == "mesh")
@@ -1723,7 +1723,7 @@ namespace Ogre {
                         "Required attribute 'index' missing on submesh track", 
                         "XMLMeshSerializer::readTracks");
                 }
-                unsigned short submeshIndex = static_cast<unsigned short>(
+                const unsigned short submeshIndex = static_cast<unsigned short>(
                     StringConverter::parseUnsignedInt(val));
 
                 targetID = submeshIndex + 1;
@@ -1741,7 +1741,7 @@ namespace Ogre {
 
             // Get type
             VertexAnimationType animType = VAT_NONE;
-            String strAnimType = trackNode.attribute("type").value();
+            const String strAnimType = trackNode.attribute("type").value();
             if (strAnimType == "morph")
             {
                 animType = VAT_MORPH;
@@ -1779,7 +1779,7 @@ namespace Ogre {
     void XMLMeshSerializer::readMorphKeyFrames(pugi::xml_node& keyframesNode,
         VertexAnimationTrack* track, size_t vertexCount)
     {
-        for (pugi::xml_node keyNode : keyframesNode.children("keyframe"))
+        for (const pugi::xml_node keyNode : keyframesNode.children("keyframe"))
         {
             const char* val = keyNode.attribute("time").as_string(NULL);
             if (!val)
@@ -1788,15 +1788,15 @@ namespace Ogre {
                     "Required attribute 'time' missing on keyframe", 
                     "XMLMeshSerializer::readKeyFrames");
             }
-            Real time = StringConverter::parseReal(val);
+            const Real time = StringConverter::parseReal(val);
 
             VertexMorphKeyFrame* kf = track->createVertexMorphKeyFrame(time);
             
-            bool includesNormals = keyNode.child("normal");
+            const bool includesNormals = keyNode.child("normal");
 
-            size_t vertexSize = sizeof(float) * (includesNormals ? 6 : 3);
+            const size_t vertexSize = sizeof(float) * (includesNormals ? 6 : 3);
             // create a vertex buffer
-            HardwareVertexBufferSharedPtr vbuf = 
+            const HardwareVertexBufferSharedPtr vbuf = 
                 HardwareBufferManager::getSingleton().createVertexBuffer(
                 vertexSize, vertexCount, 
                 HardwareBuffer::HBU_STATIC, true);
@@ -1851,7 +1851,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void XMLMeshSerializer::readPoseKeyFrames(pugi::xml_node& keyframesNode, VertexAnimationTrack* track)
     {
-        for (pugi::xml_node keyNode : keyframesNode.children("keyframe"))
+        for (const pugi::xml_node keyNode : keyframesNode.children("keyframe"))
         {
             const char* val = keyNode.attribute("time").as_string(NULL);
             if (!val)
@@ -1860,12 +1860,12 @@ namespace Ogre {
                     "Required attribute 'time' missing on keyframe", 
                     "XMLMeshSerializer::readKeyFrames");
             }
-            Real time = StringConverter::parseReal(val);
+            const Real time = StringConverter::parseReal(val);
 
             VertexPoseKeyFrame* kf = track->createVertexPoseKeyFrame(time);
 
             // Read all pose references
-            for (pugi::xml_node poseRefNode : keyNode.children("poseref"))
+            for (const pugi::xml_node poseRefNode : keyNode.children("poseref"))
             {
                 const char* attr = poseRefNode.attribute("poseindex").as_string(NULL);
                 if (!attr)
@@ -1874,7 +1874,7 @@ namespace Ogre {
                         "Required attribute 'poseindex' missing on poseref", 
                         "XMLMeshSerializer::readPoseKeyFrames");
                 }
-                unsigned short poseIndex = StringConverter::parseUnsignedInt(attr);
+                const unsigned short poseIndex = StringConverter::parseUnsignedInt(attr);
                 Real influence = 1.0f;
                 attr = poseRefNode.attribute("influence").as_string(NULL);
                 if (attr)
@@ -1900,7 +1900,7 @@ namespace Ogre {
         {
             const Pose* pose = *it;
             pugi::xml_node poseNode = posesNode.append_child("pose");
-            unsigned short target = pose->getTarget();
+            const unsigned short target = pose->getTarget();
             if (target == 0)
             {
                 // Main mesh
@@ -1915,7 +1915,7 @@ namespace Ogre {
             }
             poseNode.append_attribute("name") = pose->getName().c_str();
             
-            bool includesNormals = !pose->getNormals().empty();
+            const bool includesNormals = !pose->getNormals().empty();
             auto nit = pose->getNormals().begin();
             for (const auto& vit : pose->getVertexOffsets())
             {
@@ -1980,7 +1980,7 @@ namespace Ogre {
                 const VertexAnimationTrack* track = trackIt.second;
                 pugi::xml_node trackNode = tracksNode.append_child("track");
 
-                unsigned short targetID = trackIt.first;
+                const unsigned short targetID = trackIt.first;
                 if (targetID == 0)
                 {
                     trackNode.append_attribute("target") = "mesh";
@@ -2014,7 +2014,7 @@ namespace Ogre {
     {
         pugi::xml_node keyframesNode = trackNode.append_child("keyframes");
 
-        size_t vertexCount = track->getAssociatedVertexData()->vertexCount;
+        const size_t vertexCount = track->getAssociatedVertexData()->vertexCount;
 
         for (unsigned short k = 0; k < track->getNumKeyFrames(); ++k)
         {
@@ -2023,9 +2023,9 @@ namespace Ogre {
             keyNode.append_attribute("time") =
                 StringConverter::toString(kf->getTime()).c_str();
 
-            HardwareVertexBufferSharedPtr vbuf = kf->getVertexBuffer();
+            const HardwareVertexBufferSharedPtr vbuf = kf->getVertexBuffer();
             
-            bool includesNormals = vbuf->getVertexSize() > (sizeof(float) * 3);
+            const bool includesNormals = vbuf->getVertexSize() > (sizeof(float) * 3);
             
             float* pFloat = static_cast<float*>(
                 vbuf->lock(HardwareBuffer::HBL_READ_ONLY));

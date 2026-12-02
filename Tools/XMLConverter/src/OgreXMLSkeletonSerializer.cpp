@@ -61,7 +61,7 @@ namespace Ogre {
 
         pugi::xml_node elem;
 
-        pugi::xml_node rootElem = mXMLDoc.document_element();
+        const pugi::xml_node rootElem = mXMLDoc.document_element();
         
         // Optional blend mode
         const char* blendModeStr = rootElem.attribute("blendmode").as_string(NULL);
@@ -112,9 +112,9 @@ namespace Ogre {
 
         int max_id = -1;
 
-        for (pugi::xml_node& bonElem : mBonesNode.children())
+        for (const pugi::xml_node& bonElem : mBonesNode.children())
         {
-            String name = bonElem.attribute("name").value();
+            const String name = bonElem.attribute("name").value();
 
             int id = -1;
             if(auto idattr = bonElem.attribute("id"))
@@ -132,10 +132,10 @@ namespace Ogre {
             max_id = std::max(id, max_id);
 
 
-            pugi::xml_node posElem = bonElem.child("position");
-            pugi::xml_node rotElem = bonElem.child("rotation");
-            pugi::xml_node axisElem = rotElem.child("axis");
-            pugi::xml_node scaleElem = bonElem.child("scale");
+            const pugi::xml_node posElem = bonElem.child("position");
+            const pugi::xml_node rotElem = bonElem.child("rotation");
+            const pugi::xml_node axisElem = rotElem.child("axis");
+            const pugi::xml_node scaleElem = bonElem.child("scale");
             
             Vector3 pos;
             Vector3 axis;
@@ -160,7 +160,7 @@ namespace Ogre {
                 if (factorAttrib)
                 {
                     // Uniform scale
-                    Real factor = StringConverter::parseReal(factorAttrib);
+                    const Real factor = StringConverter::parseReal(factorAttrib);
                     scale = Vector3(factor, factor, factor);
                 }
                 else
@@ -213,7 +213,7 @@ namespace Ogre {
         String boneName ;
         String parentName ;
 
-        for (pugi::xml_node& hierElem : mHierNode.children())
+        for (const pugi::xml_node& hierElem : mHierNode.children())
         {
             boneName = hierElem.attribute("bone").value();
             parentName = hierElem.attribute("parent").value();
@@ -231,34 +231,34 @@ namespace Ogre {
         NodeAnimationTrack * track ;
         LogManager::getSingleton().logMessage("XMLSkeletonSerializer: Reading Animations data...");
 
-        for (pugi::xml_node& animElem : mAnimNode.children("animation"))
+        for (const pugi::xml_node& animElem : mAnimNode.children("animation"))
         {
-            String name = animElem.attribute("name").value();
-            Real length = StringConverter::parseReal(animElem.attribute("length").value());
+            const String name = animElem.attribute("name").value();
+            const Real length = StringConverter::parseReal(animElem.attribute("length").value());
             anim = skel->createAnimation(name,length);
             anim->setInterpolationMode(Animation::IM_LINEAR) ;
 
             
             //LogManager::getSingleton().logMessage("Animation: nom: " + name + " et longueur: "
             //  + StringConverter::toString(length) );
-            pugi::xml_node baseInfoNode = animElem.child("baseinfo");
+            const pugi::xml_node baseInfoNode = animElem.child("baseinfo");
             if (baseInfoNode)
             {
-                String baseName = baseInfoNode.attribute("baseanimationname").value();
-                Real baseTime = StringConverter::parseReal(baseInfoNode.attribute("basekeyframetime").value());
+                const String baseName = baseInfoNode.attribute("baseanimationname").value();
+                const Real baseTime = StringConverter::parseReal(baseInfoNode.attribute("basekeyframetime").value());
                 anim->setUseBaseKeyFrame(true, baseTime, baseName);
             }
             
             
             
             // lecture des tracks
-            pugi::xml_node tracksNode = animElem.child("tracks");
+            const pugi::xml_node tracksNode = animElem.child("tracks");
             
-            for (pugi::xml_node& trackElem : tracksNode.children("track"))
+            for (const pugi::xml_node& trackElem : tracksNode.children("track"))
             {
-                String boneName = trackElem.attribute("bone").value();
+                const String boneName = trackElem.attribute("bone").value();
                 Bone * bone = skel->getBone(boneName);
-                unsigned short handle = bone->getHandle();
+                const unsigned short handle = bone->getHandle();
 
                 //LogManager::getSingleton().logMessage("Track sur le bone: " + boneName );
 
@@ -276,7 +276,7 @@ namespace Ogre {
         TransformKeyFrame* kf ;
         Quaternion q ;
 
-        for (pugi::xml_node& keyfElem : mKeyfNode.children("keyframe"))
+        for (const pugi::xml_node& keyfElem : mKeyfNode.children("keyframe"))
         {
             Vector3 trans;
             Vector3 axis;
@@ -287,7 +287,7 @@ namespace Ogre {
             time = StringConverter::parseReal(keyfElem.attribute("time").value());
             kf = track->createNodeKeyFrame(time);
             // Optional translate
-            pugi::xml_node transElem = keyfElem.child("translate");
+            const pugi::xml_node transElem = keyfElem.child("translate");
             if (transElem)
             {
                 trans.x = StringConverter::parseReal(transElem.attribute("x").value());
@@ -296,10 +296,10 @@ namespace Ogre {
                 kf->setTranslate(trans) ;
             }
             // Optional rotate
-            pugi::xml_node rotElem = keyfElem.child("rotate");
+            const pugi::xml_node rotElem = keyfElem.child("rotate");
             if (rotElem)
             {
-                pugi::xml_node axisElem = rotElem.child("axis");
+                const pugi::xml_node axisElem = rotElem.child("axis");
                 if (!axisElem)
                 {
                     OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Missing 'axis' element "
@@ -316,7 +316,7 @@ namespace Ogre {
 
             }
             // Optional scale
-            pugi::xml_node scaleElem = keyfElem.child("scale");
+            const pugi::xml_node scaleElem = keyfElem.child("scale");
             if (scaleElem)
             {
                 // Uniform scale or per axis?
@@ -324,7 +324,7 @@ namespace Ogre {
                 if (factorAttrib)
                 {
                     // Uniform scale
-                    Real factor = StringConverter::parseReal(factorAttrib);
+                    const Real factor = StringConverter::parseReal(factorAttrib);
                     kf->setScale(Vector3(factor, factor, factor));
                 }
                 else
@@ -383,7 +383,7 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("Bones exported.");
         
         // Write all animations
-        unsigned short numAnims = pSkeleton->getNumAnimations();
+        const unsigned short numAnims = pSkeleton->getNumAnimations();
         String msg = "Exporting animations, count=" + StringConverter::toString(numAnims);
         LogManager::getSingleton().logMessage(msg);
 
@@ -426,12 +426,12 @@ namespace Ogre {
     void XMLSkeletonSerializer::writeSkeleton(const Skeleton* pSkel, pugi::xml_node& rootNode)
     {
         // Blend mode
-        String blendModeStr = pSkel->getBlendMode() == ANIMBLEND_CUMULATIVE ? "cumulative" : "average";
+        const String blendModeStr = pSkel->getBlendMode() == ANIMBLEND_CUMULATIVE ? "cumulative" : "average";
         rootNode.append_attribute("blendmode") = blendModeStr.c_str();
 
         pugi::xml_node bonesElem = rootNode.append_child("bones");
 
-        unsigned short numBones = pSkel->getNumBones();
+        const unsigned short numBones = pSkel->getNumBones();
         LogManager::getSingleton().logMessage("There are " + StringConverter::toString(numBones) + " bones.");
         for (Bone* pBone : pSkel->getBones())
         {
@@ -443,7 +443,7 @@ namespace Ogre {
         pugi::xml_node hierElem;
         for (Bone* pBone : pSkel->getBones())
         {
-            String name = pBone->getName() ;
+            const String name = pBone->getName() ;
 
             if (auto pParent = pBone->getParent())
             {
@@ -467,7 +467,7 @@ namespace Ogre {
 
         // Position
         pugi::xml_node subNode = boneElem.append_child("position");
-        Vector3 pos = pBone->getPosition();
+        const Vector3 pos = pBone->getPosition();
         subNode.append_attribute("x") = StringConverter::toString(pos.x).c_str();
         subNode.append_attribute("y") = StringConverter::toString(pos.y).c_str();
         subNode.append_attribute("z") = StringConverter::toString(pos.z).c_str();
@@ -486,7 +486,7 @@ namespace Ogre {
         axisNode.append_attribute("z") = StringConverter::toString(axis.z).c_str();
 
         // Scale optional
-        Vector3 scale = pBone->getScale();
+        const Vector3 scale = pBone->getScale();
         if (scale != Vector3::UNIT_SCALE)
         {
             pugi::xml_node scaleNode = boneElem.append_child("scale");
@@ -552,7 +552,7 @@ namespace Ogre {
         // unsigned short boneIndex     : Index of bone to apply to
         Bone* bone = (Bone*)track->getAssociatedNode();
         //unsigned short boneid = bone->getHandle();
-        String boneName = bone->getName();
+        const String boneName = bone->getName();
         trackNode.append_attribute("bone") = boneName.c_str();
 
         // Write all keyframes
@@ -573,7 +573,7 @@ namespace Ogre {
 
         pugi::xml_node transNode =
             keyNode.append_child("translate");
-        Vector3 trans = key->getTranslate();
+        const Vector3 trans = key->getTranslate();
         transNode.append_attribute("x") = StringConverter::toString(trans.x).c_str();
         transNode.append_attribute("y") = StringConverter::toString(trans.y).c_str();
         transNode.append_attribute("z") = StringConverter::toString(trans.z).c_str();
@@ -615,9 +615,9 @@ namespace Ogre {
     {
         LogManager::getSingleton().logMessage("XMLSkeletonSerializer: Reading Animations links...");
 
-        for (pugi::xml_node& linkElem : linksNode.children("animationlink"))
+        for (const pugi::xml_node& linkElem : linksNode.children("animationlink"))
         {
-            String skelName = linkElem.attribute("skeletonName").value();
+            const String skelName = linkElem.attribute("skeletonName").value();
             const char* strScale = linkElem.attribute("scale").as_string(NULL);
             Real scale;
             // Scale optional

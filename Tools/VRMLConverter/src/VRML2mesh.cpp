@@ -107,17 +107,17 @@ try
     LogManager log;
     log.createLog(path + "VRML2mesh.log");
 
-    Math math;
-    ResourceGroupManager resGrpMgr;
-    LodStrategyManager lodMgr;
+    const Math math;
+    const ResourceGroupManager resGrpMgr;
+    const LodStrategyManager lodMgr;
     MeshManager meshMgr;
     MaterialManager materialMgr;
     materialMgr.initialise();
     MeshSerializer meshSer;
     MaterialSerializer matSer;
-    DefaultHardwareBufferManager hbm;
+    const DefaultHardwareBufferManager hbm;
 
-    MeshPtr mesh = meshMgr.create("conversionTarget", ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+    const MeshPtr mesh = meshMgr.create("conversionTarget", ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 
     try {
         log.logMessage("Reading " + inname);
@@ -127,7 +127,7 @@ try
         if (!infile.is_open())
             throw "failed to open input file";
 
-        vrmllib::file vfile(infile);
+        const vrmllib::file vfile(infile);
         log.logMessage("Finished parsing VRML file");
 
         // populate name map
@@ -328,8 +328,8 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
     Normal *norm = dynamic_cast<Normal *>(ifs->normal);
     Color *color = dynamic_cast<Color *>(ifs->color);
 
-    int nvertices = vertices.size();
-    int nfaces = triangles.size();
+    const int nvertices = vertices.size();
+    const int nfaces = triangles.size();
 
     sub->vertexData = new VertexData();
     VertexDeclaration* decl = sub->vertexData->vertexDeclaration;
@@ -347,7 +347,7 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
         offset += VertexElement::getTypeSize(VET_FLOAT2);
     }
 
-    HardwareVertexBufferSharedPtr vbuf =
+    const HardwareVertexBufferSharedPtr vbuf =
             HardwareBufferManager::getSingleton().createVertexBuffer(
             offset, nvertices, HardwareBuffer::HBU_STATIC_WRITE_ONLY);
 
@@ -361,7 +361,7 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
         decl->addElement(1, 0, VET_COLOUR, VES_DIFFUSE);
     }
 
-    HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+    const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
             createIndexBuffer(
             HardwareIndexBuffer::IT_16BIT,
             nfaces*3,
@@ -381,7 +381,7 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
     sub->indexData->indexStart = 0;
     sub->indexData->indexCount = nfaces*3;
 
-    Matrix3 normMat = mat.linear().inverse().transpose();
+    const Matrix3 normMat = mat.linear().inverse().transpose();
 
     uchar* vattrs = (uchar*)vbuf->lock(HardwareBuffer::HBL_DISCARD);
     // populate vertex arrays
@@ -402,8 +402,8 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
             copyVec(tc, tcs->point[v.tc]);
 
         if (color) {
-            col3 c = color->color[v.colour];
-            ColourValue cv(c.r, c.g, c.b);
+            const col3 c = color->color[v.colour];
+            const ColourValue cv(c.r, c.g, c.b);
             colors[i] = cv.getAsABGR();
         }
     }
@@ -425,11 +425,11 @@ void triangulateAndExpand(TriVec &triangles, VertVec &vertices, const FaceVec &f
 
     // triangulate and expand vertices
     for (FaceVec::const_iterator f=faces.begin(), e=faces.end(); f!=e; ++f) {
-        int faceNr = f - faces.begin();
+        const int faceNr = f - faces.begin();
         int triVerts[2] = { -1, -1 };
         for (IntVec::const_iterator i = f->indices.begin(), ei=f->indices.end(); i!=ei; ++i) {
-            int triVertNr = i - f->indices.begin();
-            int index = *i;
+            const int triVertNr = i - f->indices.begin();
+            const int index = *i;
 
             vertex vert;
 
@@ -443,7 +443,7 @@ void triangulateAndExpand(TriVec &triangles, VertVec &vertices, const FaceVec &f
                 true, faceNr, index) : 0;
 
             // avoid duplication
-            size_t nvert = vertexMap.size();
+            const size_t nvert = vertexMap.size();
             int &vpos = vertexMap[vert];
             if (nvert != vertexMap.size()) {
                 vpos = vertices.size();
@@ -489,7 +489,7 @@ int getIndex(const IntVec &coordIndex, const IntVec &vec, bool perVertex, int fa
 
 const String *findName(const vrmllib::node *n)
 {
-    NameMap::const_iterator i = gNameMap.find(n);
+    const NameMap::const_iterator i = gNameMap.find(n);
     if (i == gNameMap.end())
         return 0;
     else
@@ -537,7 +537,7 @@ Ogre::MaterialPtr parseMaterial(const Appearance *app, const String &name)
     m = MaterialManager::getSingleton().create(name,
         ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 
-    ColourValue diffuse = texture ? ColourValue::White : col(vm->diffuseColor);
+    const ColourValue diffuse = texture ? ColourValue::White : col(vm->diffuseColor);
         // diffuse colour is unused by VRML when a texture is avaliable,
         // set to white to give the same effect in OGRE
 
@@ -558,7 +558,7 @@ Ogre::MaterialPtr parseMaterial(const Appearance *app, const String &name)
 
     if (texture && !texture->url.empty()) {
         String texName = texture->url.front();
-        size_t pos = texName.find_last_of("/\\");
+        const size_t pos = texName.find_last_of("/\\");
         if (pos != texName.npos) {
             LogManager::getSingleton().logMessage("Stripping path from texture " + texName);
             texName.erase(0, pos+1);

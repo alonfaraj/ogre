@@ -251,7 +251,7 @@ void recalcBounds(const VertexData* vdata, AxisAlignedBox& aabb, Real& radius)
         float* pFloat;
         posElem->baseVertexPointerToElement(pBase, &pFloat);
 
-        Vector3 pos(pFloat[0], pFloat[1], pFloat[2]);
+        const Vector3 pos(pFloat[0], pFloat[1], pFloat[2]);
         aabb.merge(pos);
         radius = std::max(radius, pos.length());
 
@@ -312,10 +312,10 @@ void printLodConfig(const LodConfig& lodConfig)
 
 void buildLod(UpgradeOptions& opts, MeshPtr& mesh)
 {
-    String response;
+    const String response;
 
     // Prompt for LOD generation?
-    bool genLod = (opts.numLods != 0 || opts.lodAutoconfigure);
+    const bool genLod = (opts.numLods != 0 || opts.lodAutoconfigure);
     if (!genLod) {
         return;
     }
@@ -394,7 +394,7 @@ void resolveColourAmbiguities(Mesh* mesh)
     if(!hasColour)
         return;
 
-    VertexElementType desiredType = VET_UBYTE4_NORM;
+    const VertexElementType desiredType = VET_UBYTE4_NORM;
     if (mesh->sharedVertexData) {
         mesh->sharedVertexData->convertPackedColour(originalType, desiredType);
     }
@@ -472,7 +472,7 @@ int main(int numargs, char** args)
         binOptList["-V"] = "";
         binOptList["-log"] = "OgreMeshUpgrader.log";
 
-        int startIdx = findCommandLineOpts(numargs, args, unOptList, binOptList);
+        const int startIdx = findCommandLineOpts(numargs, args, unOptList, binOptList);
 
         if (unOptList["-h"])
         {
@@ -495,21 +495,21 @@ int main(int numargs, char** args)
         auto opts = parseOpts(unOptList, binOptList);
 
         logMgr.setDefaultLog(NULL); // swallow startup messages
-        DefaultHardwareBufferManager bufferManager; // needed because we don't have a rendersystem
-        Root root("", "", "");
+        const DefaultHardwareBufferManager bufferManager; // needed because we don't have a rendersystem
+        const Root root("", "", "");
         // get rid of the temporary log as we use the new log now
         logMgr.destroyLog("Temporary log");
 
         // use the log specified by the cmdline params
         logMgr.setDefaultLog(logMgr.createLog(opts.logFile, true, true));
 
-        String source(args[startIdx]);
+        const String source(args[startIdx]);
 
         MaterialManager::getSingleton().initialise();
         MeshSerializer meshSerializer;
         MeshResourceCreator resCreator;
         meshSerializer.setListener(&resCreator);
-        SkeletonSerializer skeletonSerializer;
+        const SkeletonSerializer skeletonSerializer;
         // don't pad during upgrade
         MeshManager::getSingleton().setBoundsPaddingFactor(0.0f);
 
@@ -525,7 +525,7 @@ int main(int numargs, char** args)
                 "File " + source + " not found.", "OgreMeshUpgrader");
         }
         MemoryDataStream* memstream = new MemoryDataStream(source, pFile->size(), true);
-        size_t result = pFile->read( (void*)memstream->getPtr(), pFile->size() );
+        const size_t result = pFile->read( (void*)memstream->getPtr(), pFile->size() );
         if (result != pFile->size())
             OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR,
                 "Unexpected error while reading file " + source, "OgreMeshUpgrader");
@@ -534,7 +534,7 @@ int main(int numargs, char** args)
         MeshPtr meshPtr = MeshManager::getSingleton().createManual("TmpConversionMesh", RGN_DEFAULT);
         Mesh* mesh = meshPtr.get();
 
-        DataStreamPtr stream(memstream);
+        const DataStreamPtr stream(memstream);
         meshSerializer.importMesh(stream, mesh);
 
         // Write out the converted mesh
@@ -545,7 +545,7 @@ int main(int numargs, char** args)
             dest = source;
         }
 
-        String response;
+        const String response;
 
         reorganiseVertexBuffers(opts, *mesh);
 
@@ -565,7 +565,7 @@ int main(int numargs, char** args)
         // Generate tangents?
         if (opts.generateTangents) {
             unsigned short srcTex;
-            bool existing = mesh->suggestTangentVectorBuildParams(srcTex);
+            const bool existing = mesh->suggestTangentVectorBuildParams(srcTex);
             if (existing) {
                 // safe
                 opts.generateTangents = false;

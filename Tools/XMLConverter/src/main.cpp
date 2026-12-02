@@ -126,7 +126,7 @@ XmlOptions parseArgs(int numArgs, char **args)
     binOpt["-log"] = "OgreXMLConverter.log";
     binOpt["-merge"] = "0,0";
 
-    int startIndex = findCommandLineOpts(numArgs, args, unOpt, binOpt);
+    const int startIndex = findCommandLineOpts(numArgs, args, unOpt, binOpt);
 
     if (unOpt["-v"])
     {
@@ -150,7 +150,7 @@ XmlOptions parseArgs(int numArgs, char **args)
     auto bi = binOpt.find("-merge");
     if (!bi->second.empty())
     {
-        String::size_type separator = bi->second.find_first_of( "," );
+        const String::size_type separator = bi->second.find_first_of( "," );
         if( separator == String::npos )
         {
             //Input format was "-merge 2"
@@ -271,7 +271,7 @@ void meshToXML(const XmlOptions& opts, MeshSerializer& meshSerializer)
         exit(1);
     }
 
-    MeshPtr mesh = MeshManager::getSingleton().create("conversion", 
+    const MeshPtr mesh = MeshManager::getSingleton().create("conversion", 
         ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
     
 
@@ -291,10 +291,10 @@ void XMLToBinary(const XmlOptions& opts, MeshSerializer& meshSerializer)
         OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR,
                     StringUtil::format("Unable to load '%s' - %s", opts.source.c_str(), result.description()));
     }
-    pugi::xml_node root = doc.document_element();
+    const pugi::xml_node root = doc.document_element();
     if (StringUtil::startsWith("mesh", root.name()))
     {
-        MeshPtr newMesh = MeshManager::getSingleton().createManual("conversion", 
+        const MeshPtr newMesh = MeshManager::getSingleton().createManual("conversion", 
             ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 
         XMLMeshSerializer xmlMeshSerializer;
@@ -318,7 +318,7 @@ void XMLToBinary(const XmlOptions& opts, MeshSerializer& meshSerializer)
     }
     else if (StringUtil::startsWith("skeleton", root.name()))
     {
-        SkeletonPtr newSkel = SkeletonManager::getSingleton().create("conversion", RGN_DEFAULT);
+        const SkeletonPtr newSkel = SkeletonManager::getSingleton().create("conversion", RGN_DEFAULT);
 
         XMLSkeletonSerializer xmlSkeletonSerializer;
         xmlSkeletonSerializer.importSkeleton(opts.source, newSkel.get());
@@ -340,7 +340,7 @@ void skeletonToXML(const XmlOptions& opts)
         exit(1);
     }
 
-    SkeletonPtr skel = SkeletonManager::getSingleton().create("conversion", RGN_DEFAULT);
+    const SkeletonPtr skel = SkeletonManager::getSingleton().create("conversion", RGN_DEFAULT);
 
     SkeletonSerializer skeletonSerializer;
     skeletonSerializer.importSkeleton(stream, skel.get());
@@ -395,14 +395,14 @@ int main(int numargs, char** args)
     LogManager logMgr;
     // this log catches output from the parseArgs call and routes it to stdout only
     logMgr.createLog("Temporary log", true, true, true);
-    XmlOptions opts = parseArgs(numargs, args);
+    const XmlOptions opts = parseArgs(numargs, args);
 
     try 
     {
         logMgr.setDefaultLog(NULL); // swallow startup messages
 
-        DefaultHardwareBufferManager bufferManager; // needed because we don't have a rendersystem
-        Root root("", "", "");
+        const DefaultHardwareBufferManager bufferManager; // needed because we don't have a rendersystem
+        const Root root("", "", "");
         // get rid of the temporary log as we use the new log now
         logMgr.destroyLog("Temporary log");
 
