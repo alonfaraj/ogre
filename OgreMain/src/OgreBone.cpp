@@ -89,17 +89,17 @@ namespace Ogre {
     {
         // Combine scale with binding pose inverse scale,
         // NB just combine as equivalent axes, no shearing
-        Vector3 locScale = _getDerivedScale() * mBindDerivedInverseScale;
+        const Vector3 locScale = _getDerivedScale() * mBindDerivedInverseScale;
 
         // Combine orientation with binding pose inverse orientation
-        Quaternion locRotate = _getDerivedOrientation() * mBindDerivedInverseOrientation;
+        const Quaternion locRotate = _getDerivedOrientation() * mBindDerivedInverseOrientation;
 
         // Combine position with binding pose inverse position,
         // Note that translation is relative to scale & rotation,
         // so first reverse transform original derived position to
         // binding pose bone space, and then transform to current
         // derived bone space.
-        Vector3 locTranslate = _getDerivedPosition() + locRotate * (locScale * mBindDerivedInversePosition);
+        const Vector3 locTranslate = _getDerivedPosition() + locRotate * (locScale * mBindDerivedInversePosition);
 
         m.makeTransform(locTranslate, locScale, locRotate);
     }

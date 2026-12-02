@@ -100,7 +100,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     NodeAnimationTrack* Animation::getNodeTrack(unsigned short handle) const
     {
-        NodeTrackList::const_iterator i = mNodeTrackList.find(handle);
+        const NodeTrackList::const_iterator i = mNodeTrackList.find(handle);
 
         if (i == mNodeTrackList.end())
         {
@@ -116,7 +116,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Animation::destroyNodeTrack(unsigned short handle)
     {
-        NodeTrackList::iterator i = mNodeTrackList.find(handle);
+        const NodeTrackList::iterator i = mNodeTrackList.find(handle);
 
         if (i != mNodeTrackList.end())
         {
@@ -164,7 +164,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     NumericAnimationTrack* Animation::getNumericTrack(unsigned short handle) const
     {
-        NumericTrackList::const_iterator i = mNumericTrackList.find(handle);
+        const NumericTrackList::const_iterator i = mNumericTrackList.find(handle);
 
         if (i == mNumericTrackList.end())
         {
@@ -180,7 +180,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Animation::destroyNumericTrack(unsigned short handle)
     {
-        NumericTrackList::iterator i = mNumericTrackList.find(handle);
+        const NumericTrackList::iterator i = mNumericTrackList.find(handle);
 
         if (i != mNumericTrackList.end())
         {
@@ -241,7 +241,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     VertexAnimationTrack* Animation::getVertexTrack(unsigned short handle) const
     {
-        VertexTrackList::const_iterator i = mVertexTrackList.find(handle);
+        const VertexTrackList::const_iterator i = mVertexTrackList.find(handle);
 
         if (i == mVertexTrackList.end())
         {
@@ -257,7 +257,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Animation::destroyVertexTrack(unsigned short handle)
     {
-        VertexTrackList::iterator i = mVertexTrackList.find(handle);
+        const VertexTrackList::iterator i = mVertexTrackList.find(handle);
 
         if (i != mVertexTrackList.end())
         {
@@ -294,7 +294,7 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
         for (auto& i : mNodeTrackList)
         {
@@ -315,7 +315,7 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
         for (auto& t : mNodeTrackList)
         {
@@ -329,7 +329,7 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
         for (auto& t : mNodeTrackList)
         {
@@ -347,7 +347,7 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
         for (auto& t : mNodeTrackList)
         {
@@ -362,12 +362,12 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
-        VertexTrackList::iterator i;
+        const VertexTrackList::iterator i;
         for (auto& t : mVertexTrackList)
         {
-            unsigned short handle = t.first;
+            const unsigned short handle = t.first;
             VertexAnimationTrack* track = t.second;
 
             VertexData* swVertexData;
@@ -425,7 +425,7 @@ namespace Ogre {
         _applyBaseKeyFrame();
 
         // Calculate time index for fast keyframe search
-        TimeIndex timeIndex = _getTimeIndex(timePos);
+        const TimeIndex timeIndex = _getTimeIndex(timePos);
 
         for (auto& k : mVertexTrackList)
         {
@@ -535,7 +535,7 @@ namespace Ogre {
         }
 
         // Now destroy the tracks we marked for death
-        for(unsigned short& h : tracksToDestroy)
+        for(const unsigned short& h : tracksToDestroy)
         {
             destroyNodeTrack(h);
         }
@@ -560,7 +560,7 @@ namespace Ogre {
         }
 
         // Now destroy the tracks we marked for death
-        for(unsigned short& h : tracksToDestroy)
+        for(const unsigned short& h : tracksToDestroy)
         {
             destroyVertexTrack(h);
         }
@@ -603,7 +603,7 @@ namespace Ogre {
         }
 
         // Wrap time
-        Real totalAnimationLength = mLength;
+        const Real totalAnimationLength = mLength;
 
         if( timePos > totalAnimationLength && totalAnimationLength > 0.0f )
             timePos = std::fmod( timePos, totalAnimationLength );

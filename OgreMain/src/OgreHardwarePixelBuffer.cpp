@@ -66,7 +66,7 @@ namespace Ogre
         OgreAssert(!isLocked(), "already locked");
         OgreAssert(offset == 0 && length == mSizeInBytes, "must lock box or entire buffer");
         
-        Box myBox(0, 0, 0, mWidth, mHeight, mDepth);
+        const Box myBox(0, 0, 0, mWidth, mHeight, mDepth);
         const PixelBox &rv = lock(myBox, options);
         return rv.data;
     }
@@ -145,7 +145,7 @@ namespace Ogre
         // allow easy full buffer reads
         if (offset == 0 && length == mSizeInBytes)
         {
-            Box box(0, 0, 0, mWidth, mHeight, mDepth);
+            const Box box(0, 0, 0, mWidth, mHeight, mDepth);
             blitToMemory(box, PixelBox(box, mFormat, pDest));
             return;
         }
@@ -163,7 +163,7 @@ namespace Ogre
         // allow easy full buffer updates
         if (offset == 0 && length == mSizeInBytes)
         {
-            Box box(0, 0, 0, mWidth, mHeight, mDepth);
+            const Box box(0, 0, 0, mWidth, mHeight, mDepth);
             // we know pSource will not be written to
             blitFromMemory(PixelBox(box, mFormat, const_cast<void*>(pSource)), box);
             return;

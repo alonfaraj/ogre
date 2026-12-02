@@ -212,7 +212,7 @@ namespace Ogre {
     //-------------------------------------------------------------------------
     void SkeletonInstance::freeTagPoint(TagPoint* tagPoint)
     {
-        TagPointList::iterator it =
+        const TagPointList::iterator it =
             std::find(mActiveTagPoints.begin(), mActiveTagPoints.end(), tagPoint);
         assert(it != mActiveTagPoints.end());
         if (it != mActiveTagPoints.end())

@@ -99,7 +99,7 @@ namespace Ogre {
     void MeshSerializer::exportMesh(const Mesh* pMesh, const String& filename,
                                     MeshVersion version, Endian endianMode)
     {
-        DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
+        const DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
         
         exportMesh(pMesh, stream, version, endianMode);
         
@@ -153,7 +153,7 @@ namespace Ogre {
                 "MeshSerializer::importMesh");
         }
         // Read version
-        String ver = readString(stream);
+        const String ver = readString(stream);
         // Jump back to start
         stream->seek(0);
 

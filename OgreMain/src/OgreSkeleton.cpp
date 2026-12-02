@@ -287,7 +287,7 @@ namespace Ogre {
         const LinkedSkeletonAnimationSource** linker) const
     {
         Animation* ret = 0;
-        AnimationList::const_iterator i = mAnimationsList.find(name);
+        const AnimationList::const_iterator i = mAnimationsList.find(name);
 
         if (i == mAnimationsList.end())
         {
@@ -320,7 +320,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Skeleton::removeAnimation(const String& name)
     {
-        AnimationList::iterator i = mAnimationsList.find(name);
+        const AnimationList::iterator i = mAnimationsList.find(name);
 
         if (i == mAnimationsList.end())
         {
@@ -442,7 +442,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     Bone* Skeleton::getBone(const String& name) const
     {
-        BoneListByName::const_iterator i = mBoneListByName.find(name);
+        const BoneListByName::const_iterator i = mBoneListByName.find(name);
 
         if (i == mBoneListByName.end())
         {
@@ -560,7 +560,7 @@ namespace Ogre {
             Animation::TrackHandleList tracksToDestroy;
 
             // Assume all node tracks are identity
-            ushort numBones = getNumBones();
+            const ushort numBones = getNumBones();
             for (ushort h = 0; h < numBones; ++h)
             {
                 tracksToDestroy.insert(h);
@@ -599,7 +599,7 @@ namespace Ogre {
         if (isPrepared() || isLoaded())
         {
             // Load immediately
-            SkeletonPtr skelPtr = static_pointer_cast<Skeleton>(
+            const SkeletonPtr skelPtr = static_pointer_cast<Skeleton>(
                 SkeletonManager::getSingleton().prepare(skelName, mGroup));
             mLinkedSkeletonAnimSourceList.push_back(
                 LinkedSkeletonAnimationSource(skelName, scale, skelPtr));
@@ -640,8 +640,8 @@ namespace Ogre {
     {
         ushort handle;
 
-        ushort numSrcBones = src->getNumBones();
-        ushort numDstBones = this->getNumBones();
+        const ushort numSrcBones = src->getNumBones();
+        const ushort numDstBones = this->getNumBones();
 
         OgreAssert(
             boneHandleMap.size() == numSrcBones,
@@ -655,7 +655,7 @@ namespace Ogre {
         for (handle = 0; handle < numSrcBones; ++handle)
         {
             const Bone* srcBone = src->getBone(handle);
-            ushort dstHandle = boneHandleMap[handle];
+            const ushort dstHandle = boneHandleMap[handle];
 
             // Does it exists in target skeleton?
             if (dstHandle < numDstBones)
@@ -689,7 +689,7 @@ namespace Ogre {
             for (handle = 0; handle < numSrcBones; ++handle)
             {
                 const Bone* srcBone = src->getBone(handle);
-                ushort dstHandle = boneHandleMap[handle];
+                const ushort dstHandle = boneHandleMap[handle];
 
                 // The bone is missing in target skeleton?
                 if (dstHandle >= numDstBones)
@@ -707,7 +707,7 @@ namespace Ogre {
             for (handle = 0; handle < numSrcBones; ++handle)
             {
                 const Bone* srcBone = src->getBone(handle);
-                ushort dstHandle = boneHandleMap[handle];
+                const ushort dstHandle = boneHandleMap[handle];
 
                 // Is new bone?
                 if (dstHandle >= numDstBones)
@@ -761,7 +761,7 @@ namespace Ogre {
         {
             const Bone* srcBone = src->getBone(handle);
             DeltaTransform& deltaTransform = deltaTransforms[handle];
-            ushort dstHandle = boneHandleMap[handle];
+            const ushort dstHandle = boneHandleMap[handle];
 
             if (dstHandle < numDstBones)
             {
@@ -833,7 +833,7 @@ namespace Ogre {
             for (handle = 0; handle < numSrcBones; ++handle)
             {
                 const DeltaTransform& deltaTransform = deltaTransforms[handle];
-                ushort dstHandle = boneHandleMap[handle];
+                const ushort dstHandle = boneHandleMap[handle];
 
                 if (srcAnimation->hasNodeTrack(handle))
                 {
@@ -843,7 +843,7 @@ namespace Ogre {
                     NodeAnimationTrack* dstTrack = dstAnimation->createNodeTrack(dstHandle, this->getBone(dstHandle));
                     dstTrack->setUseShortestRotationPath(srcTrack->getUseShortestRotationPath());
 
-                    ushort numKeyFrames = srcTrack->getNumKeyFrames();
+                    const ushort numKeyFrames = srcTrack->getNumKeyFrames();
                     for (ushort k = 0; k < numKeyFrames; ++k)
                     {
                         const TransformKeyFrame* srcKeyFrame = srcTrack->getNodeKeyFrame(k);
@@ -888,7 +888,7 @@ namespace Ogre {
     void Skeleton::_buildMapBoneByHandle(const Skeleton* src,
         BoneHandleMap& boneHandleMap) const
     {
-        ushort numSrcBones = src->getNumBones();
+        const ushort numSrcBones = src->getNumBones();
         boneHandleMap.resize(numSrcBones);
 
         for (ushort handle = 0; handle < numSrcBones; ++handle)
@@ -900,14 +900,14 @@ namespace Ogre {
     void Skeleton::_buildMapBoneByName(const Skeleton* src,
         BoneHandleMap& boneHandleMap) const
     {
-        ushort numSrcBones = src->getNumBones();
+        const ushort numSrcBones = src->getNumBones();
         boneHandleMap.resize(numSrcBones);
 
         ushort newBoneHandle = this->getNumBones();
         for (ushort handle = 0; handle < numSrcBones; ++handle)
         {
             const Bone* srcBone = src->getBone(handle);
-            BoneListByName::const_iterator i = this->mBoneListByName.find(srcBone->getName());
+            const BoneListByName::const_iterator i = this->mBoneListByName.find(srcBone->getName());
             if (i == mBoneListByName.end())
                 boneHandleMap[handle] = newBoneHandle++;
             else

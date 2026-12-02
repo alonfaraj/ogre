@@ -157,7 +157,7 @@ namespace Ogre {
             HardwareVertexBufferSharedPtr vbuf;
 
             // Locate existing buffer copy in temporary vertex buffers
-            FreeTemporaryVertexBufferMap::iterator i = 
+            const FreeTemporaryVertexBufferMap::iterator i = 
                 mFreeTempVertexBufferMap.find(sourceBuffer.get());
             if (i == mFreeTempVertexBufferMap.end())
             {
@@ -191,7 +191,7 @@ namespace Ogre {
         const HardwareVertexBufferSharedPtr& bufferCopy)
     {
         OGRE_LOCK_MUTEX(mTempBuffersMutex);
-        TemporaryVertexBufferLicenseMap::iterator i =
+        const TemporaryVertexBufferLicenseMap::iterator i =
             mTempVertexBufferLicenses.find(bufferCopy.get());
         if (i != mTempVertexBufferLicenses.end())
         {
@@ -206,7 +206,7 @@ namespace Ogre {
             const HardwareVertexBufferSharedPtr& bufferCopy)
     {
         OGRE_LOCK_MUTEX(mTempBuffersMutex);
-        TemporaryVertexBufferLicenseMap::iterator i =
+        const TemporaryVertexBufferLicenseMap::iterator i =
             mTempVertexBufferLicenses.find(bufferCopy.get());
         if (i != mTempVertexBufferLicenses.end())
         {
@@ -225,7 +225,7 @@ namespace Ogre {
         i = mFreeTempVertexBufferMap.begin();
         while (i != mFreeTempVertexBufferMap.end())
         {
-            FreeTemporaryVertexBufferMap::iterator icur = i++;
+            const FreeTemporaryVertexBufferMap::iterator icur = i++;
             // Free the temporary buffer that referenced by ourself only.
             // TODO: Some temporary buffers are bound to vertex buffer bindings
             // but not checked out, need to sort out method to unbind them.
@@ -251,15 +251,15 @@ namespace Ogre {
     void HardwareBufferManagerBase::_releaseBufferCopies(bool forceFreeUnused)
     {
         OGRE_LOCK_MUTEX(mTempBuffersMutex);
-        size_t numUnused = mFreeTempVertexBufferMap.size();
-        size_t numUsed = mTempVertexBufferLicenses.size();
+        const size_t numUnused = mFreeTempVertexBufferMap.size();
+        const size_t numUsed = mTempVertexBufferLicenses.size();
 
         // Erase the copies which are automatic licensed out
         TemporaryVertexBufferLicenseMap::iterator i;
         i = mTempVertexBufferLicenses.begin(); 
         while (i != mTempVertexBufferLicenses.end()) 
         {
-            TemporaryVertexBufferLicenseMap::iterator icur = i++;
+            const TemporaryVertexBufferLicenseMap::iterator icur = i++;
             VertexBufferLicense& vbl = icur->second;
             if (forceFreeUnused || --vbl.expiredDelay <= 0)
             {
@@ -312,7 +312,7 @@ namespace Ogre {
         i = mTempVertexBufferLicenses.begin();
         while (i != mTempVertexBufferLicenses.end()) 
         {
-            TemporaryVertexBufferLicenseMap::iterator icur = i++;
+            const TemporaryVertexBufferLicenseMap::iterator icur = i++;
             const VertexBufferLicense& vbl = icur->second;
             if (vbl.originalBufferPtr == sourceBuffer)
             {
@@ -338,7 +338,7 @@ namespace Ogre {
         // For safely reason, use following code to resolve reenter problem.
         //
         typedef FreeTemporaryVertexBufferMap::iterator _Iter;
-        std::pair<_Iter, _Iter> range = mFreeTempVertexBufferMap.equal_range(sourceBuffer);
+        const std::pair<_Iter, _Iter> range = mFreeTempVertexBufferMap.equal_range(sourceBuffer);
         if (range.first != range.second)
         {
             std::list<HardwareVertexBufferSharedPtr> holdForDelayDestroy;
@@ -359,7 +359,7 @@ namespace Ogre {
     void HardwareBufferManagerBase::_notifyVertexBufferDestroyed(HardwareVertexBuffer* buf)
     {
         OGRE_LOCK_MUTEX(mVertexBuffersMutex);
-        VertexBufferList::iterator i = mVertexBuffers.find(buf);
+        const VertexBufferList::iterator i = mVertexBuffers.find(buf);
         if (i != mVertexBuffers.end())
         {
             // release vertex buffer copies

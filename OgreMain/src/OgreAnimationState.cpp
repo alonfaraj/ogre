@@ -258,7 +258,7 @@ namespace Ogre
     {
             OGRE_LOCK_AUTO_MUTEX;
 
-        AnimationStateMap::iterator i = mAnimationStates.find(name);
+        const AnimationStateMap::iterator i = mAnimationStates.find(name);
         if (i != mAnimationStates.end())
         {
             mEnabledAnimationStates.remove(i->second);
@@ -285,7 +285,7 @@ namespace Ogre
     {
             OGRE_LOCK_AUTO_MUTEX;
 
-        AnimationStateMap::iterator i = mAnimationStates.find(name);
+        const AnimationStateMap::iterator i = mAnimationStates.find(name);
         if (i != mAnimationStates.end())
         {
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, 
@@ -304,7 +304,7 @@ namespace Ogre
     {
             OGRE_LOCK_AUTO_MUTEX;
 
-        AnimationStateMap::const_iterator i = mAnimationStates.find(name);
+        const AnimationStateMap::const_iterator i = mAnimationStates.find(name);
         if (i == mAnimationStates.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, 
@@ -345,7 +345,7 @@ namespace Ogre
         OGRE_LOCK_AUTO_MUTEX;
 
         for (auto& t : target->mAnimationStates) {
-            AnimationStateMap::const_iterator iother = mAnimationStates.find(t.first);
+            const AnimationStateMap::const_iterator iother = mAnimationStates.find(t.first);
             if (iother == mAnimationStates.end()) {
                 OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "No animation entry found named " + t.first,
                     "AnimationStateSet::copyMatchingState");
@@ -359,7 +359,7 @@ namespace Ogre
 
         for (auto *src : mEnabledAnimationStates)
         {
-            AnimationStateMap::const_iterator itarget = target->mAnimationStates.find(src->getAnimationName());
+            const AnimationStateMap::const_iterator itarget = target->mAnimationStates.find(src->getAnimationName());
             if (itarget != target->mAnimationStates.end())
             {
                 target->mEnabledAnimationStates.push_back(itarget->second);

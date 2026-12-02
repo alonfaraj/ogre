@@ -120,7 +120,7 @@ namespace Ogre {
         {
             if (ni->second == index)
             {
-                SubMeshNameMap::iterator eraseIt = ni++;
+                const SubMeshNameMap::iterator eraseIt = ni++;
                 mSubMeshNameMap.erase(eraseIt);
             }
             else
@@ -147,7 +147,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Mesh::destroySubMesh(const String& name)
     {
-        unsigned short index = _getSubMeshIndex(name);
+        const unsigned short index = _getSubMeshIndex(name);
         destroySubMesh(index);
     }
     //---------------------------------------------------------------------
@@ -159,14 +159,14 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Mesh::unnameSubMesh(const String& name)
     {
-        SubMeshNameMap::iterator i = mSubMeshNameMap.find(name);
+        const SubMeshNameMap::iterator i = mSubMeshNameMap.find(name);
         if (i != mSubMeshNameMap.end())
             mSubMeshNameMap.erase(i);
     }
     //-----------------------------------------------------------------------
     SubMesh* Mesh::getSubMesh(const String& name) const
     {
-        ushort index = _getSubMeshIndex(name);
+        const ushort index = _getSubMeshIndex(name);
         return getSubMesh(index);
     }
     //-----------------------------------------------------------------------
@@ -219,7 +219,7 @@ namespace Ogre {
     {
         // If the only copy is local on the stack, it will be cleaned
         // up reliably in case of exceptions, etc
-        DataStreamPtr data(mFreshFromDisk);
+        const DataStreamPtr data(mFreshFromDisk);
         mFreshFromDisk.reset();
 
         if (!data) {
@@ -273,9 +273,9 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Mesh::reload(LoadingFlags flags)
     {
-        bool wasPreparedForShadowVolumes = mPreparedForShadowVolumes;
-        bool wasEdgeListsBuilt = mEdgeListsBuilt;
-        bool wasAutoBuildEdgeLists = mAutoBuildEdgeLists;
+        const bool wasPreparedForShadowVolumes = mPreparedForShadowVolumes;
+        const bool wasEdgeListsBuilt = mEdgeListsBuilt;
+        const bool wasAutoBuildEdgeLists = mAutoBuildEdgeLists;
 
         Resource::reload(flags);
 
@@ -295,7 +295,7 @@ namespace Ogre {
         //  the MeshManager
 
         // New Mesh is assumed to be manually defined rather than loaded since you're cloning it for a reason
-        String theGroup = newGroup.empty() ? this->getGroup() : newGroup;
+        const String theGroup = newGroup.empty() ? this->getGroup() : newGroup;
         MeshPtr newMesh = MeshManager::getSingleton().createManual(newName, theGroup);
 
         if(!newMesh) // interception by collision handler
@@ -391,13 +391,13 @@ namespace Ogre {
 
         if( mAABB.isFinite() )
         {
-            Vector3 max = mAABB.getMaximum();
-            Vector3 min = mAABB.getMinimum();
+            const Vector3 max = mAABB.getMaximum();
+            const Vector3 min = mAABB.getMinimum();
 
             if (pad)
             {
                 // Pad out the AABB a little, helps with most bounds tests
-                Vector3 scaler = (max - min) * MeshManager::getSingleton().getBoundsPaddingFactor();
+                const Vector3 scaler = (max - min) * MeshManager::getSingleton().getBoundsPaddingFactor();
                 mAABB.setExtents(min  - scaler, max + scaler);
                 // Pad out the sphere a little too
                 mBoundRadius = mBoundRadius + (mBoundRadius * MeshManager::getSingleton().getBoundsPaddingFactor());
@@ -430,10 +430,10 @@ namespace Ogre {
         }
         if (pad)
         {
-            Vector3 max = mAABB.getMaximum();
-            Vector3 min = mAABB.getMinimum();
+            const Vector3 max = mAABB.getMaximum();
+            const Vector3 min = mAABB.getMinimum();
             // Pad out the AABB a little, helps with most bounds tests
-            Vector3 scaler = (max - min) * MeshManager::getSingleton().getBoundsPaddingFactor();
+            const Vector3 scaler = (max - min) * MeshManager::getSingleton().getBoundsPaddingFactor();
             mAABB.setExtents(min - scaler, max + scaler);
             // Pad out the sphere a little too
             mBoundRadius = mBoundRadius + (mBoundRadius * MeshManager::getSingleton().getBoundsPaddingFactor());
@@ -449,9 +449,9 @@ namespace Ogre {
             return;
         }
         const VertexElement* elemPos = vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-        HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
-        size_t vSize = vbuf->getVertexSize();
-        HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
+        const size_t vSize = vbuf->getVertexSize();
+        const HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
         unsigned char* vertex = static_cast<unsigned char*>(vertexLock.pData) + vertexData->vertexStart * vSize;
 
         if (!extendOnly){
@@ -459,7 +459,7 @@ namespace Ogre {
             outRadius = 0;
             float* pFloat;
             elemPos->baseVertexPointerToElement(vertex, &pFloat);
-            Vector3 basePos(pFloat[0], pFloat[1], pFloat[2]);
+            const Vector3 basePos(pFloat[0], pFloat[1], pFloat[2]);
             outAABB.setExtents(basePos, basePos);
         }
         unsigned char* vEnd = vertex + vertexData->vertexCount * vSize;
@@ -468,7 +468,7 @@ namespace Ogre {
         for (; vertex < vEnd; vertex += vSize) {
             float* pFloat;
             elemPos->baseVertexPointerToElement(vertex, &pFloat);
-            Vector3 pos(pFloat[0], pFloat[1], pFloat[2]);
+            const Vector3 pos(pFloat[0], pFloat[1], pFloat[2]);
             outAABB.getMinimum().makeFloor(pos);
             outAABB.getMaximum().makeCeil(pos);
             radiusSqr = std::max<Real>(radiusSqr, pos.squaredLength());
@@ -602,7 +602,7 @@ namespace Ogre {
         for (size_t v = 0; v < vertexCount; ++v)
         {
             // Get number of entries for this vertex
-            short currBones = static_cast<unsigned short>(assignments.count(v));
+            const short currBones = static_cast<unsigned short>(assignments.count(v));
             if (currBones <= 0)
                 existsNonSkinnedVertices = true;
 
@@ -641,7 +641,7 @@ namespace Ogre {
             // Do this irrespective of whether we had to remove assignments or not
             //   since it gives us a guarantee that weights are normalised
             //  We assume this, so it's a good idea since some modellers may not
-            std::pair<VertexBoneAssignmentList::iterator, VertexBoneAssignmentList::iterator> normalise_range = assignments.equal_range(v);
+            const std::pair<VertexBoneAssignmentList::iterator, VertexBoneAssignmentList::iterator> normalise_range = assignments.equal_range(v);
             Real totalWeight = 0;
             // Find total first
             for (i = normalise_range.first; i != normalise_range.second; ++i)
@@ -691,7 +691,7 @@ namespace Ogre {
     {
         if (sharedVertexData)
         {
-            unsigned short maxBones = _rationaliseBoneAssignments(sharedVertexData->vertexCount, mBoneAssignments);
+            const unsigned short maxBones = _rationaliseBoneAssignments(sharedVertexData->vertexCount, mBoneAssignments);
 
             if (maxBones != 0)
             {
@@ -770,9 +770,9 @@ namespace Ogre {
             bindIndex = bind->getNextIndex();
         }
         // type of Weights is settable on the MeshManager.
-        VertexElementType weightsBaseType = MeshManager::getSingleton().getBlendWeightsBaseElementType();
-        VertexElementType weightsVertexElemType = VertexElement::multiplyTypeCount( weightsBaseType, numBlendWeightsPerVertex );
-        HardwareVertexBufferSharedPtr vbuf = getHardwareBufferManager()->createVertexBuffer(
+        const VertexElementType weightsBaseType = MeshManager::getSingleton().getBlendWeightsBaseElementType();
+        const VertexElementType weightsVertexElemType = VertexElement::multiplyTypeCount( weightsBaseType, numBlendWeightsPerVertex );
+        const HardwareVertexBufferSharedPtr vbuf = getHardwareBufferManager()->createVertexBuffer(
             sizeof( unsigned char ) * 4 + VertexElement::getTypeSize( weightsVertexElemType ),
                 targetVertexData->vertexCount,
                 HardwareBuffer::HBU_STATIC_WRITE_ONLY,
@@ -837,7 +837,7 @@ namespace Ogre {
         VertexBoneAssignmentList::const_iterator i, iend;
         i = boneAssignments.begin();
         iend = boneAssignments.end();
-        HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_DISCARD);
         unsigned char *pBase = static_cast<unsigned char*>(vertexLock.pData);
         // Iterate by vertex
         for (v = 0; v < targetVertexData->vertexCount; ++v)
@@ -865,7 +865,7 @@ namespace Ogre {
                 const unsigned int wtScale = maxIntWt;  // this value corresponds to a weight of 1.0
                 for ( int ii = 0; ii < 4; ++ii )
                 {
-                    unsigned int bw = static_cast<unsigned int>( weights[ ii ] * wtScale );
+                    const unsigned int bw = static_cast<unsigned int>( weights[ ii ] * wtScale );
                     intWeights[ ii ] = bw;
                     sum += bw;
                 }
@@ -877,7 +877,7 @@ namespace Ogre {
                     unsigned int maxWeight = 0;
                     for ( int ii = 0; ii < 4; ++ii )
                     {
-                        unsigned int bw = intWeights[ ii ];
+                        const unsigned int bw = intWeights[ ii ];
                         if ( bw > maxWeight )
                         {
                             iMaxWeight = ii;
@@ -900,7 +900,7 @@ namespace Ogre {
                     unsigned char* pWeight;
                     pWeightElem->baseVertexPointerToElement( pBase, &pWeight );
                     // NOTE: always writes out 4 regardless of numBlendWeightsPerVertex
-                    for (unsigned int intWeight : intWeights)
+                    for (const unsigned int intWeight : intWeights)
                     {
                         *pWeight++ = static_cast<unsigned char>( intWeight );
                     }
@@ -928,7 +928,7 @@ namespace Ogre {
             }
             unsigned char* pIndex;
             pIdxElem->baseVertexPointerToElement( pBase, &pIndex );
-            for (unsigned char indice : indices)
+            for (const unsigned char indice : indices)
             {
                 *pIndex++ = indice;
             }
@@ -938,10 +938,10 @@ namespace Ogre {
     //---------------------------------------------------------------------
     static Real distLineSegToPoint( const Vector3& line0, const Vector3& line1, const Vector3& pt )
     {
-        Vector3 v01 = line1 - line0;
+        const Vector3 v01 = line1 - line0;
         Real tt = v01.dotProduct( pt - line0 ) / std::max( v01.dotProduct(v01), std::numeric_limits<Real>::epsilon() );
         tt = Math::Clamp( tt, Real(0.0f), Real(1.0f) );
-        Vector3 onLine = line0 + tt * v01;
+        const Vector3 onLine = line0 + tt * v01;
         return pt.distance( onLine );
     }
     //---------------------------------------------------------------------
@@ -961,12 +961,12 @@ namespace Ogre {
             {
                 // we can do it!
                 DefaultHardwareBufferManagerBase bfrMgr;
-                HardwareVertexBufferPtr shadowBuffer = bfrMgr.createVertexBuffer(vbuf->getVertexSize(), vbuf->getNumVertices(), Ogre::HBU_CPU_ONLY);
+                const HardwareVertexBufferPtr shadowBuffer = bfrMgr.createVertexBuffer(vbuf->getVertexSize(), vbuf->getNumVertices(), Ogre::HBU_CPU_ONLY);
                 shadowBuffer->copyData(*vbuf);
                 vbuf = shadowBuffer;
             }
             vertexPositions.resize( vertexData->vertexCount );
-            HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
             unsigned char* vertex = static_cast<unsigned char*>(vertexLock.pData) +
                                     vertexData->vertexStart * vbuf->getVertexSize();
             float* pFloat;
@@ -979,7 +979,7 @@ namespace Ogre {
             }
         }
         Real maxRadius = Real(0);
-        Real minWeight = Real(0.01);
+        const Real minWeight = Real(0.01);
         // for each vertex-bone assignment,
         for (const auto & boneAssignment : boneAssignments)
         {
@@ -988,18 +988,18 @@ namespace Ogre {
             {
                 // if we have a bounding box around all bone origins, we consider how far outside this box the
                 // current vertex could ever get (assuming it is only attached to the given bone, and the bones all have unity scale)
-                size_t iBone = boneAssignment.second.boneIndex;
+                const size_t iBone = boneAssignment.second.boneIndex;
                 const Vector3& v = vertexPositions[ boneAssignment.second.vertexIndex ];
-                Vector3 diff = v - bonePositions[ iBone ];
+                const Vector3 diff = v - bonePositions[ iBone ];
                 Real dist = diff.length();  // max distance of vertex v outside of bounding box
                 // if this bone has children, we can reduce the dist under the assumption that the children may rotate wrt their parent, but don't translate
                 for (size_t iChild = 0; iChild < boneChildren[iBone].size(); ++iChild)
                 {
                     // given this assumption, we know that the bounding box will enclose both the bone origin as well as the origin of the child bone,
                     // and therefore everything on a line segment between the bone origin and the child bone will be inside the bounding box as well
-                    size_t iChildBone = boneChildren[ iBone ][ iChild ];
+                    const size_t iChildBone = boneChildren[ iBone ][ iChild ];
                     // compute distance from vertex to line segment between bones
-                    Real distChild = distLineSegToPoint( bonePositions[ iBone ], bonePositions[ iChildBone ], v );
+                    const Real distChild = distLineSegToPoint( bonePositions[ iBone ], bonePositions[ iChildBone ], v );
                     dist = std::min( dist, distChild );
                 }
                 // scale the distance by the weight, this prevents the radius from being over-inflated because of a vertex that is lightly influenced by a faraway bone
@@ -1019,7 +1019,7 @@ namespace Ogre {
             std::vector< std::vector<ushort> > boneChildren;  // for each bone, a list of children
             {
                 // extract binding pose bone positions, and also indices for child bones
-                uint16 numBones = mSkeleton->getNumBones();
+                const uint16 numBones = mSkeleton->getNumBones();
                 mSkeleton->setBindingPose();
                 mSkeleton->_updateTransforms();
                 bonePositions.resize( numBones );
@@ -1048,7 +1048,7 @@ namespace Ogre {
             {
                 if (!submesh->useSharedVertices && submesh->vertexData)
                 {
-                    Real r = _computeBoneBoundingRadiusHelper(submesh->vertexData, submesh->mBoneAssignments, bonePositions, boneChildren);
+                    const Real r = _computeBoneBoundingRadiusHelper(submesh->vertexData, submesh->mBoneAssignments, bonePositions, boneChildren);
                     radius = std::max( radius, r );
                 }
             }
@@ -1198,7 +1198,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     ushort Mesh::_getSubMeshIndex(const String& name) const
     {
-        SubMeshNameMap::const_iterator i = mSubMeshNameMap.find(name) ;
+        const SubMeshNameMap::const_iterator i = mSubMeshNameMap.find(name) ;
         if (i == mSubMeshNameMap.end())
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "No SubMesh named " + name + " found.");
 
@@ -1214,7 +1214,7 @@ namespace Ogre {
             isub->removeLodLevels();
         }
 
-        bool edgeListWasBuilt = isEdgeListBuilt();
+        const bool edgeListWasBuilt = isEdgeListBuilt();
         freeEdgeList();
 
         // Reinitialise
@@ -1276,18 +1276,18 @@ namespace Ogre {
         if( uv0 && uv1 )
         {
             //Check that both base types are compatible (mix floats w/ shorts) and there's enough space
-            VertexElementType baseType0 = VertexElement::getBaseType( uv0->getType() );
-            VertexElementType baseType1 = VertexElement::getBaseType( uv1->getType() );
+            const VertexElementType baseType0 = VertexElement::getBaseType( uv0->getType() );
+            const VertexElementType baseType1 = VertexElement::getBaseType( uv1->getType() );
 
-            unsigned short totalTypeCount = VertexElement::getTypeCount( uv0->getType() ) +
+            const unsigned short totalTypeCount = VertexElement::getTypeCount( uv0->getType() ) +
                                             VertexElement::getTypeCount( uv1->getType() );
             if( baseType0 == baseType1 && totalTypeCount <= 4 )
             {
                 const VertexDeclaration::VertexElementList &veList = vDecl->getElements();
-                VertexDeclaration::VertexElementList::const_iterator uv0Itor = std::find( veList.begin(),
+                const VertexDeclaration::VertexElementList::const_iterator uv0Itor = std::find( veList.begin(),
                                                                                     veList.end(), *uv0 );
-                unsigned short elem_idx     = std::distance( veList.begin(), uv0Itor );
-                VertexElementType newType   = VertexElement::multiplyTypeCount( baseType0,
+                const unsigned short elem_idx     = std::distance( veList.begin(), uv0Itor );
+                const VertexElementType newType   = VertexElement::multiplyTypeCount( baseType0,
                                                                                 totalTypeCount );
 
                 if( ( uv0->getOffset() + uv0->getSize() == uv1->getOffset() ||
@@ -1295,8 +1295,8 @@ namespace Ogre {
                     uv0->getSource() == uv1->getSource() )
                 {
                     //Special case where they adjacent, just change the declaration & we're done.
-                    size_t newOffset        = std::min( uv0->getOffset(), uv1->getOffset() );
-                    unsigned short newIdx   = std::min( uv0->getIndex(), uv1->getIndex() );
+                    const size_t newOffset        = std::min( uv0->getOffset(), uv1->getOffset() );
+                    const unsigned short newIdx   = std::min( uv0->getIndex(), uv1->getIndex() );
 
                     vDecl->modifyElement( elem_idx, uv0->getSource(), newOffset, newType,
                                             VES_TEXTURE_COORDINATES, newIdx );
@@ -1349,7 +1349,7 @@ namespace Ogre {
                     "Mesh::orgagniseTangentsBuffer");
             }
             // Find the buffer associated with  this element
-            HardwareVertexBufferSharedPtr origBuffer =
+            const HardwareVertexBufferSharedPtr origBuffer =
                 vertexData->vertexBufferBinding->getBuffer(
                     prevTexCoordElem->getSource());
             // Now create a new buffer, which includes the previous contents
@@ -1367,11 +1367,11 @@ namespace Ogre {
                 targetSemantic,
                 index);
             // Now copy the original data across
-            HardwareBufferLockGuard srcLock(origBuffer, HardwareBuffer::HBL_READ_ONLY);
-            HardwareBufferLockGuard dstLock(newBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard srcLock(origBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard dstLock(newBuffer, HardwareBuffer::HBL_DISCARD);
             unsigned char* pSrc = static_cast<unsigned char*>(srcLock.pData);
             unsigned char* pDest = static_cast<unsigned char*>(dstLock.pData);
-            size_t vertSize = origBuffer->getVertexSize();
+            const size_t vertSize = origBuffer->getVertexSize();
             for (size_t v = 0; v < vertexData->vertexCount; ++v)
             {
                 // Copy original vertex data
@@ -1412,7 +1412,7 @@ namespace Ogre {
             }
             if (found)
             {
-                TangentSpaceCalc::Result res = tangentsCalc.build(sourceTexCoordSet);
+                const TangentSpaceCalc::Result res = tangentsCalc.build(sourceTexCoordSet);
 
                 // If any vertex splitting happened, we have to give them bone assignments
                 if (mSkeleton)
@@ -1420,8 +1420,8 @@ namespace Ogre {
                     for (auto & remap : res.indexesRemapped)
                     {
                         // Copy all bone assignments from the split vertex
-                        VertexBoneAssignmentList::iterator vbstart = mBoneAssignments.lower_bound(remap.splitVertex.first);
-                        VertexBoneAssignmentList::iterator vbend = mBoneAssignments.upper_bound(remap.splitVertex.first);
+                        const VertexBoneAssignmentList::iterator vbstart = mBoneAssignments.lower_bound(remap.splitVertex.first);
+                        const VertexBoneAssignmentList::iterator vbend = mBoneAssignments.upper_bound(remap.splitVertex.first);
                         for (VertexBoneAssignmentList::iterator vba = vbstart; vba != vbend; ++vba)
                         {
                             VertexBoneAssignment newAsgn = vba->second;
@@ -1441,7 +1441,7 @@ namespace Ogre {
                     const Pose::VertexOffsetMap& offset_map = current_pose->getVertexOffsets();
                     for(auto& split : res.vertexSplits)
                     {
-                        Pose::VertexOffsetMap::const_iterator found_offset = offset_map.find(split.first);
+                        const Pose::VertexOffsetMap::const_iterator found_offset = offset_map.find(split.first);
 
                         // copy the offset
                         if( found_offset != offset_map.end() )
@@ -1461,7 +1461,7 @@ namespace Ogre {
                 tangentsCalc.clear();
                 tangentsCalc.setVertexData(sm->vertexData);
                 tangentsCalc.addIndexData(sm->indexData, sm->operationType);
-                TangentSpaceCalc::Result res = tangentsCalc.build(sourceTexCoordSet);
+                const TangentSpaceCalc::Result res = tangentsCalc.build(sourceTexCoordSet);
 
                 // If any vertex splitting happened, we have to give them bone assignments
                 if (mSkeleton)
@@ -1469,9 +1469,9 @@ namespace Ogre {
                     for (auto & remap : res.indexesRemapped)
                     {
                         // Copy all bone assignments from the split vertex
-                        VertexBoneAssignmentList::const_iterator vbstart =
+                        const VertexBoneAssignmentList::const_iterator vbstart =
                             sm->getBoneAssignments().lower_bound(remap.splitVertex.first);
-                        VertexBoneAssignmentList::const_iterator vbend =
+                        const VertexBoneAssignmentList::const_iterator vbend =
                             sm->getBoneAssignments().upper_bound(remap.splitVertex.first);
                         for (VertexBoneAssignmentList::const_iterator vba = vbstart; vba != vbend; ++vba)
                         {
@@ -1816,23 +1816,23 @@ namespace Ogre {
         auto destElemNorm = targetVertexData->vertexDeclaration->findElementBySemantic(VES_NORMAL);
 
         // Get buffers for source
-        HardwareVertexBufferSharedPtr srcPosBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemPos->getSource());
-        HardwareVertexBufferSharedPtr srcIdxBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemBlendIndices->getSource());
-        HardwareVertexBufferSharedPtr srcWeightBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemBlendWeights->getSource());
+        const HardwareVertexBufferSharedPtr srcPosBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemPos->getSource());
+        const HardwareVertexBufferSharedPtr srcIdxBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemBlendIndices->getSource());
+        const HardwareVertexBufferSharedPtr srcWeightBuf = sourceVertexData->vertexBufferBinding->getBuffer(srcElemBlendWeights->getSource());
         HardwareVertexBufferSharedPtr srcNormBuf;
 
         // Get buffers for target
-        HardwareVertexBufferSharedPtr destPosBuf = targetVertexData->vertexBufferBinding->getBuffer(destElemPos->getSource());
+        const HardwareVertexBufferSharedPtr destPosBuf = targetVertexData->vertexBufferBinding->getBuffer(destElemPos->getSource());
 
-        size_t srcStart = sourceVertexData->vertexStart;
-        size_t destStart = targetVertexData->vertexStart;
+        const size_t srcStart = sourceVertexData->vertexStart;
+        const size_t destStart = targetVertexData->vertexStart;
 
         // Lock source buffers for reading
-        HardwareBufferLockGuard srcPosLock(srcPosBuf, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard srcPosLock(srcPosBuf, HardwareBuffer::HBL_READ_ONLY);
         srcElemPos->baseVertexPointerToElement(static_cast<uchar*>(srcPosLock.pData) + srcStart * srcPosBuf->getVertexSize(), &pSrcPos);
 
         // Do we have normals and want to blend them?
-        bool includeNormals = blendNormals && srcElemNorm && destElemNorm;
+        const bool includeNormals = blendNormals && srcElemNorm && destElemNorm;
         HardwareVertexBufferSharedPtr destNormBuf;
         HardwareBufferLockGuard srcNormLock;
         if (includeNormals)
@@ -1855,7 +1855,7 @@ namespace Ogre {
 
         // Indices must be 4 bytes
         assert(srcElemBlendIndices->getType() == VET_UBYTE4 && "Blend indices must be VET_UBYTE4");
-        HardwareBufferLockGuard srcIdxLock(srcIdxBuf, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard srcIdxLock(srcIdxBuf, HardwareBuffer::HBL_READ_ONLY);
         srcElemBlendIndices->baseVertexPointerToElement(static_cast<uchar*>(srcIdxLock.pData) + srcStart * srcIdxBuf->getVertexSize(), &pBlendIdx);
         HardwareBufferLockGuard srcWeightLock;
         if (srcWeightBuf != srcIdxBuf)
@@ -1865,10 +1865,10 @@ namespace Ogre {
         }
         auto pBlendWeightBase = static_cast<uchar*>(srcWeightLock.pData ? srcWeightLock.pData : srcIdxLock.pData);
         srcElemBlendWeights->baseVertexPointerToElement(pBlendWeightBase + srcStart * srcWeightBuf->getVertexSize(), &pBlendWeight);
-        unsigned short numWeightsPerVertex = VertexElement::getTypeCount(srcElemBlendWeights->getType());
+        const unsigned short numWeightsPerVertex = VertexElement::getTypeCount(srcElemBlendWeights->getType());
 
         // Lock destination buffers for writing
-        HardwareBufferLockGuard destPosLock(destPosBuf,
+        const HardwareBufferLockGuard destPosLock(destPosBuf,
             (destNormBuf != destPosBuf && destPosBuf->getVertexSize() == destElemPos->getSize()) ||
             (destNormBuf == destPosBuf && destPosBuf->getVertexSize() == destElemPos->getSize() + destElemNorm->getSize()) ?
             HardwareBuffer::HBL_DISCARD : HardwareBuffer::HBL_NORMAL);
@@ -1908,7 +1908,7 @@ namespace Ogre {
         const HardwareVertexBufferSharedPtr& b2,
         VertexData* targetVertexData)
     {
-        HardwareBufferLockGuard b1Lock(b1, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard b1Lock(b1, HardwareBuffer::HBL_READ_ONLY);
         float* pb1 = static_cast<float*>(b1Lock.pData);
         HardwareBufferLockGuard b2Lock;
         float* pb2;
@@ -1936,13 +1936,13 @@ namespace Ogre {
             b1->getVertexSize() == 24 && b2->getVertexSize() == 24)
             morphNormals = true;
 
-        HardwareVertexBufferSharedPtr destBuf =
+        const HardwareVertexBufferSharedPtr destBuf =
             targetVertexData->vertexBufferBinding->getBuffer(
                 posElem->getSource());
         assert((posElem->getSize() == destBuf->getVertexSize()
                 || (morphNormals && posElem->getSize() + normElem->getSize() == destBuf->getVertexSize())) &&
             "Positions (or positions & normals) must be in a buffer on their own for morphing");
-        HardwareBufferLockGuard destLock(destBuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard destLock(destBuf, HardwareBuffer::HBL_DISCARD);
         float* pdst = reinterpret_cast<float*>(static_cast<uchar*>(destLock.pData) +
                                                targetVertexData->vertexStart * destBuf->getVertexSize());
 
@@ -1968,15 +1968,15 @@ namespace Ogre {
             targetVertexData->vertexDeclaration->findElementBySemantic(VES_NORMAL);
         assert(posElem);
         // Support normals if they're in the same buffer as positions and pose includes them
-        bool normals = normElem && !normalsMap.empty() && posElem->getSource() == normElem->getSource();
-        HardwareVertexBufferSharedPtr destBuf =
+        const bool normals = normElem && !normalsMap.empty() && posElem->getSource() == normElem->getSource();
+        const HardwareVertexBufferSharedPtr destBuf =
             targetVertexData->vertexBufferBinding->getBuffer(
             posElem->getSource());
 
-        size_t elemsPerVertex = destBuf->getVertexSize()/sizeof(float);
+        const size_t elemsPerVertex = destBuf->getVertexSize()/sizeof(float);
 
         // Have to lock in normal mode since this is incremental
-        HardwareBufferLockGuard destLock(destBuf, HardwareBuffer::HBL_NORMAL);
+        const HardwareBufferLockGuard destLock(destBuf, HardwareBuffer::HBL_NORMAL);
         float* pBase = static_cast<float*>(destLock.pData) + targetVertexData->vertexStart * elemsPerVertex;
 
         // Iterate over affected vertices
@@ -2100,7 +2100,7 @@ namespace Ogre {
             for (const auto& vit : ai.second->_getVertexTrackList())
             {
                 VertexAnimationTrack* track = vit.second;
-                ushort handle = vit.first;
+                const ushort handle = vit.first;
                 if (handle == 0)
                 {
                     // shared data
@@ -2208,7 +2208,7 @@ namespace Ogre {
     Animation* Mesh::_getAnimationImpl(const String& name) const
     {
         Animation* ret = 0;
-        AnimationList::const_iterator i = mAnimationsList.find(name);
+        const AnimationList::const_iterator i = mAnimationsList.find(name);
 
         if (i != mAnimationsList.end())
         {
@@ -2221,7 +2221,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Mesh::removeAnimation(const String& name)
     {
-        AnimationList::iterator i = mAnimationsList.find(name);
+        const AnimationList::iterator i = mAnimationsList.find(name);
 
         if (i == mAnimationsList.end())
         {

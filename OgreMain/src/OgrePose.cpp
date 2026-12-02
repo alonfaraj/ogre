@@ -66,13 +66,13 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Pose::removeVertex(uint32 index)
     {
-        VertexOffsetMap::iterator i = mVertexOffsetMap.find(index);
+        const VertexOffsetMap::iterator i = mVertexOffsetMap.find(index);
         if (i != mVertexOffsetMap.end())
         {
             mVertexOffsetMap.erase(i);
             mBuffer.reset();
         }
-        NormalsMap::iterator j = mNormalsMap.find(index);
+        const NormalsMap::iterator j = mNormalsMap.find(index);
         if (j != mNormalsMap.end())
         {
             mNormalsMap.erase(j);
@@ -110,20 +110,20 @@ namespace Ogre {
     //---------------------------------------------------------------------
     const HardwareVertexBufferSharedPtr& Pose::_getHardwareVertexBuffer(const VertexData* origData) const
     {
-        size_t numVertices = origData->vertexCount;
+        const size_t numVertices = origData->vertexCount;
         
         if (!mBuffer)
         {
             // Create buffer
             size_t vertexSize = VertexElement::getTypeSize(VET_FLOAT3);
-            bool normals = getIncludesNormals();
+            const bool normals = getIncludesNormals();
             if (normals)
                 vertexSize += VertexElement::getTypeSize(VET_FLOAT3);
                 
             mBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(
                 vertexSize, numVertices, HardwareBuffer::HBU_STATIC_WRITE_ONLY);
 
-            HardwareBufferLockGuard bufLock(mBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard bufLock(mBuffer, HardwareBuffer::HBL_DISCARD);
             float* pFloat = static_cast<float*>(bufLock.pData);
             // initialise - these will be the values used where no pose vertex is included
             memset(pFloat, 0, mBuffer->getSizeInBytes()); 
@@ -138,7 +138,7 @@ namespace Ogre {
                 
                 const HardwareVertexBufferSharedPtr& origBuffer = 
                     origData->vertexBufferBinding->getBuffer(origNormElem->getSource());
-                HardwareBufferLockGuard origBufLock(origBuffer, HardwareBuffer::HBL_READ_ONLY);
+                const HardwareBufferLockGuard origBufLock(origBuffer, HardwareBuffer::HBL_READ_ONLY);
                 float* pDst = pFloat + 3;
                 float* pSrc;
                 origNormElem->baseVertexPointerToElement(
@@ -155,7 +155,7 @@ namespace Ogre {
             VertexOffsetMap::const_iterator v = mVertexOffsetMap.begin();
             NormalsMap::const_iterator n = mNormalsMap.begin();
             
-            size_t numFloatsPerVertex = normals ? 6: 3;
+            const size_t numFloatsPerVertex = normals ? 6: 3;
             
             while(v != mVertexOffsetMap.end())
             {

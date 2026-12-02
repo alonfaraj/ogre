@@ -105,16 +105,16 @@ namespace Ogre {
         auto numVerts = srcBuf->getNumVertices();
 
         auto elemSize = elem->getSize();
-        int elemOffset = elem->getOffset();
+        const int elemOffset = elem->getOffset();
 
         auto postVertexOffset = elemOffset + elemSize;
         auto postVertexSize = vertexSize - postVertexOffset;
 
         auto elemDstSize = pDst == pElemDst ? newElemSize : 0;
-        size_t newVertexSize = vertexSize - elemSize + elemDstSize;
+        const size_t newVertexSize = vertexSize - elemSize + elemDstSize;
         auto elemDstStep = pDst == pElemDst ? newVertexSize : newElemSize;
 
-        HardwareBufferLockGuard srcLock(srcBuf, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard srcLock(srcBuf, HardwareBuffer::HBL_READ_ONLY);
         uint8* pSrc = static_cast<uint8*>(srcLock.pData);
 
         for (uint32 v = 0; v < numVerts; ++v)
@@ -214,7 +214,7 @@ namespace Ogre {
         vbend = bindings.end();
         for (vbi = bindings.begin(); vbi != vbend; ++vbi)
         {
-            HardwareVertexBufferSharedPtr srcbuf = vbi->second;
+            const HardwareVertexBufferSharedPtr srcbuf = vbi->second;
             HardwareVertexBufferSharedPtr dstBuf;
             if (copyData)
             {
@@ -279,13 +279,13 @@ namespace Ogre {
         auto srcType = elem->getType();
         auto vbuf = vertexBufferBinding->getBuffer(elem->getSource());
 
-        uint32 newElemSize = VertexElement::getTypeSize(dstType);
-        size_t newVertexSize = vbuf->getVertexSize() - elem->getSize() + newElemSize;
+        const uint32 newElemSize = VertexElement::getTypeSize(dstType);
+        const size_t newVertexSize = vbuf->getVertexSize() - elem->getSize() + newElemSize;
         auto newVBuf = vbuf->getManager()->createVertexBuffer(newVertexSize, vbuf->getNumVertices(), vbuf->getUsage(),
                                                               vbuf->hasShadowBuffer());
 
         {
-            HardwareBufferLockGuard dst(newVBuf, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard dst(newVBuf, HardwareBuffer::HBL_DISCARD);
             auto pDst = static_cast<uint8*>(dst.pData);
 
             if(dstType == VET_INT_10_10_10_2_NORM)
@@ -350,7 +350,7 @@ namespace Ogre {
             return;
 
         // Upfront, lets check whether we have vertex program capability
-        bool useVertexPrograms = Root::getSingleton().getRenderSystem() != 0;
+        const bool useVertexPrograms = Root::getSingleton().getRenderSystem() != 0;
 
         auto vbuf = vertexBufferBinding->getBuffer(posElem->getSource());
 
@@ -365,8 +365,8 @@ namespace Ogre {
                 vbuf->hasShadowBuffer());
         }
         // Allocate new position buffer, will be FLOAT3 and 2x the size
-        size_t oldVertexCount = vbuf->getNumVertices();
-        size_t newVertexCount = oldVertexCount * 2;
+        const size_t oldVertexCount = vbuf->getNumVertices();
+        const size_t newVertexCount = oldVertexCount * 2;
         auto newPosBuffer = vbuf->getManager()->createVertexBuffer(
             VertexElement::getTypeSize(VET_FLOAT3), newVertexCount, vbuf->getUsage(), vbuf->hasShadowBuffer());
 
@@ -378,7 +378,7 @@ namespace Ogre {
         if (newRemainderBuffer)
         {
             // Basically we just memcpy the vertex excluding the position
-            HardwareBufferLockGuard destRemLock(newRemainderBuffer, HardwareBuffer::HBL_DISCARD);
+            const HardwareBufferLockGuard destRemLock(newRemainderBuffer, HardwareBuffer::HBL_DISCARD);
             spliceElement(posElem, vbuf, (uint8*)destRemLock.pData, (uint8*)pDest, posElem->getSize(), extract_float3);
         }
         else
@@ -444,12 +444,12 @@ namespace Ogre {
         std::vector<size_t> newBufferVertexSizes;
         VertexBufferBinding* newBinding = pManager->createVertexBufferBinding();
         const auto& oldBindingMap = vertexBufferBinding->getBindings();
-        VertexBufferBinding::VertexBufferBindingMap::const_iterator itBinding;
+        const VertexBufferBinding::VertexBufferBindingMap::const_iterator itBinding;
 
         // Pre-allocate old buffer locks
         if (!oldBindingMap.empty())
         {
-            size_t count = oldBindingMap.rbegin()->first + 1;
+            const size_t count = oldBindingMap.rbegin()->first + 1;
             oldBufferLocks.resize(count);
             oldBufferVertexSizes.resize(count);
         }
@@ -471,7 +471,7 @@ namespace Ogre {
         uint16 buf = 0;
         while (!newDeclaration->findElementsBySource(buf).empty())
         {
-            size_t vertexSize = newDeclaration->getVertexSize(buf);
+            const size_t vertexSize = newDeclaration->getVertexSize(buf);
 
             auto vbuf = pManager->createVertexBuffer(vertexSize, vertexCount, bufferUsages[buf], useShadowBuffer);
             newBinding->setBinding(buf, vbuf);
@@ -546,10 +546,10 @@ namespace Ogre {
         BufferUsageList usages;
         for (unsigned short b = 0; b <= newDeclaration->getMaxSource(); ++b)
         {
-            VertexDeclaration::VertexElementList destElems = newDeclaration->findElementsBySource(b);
+            const VertexDeclaration::VertexElementList destElems = newDeclaration->findElementsBySource(b);
             // Initialise with most restrictive version
             uint8 final = HBU_GPU_ONLY;
-            for (VertexElement& destelem : destElems)
+            for (const VertexElement& destelem : destElems)
             {
                 // get source
                 auto srcelem = vertexDeclaration->findElementBySemantic(destelem.getSemantic(), destelem.getIndex());
@@ -603,10 +603,10 @@ namespace Ogre {
         for (auto ai = allelems.begin(); ai != allelems.end(); ++ai, ++elemIndex)
         {
             const VertexElement& elem = *ai;
-            VertexBufferBinding::BindingIndexMap::const_iterator it =
+            const VertexBufferBinding::BindingIndexMap::const_iterator it =
                 bindingIndexMap.find(elem.getSource());
             assert(it != bindingIndexMap.end());
-            ushort targetSource = it->second;
+            const ushort targetSource = it->second;
             if (elem.getSource() != targetSource)
             {
                 vertexDeclaration->modifyElement(elemIndex, 
@@ -629,7 +629,7 @@ namespace Ogre {
         }
 
         // Unset unused buffer bindings
-        ushort count = vertexBufferBinding->getLastBoundIndex();
+        const ushort count = vertexBufferBinding->getLastBoundIndex();
         for (ushort index = 0; index < count; ++index)
         {
             if (usedBuffers.find(index) == usedBuffers.end() &&
@@ -710,7 +710,7 @@ namespace Ogre {
             // we need 2x the texture coords, round down
             freeCount /= 2;
         
-        unsigned short supportedCount = std::min(freeCount, count);
+        const unsigned short supportedCount = std::min(freeCount, count);
         
         // Increase to correct size
         for (size_t c = hwAnimationDataList.size(); c < supportedCount; ++c)
@@ -733,8 +733,8 @@ namespace Ogre {
     {
         // Clone without copying data
         VertexData* ret = clone(false);
-        bool removeIndices = Root::getSingleton().isBlendIndicesGpuRedundant();
-        bool removeWeights = Root::getSingleton().isBlendWeightsGpuRedundant();
+        const bool removeIndices = Root::getSingleton().isBlendIndicesGpuRedundant();
+        const bool removeWeights = Root::getSingleton().isBlendWeightsGpuRedundant();
 
         unsigned short safeSource = 0xFFFF;
         auto blendIndexElem = vertexDeclaration->findElementBySemantic(VES_BLEND_INDICES);
@@ -885,7 +885,7 @@ namespace Ogre {
 
         inline void shiftClockwise()
         {
-            uint32 t = a;
+            const uint32 t = a;
             a = c;
             c = b;
             b = t;
@@ -893,7 +893,7 @@ namespace Ogre {
 
         inline void shiftCounterClockwise()
         {
-            uint32 t = a;
+            const uint32 t = a;
             a = b;
             b = c;
             c = t;
@@ -909,8 +909,8 @@ namespace Ogre {
 
         Triangle* triangles;
 
-        size_t nIndexes = indexCount;
-        size_t nTriangles = nIndexes / 3;
+        const size_t nIndexes = indexCount;
+        const size_t nTriangles = nIndexes / 3;
         size_t i, j;
         uint16 *source = 0;
 
@@ -991,7 +991,7 @@ namespace Ogre {
 
                 // swap triangles
 
-                Triangle t = triangles[i];
+                const Triangle t = triangles[i];
                 triangles[i] = triangles[j];
                 triangles[j] = t;
 

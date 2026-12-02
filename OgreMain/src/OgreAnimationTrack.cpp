@@ -82,7 +82,7 @@ namespace Ogre {
         else
         {
             // Wrap time
-            Real totalAnimationLength = mParent->getLength();
+            const Real totalAnimationLength = mParent->getLength();
             OgreAssertDbg(totalAnimationLength > 0.0f, "Invalid animation length!");
 
             if( timePos > totalAnimationLength && totalAnimationLength > 0.0f )
@@ -130,7 +130,7 @@ namespace Ogre {
         KeyFrame* kf = createKeyFrameImpl(timePos);
 
         // Insert just before upper bound
-        KeyFrameList::iterator i =
+        const KeyFrameList::iterator i =
             std::upper_bound(mKeyFrames.begin(), mKeyFrames.end(), kf, KeyFrameTimeLess());
         mKeyFrames.insert(i, kf);
 
@@ -176,9 +176,9 @@ namespace Ogre {
     {
         for (auto k : mKeyFrames)
         {
-            Real timePos = k->getTime();
+            const Real timePos = k->getTime();
 
-            std::vector<Real>::iterator it =
+            const std::vector<Real>::iterator it =
                 std::lower_bound(keyFrameTimes.begin(), keyFrameTimes.end(), timePos);
             if (it == keyFrameTimes.end() || *it != timePos)
             {
@@ -274,7 +274,7 @@ namespace Ogre {
         NumericKeyFrame *k1, *k2;
         unsigned short firstKeyIndex;
 
-        Real t = this->getKeyFramesAtTime(timeIndex, &kBase1, &kBase2, &firstKeyIndex);
+        const Real t = this->getKeyFramesAtTime(timeIndex, &kBase1, &kBase2, &firstKeyIndex);
         k1 = static_cast<NumericKeyFrame*>(kBase1);
         k2 = static_cast<NumericKeyFrame*>(kBase2);
 
@@ -385,7 +385,7 @@ namespace Ogre {
         TransformKeyFrame *k1, *k2;
         unsigned short firstKeyIndex;
 
-        Real t = this->getKeyFramesAtTime(timeIndex, &kBase1, &kBase2, &firstKeyIndex);
+        const Real t = this->getKeyFramesAtTime(timeIndex, &kBase1, &kBase2, &firstKeyIndex);
         k1 = static_cast<TransformKeyFrame*>(kBase1);
         k2 = static_cast<TransformKeyFrame*>(kBase2);
 
@@ -399,8 +399,8 @@ namespace Ogre {
         else
         {
             // Interpolate by t
-            Animation::InterpolationMode im = mParent->getInterpolationMode();
-            Animation::RotationInterpolationMode rim =
+            const Animation::InterpolationMode im = mParent->getInterpolationMode();
+            const Animation::RotationInterpolationMode rim =
                 mParent->getRotationInterpolationMode();
             Vector3 base;
             switch(im)
@@ -481,12 +481,12 @@ namespace Ogre {
         getInterpolatedKeyFrame(timeIndex, &kf);
 
         // add to existing. Weights are not relative, but treated as absolute multipliers for the animation
-        Vector3 translate = kf.getTranslate() * weight * scl;
+        const Vector3 translate = kf.getTranslate() * weight * scl;
         node->translate(translate);
 
         // interpolate between no-rotation and full rotation, to point 'weight', so 0 = no rotate, 1 = full
         Quaternion rotate;
-        Animation::RotationInterpolationMode rim =
+        const Animation::RotationInterpolationMode rim =
             mParent->getRotationInterpolationMode();
         if (rim == Animation::RIM_LINEAR)
         {
@@ -573,12 +573,12 @@ namespace Ogre {
             // Since exporters can be a little inaccurate sometimes we use a
             // tolerance value rather than looking for nothing
             TransformKeyFrame* kf = static_cast<TransformKeyFrame*>(k);
-            Vector3 trans = kf->getTranslate();
-            Vector3 scale = kf->getScale();
+            const Vector3 trans = kf->getTranslate();
+            const Vector3 scale = kf->getScale();
             Vector3 axis;
             Radian angle;
             kf->getRotation().ToAngleAxis(angle, axis);
-            Real tolerance = 1e-3f;
+            const Real tolerance = 1e-3f;
             if (!trans.positionEquals(Vector3::ZERO, tolerance) ||
                 !scale.positionEquals(Vector3::UNIT_SCALE, tolerance) ||
                 !Math::RealEqual(angle.valueRadians(), 0.0f, tolerance))
@@ -599,16 +599,16 @@ namespace Ogre {
         Vector3 lasttrans = Vector3::ZERO;
         Vector3 lastscale = Vector3::ZERO;
         Quaternion lastorientation;
-        Radian quatTolerance(1e-3f);
+        const Radian quatTolerance(1e-3f);
         std::list<unsigned short> removeList;
         unsigned short k = 0;
         ushort dupKfCount = 0;
         for (auto *f : mKeyFrames)
         {
             auto kf = static_cast<TransformKeyFrame*>(f);
-            Vector3 newtrans = kf->getTranslate();
-            Vector3 newscale = kf->getScale();
-            Quaternion neworientation = kf->getRotation();
+            const Vector3 newtrans = kf->getTranslate();
+            const Vector3 newscale = kf->getScale();
+            const Quaternion neworientation = kf->getRotation();
             // Ignore first keyframe; now include the last keyframe as we eliminate
             // only k-2 in a group of 5 to ensure we only eliminate middle keys
             if (k && newtrans.positionEquals(lasttrans) &&
@@ -717,7 +717,7 @@ namespace Ogre {
         {
             // Get keyframes
             KeyFrame *kf1, *kf2;
-            Real t = getKeyFramesAtTime(timeIndex, &kf1, &kf2);
+            const Real t = getKeyFramesAtTime(timeIndex, &kf1, &kf2);
             
             VertexPoseKeyFrame* vkfOut = static_cast<VertexPoseKeyFrame*>(kf);
             VertexPoseKeyFrame* vkf1 = static_cast<VertexPoseKeyFrame*>(kf1);
@@ -729,7 +729,7 @@ namespace Ogre {
             const VertexPoseKeyFrame::PoseRefList& poseList2 = vkf2->getPoseReferences();
             for (auto& p1 : poseList1)
             {
-                Real startInfluence = p1.influence;
+                const Real startInfluence = p1.influence;
                 Real endInfluence = 0;
                 // Search for entry in keyframe 2 list (if not there, will be 0)
                 for (auto& p2 : poseList2)
@@ -741,7 +741,7 @@ namespace Ogre {
                     }
                 }
                 // Interpolate influence
-                Real influence = Math::lerp(startInfluence, endInfluence, t);
+                const Real influence = Math::lerp(startInfluence, endInfluence, t);
                 vkfOut->addPoseReference(p1.poseIndex, influence);
                 
                 
@@ -761,7 +761,7 @@ namespace Ogre {
                 if (!found)
                 {
                     // Need to apply this pose too, scaled from 0 start
-                    Real influence = t * p2.influence;
+                    const Real influence = t * p2.influence;
                     
                     vkfOut->addPoseReference(p2.poseIndex, influence);
 
@@ -782,7 +782,7 @@ namespace Ogre {
             for (KeyFrameList::const_iterator i = mKeyFrames.begin(); i != mKeyFrames.end(); ++i)
             {
                 VertexMorphKeyFrame* kf = static_cast<VertexMorphKeyFrame*>(*i);
-                bool thisnorm = kf->getVertexBuffer()->getVertexSize() > 12;
+                const bool thisnorm = kf->getVertexBuffer()->getVertexSize() > 12;
                 if (i == mKeyFrames.begin())
                     normals = thisnorm;
                 else
@@ -813,7 +813,7 @@ namespace Ogre {
 
         // Get keyframes
         KeyFrame *kf1, *kf2;
-        float t = getKeyFramesAtTime(timeIndex, &kf1, &kf2);
+        const float t = getKeyFramesAtTime(timeIndex, &kf1, &kf2);
 
         if (mAnimationType == VAT_MORPH)
         {
@@ -862,7 +862,7 @@ namespace Ogre {
             const VertexPoseKeyFrame::PoseRefList& poseList2 = vkf2->getPoseReferences();
             for (auto& p1 : poseList1)
             {
-                float startInfluence = p1.influence;
+                const float startInfluence = p1.influence;
                 float endInfluence = 0;
                 // Search for entry in keyframe 2 list (if not there, will be 0)
                 for (auto& p2 : poseList2)
@@ -923,7 +923,7 @@ namespace Ogre {
                 "Haven't set up hardware vertex animation elements!");
             // no use for TempBlendedBufferInfo here btw
             // Set pose target as required
-            size_t hwIndex = data->hwAnimDataItemsUsed++;
+            const size_t hwIndex = data->hwAnimDataItemsUsed++;
             // If we try to use too many poses, ignore extras
             if (hwIndex < data->hwAnimationDataList.size())
             {

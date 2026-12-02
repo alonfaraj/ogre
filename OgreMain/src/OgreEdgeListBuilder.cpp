@@ -54,7 +54,7 @@ namespace Ogre {
         size_t num = 0;
         for (ti = triangles.begin(); ti != tiend; ++ti, ++num)
         {
-            Triangle& t = *ti;
+            const Triangle& t = *ti;
             l->logMessage("Triangle " + StringConverter::toString(num) + " = {" +
                 "indexSet=" + StringConverter::toString(t.indexSet) + ", " + 
                 "vertexSet=" + StringConverter::toString(t.vertexSet) + ", " + 
@@ -70,7 +70,7 @@ namespace Ogre {
             l->logMessage("Edge Group vertexSet=" + StringConverter::toString(i->vertexSet));
             for (ei = i->edges.begin(); ei != eiend; ++ei, ++num)
             {
-                Edge& e = *ei;
+                const Edge& e = *ei;
                 l->logMessage(
                     "Edge " + StringConverter::toString(num) + " = {\n" + 
                     "  tri0=" + StringConverter::toString(e.triIndex[0]) + ", \n" + 
@@ -199,10 +199,10 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void EdgeListBuilder::buildTrianglesEdges(const Geometry &geometry)
     {
-        uint32 indexSet = geometry.indexSet;
-        uint32 vertexSet = geometry.vertexSet;
+        const uint32 indexSet = geometry.indexSet;
+        const uint32 vertexSet = geometry.vertexSet;
         const IndexData* indexData = geometry.indexData;
-        RenderOperation::OperationType opType = geometry.opType;
+        const RenderOperation::OperationType opType = geometry.opType;
 
         size_t iterations;
         
@@ -225,15 +225,15 @@ namespace Ogre {
         // locate position element & the buffer to go with it
         const VertexData* vertexData = mVertexDataList[vertexSet];
         const VertexElement* posElem = vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             vertexData->vertexBufferBinding->getBuffer(posElem->getSource());
         // lock the buffer for reading
-        HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
+        const HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
         unsigned char* pBaseVertex = static_cast<unsigned char*>(vertexLock.pData);
 
         // Get the indexes ready for reading
-        bool idx32bit = (indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
-        HardwareBufferLockGuard indexLock(indexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
+        const bool idx32bit = (indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
+        const HardwareBufferLockGuard indexLock(indexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
         unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData) + indexData->indexStart;
         unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData) + indexData->indexStart;
 
@@ -342,7 +342,7 @@ namespace Ogre {
         uint32 sharedVertIndex1)
     {
         // Find the existing edge (should be reversed order) on shared vertices
-        EdgeMap::iterator emi = mEdgeMap.find(std::make_pair(sharedVertIndex1, sharedVertIndex0));
+        const EdgeMap::iterator emi = mEdgeMap.find(std::make_pair(sharedVertIndex1, sharedVertIndex0));
         if (emi != mEdgeMap.end())
         {
             // The edge already exist, connect it
@@ -379,7 +379,7 @@ namespace Ogre {
         // Because the algorithm doesn't care about manifold or not, we just identifying
         // the common vertex by EXACT same position.
         // Hint: We can use quantize method for welding almost same position vertex fastest.
-        std::pair<CommonVertexMap::iterator, bool> inserted = mCommonVertexMap.emplace(vec, mVertices.size());
+        const std::pair<CommonVertexMap::iterator, bool> inserted = mCommonVertexMap.emplace(vec, mVertices.size());
         if (!inserted.second)
         {
             // Already existing, return old one
@@ -426,7 +426,7 @@ namespace Ogre {
         const EdgeData::EdgeGroup& eg = edgeGroups[vertexSet];
         if (eg.triCount != 0) 
         {
-            HardwareBufferLockGuard positionsLock(positionBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard positionsLock(positionBuffer, HardwareBuffer::HBL_READ_ONLY);
             OptimisedUtil::getImplementation()->calculateFaceNormals(
                 static_cast<float*>(positionsLock.pData),
                 &triangles[eg.triStart],
@@ -463,10 +463,10 @@ namespace Ogre {
                 StringConverter::toString(i) + " - vertex count " + 
                 StringConverter::toString(vData->vertexCount));
             const VertexElement* posElem = vData->vertexDeclaration->findElementBySemantic(VES_POSITION);
-            HardwareVertexBufferSharedPtr vbuf = 
+            const HardwareVertexBufferSharedPtr vbuf = 
                 vData->vertexBufferBinding->getBuffer(posElem->getSource());
             // lock the buffer for reading
-            HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard vertexLock(vbuf, HardwareBuffer::HBL_READ_ONLY);
             unsigned char* pBaseVertex = static_cast<unsigned char*>(vertexLock.pData);
             float* pFloat;
             for (j = 0; j < vData->vertexCount; ++j)
@@ -491,10 +491,10 @@ namespace Ogre {
             "vertex set " + StringConverter::toString(mGeometryList[i].vertexSet) + " - " + 
             "operationType " + StringConverter::toString(mGeometryList[i].opType));
             // Get the indexes ready for reading
-            HardwareBufferLockGuard indexLock(iData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareBufferLockGuard indexLock(iData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
             unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData);
             unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData);
-            bool isIT32 = iData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT;
+            const bool isIT32 = iData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT;
 
             for (j = 0; j < iData->indexCount;  )
             {
@@ -503,9 +503,9 @@ namespace Ogre {
                     if (mGeometryList[i].opType == RenderOperation::OT_TRIANGLE_LIST
                         || j == 0)
                     {
-                        unsigned int n1 = *p32Idx++;
-                        unsigned int n2 = *p32Idx++;
-                        unsigned int n3 = *p32Idx++;
+                        const unsigned int n1 = *p32Idx++;
+                        const unsigned int n2 = *p32Idx++;
+                        const unsigned int n3 = *p32Idx++;
                         l->logMessage("Triangle " + StringConverter::toString(j) +
                             ": (" + StringConverter::toString(n1) + 
                             ", " + StringConverter::toString(n2) + 
@@ -524,9 +524,9 @@ namespace Ogre {
                     if (mGeometryList[i].opType == RenderOperation::OT_TRIANGLE_LIST
                         || j == 0)
                     {
-                        unsigned short n1 = *p16Idx++;
-                        unsigned short n2 = *p16Idx++;
-                        unsigned short n3 = *p16Idx++;
+                        const unsigned short n1 = *p16Idx++;
+                        const unsigned short n2 = *p16Idx++;
+                        const unsigned short n3 = *p16Idx++;
                         l->logMessage("Index " + StringConverter::toString(j) +
                             ": (" + StringConverter::toString(n1) + 
                             ", " + StringConverter::toString(n2) + 
@@ -548,7 +548,7 @@ namespace Ogre {
                 StringConverter::toString(mVertices.size()));
             for (k = 0; k < mVertices.size(); ++k)
             {
-                CommonVertex& c = mVertices[k];
+                const CommonVertex& c = mVertices[k];
                 l->logMessage("Common vertex " + StringConverter::toString(k) + 
                     ": (vertexSet=" + StringConverter::toString(c.vertexSet) + 
                     ", originalIndex=" + StringConverter::toString(c.originalIndex) + 

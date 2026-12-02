@@ -62,7 +62,7 @@ namespace Ogre {
         // Copy positions into Vector3 vector
         mVecCtlPoints.clear();
         const VertexElement* elem = declaration->findElementBySemantic(VES_POSITION);
-        size_t vertSize = declaration->getVertexSize(0);
+        const size_t vertSize = declaration->getVertexSize(0);
         uchar *pVert = static_cast<uchar*>(controlPointBuffer);
         float* pFloat;
         for (size_t i = 0; i < mCtlCount; ++i)
@@ -104,7 +104,7 @@ namespace Ogre {
 
         // Calculate number of required vertices / indexes at max resolution
         mRequiredVertexCount = mMeshWidth * mMeshHeight;
-        int iterations = (mVSide == VS_BOTH)? 2 : 1;
+        const int iterations = (mVSide == VS_BOTH)? 2 : 1;
         mRequiredIndexCount = (mMeshWidth-1) * (mMeshHeight-1) * 2 * iterations * 3;
 
         // Calculate bounds based on control points
@@ -173,8 +173,8 @@ namespace Ogre {
 
         // Subdivide the curve to the MAX :)
         // Do u direction first, so need to step over v levels not done yet
-        size_t vStep = 1 << mMaxVLevel;
-        size_t uStep = 1 << mMaxULevel;
+        const size_t vStep = 1 << mMaxVLevel;
+        const size_t uStep = 1 << mMaxULevel;
 
         size_t v, u;
         for (v = 0; v < mMeshHeight; v += vStep)
@@ -285,7 +285,7 @@ namespace Ogre {
         const float subdiv = 10;
         size_t level;
 
-        float test=subdiv*subdiv;
+        const float test=subdiv*subdiv;
         Vector3 s,t,d;
         for(level=0; level<max_levels-1; level++)
         {
@@ -379,11 +379,11 @@ namespace Ogre {
     void PatchSurface::distributeControlPoints(void* lockedBuffer)
     {
         // Insert original control points into expanded mesh
-        size_t uStep = 1 << mULevel;
-        size_t vStep = 1 << mVLevel;
+        const size_t uStep = 1 << mULevel;
+        const size_t vStep = 1 << mVLevel;
 
         void* pSrc = mControlPointBuffer;
-        size_t vertexSize = mDeclaration->getVertexSize(0);
+        const size_t vertexSize = mDeclaration->getVertexSize(0);
         float *pSrcReal, *pDestReal;
         RGBA *pSrcRGBA, *pDestRGBA;
         const VertexElement* elemPos = mDeclaration->findElementBySemantic(VES_POSITION);
@@ -495,12 +495,12 @@ namespace Ogre {
         // which step over the vertices we don't need for this level of detail.
 
         // Calculate steps
-        int vStep = 1 << (mMaxVLevel - mVLevel);
-        int uStep = 1 << (mMaxULevel - mULevel);
-        size_t currWidth = (LEVEL_WIDTH(mULevel)-1) * ((mCtlWidth-1)/2) + 1;
-        size_t currHeight = (LEVEL_WIDTH(mVLevel)-1) * ((mCtlHeight-1)/2) + 1;
+        const int vStep = 1 << (mMaxVLevel - mVLevel);
+        const int uStep = 1 << (mMaxULevel - mULevel);
+        const size_t currWidth = (LEVEL_WIDTH(mULevel)-1) * ((mCtlWidth-1)/2) + 1;
+        const size_t currHeight = (LEVEL_WIDTH(mVLevel)-1) * ((mCtlHeight-1)/2) + 1;
 
-        bool use32bitindexes = (mIndexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
+        const bool use32bitindexes = (mIndexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
 
         // The mesh is built, just make a list of indexes to spit out the triangles
         int vInc;
@@ -533,7 +533,7 @@ namespace Ogre {
 
         size_t v1, v2, v3;
         // Lock just the section of the buffer we need
-        HardwareBufferLockGuard indexLock(mIndexBuffer,
+        const HardwareBufferLockGuard indexLock(mIndexBuffer,
                                           mIndexOffset * (use32bitindexes ? 4 : 2),
                                           mRequiredIndexCount * (use32bitindexes ? 4 : 2),
                                           HardwareBuffer::HBL_NO_OVERWRITE);
@@ -544,7 +544,7 @@ namespace Ogre {
         {
             // Make tris in a zigzag pattern (compatible with strips)
             size_t u = 0;
-            int uInc = uStep; // Start with moving +u
+            const int uInc = uStep; // Start with moving +u
 
             size_t vCount = currHeight - 1;
             while (vCount--)
@@ -608,7 +608,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void PatchSurface::interpolateVertexData(void* lockedBuffer, size_t leftIdx, size_t rightIdx, size_t destIdx)
     {
-        size_t vertexSize = mDeclaration->getVertexSize(0);
+        const size_t vertexSize = mDeclaration->getVertexSize(0);
         const VertexElement* elemPos = mDeclaration->findElementBySemantic(VES_POSITION);
         const VertexElement* elemNorm = mDeclaration->findElementBySemantic(VES_NORMAL);
         const VertexElement* elemDiffuse = mDeclaration->findElementBySemantic(VES_DIFFUSE);

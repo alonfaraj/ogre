@@ -49,7 +49,7 @@ namespace Ogre {
     void SkeletonSerializer::exportSkeleton(const Skeleton* pSkeleton, 
         const String& filename, SkeletonVersion ver, Endian endianMode)
     {
-        DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
+        const DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
         exportSkeleton(pSkeleton, stream, ver, endianMode);
 
         stream->close();
@@ -80,7 +80,7 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("Bones exported.");
 
         // Write all animations
-        unsigned short numAnims = pSkeleton->getNumAnimations();
+        const unsigned short numAnims = pSkeleton->getNumAnimations();
         LogManager::getSingleton().stream()
             << "Exporting animations, count=" << numAnims;
         for (unsigned short i = 0; i < numAnims; ++i)
@@ -116,7 +116,7 @@ namespace Ogre {
         }
 
         // Read version
-        String ver = readString(stream);
+        const String ver = readString(stream);
         if ((ver != "[Serializer_v1.10]") &&
             (ver != "[Serializer_v1.80]"))
         {
@@ -180,7 +180,7 @@ namespace Ogre {
         if ((int)ver > (int)SKELETON_VERSION_1_0)
         {
             writeChunkHeader(SKELETON_BLENDMODE, SSTREAM_OVERHEAD_SIZE + sizeof(unsigned short));
-            uint16 blendMode = static_cast<uint16>(pSkel->getBlendMode());
+            const uint16 blendMode = static_cast<uint16>(pSkel->getBlendMode());
             writeShorts(&blendMode, 1);
         }
         
@@ -192,7 +192,7 @@ namespace Ogre {
         // Write parents
         for (Bone* pBone : pSkel->getBones())
         {
-            unsigned short handle = pBone->getHandle();
+            const unsigned short handle = pBone->getHandle();
             Bone* pParent = static_cast<Bone*>(pBone->getParent());
             if (pParent != NULL) 
             {
@@ -205,7 +205,7 @@ namespace Ogre {
     {
         writeChunkHeader(SKELETON_BONE, calcBoneSize(pSkel, pBone));
 
-        unsigned short handle = pBone->getHandle();
+        const unsigned short handle = pBone->getHandle();
         // char* name
         writeString(pBone->getName());
 #if OGRE_SERIALIZER_VALIDATE_CHUNKSIZE
@@ -245,7 +245,7 @@ namespace Ogre {
         // char* name                       : Name of the animation
         writeString(anim->getName());
         // float length                      : Length of the animation in seconds
-        float len = anim->getLength();
+        const float len = anim->getLength();
         writeFloats(&len, 1);
         pushInnerChunk(mStream);
         {
@@ -265,7 +265,7 @@ namespace Ogre {
                 writeString(anim->getBaseKeyFrameAnimationName());
                 
                 // float baseKeyFrameTime
-                float t = (float)anim->getBaseKeyFrameTime();
+                const float t = (float)anim->getBaseKeyFrameTime();
                 writeFloats(&t, 1);
             }
         }
@@ -287,7 +287,7 @@ namespace Ogre {
 
         // unsigned short boneIndex     : Index of bone to apply to
         Bone* bone = static_cast<Bone*>(track->getAssociatedNode());
-        unsigned short boneid = bone->getHandle();
+        const unsigned short boneid = bone->getHandle();
         writeShorts(&boneid, 1);
         pushInnerChunk(mStream);
         // Write all keyframes
@@ -305,7 +305,7 @@ namespace Ogre {
         writeChunkHeader(SKELETON_ANIMATION_TRACK_KEYFRAME, calcKeyFrameSize(pSkel, key));
 
         // float time                    : The time position (seconds)
-        float time = key->getTime();
+        const float time = key->getTime();
         writeFloats(&time, 1);
         // Quaternion rotate            : Rotation to apply at this keyframe
         writeObject(key->getRotation());
@@ -445,7 +445,7 @@ namespace Ogre {
     void SkeletonSerializer::readBone(DataStreamPtr& stream, Skeleton* pSkel)
     {
         // char* name
-        String name = readString(stream);
+        const String name = readString(stream);
         // unsigned short handle            : handle of the bone, should be contiguous & start at 0
         unsigned short handle;
         readShorts(stream, &handle, 1);
@@ -536,7 +536,7 @@ namespace Ogre {
             if (streamID == SKELETON_ANIMATION_BASEINFO)
             {
                 // char baseAnimationName
-                String baseAnimName = readString(stream);
+                const String baseAnimName = readString(stream);
                 // float baseKeyFrameTime
                 float baseKeyTime;
                 readFloats(stream, &baseKeyTime, 1);
@@ -667,7 +667,7 @@ namespace Ogre {
         Skeleton* pSkel)
     {
         // char* skeletonName
-        String skelName = readString(stream);
+        const String skelName = readString(stream);
         // float scale
         float scale;
         readFloats(stream, &scale, 1);

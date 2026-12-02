@@ -65,7 +65,7 @@ namespace Ogre {
         Ogre::SubMesh* sm = this->getSubMesh(0);
         Ogre::VertexData* vertex_data = sm->useSharedVertices ? this->sharedVertexData : sm->vertexData;
         const Ogre::VertexElement* posElem = vertex_data->vertexDeclaration->findElementBySemantic(Ogre::VES_POSITION);
-        Ogre::HardwareVertexBufferSharedPtr vbuf = vertex_data->vertexBufferBinding->getBuffer(posElem->getSource());
+        const Ogre::HardwareVertexBufferSharedPtr vbuf = vertex_data->vertexBufferBinding->getBuffer(posElem->getSource());
 
         // Build patch with new control points
         mSurface.build(vbuf, 0, sm->indexData->indexBuffer, 0);
@@ -88,7 +88,7 @@ namespace Ogre {
         sm->vertexData->vertexStart = 0;
         sm->vertexData->vertexCount = mSurface.getRequiredVertexCount();
         sm->vertexData->vertexDeclaration = mDeclaration;
-        HardwareVertexBufferSharedPtr vbuf = getHardwareBufferManager()->
+        const HardwareVertexBufferSharedPtr vbuf = getHardwareBufferManager()->
             createVertexBuffer(
                 mDeclaration->getVertexSize(0), 
                 sm->vertexData->vertexCount, 

@@ -94,7 +94,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void SubMesh::_compileBoneAssignments(void)
     {
-        unsigned short maxBones =
+        const unsigned short maxBones =
             parent->_rationaliseBoneAssignments(vertexData->vertexCount, mBoneAssignments);
 
         if (maxBones != 0)
@@ -178,7 +178,7 @@ namespace Ogre {
             mMin.x = mMin.y = mMin.z = Math::POS_INFINITY;
             mMax.x = mMax.y = mMax.z = Math::NEG_INFINITY;
 
-            for (unsigned int idx : mIndices)
+            for (const unsigned int idx : mIndices)
             {
                 float *v;
                 poselem->baseVertexPointerToElement (vdata + idx * vsz, &v);
@@ -189,7 +189,7 @@ namespace Ogre {
         Cluster split (int split_axis, const VertexElement *poselem,
                        uint8 *vdata, size_t vsz)
         {
-            Real r = (mMin [split_axis] + mMax [split_axis]) * 0.5f;
+            const Real r = (mMin [split_axis] + mMax [split_axis]) * 0.5f;
             Cluster newbox;
 
             // Separate all points that are inside the new bbox
@@ -201,7 +201,7 @@ namespace Ogre {
                 if (v [split_axis] > r)
                 {
                     newbox.mIndices.insert (*i);
-                    std::set<uint32>::iterator x = i++;
+                    const std::set<uint32>::iterator x = i++;
                     mIndices.erase(x);
                 }
                 else
@@ -232,9 +232,9 @@ namespace Ogre {
             parent->sharedVertexData : vertexData;
         const VertexElement *poselem = vert->vertexDeclaration->
             findElementBySemantic (VES_POSITION);
-        HardwareVertexBufferSharedPtr vbuf = vert->vertexBufferBinding->
+        const HardwareVertexBufferSharedPtr vbuf = vert->vertexBufferBinding->
             getBuffer (poselem->getSource ());
-        size_t vsz = vbuf->getVertexSize ();
+        const size_t vsz = vbuf->getVertexSize ();
         uint8 *vdata = (uint8 *)vbuf->lock (HardwareBuffer::HBL_READ_ONLY) + vert->vertexStart * vsz;
 
         std::vector<Cluster> boxes;
@@ -246,7 +246,7 @@ namespace Ogre {
         if (indexData->indexCount > 0)
         {
 
-            uint elsz = indexData->indexBuffer->getType () == HardwareIndexBuffer::IT_32BIT ?
+            const uint elsz = indexData->indexBuffer->getType () == HardwareIndexBuffer::IT_32BIT ?
                 4 : 2;
             uint8 *idata = (uint8 *)indexData->indexBuffer->lock (
                 indexData->indexStart * elsz, indexData->indexCount * elsz,
@@ -273,7 +273,7 @@ namespace Ogre {
         boxes [0].computeBBox (poselem, vdata, vsz);
 
         // Remember the geometrical center of the submesh
-        Vector3 center = (boxes [0].mMax + boxes [0].mMin) * 0.5;
+        const Vector3 center = (boxes [0].mMax + boxes [0].mMin) * 0.5;
 
         // Ok, now loop until we have as many boxes, as we need extremes
         while (boxes.size () < count)
@@ -285,7 +285,7 @@ namespace Ogre {
             {
                 if (boxe.empty ())
                     continue;
-                Real v = boxe.volume ();
+                const Real v = boxe.volume ();
                 if (v > split_volume)
                 {
                     split_volume = v;
@@ -302,7 +302,7 @@ namespace Ogre {
             Real split_length = split_box->mMax.x - split_box->mMin.x;
             for (int i = 1; i < 3; i++)
             {
-                Real l = split_box->mMax [i] - split_box->mMin [i];
+                const Real l = split_box->mMax [i] - split_box->mMin [i];
                 if (l > split_length)
                 {
                     split_length = l;
@@ -321,12 +321,12 @@ namespace Ogre {
             Real rating = 0;
             Vector3 best_vertex;
 
-            for (unsigned int i : boxe.mIndices)
+            for (const unsigned int i : boxe.mIndices)
             {
                 float *v;
                 poselem->baseVertexPointerToElement (vdata + i * vsz, &v);
 
-                Vector3 vv (v [0], v [1], v [2]);
+                const Vector3 vv (v [0], v [1], v [2]);
                 Real r = (vv - center).squaredLength ();
 
                 for (auto extremityPoint : extremityPoints)

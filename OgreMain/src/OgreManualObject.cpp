@@ -203,7 +203,7 @@ ManualObject::ManualObject(const String& name)
     void ManualObject::declareElement(VertexElementType t, VertexElementSemantic s)
     {
         // defining declaration
-        ushort idx = s == VES_TEXTURE_COORDINATES ? mTexCoordIndex : 0;
+        const ushort idx = s == VES_TEXTURE_COORDINATES ? mTexCoordIndex : 0;
         mDeclSize += mCurrentSection->getRenderOperation()
                          ->vertexData->vertexDeclaration->addElement(0, mDeclSize, t, s, idx)
                          .getSize();
@@ -352,7 +352,7 @@ ManualObject::ManualObject(const String& name)
             bool vbufNeedsCreating = true;
             bool ibufNeedsCreating = rop->useIndexes;
             // Work out if we require 16 or 32-bit index buffers
-            HardwareIndexBuffer::IndexType indexType = mCurrentSection->get32BitIndices()?  
+            const HardwareIndexBuffer::IndexType indexType = mCurrentSection->get32BitIndices()?  
                 HardwareIndexBuffer::IT_32BIT : HardwareIndexBuffer::IT_16BIT;
             if (mCurrentUpdating)
             {
@@ -373,7 +373,7 @@ ManualObject::ManualObject(const String& name)
             {
                 // Make the vertex buffer larger if estimated vertex count higher
                 // to allow for user-configured growth area
-                size_t vertexCount = std::max(rop->vertexData->vertexCount, 
+                const size_t vertexCount = std::max(rop->vertexData->vertexCount, 
                     mEstVertexCount);
                 vbuf = HardwareBufferManager::getSingleton().createVertexBuffer(mDeclSize, vertexCount,
                                                                                 mBufferUsage);
@@ -383,7 +383,7 @@ ManualObject::ManualObject(const String& name)
             {
                 // Make the index buffer larger if estimated index count higher
                 // to allow for user-configured growth area
-                size_t indexCount = std::max(rop->indexData->indexCount, mEstIndexCount);
+                const size_t indexCount = std::max(rop->indexData->indexCount, mEstIndexCount);
                 rop->indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(
                     indexType, indexCount, mBufferUsage);
             }
@@ -405,7 +405,7 @@ ManualObject::ManualObject(const String& name)
                 }
                 else //(HardwareIndexBuffer::IT_16BIT == indexType)
                 {
-                    HardwareBufferLockGuard indexLock(rop->indexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
+                    const HardwareBufferLockGuard indexLock(rop->indexData->indexBuffer, HardwareBuffer::HBL_DISCARD);
                     uint16* pIdx = static_cast<uint16*>(indexLock.pData);
                     uint32* pSrc = mTempIndexBuffer;
                     for (size_t i = 0; i < rop->indexData->indexCount; i++)
@@ -563,14 +563,14 @@ ManualObject::ManualObject(const String& name)
 
         // Calculate the object space light details
         Vector4 lightPos = light->getAs4DVector();
-        Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
+        const Affine3 world2Obj = mParentNode->_getFullTransform().inverse();
         lightPos = world2Obj * lightPos;
-        Matrix3 world2Obj3x3 = world2Obj.linear();
+        const Matrix3 world2Obj3x3 = world2Obj.linear();
         extrusionDistance *= Math::Sqrt(std::min(std::min(world2Obj3x3.GetColumn(0).squaredLength(), world2Obj3x3.GetColumn(1).squaredLength()), world2Obj3x3.GetColumn(2).squaredLength()));
 
         // Init shadow renderable list if required (only allow indexed)
-        bool init = mShadowRenderables.empty() && mAnyIndexed;
-        bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
+        const bool init = mShadowRenderables.empty() && mAnyIndexed;
+        const bool extrude = flags & SRF_EXTRUDE_IN_SOFTWARE;
 
         EdgeData::EdgeGroupList::iterator egi;
         ShadowRenderableList::iterator si, siend;
@@ -595,7 +595,7 @@ ManualObject::ManualObject(const String& name)
                 // we're using a vertex program (either for this model, or
                 // for extruding the shadow volume) since otherwise we can
                 // get depth-fighting on the light cap
-                MaterialPtr mat = (*seci)->getMaterial();
+                const MaterialPtr mat = (*seci)->getMaterial();
                 mat->load();
                 bool vertexProgram = false;
                 Technique* t = mat->getBestTechnique(0, *seci);

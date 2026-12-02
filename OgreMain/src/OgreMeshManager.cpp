@@ -106,7 +106,7 @@ namespace Ogre
     {
         ResourceCreateOrRetrieveResult res = 
             ResourceManager::createOrRetrieve(name,group,isManual,loader,params);
-        MeshPtr pMesh = static_pointer_cast<Mesh>(res.first);
+        const MeshPtr pMesh = static_pointer_cast<Mesh>(res.first);
         // Was it created?
         if (res.second)
         {
@@ -300,7 +300,7 @@ namespace Ogre
                 "MeshManager::createBezierPatch");
         }
 
-        MeshPtr pMesh = getByName(name, groupName);
+        const MeshPtr pMesh = getByName(name, groupName);
         if (pMesh)
         {
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, "A mesh called " + name + 

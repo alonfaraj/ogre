@@ -114,12 +114,12 @@ namespace Ogre {
         //! [vertex_decl]
 
         //! [vertex_buffer]
-        HardwareVertexBufferPtr vbuf =
+        const HardwareVertexBufferPtr vbuf =
             HardwareBufferManager::getSingleton().createVertexBuffer(offset, 4, HBU_GPU_ONLY);
         vbuf->writeData(0, vbuf->getSizeInBytes(), vertices, true);
         bind->setBinding(0, vbuf);
 
-        HardwareIndexBufferPtr ibuf =
+        const HardwareIndexBufferPtr ibuf =
             HardwareBufferManager::getSingleton().createIndexBuffer(HardwareIndexBuffer::IT_16BIT, 6, HBU_GPU_ONLY);
         ibuf->writeData(0, ibuf->getSizeInBytes(), faces, true);
         //! [vertex_buffer]
@@ -246,7 +246,7 @@ namespace Ogre {
         offset += decl->addElement(0, offset, VET_FLOAT3, VES_NORMAL).getSize();
         offset += decl->addElement(0, offset, VET_FLOAT2, VES_TEXTURE_COORDINATES, 0).getSize();
 
-        HardwareVertexBufferSharedPtr vbuf = 
+        const HardwareVertexBufferSharedPtr vbuf = 
             HardwareBufferManager::getSingleton().createVertexBuffer(
             offset, NUM_VERTICES, HardwareBuffer::HBU_STATIC_WRITE_ONLY);
         bind->setBinding(0, vbuf);
@@ -254,7 +254,7 @@ namespace Ogre {
         vbuf->writeData(0, vbuf->getSizeInBytes(), vertices, true);
 
         sub->useSharedVertices = true;
-        HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+        const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
             createIndexBuffer(
             HardwareIndexBuffer::IT_16BIT, 
             NUM_INDICES,
@@ -316,39 +316,39 @@ namespace Ogre {
 
         // allocate the vertex buffer
         vertexData->vertexCount = (NUM_RINGS + 1) * (NUM_SEGMENTS+1);
-        HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY, false);
+        const HardwareVertexBufferSharedPtr vBuf = HardwareBufferManager::getSingleton().createVertexBuffer(vertexDecl->getVertexSize(0), vertexData->vertexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY, false);
         VertexBufferBinding* binding = vertexData->vertexBufferBinding;
         binding->setBinding(0, vBuf);
-        HardwareBufferLockGuard vBufLock(vBuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard vBufLock(vBuf, HardwareBuffer::HBL_DISCARD);
         float* pVertex = static_cast<float*>(vBufLock.pData);
 
         // allocate index buffer
         pSphereVertex->indexData->indexCount = 6 * NUM_RINGS * (NUM_SEGMENTS + 1);
         pSphereVertex->indexData->indexBuffer = HardwareBufferManager::getSingleton().createIndexBuffer(HardwareIndexBuffer::IT_16BIT, pSphereVertex->indexData->indexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY, false);
-        HardwareIndexBufferSharedPtr iBuf = pSphereVertex->indexData->indexBuffer;
-        HardwareBufferLockGuard iBufLock(iBuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareIndexBufferSharedPtr iBuf = pSphereVertex->indexData->indexBuffer;
+        const HardwareBufferLockGuard iBufLock(iBuf, HardwareBuffer::HBL_DISCARD);
         unsigned short* pIndices = static_cast<unsigned short*>(iBufLock.pData);
 
-        float fDeltaRingAngle = (Math::PI / NUM_RINGS);
-        float fDeltaSegAngle = (2 * Math::PI / NUM_SEGMENTS);
+        const float fDeltaRingAngle = (Math::PI / NUM_RINGS);
+        const float fDeltaSegAngle = (2 * Math::PI / NUM_SEGMENTS);
         unsigned short wVerticeIndex = 0 ;
 
         // Generate the group of rings for the sphere
         for( int ring = 0; ring <= NUM_RINGS; ring++ ) {
-            float r0 = SPHERE_RADIUS * sinf (ring * fDeltaRingAngle);
-            float y0 = SPHERE_RADIUS * cosf (ring * fDeltaRingAngle);
+            const float r0 = SPHERE_RADIUS * sinf (ring * fDeltaRingAngle);
+            const float y0 = SPHERE_RADIUS * cosf (ring * fDeltaRingAngle);
 
             // Generate the group of segments for the current ring
             for(int seg = 0; seg <= NUM_SEGMENTS; seg++) {
-                float x0 = r0 * sinf(seg * fDeltaSegAngle);
-                float z0 = r0 * cosf(seg * fDeltaSegAngle);
+                const float x0 = r0 * sinf(seg * fDeltaSegAngle);
+                const float z0 = r0 * cosf(seg * fDeltaSegAngle);
 
                 // Add one vertex to the strip which makes up the sphere
                 *pVertex++ = x0;
                 *pVertex++ = y0;
                 *pVertex++ = z0;
 
-                Vector3 vNormal = Vector3(x0, y0, z0).normalisedCopy();
+                const Vector3 vNormal = Vector3(x0, y0, z0).normalisedCopy();
                 *pVertex++ = vNormal.x;
                 *pVertex++ = vNormal.y;
                 *pVertex++ = vNormal.z;
@@ -407,16 +407,16 @@ namespace Ogre {
 
         unsigned short v1, v2, v3;
         //bool firstTri = true;
-        HardwareIndexBufferSharedPtr ibuf = sm->indexData->indexBuffer;
+        const HardwareIndexBufferSharedPtr ibuf = sm->indexData->indexBuffer;
         // Lock the whole buffer
-        HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_DISCARD);
         unsigned short* pIndexes = static_cast<unsigned short*>(ibufLock.pData);
 
         while (iterations--)
         {
             // Make tris in a zigzag pattern (compatible with strips)
             unsigned short u = 0;
-            unsigned short uInc = 1; // Start with moving +u
+            const unsigned short uInc = 1; // Start with moving +u
             unsigned short vCount = meshHeight - 1;
 
             while (vCount--)
@@ -491,7 +491,7 @@ namespace Ogre {
         vertexData->vertexCount = (params.xsegments + 1) * (params.ysegments + 1);
 
         // Allocate vertex buffer
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             pMesh->getHardwareBufferManager()->createVertexBuffer(
                 vertexDecl->getVertexSize(0), vertexData->vertexCount,
                 params.vertexBufferUsage, params.vertexShadowBuffer);
@@ -532,12 +532,12 @@ namespace Ogre {
         // Lock the whole buffer
         HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pReal = static_cast<float*>(vbufLock.pData);
-        Real xSpace = params.width / params.xsegments;
-        Real ySpace = params.height / params.ysegments;
-        Real halfWidth = params.width / 2;
-        Real halfHeight = params.height / 2;
-        Real xTex = (1.0f * params.xTile) / params.xsegments;
-        Real yTex = (1.0f * params.yTile) / params.ysegments;
+        const Real xSpace = params.width / params.xsegments;
+        const Real ySpace = params.height / params.ysegments;
+        const Real halfWidth = params.width / 2;
+        const Real halfHeight = params.height / 2;
+        const Real xTex = (1.0f * params.xTile) / params.xsegments;
+        const Real yTex = (1.0f * params.yTile) / params.ysegments;
         Vector3 vec;
         AxisAlignedBox aabb;
 
@@ -620,7 +620,7 @@ namespace Ogre {
 
 
         // Allocate memory
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             pMesh->getHardwareBufferManager()->createVertexBuffer(
                 offset, pMesh->sharedVertexData->vertexCount,
                 params.vertexBufferUsage, params.vertexShadowBuffer);
@@ -657,12 +657,12 @@ namespace Ogre {
         // Generate vertex data
         HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pFloat = static_cast<float*>(vbufLock.pData);
-        Real xSpace = params.width / params.xsegments;
-        Real ySpace = params.height / params.ysegments;
-        Real halfWidth = params.width / 2;
-        Real halfHeight = params.height / 2;
-        Real xTex = (1.0f * params.xTile) / params.xsegments;
-        Real yTex = (1.0f * params.yTile) / params.ysegments;
+        const Real xSpace = params.width / params.xsegments;
+        const Real ySpace = params.height / params.ysegments;
+        const Real halfWidth = params.width / 2;
+        const Real halfHeight = params.height / 2;
+        const Real xTex = (1.0f * params.xTile) / params.xsegments;
+        const Real yTex = (1.0f * params.yTile) / params.ysegments;
         Vector3 vec;
 
         AxisAlignedBox aabb;
@@ -684,7 +684,7 @@ namespace Ogre {
                 vec.z = (-std::sin((1-dist) * (Math::PI/2)) * params.curvature) + params.curvature;
 
                 // Transform by orientation and distance
-                Vector3 pos = xform * vec;
+                const Vector3 pos = xform * vec;
                 // Assign to geometry
                 *pFloat++ = pos.x;
                 *pFloat++ = pos.y;
@@ -761,7 +761,7 @@ namespace Ogre {
         vertexData->vertexCount = (params.xsegments + 1) * (params.ySegmentsToKeep + 1);
 
         // Allocate vertex buffer
-        HardwareVertexBufferSharedPtr vbuf =
+        const HardwareVertexBufferSharedPtr vbuf =
             pMesh->getHardwareBufferManager()->createVertexBuffer(
                 vertexDecl->getVertexSize(0), vertexData->vertexCount,
                 params.vertexBufferUsage, params.vertexShadowBuffer);
@@ -806,7 +806,7 @@ namespace Ogre {
         Real camPos;      // Camera position relative to sphere center
 
         // Derive sphere radius
-        Vector3 vertPos;  // position relative to camera
+        const Vector3 vertPos;  // position relative to camera
         Real sphDist;      // Distance from camera to sphere along box vertex vector
         // Vector3 camToSph; // camera position to sphere
         Real sphereRadius;// Sphere radius
@@ -820,10 +820,10 @@ namespace Ogre {
         // Lock the whole buffer
         HardwareBufferLockGuard vbufLock(vbuf, HardwareBuffer::HBL_DISCARD);
         float* pFloat = static_cast<float*>(vbufLock.pData);
-        Real xSpace = params.width / params.xsegments;
-        Real ySpace = params.height / params.ysegments;
-        Real halfWidth = params.width / 2;
-        Real halfHeight = params.height / 2;
+        const Real xSpace = params.width / params.xsegments;
+        const Real ySpace = params.height / params.ysegments;
+        const Real halfWidth = params.width / 2;
+        const Real halfHeight = params.height / 2;
         Vector3 vec, norm;
         AxisAlignedBox aabb;
 
@@ -869,8 +869,8 @@ namespace Ogre {
                 vec.z *= sphDist;
 
                 // Use x and y on sphere as texture coordinates, tiled
-                Real s = vec.x * (0.01f * params.xTile);
-                Real t = 1.0f - (vec.z * (0.01f * params.yTile));
+                const Real s = vec.x * (0.01f * params.xTile);
+                const Real t = 1.0f - (vec.z * (0.01f * params.yTile));
                 for (unsigned short i = 0; i < params.numTexCoordSets; ++i)
                 {
                     *pFloat++ = s;

@@ -692,7 +692,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void VertexBufferBinding::unsetBinding(unsigned short index)
     {
-        VertexBufferBindingMap::iterator i = mBindingMap.find(index);
+        const VertexBufferBindingMap::iterator i = mBindingMap.find(index);
         if (i == mBindingMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -716,7 +716,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     const HardwareVertexBufferSharedPtr& VertexBufferBinding::getBuffer(unsigned short index) const
     {
-        VertexBufferBindingMap::const_iterator i = mBindingMap.find(index);
+        const VertexBufferBindingMap::const_iterator i = mBindingMap.find(index);
         if (i == mBindingMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, "No buffer is bound to that index.",
