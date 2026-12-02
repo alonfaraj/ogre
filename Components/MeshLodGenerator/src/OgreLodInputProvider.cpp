@@ -137,12 +137,12 @@ namespace Ogre
         size_t vertexCount = 0;
         size_t vertexLookupSize = 0;
         size_t sharedVertexLookupSize = 0;
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
         for (size_t i = 0; i < submeshCount; i++) {
             triangleCount += getTriangleCount(getSubMeshRenderOp(i), getSubMeshIndexCount(i));
             lineCount += getLineCount(getSubMeshRenderOp(i), getSubMeshIndexCount(i));
             if (!getSubMeshUseSharedVertices(i)) {
-                size_t count = getSubMeshOwnVertexCount(i);
+                const size_t count = getSubMeshOwnVertexCount(i);
                 vertexLookupSize = std::max(vertexLookupSize, count);
                 vertexCount += count;
             } else if (!sharedVerticesAdded) {
@@ -169,7 +169,7 @@ namespace Ogre
         data->mMeshName = getMeshName();
 #endif
         data->mMeshBoundingSphereRadius = getMeshBoundingSphereRadius();
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
         for (size_t i = 0; i < submeshCount; ++i) {
             addVertexData(data, i);
             addIndexData(data, i);
@@ -187,7 +187,7 @@ namespace Ogre
                             RenderOperation::OperationType renderOp)
     {
         IndexType i0 = iPos[0], i1 = iPos[1], i2 = iPos[2];
-        unsigned inc = (renderOp==RenderOperation::OT_TRIANGLE_LIST) ? 3 : 1;
+        const unsigned inc = (renderOp==RenderOperation::OT_TRIANGLE_LIST) ? 3 : 1;
         unsigned triangleIdx = 0;
 
         // Loop through all triangles and connect them to the vertices.
@@ -258,7 +258,7 @@ namespace Ogre
                         RenderOperation::OperationType renderOp)
     {
         IndexType i0 = iPos[0], i1 = iPos[1];
-        unsigned inc = (renderOp==RenderOperation::OT_LINE_LIST) ? 2 : 1;
+        const unsigned inc = (renderOp==RenderOperation::OT_LINE_LIST) ? 2 : 1;
         unsigned lineIdx = 0;
 
         // Loop through all lines and connect them to the vertices.
@@ -324,13 +324,13 @@ namespace Ogre
         data->mIndexBufferInfoList[subMeshIndex].indexSize = id->indexBuffer->getIndexSize();
         data->mIndexBufferInfoList[subMeshIndex].indexCount = id->indexCount;
 
-        bool useSharedVertexLookup = getSubMeshUseSharedVertices(subMeshIndex);
+        const bool useSharedVertexLookup = getSubMeshUseSharedVertices(subMeshIndex);
         auto renderOp = getSubMeshRenderOp(subMeshIndex);
         VertexLookupList& lookup = useSharedVertexLookup ? mSharedVertexLookup : mVertexLookup;
 
         // Lock the buffer for reading.
-        HardwareBufferLockGuard lock(id->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
-        size_t isize = id->indexBuffer->getIndexSize();
+        const HardwareBufferLockGuard lock(id->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
+        const size_t isize = id->indexBuffer->getIndexSize();
         uchar* iStart = (uchar*)lock.pData + id->indexStart * isize;
         uchar* iEnd = iStart + id->indexCount * isize;
 

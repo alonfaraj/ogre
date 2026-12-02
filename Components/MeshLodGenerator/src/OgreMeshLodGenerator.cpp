@@ -59,10 +59,10 @@ void MeshLodGenerator::getAutoconfig(MeshPtr& inMesh, LodConfig& outLodConfig)
     outLodConfig.strategy = PixelCountLodStrategy::getSingletonPtr();
     LodLevel lodLevel;
     lodLevel.reductionMethod = LodLevel::VRM_COLLAPSE_COST;
-    Real radius = inMesh->getBoundingSphereRadius();
+    const Real radius = inMesh->getBoundingSphereRadius();
     for(int i = 2; i < 6; i++) {
-        Real i4 = (Real) (i * i * i * i);
-        Real i5 = i4 * (Real) i;
+        const Real i4 = (Real) (i * i * i * i);
+        const Real i5 = i4 * (Real) i;
         // Distance = pixel count
         // Constant: zoom of the Lod. This could be scaled based on resolution.
         //     Higher constant means first Lod is nearer to camera. Smaller constant means the first Lod is further away from camera.
@@ -94,7 +94,7 @@ void MeshLodGenerator::generateAutoconfiguredLodLevels(MeshPtr& mesh)
 
 void MeshLodGenerator::_configureMeshLodUsage(const LodConfig& lodConfig)
 {
-    bool edgeListWasBuilt = lodConfig.mesh->isEdgeListBuilt();
+    const bool edgeListWasBuilt = lodConfig.mesh->isEdgeListBuilt();
     lodConfig.mesh->freeEdgeList();
     lodConfig.mesh->setLodStrategy(lodConfig.strategy);
     MeshLodUsage usage;
@@ -240,7 +240,7 @@ void MeshLodGenerator::computeLods(LodConfig& lodConfig,
             Real collapseCostLimit;
             calcLodVertexCount(lodConfig.levels[curLod], data->mVertexList.size(), vertexCountLimit, collapseCostLimit);
             collapser->collapse(data, cost, output, static_cast<int>(vertexCountLimit), collapseCostLimit);
-            size_t vertexCount = data->mCollapseCostHeap.size();
+            const size_t vertexCount = data->mCollapseCostHeap.size();
             lodConfig.levels[curLod].outUniqueVertexCount = vertexCount;
             lodConfig.levels[curLod].outSkipped = (vertexCount == lastBakeVertexCount);
             if(!lodConfig.levels[curLod].outSkipped) {
@@ -319,7 +319,7 @@ void MeshLodGenerator::addRequestToQueue( LodConfig& lodConfig, LodCollapseCostP
         Root::getSingleton().getWorkQueue()->addTask(
             [this, req]()
             {
-                WorkQueue::Request request(0, 0, req, 0, 0);
+                const WorkQueue::Request request(0, 0, req, 0, 0);
                 handleRequest(&request, NULL);
             });
     }
@@ -350,7 +350,7 @@ WorkQueue::Response* MeshLodGenerator::handleRequest(const WorkQueue::Request* r
 
     Root::getSingleton().getWorkQueue()->addMainThreadTask(
         [this, request]() {
-            WorkQueue::Response res(NULL, true, request);
+            const WorkQueue::Response res(NULL, true, request);
             handleResponse(&res, NULL);
             delete request;
         });

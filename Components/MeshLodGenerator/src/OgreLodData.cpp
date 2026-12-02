@@ -63,7 +63,7 @@ bool LodData::VertexEqual::operator() (const LodData::Vertex* lhs, const LodData
 size_t LodData::VertexHash::operator() (const LodData::Vertex* v) const
 {
     // Stretch the values to an integer grid.
-    Real stretch = (Real)0x7fffffff / mGen->mMeshBoundingSphereRadius;
+    const Real stretch = (Real)0x7fffffff / mGen->mMeshBoundingSphereRadius;
     int hash = (int)(v->position.x * stretch);
     hash ^= (int)(v->position.y * stretch) * 0x100;
     hash ^= (int)(v->position.z * stretch) * 0x10000;

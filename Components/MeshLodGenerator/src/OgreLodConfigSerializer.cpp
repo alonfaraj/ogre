@@ -68,7 +68,7 @@ namespace Ogre
         pushInnerChunk(mStream);
         while (!mStream->eof())
         {
-            unsigned short streamID = readChunk(mStream);
+            const unsigned short streamID = readChunk(mStream);
             switch (streamID)
             {
             case LCCID_LOD_CONFIG:
@@ -117,11 +117,11 @@ namespace Ogre
 
     void LodConfigSerializer::readLodBasicInfo()
     {
-        String group = readString(mStream);
-        String name = readString(mStream);
+        const String group = readString(mStream);
+        const String name = readString(mStream);
         mLodConfig->mesh = MeshManager::getSingleton().load(name, group);
 
-        String strategyName = readString(mStream);
+        const String strategyName = readString(mStream);
         mLodConfig->strategy = LodStrategyManager::getSingleton().getStrategy(strategyName);
     }
 
@@ -165,7 +165,7 @@ namespace Ogre
 
     void LodConfigSerializer::exportLodConfig(Ogre::LodConfig& config, const Ogre::String& filename, Endian endianMode /*= ENDIAN_NATIVE*/ )
     {
-        Ogre::DataStreamPtr stream = Ogre::Root::createFileStream(filename, "", true);
+        const Ogre::DataStreamPtr stream = Ogre::Root::createFileStream(filename, "", true);
 
         exportLodConfig(config, stream, endianMode);
 
@@ -246,7 +246,7 @@ namespace Ogre
     void LodConfigSerializer::writeLodLevels()
     {
         writeChunkHeader(LCCID_LOD_LEVELS, calcLodLevelsSize());
-        uint32 size = static_cast<uint32>(mLodConfig->levels.size());
+        const uint32 size = static_cast<uint32>(mLodConfig->levels.size());
         writeInts(&size, 1);
 
         for (auto& l : mLodConfig->levels) {
@@ -316,7 +316,7 @@ namespace Ogre
             return;
         }
         writeChunkHeader(LCCID_PROFILE, calcLodProfileSize());
-        uint32 size = static_cast<uint32>(mLodConfig->advanced.profile.size());
+        const uint32 size = static_cast<uint32>(mLodConfig->advanced.profile.size());
         writeInts(&size, 1);
         for (const auto& p : mLodConfig->advanced.profile){
             writeObject(p.src);

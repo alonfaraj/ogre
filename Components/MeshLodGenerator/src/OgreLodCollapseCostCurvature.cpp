@@ -56,7 +56,7 @@ namespace Ogre
                     pv1 = (t->vertex[1] == src) ? dst : t->vertex[1];
                     pv2 = (t->vertex[2] == src) ? dst : t->vertex[2];
 
-                    Vector3 newNormal = Math::calculateBasicFaceNormalWithoutNormalize(
+                    const Vector3 newNormal = Math::calculateBasicFaceNormalWithoutNormalize(
                         pv0->position, pv1->position, pv2->position);
 
                     // Dot old and new face normal
@@ -101,7 +101,7 @@ namespace Ogre
                         // This time, the nearer the dot is to -1, the better, because that means
                         // the edges are opposite each other, therefore less kinkiness
                         // Scale into [0..1]
-                        Real kinkiness = otherBorderEdge.dotProduct(collapseEdge);
+                        const Real kinkiness = otherBorderEdge.dotProduct(collapseEdge);
                         cost = std::max<Real>(cost, kinkiness);
                     }
                 }
@@ -121,7 +121,7 @@ namespace Ogre
                     if (u->hasVertex(dst)) {
 
                         // Dot product of face normal gives a good delta angle
-                        Real dotprod = t->normal.dotProduct(u->normal);
+                        const Real dotprod = t->normal.dotProduct(u->normal);
                         // NB we do (1-..) to invert curvature where 1 is high curvature [0..1]
                         // Whilst dot product is high when angle difference is low
                         mincurv = std::max<Real>(mincurv, dotprod);
@@ -165,18 +165,18 @@ namespace Ogre
             }
         }
 
-        Real diff = src->normal.dotProduct(dst->normal) / 8.0f;
-        Real dist = src->position.distance(dst->position);
+        const Real diff = src->normal.dotProduct(dst->normal) / 8.0f;
+        const Real dist = src->position.distance(dst->position);
         cost = cost * dist;
         if(data->mUseVertexNormals){
             //Take into account vertex normals.
             Real normalCost = 0;
             for (const auto& e : src->edges) {
                 LodData::Vertex* neighbor = e.dst;
-                Real beforeDist = neighbor->position.distance(src->position);
-                Real afterDist = neighbor->position.distance(dst->position);
-                Real beforeDot = neighbor->normal.dotProduct(src->normal);
-                Real afterDot = neighbor->normal.dotProduct(dst->normal);
+                const Real beforeDist = neighbor->position.distance(src->position);
+                const Real afterDist = neighbor->position.distance(dst->position);
+                const Real beforeDot = neighbor->normal.dotProduct(src->normal);
+                const Real afterDot = neighbor->normal.dotProduct(dst->normal);
                 normalCost = std::max<Real>(normalCost, std::max<Real>(diff, std::abs(beforeDot - afterDot)) *
                     std::max<Real>(afterDist/8.0f, std::max<Real>(dist, std::abs(beforeDist - afterDist))));
             }

@@ -37,7 +37,7 @@ namespace Ogre
 
     void LodInputProviderMesh::addVertexData(LodData* data, size_t subMeshIndex)
     {
-        bool useSharedVertices = getSubMeshUseSharedVertices(subMeshIndex);
+        const bool useSharedVertices = getSubMeshUseSharedVertices(subMeshIndex);
 
         if (useSharedVertices && !mSharedVertexLookup.empty()) {
             return; // We already loaded the shared vertex buffer.
@@ -54,10 +54,10 @@ namespace Ogre
         // Only float supported.
         OgreAssert(elemPos->getSize() == 12, "");
 
-        HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
+        const HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
 
         // Lock the buffer for reading.
-        size_t vSize = vbuf->getVertexSize();
+        const size_t vSize = vbuf->getVertexSize();
         unsigned char* vStart =
             static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY)) + vertexData->vertexStart * vSize;
         unsigned char* vertex = vStart;

@@ -41,11 +41,11 @@ namespace Ogre
             // Only float supported.
             OgreAssert(elemPos->getType() == VET_FLOAT3, "");
 
-            HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(elemPos->getSource());
+            const HardwareVertexBufferSharedPtr vbuf = data->vertexBufferBinding->getBuffer(elemPos->getSource());
             vertexBuffer = std::make_shared<DefaultHardwareBuffer>(vertexCount * 3 * sizeof(float));
 
             // Lock the buffer for reading.
-            size_t vSize = vbuf->getVertexSize();
+            const size_t vSize = vbuf->getVertexSize();
             unsigned char* vStart =
                 static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY)) + data->vertexStart * vSize;
             unsigned char* vertex = vStart;
@@ -100,7 +100,7 @@ namespace Ogre
         meshName = mesh->getName();
         boundingSphereRadius = mesh->getBoundingSphereRadius();
         bool sharedVerticesAdded = false;
-        size_t submeshCount = mesh->getNumSubMeshes();
+        const size_t submeshCount = mesh->getNumSubMeshes();
         submesh.resize(submeshCount);
         DefaultHardwareBufferManagerBase bfrMgr;
         for (size_t i = 0; i < submeshCount; i++) {
@@ -108,7 +108,7 @@ namespace Ogre
             LodInputBuffer::Submesh& outsubmesh = submesh[i];
             outsubmesh.operationType = ogresubmesh->operationType;
 
-            std::unique_ptr<IndexData> tmp(ogresubmesh->indexData->clone(true, &bfrMgr));
+            const std::unique_ptr<IndexData> tmp(ogresubmesh->indexData->clone(true, &bfrMgr));
             outsubmesh.indexBuffer = *tmp;
 
             outsubmesh.useSharedVertexBuffer = ogresubmesh->useSharedVertices;

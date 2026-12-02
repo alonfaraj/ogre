@@ -37,7 +37,7 @@ namespace Ogre
 
     void LodInputProviderBuffer::addVertexData(LodData* data, size_t subMeshIndex)
     {
-        bool useSharedVertices = getSubMeshUseSharedVertices(subMeshIndex);
+        const bool useSharedVertices = getSubMeshUseSharedVertices(subMeshIndex);
 
         if (useSharedVertices && !mSharedVertexLookup.empty()) {
             return; // We already loaded the shared vertex buffer.
@@ -46,13 +46,13 @@ namespace Ogre
         VertexLookupList& lookup = useSharedVertices ? mSharedVertexLookup : mVertexLookup;
         lookup.clear();
 
-        LodVertexBuffer& vertexBuffer = useSharedVertices ? mBuffer.sharedVertexBuffer : mBuffer.submesh[subMeshIndex].vertexBuffer;
+        const LodVertexBuffer& vertexBuffer = useSharedVertices ? mBuffer.sharedVertexBuffer : mBuffer.submesh[subMeshIndex].vertexBuffer;
         const Vector3f* pNormalOut = (Vector3f *)vertexBuffer.vertexNormalBuffer->lock(HardwareBuffer::HBL_READ_ONLY);
         data->mUseVertexNormals = data->mUseVertexNormals && (pNormalOut != NULL);
 
         if(!data->mUseVertexNormals)
         {
-            static Vector3f zeroNormal(0, 0, 0);
+            static const Vector3f zeroNormal(0, 0, 0);
             pNormalOut = &zeroNormal;
         }
 

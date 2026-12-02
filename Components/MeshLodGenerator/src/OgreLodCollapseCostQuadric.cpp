@@ -52,13 +52,13 @@ namespace Ogre
 
     void LodCollapseCostQuadric::computeTrianglePlaneQuadric( LodData* data, size_t triangleID )
     {
-        LodData::Triangle& triangle = data->mTriangleList[triangleID];
+        const LodData::Triangle& triangle = data->mTriangleList[triangleID];
         Matrix4& quadric = mTrianglePlaneQuadricList[triangleID];
         Real plane[4];
         plane[0] = triangle.normal.x;
         plane[1] = triangle.normal.y;
         plane[2] = triangle.normal.z;
-        Vector3& v0 = triangle.vertex[0]->position;
+        const Vector3& v0 = triangle.vertex[0]->position;
         plane[3] = -v0.dotProduct(triangle.normal);
         for(int i=0;i<4;i++){
             for(int n=0;n<4;n++){
@@ -102,9 +102,9 @@ namespace Ogre
     {
         Matrix4& quadric = mVertexQuadricList[vertexID];
         quadric = Matrix4::ZERO;
-        LodData::Vertex& vertex = data->mVertexList[vertexID];
+        const LodData::Vertex& vertex = data->mVertexList[vertexID];
         for (const auto& t : vertex.triangles) {
-            size_t id = LodData::getVectorIDFromPointer(data->mTriangleList, t);
+            const size_t id = LodData::getVectorIDFromPointer(data->mTriangleList, t);
             quadric = quadric + mTrianglePlaneQuadricList[id];
         }
     }

@@ -48,7 +48,7 @@ namespace Ogre
                 }
             }
         } else {
-            std::pair<ProfileLookup::iterator, ProfileLookup::iterator> ret = mProfileLookup.equal_range(vertex);
+            const std::pair<ProfileLookup::iterator, ProfileLookup::iterator> ret = mProfileLookup.equal_range(vertex);
             for (auto& e : vertex->edges) {
                 e.collapseCost = LodData::UNINITIALIZED_COLLAPSE_COST;
                 for(ProfileLookup::iterator it = ret.first; it != ret.second; ++it){
@@ -75,11 +75,11 @@ namespace Ogre
         for(auto& p : mProfile){
             LodData::Vertex v;
             v.position = p.src;
-            LodData::UniqueVertexSet::iterator src = data->mUniqueVertexSet.find(&v);
+            const LodData::UniqueVertexSet::iterator src = data->mUniqueVertexSet.find(&v);
             OgreAssert(src != data->mUniqueVertexSet.end(), "Invalid vertex position in Lod profile");
             mHasProfile[LodData::getVectorIDFromPointer(data->mVertexList, *src)] = true;
             v.position = p.dst;
-            LodData::UniqueVertexSet::iterator dst = data->mUniqueVertexSet.find(&v);
+            const LodData::UniqueVertexSet::iterator dst = data->mUniqueVertexSet.find(&v);
             OgreAssert(dst != data->mUniqueVertexSet.end(), "Invalid vertex position in Lod profile");
             ProfiledEdge e;
             e.dst = *dst;

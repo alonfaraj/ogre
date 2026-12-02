@@ -74,7 +74,7 @@ namespace Ogre
         }
 
         // placeholder dummy
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
 
         for (size_t i = 0; i < submeshCount; i++) {
             createSubMeshLodIndexData(i, lodIndex, nullptr, 0, 0);
@@ -104,12 +104,12 @@ namespace Ogre
     inline void writeTriangle(LodData * data, size_t i)
     {
         if (data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].indexSize == 2) {
-            for (unsigned int m : data->mTriangleList[i].vertexID) {
+            for (const unsigned int m : data->mTriangleList[i].vertexID) {
                 *(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].buf.pshort++) =
                     static_cast<uint16>(m);
             }
         } else {
-            for (unsigned int m : data->mTriangleList[i].vertexID) {
+            for (const unsigned int m : data->mTriangleList[i].vertexID) {
                 *(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].buf.pint++) =
                     static_cast<uint32>(m);
             }
@@ -119,12 +119,12 @@ namespace Ogre
     inline void writeLine(LodData * data, size_t i)
     {
         if (data->mIndexBufferInfoList[data->mLineList[i].submeshID].indexSize == 2) {
-            for (unsigned int m : data->mLineList[i].vertexID) {
+            for (const unsigned int m : data->mLineList[i].vertexID) {
                 *(data->mIndexBufferInfoList[data->mLineList[i].submeshID].buf.pshort++) =
                     static_cast<uint16>(m);
             }
         } else {
-            for (unsigned int m : data->mLineList[i].vertexID) {
+            for (const unsigned int m : data->mLineList[i].vertexID) {
                 *(data->mIndexBufferInfoList[data->mLineList[i].submeshID].buf.pint++) =
                     static_cast<uint32>(m);
             }
@@ -135,12 +135,12 @@ namespace Ogre
     {
         std::vector<HardwareIndexBufferPtr> lockedBuffers;
 
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
 
         // Create buffers.
         for (size_t i = 0; i < submeshCount; i++) {
-            size_t indexCount = data->mIndexBufferInfoList[i].indexCount;
-            HardwareIndexBufferPtr indexBuffer = createIndexBuffer(indexCount);
+            const size_t indexCount = data->mIndexBufferInfoList[i].indexCount;
+            const HardwareIndexBufferPtr indexBuffer = createIndexBuffer(indexCount);
 
             createSubMeshLodIndexData(i, lodIndex, indexBuffer, 0, indexBuffer->getNumIndexes());
 
@@ -150,14 +150,14 @@ namespace Ogre
         }
 
         // Fill buffers.
-        size_t triangleCount = data->mTriangleList.size();
+        const size_t triangleCount = data->mTriangleList.size();
         for (size_t i = 0; i < triangleCount; i++) {
             if (!data->mTriangleList[i].isRemoved) {
                 assert(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].indexCount != 0);
                 writeTriangle(data, i);
             }
         }
-        size_t lineCount = data->mLineList.size();
+        const size_t lineCount = data->mLineList.size();
         for (size_t i = 0; i < lineCount; i++) {
             if (!data->mLineList[i].isRemoved) {
                 assert(data->mIndexBufferInfoList[data->mLineList[i].submeshID].indexCount != 0);
@@ -173,7 +173,7 @@ namespace Ogre
 
     void LodOutputProvider::bakeFirstPass(LodData* data, int lodIndex)
     {
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
         assert(mTriangleCacheList.size() == data->mTriangleList.size());
         assert(mLineCacheList.size() == data->mLineList.size());
         mLastIndexBufferID = lodIndex;
@@ -183,7 +183,7 @@ namespace Ogre
             data->mIndexBufferInfoList[i].prevOnlyIndexCount = 0;
         }
 
-        size_t triangleCount = mTriangleCacheList.size();
+        const size_t triangleCount = mTriangleCacheList.size();
         for (size_t i = 0; i < triangleCount; i++) {
             mTriangleCacheList[i].vertexChanged = false;
             if (!data->mTriangleList[i].isRemoved) {
@@ -193,7 +193,7 @@ namespace Ogre
             }
         }
 
-        size_t lineCount = mLineCacheList.size();
+        const size_t lineCount = mLineCacheList.size();
         for (size_t i = 0; i < lineCount; i++) {
             mLineCacheList[i].vertexChanged = false;
             if (!data->mLineList[i].isRemoved) {
@@ -207,7 +207,7 @@ namespace Ogre
     {
         std::vector<HardwareIndexBufferPtr> lockedBuffers;
 
-        size_t submeshCount = getSubMeshCount();
+        const size_t submeshCount = getSubMeshCount();
         assert(mTriangleCacheList.size() == data->mTriangleList.size());
         assert(mLineCacheList.size() == data->mLineList.size());
         assert(lodIndex > mLastIndexBufferID); // Implementation limitation
@@ -217,7 +217,7 @@ namespace Ogre
             assert(data->mIndexBufferInfoList[i].prevIndexCount >= data->mIndexBufferInfoList[i].indexCount);
             assert(data->mIndexBufferInfoList[i].prevIndexCount >= data->mIndexBufferInfoList[i].prevOnlyIndexCount);
 
-            HardwareIndexBufferPtr indexBuffer = createIndexBuffer(data->mIndexBufferInfoList[i].indexCount + data->mIndexBufferInfoList[i].prevOnlyIndexCount);
+            const HardwareIndexBufferPtr indexBuffer = createIndexBuffer(data->mIndexBufferInfoList[i].indexCount + data->mIndexBufferInfoList[i].prevOnlyIndexCount);
             lockedBuffers.push_back(indexBuffer);
 
             data->mIndexBufferInfoList[i].buf.pshort = (unsigned short*) indexBuffer->lock(HardwareBuffer::HBL_DISCARD);
@@ -234,7 +234,7 @@ namespace Ogre
         // Fill buffers.
         // Filling will be done in 3 parts.
         // 1. prevLod only indices.
-        size_t triangleCount = mTriangleCacheList.size();
+        const size_t triangleCount = mTriangleCacheList.size();
         for (size_t i = 0; i < triangleCount; i++) {
             if (mTriangleCacheList[i].vertexChanged) {
                 assert(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].prevIndexCount != 0);
@@ -242,30 +242,30 @@ namespace Ogre
                 assert(mTriangleCacheList[i].vertexID[1] != mTriangleCacheList[i].vertexID[2]);
                 assert(mTriangleCacheList[i].vertexID[2] != mTriangleCacheList[i].vertexID[0]);
                 if (data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].indexSize == 2) {
-                    for (unsigned int m : mTriangleCacheList[i].vertexID) {
+                    for (const unsigned int m : mTriangleCacheList[i].vertexID) {
                         *(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].buf.pshort++) =
                             static_cast<unsigned short>(m);
                     }
                 } else {
-                    for (unsigned int m : mTriangleCacheList[i].vertexID) {
+                    for (const unsigned int m : mTriangleCacheList[i].vertexID) {
                         *(data->mIndexBufferInfoList[data->mTriangleList[i].submeshID].buf.pint++) =
                             static_cast<unsigned int>(m);
                     }
                 }
             }
         }
-        size_t lineCount = mLineCacheList.size();
+        const size_t lineCount = mLineCacheList.size();
         for (size_t i = 0; i < lineCount; i++) {
             if (mLineCacheList[i].vertexChanged) {
                 assert(data->mIndexBufferInfoList[data->mLineList[i].submeshID].prevIndexCount != 0);
                 assert(mLineCacheList[i].vertexID[0] != mLineCacheList[i].vertexID[1]);
                 if (data->mIndexBufferInfoList[data->mLineList[i].submeshID].indexSize == 2) {
-                    for (unsigned int m : mLineCacheList[i].vertexID) {
+                    for (const unsigned int m : mLineCacheList[i].vertexID) {
                         *(data->mIndexBufferInfoList[data->mLineList[i].submeshID].buf.pshort++) =
                             static_cast<uint16>(m);
                     }
                 } else {
-                    for (unsigned int m : mLineCacheList[i].vertexID) {
+                    for (const unsigned int m : mLineCacheList[i].vertexID) {
                         *(data->mIndexBufferInfoList[data->mLineList[i].submeshID].buf.pint++) =
                             static_cast<uint32>(m);
                     }

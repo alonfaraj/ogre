@@ -40,7 +40,7 @@ namespace Ogre
 
     void LodOutputProviderBuffer::inject()
     {
-        ushort submeshCount = Math::uint16Cast(mBuffer.submesh.size());
+        const ushort submeshCount = Math::uint16Cast(mBuffer.submesh.size());
         OgreAssert(mMesh->getNumSubMeshes() == submeshCount, "");
         mMesh->removeLodLevels();
         for (unsigned short i = 0; i < submeshCount; i++) {
@@ -48,7 +48,7 @@ namespace Ogre
             typedef std::vector<IndexData> GenBuffers;
             GenBuffers& buffers = mBuffer.submesh[i].genIndexBuffers;
 
-            size_t buffCount = buffers.size();
+            const size_t buffCount = buffers.size();
             for (size_t n=0; n<buffCount;n++) {
                 auto& buff = buffers[n];
                 OgreAssert((int)buff.indexCount >= 0, "");

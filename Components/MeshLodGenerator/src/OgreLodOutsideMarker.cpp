@@ -81,7 +81,7 @@ void LodOutsideMarker::initHull()
         // Get 1. vertex: minimum y vertex
         Real miny = std::numeric_limits<Real>::max();
         for (auto& v : mVertexListOrig) {
-            Vector3& pos = v.position;
+            const Vector3& pos = v.position;
             if (pos.y < miny) {
                 miny = pos.y;
                 vertex[0] = &v;
@@ -94,7 +94,7 @@ void LodOutsideMarker::initHull()
         // Get 2. vertex: furthest from 1. vertex
         Real maxdist = 0.0;
         for (auto& v : mVertexListOrig) {
-            Real dist = vertex[0]->position.squaredDistance(v.position);
+            const Real dist = vertex[0]->position.squaredDistance(v.position);
             if (dist > maxdist) {
                 maxdist = dist;
                 vertex[1] = &v;
@@ -107,7 +107,7 @@ void LodOutsideMarker::initHull()
         // Get 3. vertex: furthest from 1. vertex and 2. vertex
         Real maxdist = 0.0;
         for (auto& v : mVertexListOrig) {
-            Real dist = getPointToLineSqraredDistance(vertex[0], vertex[1], &v);
+            const Real dist = getPointToLineSqraredDistance(vertex[0], vertex[1], &v);
             if (dist > maxdist) {
                 maxdist = dist;
                 vertex[2] = &v;
@@ -122,7 +122,7 @@ void LodOutsideMarker::initHull()
         Plane plane(vertex[0]->position, vertex[1]->position, vertex[2]->position);
         plane.normalise();
         for (auto& v : mVertexListOrig) {
-            Real dist = std::abs(plane.getDistance(v.position));
+            const Real dist = std::abs(plane.getDistance(v.position));
             if (dist > maxdist) {
                 maxdist = dist;
                 vertex[3] = &v;
@@ -167,8 +167,8 @@ void LodOutsideMarker::createTriangle( CHVertex* v1, CHVertex* v2, CHVertex* v3 
 
 Real LodOutsideMarker::getPointToLineSqraredDistance(CHVertex* x1, CHVertex* x2, CHVertex* p)
 {
-    Real up = ((x2->position - x1->position).crossProduct(x1->position - p->position)).squaredLength();
-    Real down = (x2->position - x1->position).squaredLength();
+    const Real up = ((x2->position - x1->position).crossProduct(x1->position - p->position)).squaredLength();
+    const Real down = (x2->position - x1->position).squaredLength();
     return up / down;
 }
 
@@ -189,7 +189,7 @@ LodOutsideMarker::CHVertex* LodOutsideMarker::getFurthestVertex(CHTriangle* tri)
         if (getOutsideData(&v)->isInsideHull) {
             continue;
         }
-        Real dist = plane.getDistance(v.position);
+        const Real dist = plane.getDistance(v.position);
         if (dist > furthestDistance) {
             furthestDistance = dist;
             furthestVertex = &v;
@@ -219,8 +219,8 @@ void LodOutsideMarker::getVisibleTriangles( const CHVertex* target, CHTrianglePL
         if (t.removed) {
             continue;
         }
-        Real dot1 = t.normal.dotProduct(t.vertex[0]->position);
-        Real dot2 = t.normal.dotProduct(target->position);
+        const Real dot1 = t.normal.dotProduct(t.vertex[0]->position);
+        const Real dot2 = t.normal.dotProduct(target->position);
         if(std::abs(dot2 - dot1) <= mEpsilon) {
             //Special case: The vertex is on the plane of the triangle
             //mVisibleTriangles.push_back(&*it);
@@ -266,7 +266,7 @@ bool LodOutsideMarker::isInsideTriangle(const Vector3& ptarget, const CHTriangle
     assert(!isSamePosition(p0, p1) && !isSamePosition(p1, p2) && !isSamePosition(p2, p0));
 
     {
-        Real d0 = pointToLineDir(ptarget, p0, p1, p2, n);
+        const Real d0 = pointToLineDir(ptarget, p0, p1, p2, n);
         if (std::abs(d0) <= mEpsilon){
             //Vertex is on the edge, so we need to compare length.
             return isInsideLine(ptarget, p0, p1);
@@ -275,7 +275,7 @@ bool LodOutsideMarker::isInsideTriangle(const Vector3& ptarget, const CHTriangle
     }
 
     {
-        Real d1 = pointToLineDir(ptarget, p1, p2, p0, n);
+        const Real d1 = pointToLineDir(ptarget, p1, p2, p0, n);
         if (std::abs(d1) <= mEpsilon){
             //Vertex is on the edge, so we need to compare length.
             return isInsideLine(ptarget, p1, p2);
@@ -288,7 +288,7 @@ bool LodOutsideMarker::isInsideTriangle(const Vector3& ptarget, const CHTriangle
     }
 
     {
-        Real d2 = pointToLineDir(ptarget, p2, p0, p1, n);
+        const Real d2 = pointToLineDir(ptarget, p2, p0, p1, n);
         if (std::abs(d2) <= mEpsilon){
             //Vertex is on the edge, so we need to compare length.
             return isInsideLine(ptarget, p2, p0);
@@ -318,11 +318,11 @@ bool LodOutsideMarker::isInsideLine( const Vector3& ptarget, const Vector3& p0, 
     // -ptarget is not p0 or p1
     // NOTE: We assume that the 3 points are on the same line!
 
-    Vector3 v1 = p1 - p0;
-    Vector3 v2 = ptarget - p0;
-    Real len1 = v1.squaredLength();
-    Real len2 = v2.squaredLength();
-    Real dot = v1.dotProduct(v2);
+    const Vector3 v1 = p1 - p0;
+    const Vector3 v2 = ptarget - p0;
+    const Real len1 = v1.squaredLength();
+    const Real len2 = v2.squaredLength();
+    const Real dot = v1.dotProduct(v2);
     return isSamePosition(ptarget, p1) || (
         dot > 0.0 // Same direction
         && len1 > len2); // Shorter
@@ -340,7 +340,7 @@ void LodOutsideMarker::getHorizon( const CHTrianglePList& tri, CHEdgeList& horiz
     // inside edges are twice in the edge list, because it was added by 2 triangles.
     assert(!horizon.empty());
     std::sort(horizon.begin(), horizon.end());
-    size_t end = horizon.size();
+    const size_t end = horizon.size();
     size_t first = 0;
     size_t last = 0;
     size_t result = 0;
@@ -348,7 +348,7 @@ void LodOutsideMarker::getHorizon( const CHTrianglePList& tri, CHEdgeList& horiz
     while (++first != end) {
         if (!(horizon[result] == horizon[first])) {
             if (!(horizon[last] == horizon[first])) {
-                size_t dist = first - last;
+                const size_t dist = first - last;
                 if (dist == 1) {
                     horizon[result++] = horizon[last];
                 }
@@ -418,7 +418,7 @@ Ogre::MeshPtr LodOutsideMarker::createConvexHullMesh(const String& meshName, con
     // Convex hull can't be empty!
     assert(!mHull.empty());
 
-    MeshPtr mesh = MeshManager::getSingleton().createManual(meshName, resourceGroupName, NULL);
+    const MeshPtr mesh = MeshManager::getSingleton().createManual(meshName, resourceGroupName, NULL);
     SubMesh* subMesh = mesh->createSubMesh();
 
     std::vector<float> vertexBuffer;
@@ -454,7 +454,7 @@ Ogre::MeshPtr LodOutsideMarker::createConvexHullMesh(const String& meshName, con
 
     /// Allocate vertex buffer of the requested number of vertices (vertexCount)
     /// and bytes per vertex (offset)
-    HardwareVertexBufferSharedPtr vbuf =
+    const HardwareVertexBufferSharedPtr vbuf =
         HardwareBufferManager::getSingleton().createVertexBuffer(
         offset, mesh->sharedVertexData->vertexCount, HardwareBuffer::HBU_STATIC_WRITE_ONLY);
     /// Upload the vertex data to the card
@@ -465,7 +465,7 @@ Ogre::MeshPtr LodOutsideMarker::createConvexHullMesh(const String& meshName, con
     bind->setBinding(0, vbuf);
 
     /// Allocate index buffer of the requested number of vertices (ibufCount)
-    HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
+    const HardwareIndexBufferSharedPtr ibuf = HardwareBufferManager::getSingleton().
         createIndexBuffer(
         HardwareIndexBuffer::IT_16BIT,
         indexBuffer.size(),

@@ -36,7 +36,7 @@ namespace Ogre
         LodOutputProvider::prepare(data);
 
         mMesh->removeLodLevels();
-        size_t submeshCount = mMesh->getNumSubMeshes();
+        const size_t submeshCount = mMesh->getNumSubMeshes();
 
         // Create buffers.
         for (size_t i = 0; i < submeshCount; i++) {

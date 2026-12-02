@@ -34,7 +34,7 @@ namespace Ogre
     {
         while (data->mCollapseCostHeap.size() > static_cast<size_t>(vertexCountLimit))
         {
-            LodData::CollapseCostHeap::iterator nextVertex = data->mCollapseCostHeap.begin();
+            const LodData::CollapseCostHeap::iterator nextVertex = data->mCollapseCostHeap.begin();
             if (nextVertex->first < collapseCostLimit)
             {
                 mLastReducedVertex = nextVertex->second;
@@ -210,7 +210,7 @@ namespace Ogre
                 // 3. Remove references/pointers to this triangle and mark as removed.
 
                 // 1. task
-                unsigned int srcID = t->getVertexID(src);
+                const unsigned int srcID = t->getVertexID(src);
                 if (!hasSrcID(srcID, t->submeshID)) {
                     tmpCollapsedEdges.push_back(CollapsedEdge());
                     tmpCollapsedEdges.back().srcID = srcID;
@@ -239,7 +239,7 @@ namespace Ogre
                 // 3. Remove references/pointers to this line and mark as removed.
 
                 // 1. task
-                unsigned int srcID = l->getVertexID(src);
+                const unsigned int srcID = l->getVertexID(src);
                 if (!hasSrcID(srcID, l->submeshID)) {
                     tmpCollapsedEdges.push_back(CollapsedEdge());
                     tmpCollapsedEdges.back().srcID = srcID;
@@ -263,8 +263,8 @@ namespace Ogre
                 // 2. Move along the selected edge.
 
                 // 1. task
-                unsigned int srcID = t->getVertexID(src);
-                size_t id = findDstID(srcID, t->submeshID);
+                const unsigned int srcID = t->getVertexID(src);
+                const size_t id = findDstID(srcID, t->submeshID);
                 if (id == std::numeric_limits<size_t>::max()) {
                     // Not found any edge to move along.
                     // Destroy the triangle.
@@ -273,7 +273,7 @@ namespace Ogre
                     removeTriangleFromEdges(t, src);
                     continue;
                 }
-                unsigned int dstID = tmpCollapsedEdges[id].dstID;
+                const unsigned int dstID = tmpCollapsedEdges[id].dstID;
 
                 // 2. task
                 replaceVertexID(t, srcID, dstID, dst);
@@ -296,8 +296,8 @@ namespace Ogre
                 // 2. Move along the selected edge.
 
                 // 1. task
-                unsigned int srcID = l->getVertexID(src);
-                size_t id = findDstID(srcID, l->submeshID);
+                const unsigned int srcID = l->getVertexID(src);
+                const size_t id = findDstID(srcID, l->submeshID);
                 if (id == std::numeric_limits<size_t>::max()) {
                     // Not found any edge to move along.
                     // Destroy the triangle.
@@ -306,7 +306,7 @@ namespace Ogre
                     removeLine(l, src);
                     continue;
                 }
-                unsigned int dstID = tmpCollapsedEdges[id].dstID;
+                const unsigned int dstID = tmpCollapsedEdges[id].dstID;
 
                 // 2. task
                 replaceVertexID(l, srcID, dstID, dst);
