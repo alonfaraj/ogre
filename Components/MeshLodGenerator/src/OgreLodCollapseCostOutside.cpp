@@ -33,7 +33,7 @@ namespace Ogre
     LodCollapseCostOutside::LodCollapseCostOutside( LodCollapseCostPtr costCalculator, Real outsideWeight, Real outsideWalkAngle ) :
         mOutsideWeight(outsideWeight),
         mOutsideWalkAngle(outsideWalkAngle),
-        mCostCalculator(costCalculator),
+        mCostCalculator(std::move(costCalculator)),
         mOutsideMarker(NULL)
     {
     }

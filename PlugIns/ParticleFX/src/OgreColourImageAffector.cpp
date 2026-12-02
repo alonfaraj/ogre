@@ -107,7 +107,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ColourImageAffector::setImageAdjust(String name)
     {
-        mColourImageName = name;
+        mColourImageName = std::move(name);
         mColourImageLoaded = false;
     }
     //-----------------------------------------------------------------------

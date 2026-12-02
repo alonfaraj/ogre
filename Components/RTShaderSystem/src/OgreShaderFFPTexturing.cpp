@@ -474,7 +474,7 @@ void FFPTexturing::addPSBlendInvocations(Function* psMain,
         break;
     case LBX_BLEND_TEXTURE_ALPHA:
         stage.callBuiltin("mix",
-                          {In(arg2).mask(mask), In(arg1).mask(mask), In(texel).w(), Out(mPSOutDiffuse).mask(mask)});
+                          {In(arg2).mask(mask), In(arg1).mask(mask), In(std::move(texel)).w(), Out(mPSOutDiffuse).mask(mask)});
         break;
     case LBX_BLEND_CURRENT_ALPHA:
         stage.callBuiltin(

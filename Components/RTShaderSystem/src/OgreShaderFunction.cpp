@@ -456,13 +456,13 @@ void Function::addOutputParameter(ParameterPtr parameter)
 //-----------------------------------------------------------------------------
 void Function::deleteInputParameter(ParameterPtr parameter)
 {
-    deleteParameter(mInputParameters, parameter);
+    deleteParameter(mInputParameters, std::move(parameter));
 }
 
 //-----------------------------------------------------------------------------
 void Function::deleteOutputParameter(ParameterPtr parameter)
 {
-    deleteParameter(mOutputParameters, parameter);
+    deleteParameter(mOutputParameters, std::move(parameter));
 }
 
 //-----------------------------------------------------------------------------
