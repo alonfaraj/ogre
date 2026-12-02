@@ -105,7 +105,7 @@ static Intersection intersect( const Ray &one, const AxisAlignedBox &two )
     {
         if( i!= whichPlane )
         {
-            float f = origin[i] + maxT[whichPlane] * dir[i];
+            const float f = origin[i] + maxT[whichPlane] * dir[i];
             if ( f < (twoMin[i] - 0.00001f) ||
                     f > (twoMax[i] +0.00001f ) )
             {
@@ -130,9 +130,9 @@ static Intersection intersect( const PlaneBoundedVolume &one, const AxisAlignedB
     if (two.isInfinite()) return INTERSECT;
 
     // Get centre of the box
-    Vector3 centre = two.getCenter();
+    const Vector3 centre = two.getCenter();
     // Get the half-size of the box
-    Vector3 halfSize = two.getHalfSize();
+    const Vector3 halfSize = two.getHalfSize();
 
     // For each plane, see if all points are on the negative side
     // If so, object is not visible.
@@ -145,7 +145,7 @@ static Intersection intersect( const PlaneBoundedVolume &one, const AxisAlignedB
     {
         const Plane& plane = *i;
 
-        Plane::Side side = plane.getSide(centre, halfSize);
+        const Plane::Side side = plane.getSide(centre, halfSize);
         if(side == one.outside)
                 return OUTSIDE;
         if(side == Plane::BOTH_SIDE)
@@ -187,7 +187,7 @@ static Intersection intersect( const AxisAlignedBox &one, const AxisAlignedBox &
         return OUTSIDE;
     }
 
-    bool full = ( insideMin.x > outsideMin.x &&
+    const bool full = ( insideMin.x > outsideMin.x &&
                   insideMin.y > outsideMin.y &&
                   insideMin.z > outsideMin.z &&
                   insideMax.x < outsideMax.x &&
@@ -221,8 +221,8 @@ static Intersection intersect( const Sphere &one, const AxisAlignedBox &two )
 
     float s, d = 0;
 
-    Vector3 mndistance = ( twoMin - scenter );
-    Vector3 mxdistance = ( twoMax - scenter );
+    const Vector3 mndistance = ( twoMin - scenter );
+    const Vector3 mxdistance = ( twoMax - scenter );
 
     if ( mndistance.squaredLength() < sradius &&
             mxdistance.squaredLength() < sradius )
@@ -248,7 +248,7 @@ static Intersection intersect( const Sphere &one, const AxisAlignedBox &two )
 
     }
 
-    bool partial = ( d <= sradius );
+    const bool partial = ( d <= sradius );
 
     if ( !partial )
     {
@@ -275,7 +275,7 @@ unsigned long OctreeSceneManager::mColors[ 8 ] = {white, white, white, white, wh
 OctreeSceneManager::OctreeSceneManager(const String& name) : SceneManager(name)
 {
     AxisAlignedBox b( -10000, -10000, -10000, 10000, 10000, 10000 );
-    int depth = 8; 
+    const int depth = 8; 
     mOctree = 0;
     init( b, depth );
 }
@@ -305,9 +305,9 @@ void OctreeSceneManager::init( AxisAlignedBox &box, int depth )
 
     mOctree -> mBox = box;
 
-    Vector3 min = box.getMinimum();
+    const Vector3 min = box.getMinimum();
 
-    Vector3 max = box.getMaximum();
+    const Vector3 max = box.getMaximum();
 
     mOctree -> mHalfSize = ( max - min ) / 2;
 
@@ -316,7 +316,7 @@ void OctreeSceneManager::init( AxisAlignedBox &box, int depth )
 
     mNumObjects = 0;
 
-    Vector3 v( 1.5, 1.5, 1.5 );
+    const Vector3 v( 1.5, 1.5, 1.5 );
 
     mScaleFactor.setScale( v );
 
@@ -621,7 +621,7 @@ void OctreeSceneManager::walkOctree( OctreeCamera *camera, RenderQueue *queue,
         }
 
         Octree* child;
-        bool childfoundvisible = (v == OctreeCamera::FULL);
+        const bool childfoundvisible = (v == OctreeCamera::FULL);
         if ( (child = octant -> mChildren[ 0 ][ 0 ][ 0 ]) != 0 )
             walkOctree( camera, queue, child, visibleBounds, childfoundvisible, onlyShadowCasters );
 
@@ -659,7 +659,7 @@ static void _findNodes( const AxisAlignedBox &t, std::list< SceneNode * > &list,
         AxisAlignedBox obox;
         octant -> _getCullBounds( &obox );
 
-        Intersection isect = intersect( t, obox );
+        const Intersection isect = intersect( t, obox );
 
         if ( isect == OUTSIDE )
             return ;
@@ -683,7 +683,7 @@ static void _findNodes( const AxisAlignedBox &t, std::list< SceneNode * > &list,
 
             else
             {
-                Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                 if ( nsect != OUTSIDE )
                 {
@@ -732,7 +732,7 @@ static void _findNodes( const Sphere &t, std::list< SceneNode * > &list, SceneNo
         AxisAlignedBox obox;
         octant -> _getCullBounds( &obox );
 
-        Intersection isect = intersect( t, obox );
+        const Intersection isect = intersect( t, obox );
 
         if ( isect == OUTSIDE )
             return ;
@@ -756,7 +756,7 @@ static void _findNodes( const Sphere &t, std::list< SceneNode * > &list, SceneNo
 
             else
             {
-                Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                 if ( nsect != OUTSIDE )
                 {
@@ -806,7 +806,7 @@ static void _findNodes( const PlaneBoundedVolume &t, std::list< SceneNode * > &l
         AxisAlignedBox obox;
         octant -> _getCullBounds( &obox );
 
-        Intersection isect = intersect( t, obox );
+        const Intersection isect = intersect( t, obox );
 
         if ( isect == OUTSIDE )
             return ;
@@ -830,7 +830,7 @@ static void _findNodes( const PlaneBoundedVolume &t, std::list< SceneNode * > &l
 
             else
             {
-                Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                 if ( nsect != OUTSIDE )
                 {
@@ -879,7 +879,7 @@ static void _findNodes( const Ray &t, std::list< SceneNode * > &list, SceneNode 
         AxisAlignedBox obox;
         octant -> _getCullBounds( &obox );
 
-        Intersection isect = intersect( t, obox );
+        const Intersection isect = intersect( t, obox );
 
         if ( isect == OUTSIDE )
             return ;
@@ -903,7 +903,7 @@ static void _findNodes( const Ray &t, std::list< SceneNode * > &list, SceneNode 
 
             else
             {
-                Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                 if ( nsect != OUTSIDE )
                 {
@@ -1004,7 +1004,7 @@ bool OctreeSceneManager::setOption( const String & key, const void * val )
     {
         mMaxDepth = * static_cast < const int * > ( val );
         // copy the box since resize will delete mOctree and reference won't work
-        AxisAlignedBox box = mOctree->mBox;
+        const AxisAlignedBox box = mOctree->mBox;
         resize(box);
         return true;
     }

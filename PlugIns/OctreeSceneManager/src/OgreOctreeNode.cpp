@@ -140,12 +140,12 @@ bool OctreeNode::_isIn( AxisAlignedBox &box )
     if (box.isInfinite())
         return true;
 
-    Vector3 center = _getWorldAABB().getMaximum().midPoint( _getWorldAABB().getMinimum() );
+    const Vector3 center = _getWorldAABB().getMaximum().midPoint( _getWorldAABB().getMinimum() );
 
-    Vector3 bmin = box.getMinimum();
-    Vector3 bmax = box.getMaximum();
+    const Vector3 bmin = box.getMinimum();
+    const Vector3 bmax = box.getMaximum();
 
-    bool centre = ( bmax > center && bmin < center );
+    const bool centre = ( bmax > center && bmin < center );
     if (!centre)
         return false;
 
@@ -153,8 +153,8 @@ bool OctreeNode::_isIn( AxisAlignedBox &box )
     // enough to require being moved up into parent. When added, bboxes would
     // end up in parent due to cascade but when updating need to deal with
     // bbox growing too large for this child
-    Vector3 octreeSize = bmax - bmin;
-    Vector3 nodeSize = _getWorldAABB().getMaximum() - _getWorldAABB().getMinimum();
+    const Vector3 octreeSize = bmax - bmin;
+    const Vector3 nodeSize = _getWorldAABB().getMaximum() - _getWorldAABB().getMinimum();
     return nodeSize < octreeSize;
 
 }

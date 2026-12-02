@@ -257,7 +257,7 @@ void PortalBase::updateDerivedValues(void) const
             mCurrentHomeZone->setPortalsUpdated(true);
         }
         // save world transform
-        Affine3 transform = mParentNode->_getFullTransform();
+        const Affine3 transform = mParentNode->_getFullTransform();
         // save off the current DerivedCP
         mPrevDerivedCP = mDerivedCP;
         mDerivedCP = transform * mLocalCP;
@@ -570,12 +570,12 @@ bool PortalBase::intersects(const Ray& ray )
             // all 4 cross products have vectors pointing in the same direction, then the
             // intersection point is within the portal, otherwise it is outside.
 
-            std::pair<bool, Real> result = ray.intersects(mDerivedPlane);
+            const std::pair<bool, Real> result = ray.intersects(mDerivedPlane);
 
             if (result.first == true)
             {
                 // the ray intersects the plane, now walk around the edges 
-                Vector3 isect = ray.getPoint(result.second);
+                const Vector3 isect = ray.getPoint(result.second);
                 Vector3 cross, vect1, vect2;
                 Vector3 cross2, vect3, vect4;
                 vect1 = mDerivedCorners[1] - mDerivedCorners[0];
@@ -613,12 +613,12 @@ bool PortalBase::intersects(const Ray& ray )
         {
             AxisAlignedBox aabb;
             aabb.setExtents(mDerivedCorners[0], mDerivedCorners[1]);
-            std::pair<bool, Real> result = ray.intersects(aabb);
+            const std::pair<bool, Real> result = ray.intersects(aabb);
             return result.first;
         }
         else // sphere
         {
-            std::pair<bool, Real> result = ray.intersects(mDerivedSphere);
+            const std::pair<bool, Real> result = ray.intersects(mDerivedSphere);
             return result.first;
         }
     }
@@ -663,7 +663,7 @@ PortalBase::PortalIntersectResult PortalBase::intersects(PCZSceneNode* pczsn)
                     // safety check - make sure the node has at least one dimension which is
                     // small enough to fit through the portal! (avoid the "elephant fitting 
                     // through a mouse hole" case)
-                    Vector3 nodeHalfVector = pczsn->_getWorldAABB().getHalfSize();
+                    const Vector3 nodeHalfVector = pczsn->_getWorldAABB().getHalfSize();
                     Vector3 portalBox = Vector3(mDerivedRadius, mDerivedRadius, mDerivedRadius);
                     portalBox.makeFloor(nodeHalfVector);
                     if (portalBox.x < mDerivedRadius)
@@ -704,7 +704,7 @@ PortalBase::PortalIntersectResult PortalBase::intersects(PCZSceneNode* pczsn)
             AxisAlignedBox aabb;
             aabb.setExtents(mDerivedCorners[0], mDerivedCorners[1]);
             //bool previousInside = aabb.contains(pczsn->getPrevPosition());
-            bool currentInside = aabb.contains(pczsn->_getDerivedPosition());
+            const bool currentInside = aabb.contains(pczsn->_getDerivedPosition());
             if (mDirection == Vector3::UNIT_Z)
             {
                 // portal norm is "outward" pointing, look for going from outside to inside
@@ -732,7 +732,7 @@ PortalBase::PortalIntersectResult PortalBase::intersects(PCZSceneNode* pczsn)
                 // now check if the intersection between the two is not the same as the
                 // full node aabb, if so, then this means that the node is not fully "contained"
                 // which is what we are looking for.
-                AxisAlignedBox overlap = aabb.intersection(pczsn->_getWorldAABB());
+                const AxisAlignedBox overlap = aabb.intersection(pczsn->_getWorldAABB());
                 if (overlap != pczsn->_getWorldAABB())
                 {
                     return PortalBase::INTERSECT_NO_CROSS;
@@ -745,8 +745,8 @@ PortalBase::PortalIntersectResult PortalBase::intersects(PCZSceneNode* pczsn)
             // for spheres we check if the center point went from being inside to being outside
             // the sphere surface (or vice versa) for crossing.  
             //Real previousDistance2 = mPrevDerivedCP.squaredDistance(pczsn->getPrevPosition());
-            Real currentDistance2 = mDerivedCP.squaredDistance(pczsn->_getDerivedPosition());
-            Real mDerivedRadius2 = mDerivedRadius * mDerivedRadius;
+            const Real currentDistance2 = mDerivedCP.squaredDistance(pczsn->_getDerivedPosition());
+            const Real mDerivedRadius2 = mDerivedRadius * mDerivedRadius;
             if (mDirection == Vector3::UNIT_Z)
             {
                 // portal norm is "outward" pointing, look for going from outside to inside 
@@ -814,7 +814,7 @@ bool PortalBase::crossedPortal(const PortalBase* otherPortal)
                     AxisAlignedBox aabb;
                     aabb.setExtents(otherPortal->getDerivedCorner(0), otherPortal->getDerivedCorner(1));
                     //bool previousInside = aabb.contains(mPrevDerivedCP);
-                    bool currentInside = aabb.contains(mDerivedCP);
+                    const bool currentInside = aabb.contains(mDerivedCP);
                     if (otherPortal->getDerivedDirection() == Vector3::UNIT_Z)
                     {
                         // portal norm is "outward" pointing, look for going from outside to inside
@@ -840,8 +840,8 @@ bool PortalBase::crossedPortal(const PortalBase* otherPortal)
                     // for spheres we check if the center point went from being inside to being outside
                     // the sphere surface (or vice versa) for crossing.  
                     //Real previousDistance2 = mPrevDerivedCP.squaredDistance(otherPortal->getPrevDerivedCP());
-                    Real currentDistance2 = mDerivedCP.squaredDistance(otherPortal->getDerivedCP());
-                    Real mDerivedRadius2 = Math::Sqr(otherPortal->getDerivedRadius());
+                    const Real currentDistance2 = mDerivedCP.squaredDistance(otherPortal->getDerivedCP());
+                    const Real mDerivedRadius2 = Math::Sqr(otherPortal->getDerivedRadius());
                     if (otherPortal->getDerivedDirection() == Vector3::UNIT_Z)
                     {
                         // portal norm is "outward" pointing, look for going from outside to inside 
@@ -936,7 +936,7 @@ bool PortalBase::needUpdate()
 const Capsule& PortalBase::getCapsule() const
 {
     PCZSceneNode* pczNode = (PCZSceneNode*)mParentNode;
-    bool justStoppedMoving = mWasMoved && (pczNode && !pczNode->isMoved());
+    const bool justStoppedMoving = mWasMoved && (pczNode && !pczNode->isMoved());
     if (!mDerivedUpToDate || justStoppedMoving)
     {
         updateDerivedValues();
@@ -949,7 +949,7 @@ const Capsule& PortalBase::getCapsule() const
 const AxisAlignedBox& PortalBase::getAAB()
 {
     PCZSceneNode* pczNode = (PCZSceneNode*)mParentNode;
-    bool justStoppedMoving = mWasMoved && (pczNode && !pczNode->isMoved());
+    const bool justStoppedMoving = mWasMoved && (pczNode && !pczNode->isMoved());
     if (!mDerivedUpToDate || justStoppedMoving)
     {
         updateDerivedValues();
@@ -964,7 +964,7 @@ PortalBase::PORTAL_TYPE PortalBaseFactory::getPortalType(const NameValuePairList
 {
     if (params)
     {
-        NameValuePairList::const_iterator ni = params->find("type");
+        const NameValuePairList::const_iterator ni = params->find("type");
         if (ni != params->end())
         {
             if (ni->second == "Quad") return PortalBase::PORTAL_TYPE_QUAD;

@@ -52,7 +52,7 @@ namespace Ogre
         mZoneTypeName = "ZoneType_Octree";
         // init octree
         AxisAlignedBox b( -10000, -10000, -10000, 10000, 10000, 10000 );
-        int depth = 8; 
+        const int depth = 8; 
         mOctree = 0;
         init( b, depth );
     }
@@ -228,7 +228,7 @@ namespace Ogre
             if (p != ignorePortal)
             {
                 // calculate the direction vector from light to portal
-                Vector3 lightToPortal = p->getDerivedCP() - light->getDerivedPosition();
+                const Vector3 lightToPortal = p->getDerivedCP() - light->getDerivedPosition();
                 if (portalFrustum->isVisible(p))
                 {
                     // portal is facing the light, but some light types need to
@@ -342,9 +342,9 @@ namespace Ogre
         for ( PortalList::iterator it = mPortals.begin(); it != mPortals.end(); ++it )
         {
             Portal * p = *it;
-            bool portalNeedUpdate = p->needUpdate();
+            const bool portalNeedUpdate = p->needUpdate();
 
-            Real pRadius = p->getDerivedRadius();
+            const Real pRadius = p->getDerivedRadius();
 
             // First we check against portals in the SAME zone (and only if they have a 
             // target zone different from the home zone)
@@ -505,7 +505,7 @@ namespace Ogre
         {
             portal = *pi;
 
-            Portal::PortalIntersectResult pir = portal->intersects(pczsn);
+            const Portal::PortalIntersectResult pir = portal->intersects(pczsn);
             switch (pir)
             {
             default:
@@ -619,7 +619,7 @@ namespace Ogre
         // whenever we get a portal in the main loop, we can be sure that it is not
         // occluded by AntiPortal. So we do traversal right there and then.
         // This is because the portal list has been sorted.
-        size_t sortedPortalListCount = sortedPortalList.size();
+        const size_t sortedPortalListCount = sortedPortalList.size();
         for (size_t i = 0; i < sortedPortalListCount; ++i)
         {
             PortalBase* portalBase = sortedPortalList[i];
@@ -629,7 +629,7 @@ namespace Ogre
             {
                 Portal* portal = static_cast<Portal*>(portalBase);
                 // portal is visible. Add the portal as extra culling planes to camera
-                int planes_added = camera->addPortalCullingPlanes(portal);
+                const int planes_added = camera->addPortalCullingPlanes(portal);
                 // tell target zone it's visible this frame
                 portal->getTargetZone()->setLastVisibleFrame(mLastVisibleFrame);
                 portal->getTargetZone()->setLastVisibleFromCamera(camera);
@@ -651,7 +651,7 @@ namespace Ogre
             {
                 // this is an anti portal. So we use it to test preceding portals in the list.
                 AntiPortal* antiPortal = static_cast<AntiPortal*>(portalBase);
-                int planes_added = antiPortalFrustum.addPortalCullingPlanes(antiPortal);
+                const int planes_added = antiPortalFrustum.addPortalCullingPlanes(antiPortal);
 
                 for (size_t j = i + 1; j < sortedPortalListCount; ++j)
                 {
@@ -747,7 +747,7 @@ namespace Ogre
             }
 
             Octree* child;
-            bool childfoundvisible = (v == PCZCamera::FULL);
+            const bool childfoundvisible = (v == PCZCamera::FULL);
             if ( (child = octant -> mChildren[ 0 ][ 0 ][ 0 ]) != 0 )
                 walkOctree( camera, visibleNodeList, queue, child, visibleBounds, childfoundvisible, onlyShadowCasters, displayNodes, showBoundingBoxes );
 
@@ -808,7 +808,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -859,7 +859,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -910,7 +910,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -940,7 +940,7 @@ namespace Ogre
         // if this zone has an enclosure, check against the enclosure AABB first
         if (mEnclosureNode)
         {
-            std::pair<bool, Real> nsect = t.intersects(mEnclosureNode->_getWorldAABB());
+            const std::pair<bool, Real> nsect = t.intersects(mEnclosureNode->_getWorldAABB());
             if (!nsect.first)
             {
                 // AABB of zone does not intersect t, just return.
@@ -962,7 +962,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -1029,9 +1029,9 @@ namespace Ogre
 
         mOctree -> mBox = box;
 
-        Vector3 min = box.getMinimum();
+        const Vector3 min = box.getMinimum();
 
-        Vector3 max = box.getMaximum();
+        const Vector3 max = box.getMaximum();
 
         mOctree -> mHalfSize = ( max - min ) / 2;
     }
@@ -1082,7 +1082,7 @@ namespace Ogre
         {
             mMaxDepth = * static_cast < const int * > ( val );
             // copy the box since resize will delete mOctree and reference won't work
-            AxisAlignedBox box = mOctree->mBox;
+            const AxisAlignedBox box = mOctree->mBox;
             resize(box);
             return true;
         }
@@ -1278,12 +1278,12 @@ namespace Ogre
         if (box.isInfinite())
             return true;
 
-        Vector3 center = mAssociatedNode->_getWorldAABB().getMaximum().midPoint( mAssociatedNode->_getWorldAABB().getMinimum() );
+        const Vector3 center = mAssociatedNode->_getWorldAABB().getMaximum().midPoint( mAssociatedNode->_getWorldAABB().getMinimum() );
 
-        Vector3 bmin = box.getMinimum();
-        Vector3 bmax = box.getMaximum();
+        const Vector3 bmin = box.getMinimum();
+        const Vector3 bmax = box.getMaximum();
 
-        bool centre = ( bmax > center && bmin < center );
+        const bool centre = ( bmax > center && bmin < center );
         if (!centre)
             return false;
 
@@ -1291,8 +1291,8 @@ namespace Ogre
         // enough to require being moved up into parent. When added, bboxes would
         // end up in parent due to cascade but when updating need to deal with
         // bbox growing too large for this child
-        Vector3 octreeSize = bmax - bmin;
-        Vector3 nodeSize = mAssociatedNode->_getWorldAABB().getMaximum() - mAssociatedNode->_getWorldAABB().getMinimum();
+        const Vector3 octreeSize = bmax - bmin;
+        const Vector3 nodeSize = mAssociatedNode->_getWorldAABB().getMaximum() - mAssociatedNode->_getWorldAABB().getMinimum();
         return nodeSize < octreeSize;
     }
 

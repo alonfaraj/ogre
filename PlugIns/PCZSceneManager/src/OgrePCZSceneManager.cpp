@@ -156,7 +156,7 @@ namespace Ogre
         }
 
         // remove the portal from the master portal list
-        PortalList::iterator it = std::find( mPortals.begin(), mPortals.end(), p );
+        const PortalList::iterator it = std::find( mPortals.begin(), mPortals.end(), p );
         if (it != mPortals.end())
         {
             mPortals.erase(it);
@@ -229,7 +229,7 @@ namespace Ogre
         }
 
         // remove the portal from the master portal list
-        AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), p);
+        const AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), p);
         if (it != mAntiPortals.end()) mAntiPortals.erase(it);
 
         // delete the portal instance
@@ -891,7 +891,7 @@ namespace Ogre
                         // Just see if the lights attenuation range is within the frustum
                         lightInfo.range = l->getAttenuationRange();
                         lightInfo.position = l->getDerivedPosition();
-                        Sphere sphere(lightInfo.position, lightInfo.range);
+                        const Sphere sphere(lightInfo.position, lightInfo.range);
                         if (camera->isVisible(sphere))
                         {
                             mTestLightInfos.push_back(lightInfo);
@@ -1003,11 +1003,11 @@ namespace Ogre
 
         // if we are re-rendering the scene again with the same camera, we can just use the cache.
         // this helps post processing compositors.
-        unsigned long frameCount = Root::getSingleton().getNextFrameNumber();
+        const unsigned long frameCount = Root::getSingleton().getNextFrameNumber();
         if (mLastActiveCamera == cam && mFrameCount == frameCount)
         {
             RenderQueue* queue = getRenderQueue();
-            size_t count = mVisible.size();
+            const size_t count = mVisible.size();
             for (size_t i = 0; i < count; ++i)
             {
                 ((PCZSceneNode*)mVisible[i])->_addToRenderQueue(

@@ -79,7 +79,7 @@ namespace Ogre
     */
     bool PCZLight::affectsZone(PCZone * zone)
     {
-        ZoneList::iterator it = std::find(affectedZonesList.begin(), affectedZonesList.end(), zone);
+        const ZoneList::iterator it = std::find(affectedZonesList.begin(), affectedZonesList.end(), zone);
         if (it == affectedZonesList.end())
         {
             // not in the affectedZonesList
@@ -135,14 +135,14 @@ namespace Ogre
         // the light then add the target zone of the portal to the list of
         // affected zones and recurse into the target zone
         static PCZFrustum portalFrustum;
-        Vector3 v = getDerivedPosition();
+        const Vector3 v = getDerivedPosition();
         portalFrustum.setOrigin(v);
         homeZone->_checkLightAgainstPortals(this, frameCount, &portalFrustum, 0);
     }
     //-----------------------------------------------------------------------
     void PCZLight::removeZoneFromAffectedZonesList(PCZone * zone)
     {
-        ZoneList::iterator it = std::find(affectedZonesList.begin(), affectedZonesList.end(), zone);
+        const ZoneList::iterator it = std::find(affectedZonesList.begin(), affectedZonesList.end(), zone);
 
         if (it != affectedZonesList.end())
         {

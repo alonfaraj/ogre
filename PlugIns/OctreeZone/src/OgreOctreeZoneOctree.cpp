@@ -107,7 +107,7 @@ namespace Ogre
         {
             if( i!= whichPlane )
             {
-                float f = origin[i] + maxT[whichPlane] * dir[i];
+                const float f = origin[i] + maxT[whichPlane] * dir[i];
                 if ( f < (twoMin[i] - 0.00001f) ||
                         f > (twoMax[i] +0.00001f ) )
                 {
@@ -131,9 +131,9 @@ namespace Ogre
         if (two.isInfinite()) return INTERSECT;
 
         // Get centre of the box
-        Vector3 centre = two.getCenter();
+        const Vector3 centre = two.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = two.getHalfSize();
+        const Vector3 halfSize = two.getHalfSize();
 
         // For each plane, see if all points are on the negative side
         // If so, object is not visible.
@@ -146,7 +146,7 @@ namespace Ogre
         {
             const Plane& plane = *i;
 
-            Plane::Side side = plane.getSide(centre, halfSize);
+            const Plane::Side side = plane.getSide(centre, halfSize);
             if(side == one.outside)
                     return OUTSIDE;
             if(side == Plane::BOTH_SIDE)
@@ -187,7 +187,7 @@ namespace Ogre
             return OUTSIDE;
         }
 
-        bool full = ( insideMin.x > outsideMin.x &&
+        const bool full = ( insideMin.x > outsideMin.x &&
                     insideMin.y > outsideMin.y &&
                     insideMin.z > outsideMin.z &&
                     insideMax.x < outsideMax.x &&
@@ -220,8 +220,8 @@ namespace Ogre
 
         float s, d = 0;
 
-        Vector3 mndistance = ( twoMin - scenter );
-        Vector3 mxdistance = ( twoMax - scenter );
+        const Vector3 mndistance = ( twoMin - scenter );
+        const Vector3 mxdistance = ( twoMax - scenter );
 
         if ( mndistance.squaredLength() < sradius &&
                 mxdistance.squaredLength() < sradius )
@@ -247,7 +247,7 @@ namespace Ogre
 
         }
 
-        bool partial = ( d <= sradius );
+        const bool partial = ( d <= sradius );
 
         if ( !partial )
         {
@@ -272,8 +272,8 @@ namespace Ogre
         if (box.isInfinite())
             return false;
 
-        Vector3 halfMBoxSize = mBox.getHalfSize();
-        Vector3 boxSize = box.getSize();
+        const Vector3 halfMBoxSize = mBox.getHalfSize();
+        const Vector3 boxSize = box.getSize();
         return ((boxSize.x <= halfMBoxSize.x) && (boxSize.y <= halfMBoxSize.y) && (boxSize.z <= halfMBoxSize.z));
 
     }
@@ -284,9 +284,9 @@ namespace Ogre
     */
     void Octree::_getChildIndexes( const AxisAlignedBox &box, int *x, int *y, int *z ) const
     {
-        Vector3 center = mBox.getMaximum().midPoint( mBox.getMinimum() );
+        const Vector3 center = mBox.getMaximum().midPoint( mBox.getMinimum() );
 
-        Vector3 ncenter = box.getMaximum().midPoint( box.getMinimum() );
+        const Vector3 ncenter = box.getMaximum().midPoint( box.getMinimum() );
 
         if ( ncenter.x > center.x )
             * x = 1;
@@ -391,7 +391,7 @@ namespace Ogre
             AxisAlignedBox obox;
             _getCullBounds( &obox );
 
-            Intersection isect = intersect( t, obox );
+            const Intersection isect = intersect( t, obox );
 
             if ( isect == OUTSIDE )
                 return ;
@@ -416,7 +416,7 @@ namespace Ogre
 
                 else
                 {
-                    Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                    const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                     if ( nsect != OUTSIDE )
                     {
@@ -468,7 +468,7 @@ namespace Ogre
             AxisAlignedBox obox;
             _getCullBounds( &obox );
 
-            Intersection isect = intersect( t, obox );
+            const Intersection isect = intersect( t, obox );
 
             if ( isect == OUTSIDE )
                 return ;
@@ -493,7 +493,7 @@ namespace Ogre
 
                 else
                 {
-                    Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                    const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                     if ( nsect != OUTSIDE )
                     {
@@ -545,7 +545,7 @@ namespace Ogre
             AxisAlignedBox obox;
             _getCullBounds( &obox );
 
-            Intersection isect = intersect( t, obox );
+            const Intersection isect = intersect( t, obox );
 
             if ( isect == OUTSIDE )
                 return ;
@@ -570,7 +570,7 @@ namespace Ogre
 
                 else
                 {
-                    Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                    const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                     if ( nsect != OUTSIDE )
                     {
@@ -623,7 +623,7 @@ namespace Ogre
             AxisAlignedBox obox;
             _getCullBounds( &obox );
 
-            Intersection isect = intersect( t, obox );
+            const Intersection isect = intersect( t, obox );
 
             if ( isect == OUTSIDE )
                 return ;
@@ -648,7 +648,7 @@ namespace Ogre
 
                 else
                 {
-                    Intersection nsect = intersect( t, on -> _getWorldAABB() );
+                    const Intersection nsect = intersect( t, on -> _getWorldAABB() );
 
                     if ( nsect != OUTSIDE )
                     {

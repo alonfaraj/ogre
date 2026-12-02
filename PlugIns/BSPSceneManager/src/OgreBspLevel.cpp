@@ -84,7 +84,7 @@ namespace Ogre {
 
         // Use Quake3 file loader
         Quake3Level q3;
-        DataStreamPtr stream = 
+        const DataStreamPtr stream = 
             ResourceGroupManager::getSingleton().openResource(mName, 
                 ResourceGroupManager::getSingleton().getWorldResourceGroupName());
 
@@ -204,7 +204,7 @@ namespace Ogre {
     void BspLevel::loadQuake3Level(const Quake3Level& q3lvl)
     {
         MaterialManager& mm = MaterialManager::getSingleton();
-        ResourceGroupManager& rgm = ResourceGroupManager::getSingleton();
+        const ResourceGroupManager& rgm = ResourceGroupManager::getSingleton();
 
         rgm._notifyCustomStageStarted("Parsing entities");
         loadEntities(q3lvl);
@@ -238,7 +238,7 @@ namespace Ogre {
 
         /// Create the vertex buffer, allow space for patches
         rgm._notifyCustomStageStarted("Setting up vertex data");
-        HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton()
+        const HardwareVertexBufferSharedPtr vbuf = HardwareBufferManager::getSingleton()
             .createVertexBuffer(
                 sizeof(BspVertex), 
                 q3lvl.mNumVertices + mPatchVertexCount, 
@@ -275,7 +275,7 @@ namespace Ogre {
         // Set up index buffer
         // NB Quake3 indexes are 32-bit
         // Copy the indexes into a software area for staging
-        size_t numIndexes = q3lvl.mNumElements + mPatchIndexCount;
+        const size_t numIndexes = q3lvl.mNumElements + mPatchIndexCount;
         // Create an index buffer manually in system memory, allow space for patches
         mIndexes = std::make_shared<HardwareIndexBuffer>(nullptr, HardwareIndexBuffer::IT_32BIT, numIndexes,
                                                          new DefaultHardwareBuffer(numIndexes * sizeof(int)));
@@ -313,9 +313,9 @@ namespace Ogre {
         int face;
         face = q3lvl.mNumFaces;
         ResourceHandle matHandle;
-        String meshName;
+        const String meshName;
 
-        String resourceGroup = ResourceGroupManager::getSingleton().getWorldResourceGroupName();
+        const String resourceGroup = ResourceGroupManager::getSingleton().getWorldResourceGroupName();
         size_t progressCountdown = NUM_FACES_PER_PROGRESS_REPORT;
         size_t progressCount = 0;
 
@@ -339,7 +339,7 @@ namespace Ogre {
 
             // Check to see if existing material
             // Format shader#lightmap
-            int shadIdx = q3lvl.mFaces[face].shader;
+            const int shadIdx = q3lvl.mFaces[face].shader;
             StringStream tmp;
             tmp << q3lvl.mShaders[shadIdx].name << "#" << q3lvl.mFaces[face].lm_texture;
             shaderName = tmp.str();
@@ -351,7 +351,7 @@ namespace Ogre {
 
                 // Colour layer
                 // NB no extension in Q3A(doh), have to try shader, .jpg, .tga
-                String tryName = q3lvl.mShaders[shadIdx].name;
+                const String tryName = q3lvl.mShaders[shadIdx].name;
                 // Try shader first
                 Quake3Shader* pShad = Quake3ShaderManager::getSingleton().getByName(tryName);
                 if (pShad)
@@ -458,7 +458,7 @@ namespace Ogre {
                     dest->fType = FGT_PATCH;
                     
                     // Locate the patch we already built
-                    PatchMap::iterator p = mPatches.find(face);
+                    const PatchMap::iterator p = mPatches.find(face);
                     if (p == mPatches.end())
                     {
                         OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, "Patch not found from previous built state",
@@ -612,7 +612,7 @@ namespace Ogre {
                 bsp_plane_t* q3brushplane = &q3lvl.mPlanes[q3brushside->planenum];
                 // Notice how we normally invert Q3A plane distances, but here we do not
                 // Because we want plane normals pointing out of solid brushes, not in
-                Plane brushSide(
+                const Plane brushSide(
                     Vector3(
                         q3brushplane->normal[0], 
                         q3brushplane->normal[1], 
@@ -767,7 +767,7 @@ namespace Ogre {
         for (auto faceGroup : materialFaceGroups)
         {
             // Cache each
-            unsigned int numelems = cacheGeometry(pIdx, faceGroup);
+            const unsigned int numelems = cacheGeometry(pIdx, faceGroup);
             mRenderOp.indexData->indexCount += numelems;
             pIdx += numelems;
         }
@@ -840,7 +840,7 @@ namespace Ogre {
         size_t currVertOffset = vertOffset;
         size_t currIndexOffset = indexOffset;
 
-        HardwareVertexBufferSharedPtr vbuf = mRenderOp.vertexData->vertexBufferBinding->getBuffer(0);
+        const HardwareVertexBufferSharedPtr vbuf = mRenderOp.vertexData->vertexBufferBinding->getBuffer(0);
 
         for (i = mPatches.begin(); i != iend; ++i)
         {
@@ -947,7 +947,7 @@ namespace Ogre {
                     line = line.substr(0,pos) + line.substr(pos+1,line.length()-(pos+1));
                 }
                 vecparams = StringUtil::split(line);
-                StringVector::iterator params = vecparams.begin();
+                const StringVector::iterator params = vecparams.begin();
 
                 if (params[0] == "origin")
                 {
@@ -988,7 +988,7 @@ namespace Ogre {
     {
 
         // Locate any current nodes the object is supposed to be attached to
-        MovableToNodeMap::iterator i = mMovableToNodeMap.find(mov);
+        const MovableToNodeMap::iterator i = mMovableToNodeMap.find(mov);
         if (i != mMovableToNodeMap.end())
         {
             std::list<BspNode*>::iterator nodeit, nodeitend;
@@ -1012,7 +1012,7 @@ namespace Ogre {
         {
             // Add to movable->node map
             // Insert all the time, will get current if already there
-            std::pair<MovableToNodeMap::iterator, bool> p = mMovableToNodeMap.emplace(mov, std::list<BspNode*>());
+            const std::pair<MovableToNodeMap::iterator, bool> p = mMovableToNodeMap.emplace(mov, std::list<BspNode*>());
 
             p.first->second.push_back(node);
 
@@ -1023,7 +1023,7 @@ namespace Ogre {
         else
         {
             // Find distance to dividing plane
-            Real dist = node->getDistance(pos);
+            const Real dist = node->getDistance(pos);
             if (Math::Abs(dist) < mov->getBoundingRadius())
             {
                 // Bounding sphere crosses the plane, do both
@@ -1047,7 +1047,7 @@ namespace Ogre {
     void BspLevel::_notifyObjectDetached(const MovableObject* mov)  
     {
         // Locate any current nodes the object is supposed to be attached to
-        MovableToNodeMap::iterator i = mMovableToNodeMap.find(mov);
+        const MovableToNodeMap::iterator i = mMovableToNodeMap.find(mov);
         if (i != mMovableToNodeMap.end())
         {
             std::list<BspNode*>::iterator nodeit, nodeitend;

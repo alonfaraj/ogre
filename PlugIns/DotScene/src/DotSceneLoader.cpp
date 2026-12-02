@@ -71,7 +71,7 @@ Quaternion parseQuaternion(const pugi::xml_node& XMLNode)
         axis.x = StringConverter::parseReal(XMLNode.attribute("axisX").value());
         axis.y = StringConverter::parseReal(XMLNode.attribute("axisY").value());
         axis.z = StringConverter::parseReal(XMLNode.attribute("axisZ").value());
-        Real angle = StringConverter::parseReal(XMLNode.attribute("angle").value());
+        const Real angle = StringConverter::parseReal(XMLNode.attribute("angle").value());
 
         orientation.FromAngleAxis(Radian(angle), axis);
     }
@@ -147,7 +147,7 @@ void DotSceneLoader::load(DataStreamPtr& stream, const String& groupName, SceneN
         std::map<Ogre::String, Ogre::Any> options = any_cast<std::map<Ogre::String, Ogre::Any>>(optsAny);
         if (options.find("namePrefix") != options.end())
         {
-            Ogre::Any optionValue = options["namePrefix"];
+            const Ogre::Any optionValue = options["namePrefix"];
             if (optionValue.has_value())
                 mItemPrefix = Ogre::any_cast<Ogre::String>(optionValue);
         }
@@ -180,7 +180,7 @@ void DotSceneLoader::load(DataStreamPtr& stream, const String& groupName, SceneN
 void DotSceneLoader::processScene(pugi::xml_node& XMLRoot)
 {
     // Process the scene parameters
-    String version = getAttrib(XMLRoot, "formatVersion", "unknown");
+    const String version = getAttrib(XMLRoot, "formatVersion", "unknown");
 
     String message = "[DotSceneLoader] Parsing dotScene file with version " + version;
     if (XMLRoot.attribute("sceneManager"))
@@ -293,10 +293,10 @@ void DotSceneLoader::processTerrainGroup(pugi::xml_node& XMLNode)
 #ifdef OGRE_BUILD_COMPONENT_TERRAIN
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Terrain Group...", LML_TRIVIAL);
 
-    Real worldSize = getAttribReal(XMLNode, "worldSize");
-    int mapSize = StringConverter::parseInt(XMLNode.attribute("size").value());
-    int compositeMapDistance = StringConverter::parseInt(XMLNode.attribute("tuningCompositeMapDistance").value());
-    int maxPixelError = StringConverter::parseInt(XMLNode.attribute("tuningMaxPixelError").value());
+    const Real worldSize = getAttribReal(XMLNode, "worldSize");
+    const int mapSize = StringConverter::parseInt(XMLNode.attribute("size").value());
+    const int compositeMapDistance = StringConverter::parseInt(XMLNode.attribute("tuningCompositeMapDistance").value());
+    const int maxPixelError = StringConverter::parseInt(XMLNode.attribute("tuningMaxPixelError").value());
 
     auto terrainGlobalOptions = TerrainGlobalOptions::getSingletonPtr();
     OgreAssert(terrainGlobalOptions, "TerrainGlobalOptions not available");
@@ -311,8 +311,8 @@ void DotSceneLoader::processTerrainGroup(pugi::xml_node& XMLNode)
     // Process terrain pages (*)
     for (auto pPageElement : XMLNode.children("terrain"))
     {
-        int pageX = StringConverter::parseInt(pPageElement.attribute("x").value());
-        int pageY = StringConverter::parseInt(pPageElement.attribute("y").value());
+        const int pageX = StringConverter::parseInt(pPageElement.attribute("x").value());
+        const int pageY = StringConverter::parseInt(pPageElement.attribute("y").value());
 
         terrainGroup->defineTerrain(pageX, pageY, pPageElement.attribute("dataFile").value());
     }
@@ -329,7 +329,7 @@ void DotSceneLoader::processTerrainGroup(pugi::xml_node& XMLNode)
 void DotSceneLoader::processLight(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Process attributes
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Light: " + name, LML_TRIVIAL);
 
@@ -338,7 +338,7 @@ void DotSceneLoader::processLight(pugi::xml_node& XMLNode, SceneNode* pParent)
     if (pParent)
         pParent->attachObject(pLight);
 
-    String sValue = getAttrib(XMLNode, "type");
+    const String sValue = getAttrib(XMLNode, "type");
     if (sValue == "point")
         pLight->setType(Light::LT_POINT);
     else if (sValue == "directional")
@@ -388,13 +388,13 @@ void DotSceneLoader::processLight(pugi::xml_node& XMLNode, SceneNode* pParent)
 void DotSceneLoader::processCamera(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Process attributes
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Camera: " + name, LML_TRIVIAL);
 
     // Real fov = getAttribReal(XMLNode, "fov", 45);
-    Real aspectRatio = getAttribReal(XMLNode, "aspectRatio", 1.3333);
-    String projectionType = getAttrib(XMLNode, "projectionType", "perspective");
+    const Real aspectRatio = getAttribReal(XMLNode, "aspectRatio", 1.3333);
+    const String projectionType = getAttrib(XMLNode, "projectionType", "perspective");
 
     // Create the camera
     Camera* pCamera = mSceneMgr->createCamera(name);
@@ -421,10 +421,10 @@ void DotSceneLoader::processCamera(pugi::xml_node& XMLNode, SceneNode* pParent)
     // Process clipping (?)
     if (auto pElement = XMLNode.child("clipping"))
     {
-        Real nearDist = getAttribReal(pElement, "near");
+        const Real nearDist = getAttribReal(pElement, "near");
         pCamera->setNearClipDistance(nearDist);
 
-        Real farDist = getAttribReal(pElement, "far");
+        const Real farDist = getAttribReal(pElement, "far");
         pCamera->setFarClipDistance(farDist);
     }
 
@@ -436,7 +436,7 @@ void DotSceneLoader::processCamera(pugi::xml_node& XMLNode, SceneNode* pParent)
 void DotSceneLoader::processNode(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Construct the node's name
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node: " + name, LML_TRIVIAL);
 
@@ -543,12 +543,12 @@ void DotSceneLoader::processLookTarget(pugi::xml_node& XMLNode, SceneNode* pPare
     //! @todo Is this correct? Cause I don't have a clue actually
 
     // Process attributes
-    String nodeName = getAttrib(XMLNode, "nodeName");
+    const String nodeName = getAttrib(XMLNode, "nodeName");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Look Target, nodeName: " + nodeName, LML_TRIVIAL);
 
     Node::TransformSpace relativeTo = Node::TS_PARENT;
-    String sValue = getAttrib(XMLNode, "relativeTo");
+    const String sValue = getAttrib(XMLNode, "relativeTo");
     if (sValue == "local")
         relativeTo = Node::TS_LOCAL;
     else if (sValue == "parent")
@@ -586,7 +586,7 @@ void DotSceneLoader::processLookTarget(pugi::xml_node& XMLNode, SceneNode* pPare
 void DotSceneLoader::processTrackTarget(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Process attributes
-    String nodeName = getAttrib(XMLNode, "nodeName");
+    const String nodeName = getAttrib(XMLNode, "nodeName");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Track Target, nodeName: " + nodeName, LML_TRIVIAL);
 
@@ -615,16 +615,16 @@ void DotSceneLoader::processTrackTarget(pugi::xml_node& XMLNode, SceneNode* pPar
 void DotSceneLoader::processEntity(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Process attributes
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Entity: " + mItemPrefix + name, LML_TRIVIAL);
 
-    String meshFile = getAttrib(XMLNode, "meshFile");
-    String staticGeometry = getAttrib(XMLNode, "static");
-    String instancedManager = getAttrib(XMLNode, "instanced");
-    String material = getAttrib(XMLNode, "material");
-    bool castShadows = getAttribBool(XMLNode, "castShadows", true);
-    bool visible = getAttribBool(XMLNode, "visible", true);
+    const String meshFile = getAttrib(XMLNode, "meshFile");
+    const String staticGeometry = getAttrib(XMLNode, "static");
+    const String instancedManager = getAttrib(XMLNode, "instanced");
+    const String material = getAttrib(XMLNode, "material");
+    const bool castShadows = getAttribBool(XMLNode, "castShadows", true);
+    const bool visible = getAttribBool(XMLNode, "visible", true);
 
     // Create the entity
     MovableObject* pEntity = 0;
@@ -638,7 +638,7 @@ void DotSceneLoader::processEntity(pugi::xml_node& XMLNode, SceneNode* pParent)
                 "[DotSceneLoader] Adding entity: " + name + " to Instance Manager: " + instancedManager, LML_TRIVIAL);
 
             // Load the Mesh to get the material name of the first submesh
-            Ogre::MeshPtr mesh = MeshManager::getSingletonPtr()->load(meshFile, m_sGroupName);
+            const Ogre::MeshPtr mesh = MeshManager::getSingletonPtr()->load(meshFile, m_sGroupName);
 
             // Get the material name of the entity
             if (!material.empty())
@@ -690,7 +690,7 @@ void DotSceneLoader::processEntity(pugi::xml_node& XMLNode, SceneNode* pParent)
 void DotSceneLoader::processParticleSystem(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
     // Process attributes
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Particle System: " + name, LML_TRIVIAL);
 
@@ -718,25 +718,25 @@ void DotSceneLoader::processBillboardSet(pugi::xml_node& XMLNode, SceneNode* pPa
 
 void DotSceneLoader::processPlane(pugi::xml_node& XMLNode, SceneNode* pParent)
 {
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Plane: " + name, LML_TRIVIAL);
 
-    Real distance = getAttribReal(XMLNode, "distance");
-    Real width = getAttribReal(XMLNode, "width");
-    Real height = getAttribReal(XMLNode, "height");
-    int xSegments = StringConverter::parseInt(getAttrib(XMLNode, "xSegments"));
-    int ySegments = StringConverter::parseInt(getAttrib(XMLNode, "ySegments"));
-    int numTexCoordSets = StringConverter::parseInt(getAttrib(XMLNode, "numTexCoordSets"));
-    Real uTile = getAttribReal(XMLNode, "uTile");
-    Real vTile = getAttribReal(XMLNode, "vTile");
-    String material = getAttrib(XMLNode, "material");
-    bool hasNormals = getAttribBool(XMLNode, "hasNormals");
-    Vector3 normal = parseVector3(XMLNode.child("normal"));
-    Vector3 up = parseVector3(XMLNode.child("upVector"));
+    const Real distance = getAttribReal(XMLNode, "distance");
+    const Real width = getAttribReal(XMLNode, "width");
+    const Real height = getAttribReal(XMLNode, "height");
+    const int xSegments = StringConverter::parseInt(getAttrib(XMLNode, "xSegments"));
+    const int ySegments = StringConverter::parseInt(getAttrib(XMLNode, "ySegments"));
+    const int numTexCoordSets = StringConverter::parseInt(getAttrib(XMLNode, "numTexCoordSets"));
+    const Real uTile = getAttribReal(XMLNode, "uTile");
+    const Real vTile = getAttribReal(XMLNode, "vTile");
+    const String material = getAttrib(XMLNode, "material");
+    const bool hasNormals = getAttribBool(XMLNode, "hasNormals");
+    const Vector3 normal = parseVector3(XMLNode.child("normal"));
+    const Vector3 up = parseVector3(XMLNode.child("upVector"));
 
-    Plane plane(normal, distance);
-    MeshPtr res =
+    const Plane plane(normal, distance);
+    const MeshPtr res =
         MeshManager::getSingletonPtr()->createPlane(name + "mesh", m_sGroupName, plane, width, height, xSegments,
                                                     ySegments, hasNormals, numTexCoordSets, uTile, vTile, up);
     Entity* ent = mSceneMgr->createEntity(name, name + "mesh");
@@ -751,12 +751,12 @@ void DotSceneLoader::processFog(pugi::xml_node& XMLNode)
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Fog...", LML_TRIVIAL);
 
     // Process attributes
-    Real expDensity = getAttribReal(XMLNode, "density", 0.001);
-    Real linearStart = getAttribReal(XMLNode, "start", 0.0);
-    Real linearEnd = getAttribReal(XMLNode, "end", 1.0);
+    const Real expDensity = getAttribReal(XMLNode, "density", 0.001);
+    const Real linearStart = getAttribReal(XMLNode, "start", 0.0);
+    const Real linearEnd = getAttribReal(XMLNode, "end", 1.0);
 
     FogMode mode = FOG_NONE;
-    String sMode = getAttrib(XMLNode, "mode");
+    const String sMode = getAttrib(XMLNode, "mode");
     if (sMode == "none")
         mode = FOG_NONE;
     else if (sMode == "exp")
@@ -783,9 +783,9 @@ void DotSceneLoader::processSkyBox(pugi::xml_node& XMLNode)
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing SkyBox...", LML_TRIVIAL);
 
     // Process attributes
-    String material = getAttrib(XMLNode, "material", "BaseWhite");
-    Real distance = getAttribReal(XMLNode, "distance", 5000);
-    bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
+    const String material = getAttrib(XMLNode, "material", "BaseWhite");
+    const Real distance = getAttribReal(XMLNode, "distance", 5000);
+    const bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
 
     // Process rotation (?)
     Quaternion rotation = Quaternion::IDENTITY;
@@ -802,12 +802,12 @@ void DotSceneLoader::processSkyDome(pugi::xml_node& XMLNode)
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing SkyDome...", LML_TRIVIAL);
 
     // Process attributes
-    String material = XMLNode.attribute("material").value();
-    Real curvature = getAttribReal(XMLNode, "curvature", 10);
-    Real tiling = getAttribReal(XMLNode, "tiling", 8);
-    Real distance = getAttribReal(XMLNode, "distance", 4000);
-    bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
-    bool active = getAttribBool(XMLNode, "active", false);
+    const String material = XMLNode.attribute("material").value();
+    const Real curvature = getAttribReal(XMLNode, "curvature", 10);
+    const Real tiling = getAttribReal(XMLNode, "tiling", 8);
+    const Real distance = getAttribReal(XMLNode, "distance", 4000);
+    const bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
+    const bool active = getAttribBool(XMLNode, "active", false);
     if (!active)
         return;
 
@@ -825,15 +825,15 @@ void DotSceneLoader::processSkyPlane(pugi::xml_node& XMLNode)
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing SkyPlane...", LML_TRIVIAL);
 
     // Process attributes
-    String material = getAttrib(XMLNode, "material");
-    Real planeX = getAttribReal(XMLNode, "planeX", 0);
-    Real planeY = getAttribReal(XMLNode, "planeY", -1);
-    Real planeZ = getAttribReal(XMLNode, "planeZ", 0);
-    Real planeD = getAttribReal(XMLNode, "planeD", 5000);
-    Real scale = getAttribReal(XMLNode, "scale", 1000);
-    Real bow = getAttribReal(XMLNode, "bow", 0);
-    Real tiling = getAttribReal(XMLNode, "tiling", 10);
-    bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
+    const String material = getAttrib(XMLNode, "material");
+    const Real planeX = getAttribReal(XMLNode, "planeX", 0);
+    const Real planeY = getAttribReal(XMLNode, "planeY", -1);
+    const Real planeZ = getAttribReal(XMLNode, "planeZ", 0);
+    const Real planeD = getAttribReal(XMLNode, "planeD", 5000);
+    const Real scale = getAttribReal(XMLNode, "scale", 1000);
+    const Real bow = getAttribReal(XMLNode, "bow", 0);
+    const Real tiling = getAttribReal(XMLNode, "tiling", 10);
+    const bool drawFirst = getAttribBool(XMLNode, "drawFirst", true);
 
     // Setup the sky plane
     Plane plane;
@@ -845,9 +845,9 @@ void DotSceneLoader::processSkyPlane(pugi::xml_node& XMLNode)
 void DotSceneLoader::processLightRange(pugi::xml_node& XMLNode, Light* pLight)
 {
     // Process attributes
-    Real inner = getAttribReal(XMLNode, "inner");
-    Real outer = getAttribReal(XMLNode, "outer");
-    Real falloff = getAttribReal(XMLNode, "falloff", 1.0);
+    const Real inner = getAttribReal(XMLNode, "inner");
+    const Real outer = getAttribReal(XMLNode, "outer");
+    const Real falloff = getAttribReal(XMLNode, "falloff", 1.0);
 
     // Setup the light range
     pLight->setSpotlightRange(Radian(inner), Radian(outer), falloff);
@@ -856,10 +856,10 @@ void DotSceneLoader::processLightRange(pugi::xml_node& XMLNode, Light* pLight)
 void DotSceneLoader::processLightAttenuation(pugi::xml_node& XMLNode, Light* pLight)
 {
     // Process attributes
-    Real range = getAttribReal(XMLNode, "range");
-    Real constant = getAttribReal(XMLNode, "constant");
-    Real linear = getAttribReal(XMLNode, "linear");
-    Real quadratic = getAttribReal(XMLNode, "quadratic");
+    const Real range = getAttribReal(XMLNode, "range");
+    const Real constant = getAttribReal(XMLNode, "constant");
+    const Real linear = getAttribReal(XMLNode, "linear");
+    const Real quadratic = getAttribReal(XMLNode, "quadratic");
 
     // Setup the light attenuation
     pLight->setAttenuation(range, constant, linear, quadratic);
@@ -868,8 +868,8 @@ void DotSceneLoader::processLightAttenuation(pugi::xml_node& XMLNode, Light* pLi
 void DotSceneLoader::processLightSourceSize(pugi::xml_node& XMLNode, Light* pLight)
 {
     // Process attributes
-    Real width = getAttribReal(XMLNode, "width");
-    Real height = getAttribReal(XMLNode, "height");
+    const Real width = getAttribReal(XMLNode, "width");
+    const Real height = getAttribReal(XMLNode, "height");
 
     // Setup the light range
     pLight->setSourceSize(width, height);
@@ -880,9 +880,9 @@ void DotSceneLoader::processUserData(pugi::xml_node& XMLNode, UserObjectBindings
     // Process node (*)
     for (auto pElement : XMLNode.children("property"))
     {
-        String name = getAttrib(pElement, "name");
-        String type = getAttrib(pElement, "type");
-        String data = getAttrib(pElement, "data");
+        const String name = getAttrib(pElement, "name");
+        const String type = getAttrib(pElement, "type");
+        const String data = getAttrib(pElement, "data");
 
         Any value;
         if (type == "bool")
@@ -914,18 +914,18 @@ void DotSceneLoader::processNodeAnimation(pugi::xml_node& XMLNode, SceneNode* pP
     // Process node animation (*)
 
     // Construct the animation name
-    String name = getAttrib(XMLNode, "name");
+    const String name = getAttrib(XMLNode, "name");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Node Animation: " + name, LML_TRIVIAL);
 
-    Real length = getAttribReal(XMLNode, "length");
+    const Real length = getAttribReal(XMLNode, "length");
 
     Animation* anim = mSceneMgr->createAnimation(name, length);
 
-    bool enable = getAttribBool(XMLNode, "enable", false);
-    bool loop = getAttribBool(XMLNode, "loop", false);
+    const bool enable = getAttribBool(XMLNode, "enable", false);
+    const bool loop = getAttribBool(XMLNode, "loop", false);
 
-    String interpolationMode = getAttrib(XMLNode, "interpolationMode");
+    const String interpolationMode = getAttrib(XMLNode, "interpolationMode");
 
     if (interpolationMode == "linear")
         anim->setInterpolationMode(Animation::IM_LINEAR);
@@ -934,7 +934,7 @@ void DotSceneLoader::processNodeAnimation(pugi::xml_node& XMLNode, SceneNode* pP
     else
         LogManager::getSingleton().logError("DotSceneLoader - Invalid interpolationMode: " + interpolationMode);
 
-    String rotationInterpolationMode = getAttrib(XMLNode, "rotationInterpolationMode");
+    const String rotationInterpolationMode = getAttrib(XMLNode, "rotationInterpolationMode");
 
     if (rotationInterpolationMode == "linear")
         anim->setRotationInterpolationMode(Animation::RIM_LINEAR);
@@ -962,7 +962,7 @@ void DotSceneLoader::processNodeAnimation(pugi::xml_node& XMLNode, SceneNode* pP
 void DotSceneLoader::processKeyframe(pugi::xml_node& XMLNode, NodeAnimationTrack* pTrack)
 {
     // Process node animation keyframe (*)
-    Real time = getAttribReal(XMLNode, "time");
+    const Real time = getAttribReal(XMLNode, "time");
 
     LogManager::getSingleton().logMessage("[DotSceneLoader] Processing Keyframe: " + StringConverter::toString(time), LML_TRIVIAL);
 
@@ -970,21 +970,21 @@ void DotSceneLoader::processKeyframe(pugi::xml_node& XMLNode, NodeAnimationTrack
 
     // Process translation (?)
     if (auto pElement = XMLNode.child("position")) {
-        Vector3 translation = parseVector3(pElement);
+        const Vector3 translation = parseVector3(pElement);
         keyframe->setTranslate(translation);
     }
 
     // Process rotation (?)
     //Quaternion rotation = Quaternion::IDENTITY;
     if (auto pElement = XMLNode.child("rotation")) {
-        Quaternion rotation = parseQuaternion(pElement);
+        const Quaternion rotation = parseQuaternion(pElement);
         keyframe->setRotation(rotation);
     }
 
     // Process scale (?)
     //Vector3 scale = parseVector3(XMLNode.child("scale"));
     if (auto pElement = XMLNode.child("scale")) {
-        Vector3 scale = parseVector3(pElement);
+        const Vector3 scale = parseVector3(pElement);
         keyframe->setScale(scale);
     }
 }

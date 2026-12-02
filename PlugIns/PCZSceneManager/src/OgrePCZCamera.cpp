@@ -73,7 +73,7 @@ namespace Ogre
         }
 
         // check "regular" camera frustum
-        bool regcamresults = Camera::isVisible(bound, culledBy);
+        const bool regcamresults = Camera::isVisible(bound, culledBy);
 
         if (!regcamresults)
         {
@@ -96,9 +96,9 @@ namespace Ogre
             return NONE;
 
         // Get centre of the box
-        Vector3 centre = bound.getCenter();
+        const Vector3 centre = bound.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = bound.getHalfSize();
+        const Vector3 halfSize = bound.getHalfSize();
 
         bool all_inside = true;
 
@@ -110,7 +110,7 @@ namespace Ogre
                 continue;
 
             // This updates frustum planes and deals with cull frustum
-            Plane::Side side = getFrustumPlane(plane).getSide(centre, halfSize);
+            const Plane::Side side = getFrustumPlane(plane).getSide(centre, halfSize);
             if(side == Plane::NEGATIVE_SIDE) return NONE;
             // We can't return now as the box could be later on the negative side of a plane.
             if(side == Plane::BOTH_SIDE) 
@@ -164,9 +164,9 @@ namespace Ogre
         if (portal->getTypeFlags() == PortalFactory::FACTORY_TYPE_FLAG)
         {
             // check if the portal norm is facing the camera
-            Vector3 cameraToPortal = portal->getDerivedCP() - getDerivedPosition();
-            Vector3 portalDirection = portal->getDerivedDirection();
-            Real dotProduct = cameraToPortal.dotProduct(portalDirection);
+            const Vector3 cameraToPortal = portal->getDerivedCP() - getDerivedPosition();
+            const Vector3 portalDirection = portal->getDerivedDirection();
+            const Real dotProduct = cameraToPortal.dotProduct(portalDirection);
             if ( dotProduct > 0 )
             {
                 // portal is faced away from camera 
@@ -194,7 +194,7 @@ namespace Ogre
                 // we have to check each corner of the portal
                 for (int corner = 0; corner < 4; corner++)
                 {
-                    Plane::Side side = getCullingFrustum()->getFrustumPlane(plane).getSide(portal->getDerivedCorner(corner));
+                    const Plane::Side side = getCullingFrustum()->getFrustumPlane(plane).getSide(portal->getDerivedCorner(corner));
                     if (side != Plane::NEGATIVE_SIDE)
                     {
                         visible_flag = true;
@@ -235,7 +235,7 @@ namespace Ogre
                 // we have to check each corner of the portal
                 for (int corner = 0; corner < 4; corner++)
                 {
-                    Plane::Side side = mFrustumPlanes[plane].getSide(portal->getDerivedCorner(corner));
+                    const Plane::Side side = mFrustumPlanes[plane].getSide(portal->getDerivedCorner(corner));
                     if (side != Plane::NEGATIVE_SIDE)
                     {
                         visible_flag = true;

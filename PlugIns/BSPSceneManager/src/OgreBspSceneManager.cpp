@@ -115,7 +115,7 @@ namespace Ogre {
 
         // Assemble an AAB on the fly which contains the scene elements visible
         // by the camera.
-        CamVisibleObjectsMap::iterator findIt = mCamVisibleObjectsMap.find( cam );
+        const CamVisibleObjectsMap::iterator findIt = mCamVisibleObjectsMap.find( cam );
 
         // Walk the tree, tag static geometry, return camera's node (for info only)
         // Movables are now added to the render queue in processVisibleLeaf
@@ -124,7 +124,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     bool BspSceneManager::fireRenderQueueEnded(uint8 id, const String& invocation)
     {
-        bool repeat = SceneManager::fireRenderQueueEnded(id, invocation);
+        const bool repeat = SceneManager::fireRenderQueueEnded(id, invocation);
         // Trigger level render just after skies
         // can't trigger on mWorldGeometryRenderQueue because we're not queueing there
         if (id == RENDER_QUEUE_SKIES_EARLY)
@@ -264,7 +264,7 @@ namespace Ogre {
 
             while (numGroups--)
             {
-                int realIndex = mLevel->mLeafFaceGroups[idx++];
+                const int realIndex = mLevel->mLeafFaceGroups[idx++];
                 // Check not already included
                 if (mFaceGroupSet.find(realIndex) != mFaceGroupSet.end())
                     continue;
@@ -273,10 +273,10 @@ namespace Ogre {
                 pMat = static_pointer_cast<Material>(MaterialManager::getSingleton().getByHandle(faceGroup->materialHandle));
                 assert (pMat);
                 // Check normal (manual culling)
-                ManualCullingMode cullMode = pMat->getTechnique(0)->getPass(0)->getManualCullingMode();
+                const ManualCullingMode cullMode = pMat->getTechnique(0)->getPass(0)->getManualCullingMode();
                 if (cullMode != MANUAL_CULL_NONE)
                 {
-                    Real dist = faceGroup->plane.getDistance(cam->getDerivedPosition());
+                    const Real dist = faceGroup->plane.getDistance(cam->getDerivedPosition());
                     if ( (dist < 0 && cullMode == MANUAL_CULL_BACK) ||
                         (dist > 0 && cullMode == MANUAL_CULL_FRONT) )
                         continue; // skip
@@ -403,7 +403,7 @@ namespace Ogre {
         {
             if (random)
             {
-                size_t idx = (size_t)( Math::UnitRandom() * mLevel->mPlayerStarts.size() );
+                const size_t idx = (size_t)( Math::UnitRandom() * mLevel->mPlayerStarts.size() );
                 return mLevel->mPlayerStarts[idx];
             }
             else
@@ -507,7 +507,7 @@ namespace Ogre {
         while (numLeaves--)
         {
             const BspNode::IntersectingObjectSet& objects = leaf->getObjects();
-            int numObjects = (int)objects.size();
+            const int numObjects = (int)objects.size();
 
             BspNode::IntersectingObjectSet::const_iterator a, b, theEnd;
             theEnd = objects.end();
@@ -551,7 +551,7 @@ namespace Ogre {
                     const BspNode::NodeBrushList& brushes = leaf->getSolidBrushes();
                     BspNode::NodeBrushList::const_iterator bi, biend;
                     biend = brushes.end();
-                    Real radius = aObj->getBoundingRadius();
+                    const Real radius = aObj->getBoundingRadius();
                     const Vector3& pos = aObj->getParentNode()->_getDerivedPosition();
 
                     for (bi = brushes.begin(); bi != biend; ++bi)
@@ -562,7 +562,7 @@ namespace Ogre {
 
                         for (planeit = (*bi)->planes.begin(); planeit != planeitend; ++planeit)
                         {
-                            Real dist = planeit->getDistance(pos);
+                            const Real dist = planeit->getDistance(pos);
                             if (dist > radius)
                             {
                                 // Definitely excluded
@@ -605,7 +605,7 @@ namespace Ogre {
     void BspRaySceneQuery::execute(RaySceneQueryListener* listener)
     {
         clearTemporaries();
-        BspLevelPtr lvl = static_cast<BspSceneManager*>(mParentSceneMgr)->getLevel();
+        const BspLevelPtr lvl = static_cast<BspSceneManager*>(mParentSceneMgr)->getLevel();
         if (lvl)
         {
             processNode(
@@ -639,14 +639,14 @@ namespace Ogre {
         }
 
         bool res = true;
-        std::pair<bool, Real> result = tracingRay.intersects(node->getSplitPlane());
+        const std::pair<bool, Real> result = tracingRay.intersects(node->getSplitPlane());
         if (result.first && result.second < maxDistance)
         {
             // Crosses the split plane, need to perform 2 queries
             // Calculate split point ray
-            Vector3 splitPoint = tracingRay.getOrigin() 
+            const Vector3 splitPoint = tracingRay.getOrigin() 
                 + tracingRay.getDirection() * result.second;
-            Ray splitRay(splitPoint, tracingRay.getDirection());
+            const Ray splitRay(splitPoint, tracingRay.getDirection());
 
             if (node->getSide(tracingRay.getOrigin()) == Plane::NEGATIVE_SIDE)
             {
@@ -704,7 +704,7 @@ namespace Ogre {
                 continue;
 
             //Test object as bounding box
-            std::pair<bool, Real> result = 
+            const std::pair<bool, Real> result = 
                 tracingRay.intersects(obj->getWorldBoundingBox());
             // if the result came back positive and intersection point is inside
             // the node, fire the event handler
@@ -728,7 +728,7 @@ namespace Ogre {
                 BspNode::Brush* brush = *bi;
                 
 
-                std::pair<bool, Real> result = Math::intersects(tracingRay, brush->planes, true);
+                const std::pair<bool, Real> result = Math::intersects(tracingRay, brush->planes, true);
                 // if the result came back positive and intersection point is inside
                 // the node, check if this brush is closer
                 if(result.first && result.second <= maxDistance)

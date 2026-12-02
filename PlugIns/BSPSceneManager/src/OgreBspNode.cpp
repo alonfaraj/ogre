@@ -142,7 +142,7 @@ namespace Ogre {
                 "This method is not valid on a leaf node.",
                 "BspNode::getNextNode");
 
-        Plane::Side sd = getSide(point);
+        const Plane::Side sd = getSide(point);
         if (sd == Plane::NEGATIVE_SIDE)
         {
             //LogManager::getSingleton().logMessage("back");

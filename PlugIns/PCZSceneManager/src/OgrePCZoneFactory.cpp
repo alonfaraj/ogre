@@ -90,7 +90,7 @@ namespace Ogre
 
     void PCZoneFactoryManager::registerPCZoneFactory(PCZoneFactory* factory)
     {
-        String name = factory->getFactoryTypeName();
+        const String name = factory->getFactoryTypeName();
         mPCZoneFactories[name] = factory;
         LogManager::getSingleton().logMessage("PCZone Factory Type '" + name + "' registered");
     }
@@ -101,7 +101,7 @@ namespace Ogre
             //find and remove factory from mPCZoneFactories
             // Note that this does not free the factory from memory, just removes from the factory manager
             const String& name = factory->getFactoryTypeName();
-            PCZoneFactoryMap::iterator zi = mPCZoneFactories.find(name);
+            const PCZoneFactoryMap::iterator zi = mPCZoneFactories.find(name);
             if (zi != mPCZoneFactories.end())
             {
                 mPCZoneFactories.erase( mPCZoneFactories.find( name ) );

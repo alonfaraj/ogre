@@ -64,7 +64,7 @@ namespace Ogre {
         // Call superclass
         AreaEmitter::_initParticle(pParticle);
         // create a random angle from 0 .. PI*2
-        Radian alpha ( Math::RangeRandom(0,Math::TWO_PI) );
+        const Radian alpha ( Math::RangeRandom(0,Math::TWO_PI) );
   
         // create two random radius values that are bigger than the inner size
         a = Math::RangeRandom(mInnerSizex,1.0);

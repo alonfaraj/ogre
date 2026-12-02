@@ -65,15 +65,15 @@ namespace Ogre {
     void DeflectorPlaneAffector::_affectParticles(ParticleSystem* pSystem, Real timeElapsed)
     {
         // precalculate distance of plane from origin
-        Real planeDistance = - mPlaneNormal.dotProduct(mPlanePoint) / Math::Sqrt(mPlaneNormal.dotProduct(mPlaneNormal));
+        const Real planeDistance = - mPlaneNormal.dotProduct(mPlanePoint) / Math::Sqrt(mPlaneNormal.dotProduct(mPlaneNormal));
         Vector3 directionPart;
 
         for (auto p : pSystem->_getActiveParticles())
         {
-            Vector3 direction(p->mDirection * timeElapsed);
+            const Vector3 direction(p->mDirection * timeElapsed);
             if (mPlaneNormal.dotProduct(p->mPosition + direction) + planeDistance <= 0.0)
             {
-                Real a = mPlaneNormal.dotProduct(p->mPosition) + planeDistance;
+                const Real a = mPlaneNormal.dotProduct(p->mPosition) + planeDistance;
                 if (a > 0.0)
                 {
                     // for intersection point

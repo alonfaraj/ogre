@@ -97,7 +97,7 @@ namespace Ogre
         if (newPortal)
         {
             // make sure portal is unique (at least in this zone)
-            PortalList::iterator it = std::find(mPortals.begin(), mPortals.end(), newPortal);
+            const PortalList::iterator it = std::find(mPortals.begin(), mPortals.end(), newPortal);
             if (it != mPortals.end())
             {
                 OGRE_EXCEPT(
@@ -119,7 +119,7 @@ namespace Ogre
     {
         if (removePortal)
         {
-            PortalList::iterator it = std::find(mPortals.begin(), mPortals.end(), removePortal);
+            const PortalList::iterator it = std::find(mPortals.begin(), mPortals.end(), removePortal);
             if(it != mPortals.end())
                 mPortals.erase(it);
         }
@@ -131,7 +131,7 @@ namespace Ogre
         if (newAntiPortal)
         {
             // make sure portal is unique (at least in this zone)
-            AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), newAntiPortal);
+            const AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), newAntiPortal);
             if (it != mAntiPortals.end())
             {
                 OGRE_EXCEPT(
@@ -153,7 +153,7 @@ namespace Ogre
     {
         if (removeAntiPortal)
         {
-            AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), removeAntiPortal);
+            const AntiPortalList::iterator it = std::find(mAntiPortals.begin(), mAntiPortals.end(), removeAntiPortal);
             if(it != mAntiPortals.end())
                 mAntiPortals.erase(it);
         }

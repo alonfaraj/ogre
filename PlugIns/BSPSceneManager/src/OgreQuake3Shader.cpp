@@ -59,7 +59,7 @@ namespace Ogre {
     {
         String matName;
         StringStream str;
-        String resourceGroup = ResourceGroupManager::getSingleton().getWorldResourceGroupName();
+        const String resourceGroup = ResourceGroupManager::getSingleton().getWorldResourceGroupName();
 
         str << mName << "#" << lightmapNumber;
         matName = str.str();
@@ -82,7 +82,7 @@ namespace Ogre {
             // Animated texture support
             else if (pass[p].animNumFrames > 0)
             {
-                Real sequenceTime = pass[p].animNumFrames / pass[p].animFps;
+                const Real sequenceTime = pass[p].animNumFrames / pass[p].animFps;
                 /* Pre-load textures
                    We need to know if each one was loaded OK since extensions may change for each
                    Quake3 can still include alternate extension filenames e.g. jpg instead of tga
@@ -154,8 +154,8 @@ namespace Ogre {
                     t->setColourOperation(pass[p].blend);
                 }
                 // Alpha mode, prefer 'most alphary'
-                CompareFunction currFunc = ogrePass->getAlphaRejectFunction();
-                unsigned char currVal = ogrePass->getAlphaRejectValue();
+                const CompareFunction currFunc = ogrePass->getAlphaRejectFunction();
+                const unsigned char currVal = ogrePass->getAlphaRejectValue();
                 if (pass[p].alphaFunc > currFunc ||
                     (pass[p].alphaFunc == currFunc && pass[p].alphaVal < currVal))
                 {

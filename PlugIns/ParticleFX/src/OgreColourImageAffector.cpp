@@ -68,7 +68,7 @@ namespace Ogre {
             _loadImage();
         }
 
-        int                width            = (int)mColourImage.getWidth()  - 1;
+        const int                width            = (int)mColourImage.getWidth()  - 1;
         
         for (auto p : pSystem->_getActiveParticles())
         {
@@ -115,7 +115,7 @@ namespace Ogre {
     {
         mColourImage.load(mColourImageName, mParent->getResourceGroupName());
 
-        PixelFormat format = mColourImage.getFormat();
+        const PixelFormat format = mColourImage.getFormat();
 
         if ( !PixelUtil::isAccessible(format) )
         {

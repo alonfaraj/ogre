@@ -59,21 +59,21 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ScaleAffector::_initParticle(Particle* p)
     {
-        float w = p->getOwnWidth();
-        float h = p->getOwnHeight();
-        float s = Math::RangeRandom(mScaleRange[0], mScaleRange[1]);
+        const float w = p->getOwnWidth();
+        const float h = p->getOwnHeight();
+        const float s = Math::RangeRandom(mScaleRange[0], mScaleRange[1]);
         p->setDimensions(s * w, s * h);
     }
     //-----------------------------------------------------------------------
     void ScaleAffector::_affectParticles(ParticleSystem* pSystem, Real timeElapsed)
     {
         // Scale adjustments by time
-        float ds = mScaleAdj * timeElapsed;
+        const float ds = mScaleAdj * timeElapsed;
 
         for (auto p : pSystem->_getActiveParticles())
         {
-            float w = std::max(0.0f, p->getOwnWidth() + ds);
-            float h = std::max(0.0f, p->getOwnHeight() + ds);
+            const float w = std::max(0.0f, p->getOwnWidth() + ds);
+            const float h = std::max(0.0f, p->getOwnHeight() + ds);
             p->setDimensions(w, h);
         }
     }

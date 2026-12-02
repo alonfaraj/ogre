@@ -49,8 +49,8 @@ bool Octree::_isTwiceSize( const AxisAlignedBox &box ) const
     if (box.isInfinite())
         return false;
 
-    Vector3 halfMBoxSize = mBox.getHalfSize();
-    Vector3 boxSize = box.getSize();
+    const Vector3 halfMBoxSize = mBox.getHalfSize();
+    const Vector3 boxSize = box.getSize();
     return ((boxSize.x <= halfMBoxSize.x) && (boxSize.y <= halfMBoxSize.y) && (boxSize.z <= halfMBoxSize.z));
 
 }
@@ -61,9 +61,9 @@ bool Octree::_isTwiceSize( const AxisAlignedBox &box ) const
 */
 void Octree::_getChildIndexes( const AxisAlignedBox &box, int *x, int *y, int *z ) const
 {
-    Vector3 center = mBox.getMaximum().midPoint( mBox.getMinimum() );
+    const Vector3 center = mBox.getMaximum().midPoint( mBox.getMinimum() );
 
-    Vector3 ncenter = box.getMaximum().midPoint( box.getMinimum() );
+    const Vector3 ncenter = box.getMaximum().midPoint( box.getMinimum() );
 
     if ( ncenter.x > center.x )
         * x = 1;

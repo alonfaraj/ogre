@@ -79,18 +79,18 @@ void Segment::setEndPoint(const Vector3& newEnd)
 //----------------------------------------------------------------------------
 Real Segment::distance(const Segment& otherSegment) const
 {
-    Real fSqrDist = squaredDistance(otherSegment);
+    const Real fSqrDist = squaredDistance(otherSegment);
     return Ogre::Math::Sqrt(fSqrDist);
 }
 //----------------------------------------------------------------------------
 Real Segment::squaredDistance(const Segment& otherSegment) const
 {
-    Vector3 kDiff = mOrigin - otherSegment.mOrigin;
-    Real fA01 = -mDirection.dotProduct(otherSegment.mDirection);
-    Real fB0 = kDiff.dotProduct(mDirection);
-    Real fB1 = -kDiff.dotProduct(otherSegment.mDirection);
-    Real fC = kDiff.squaredLength();
-    Real fDet = Math::Abs((Real)1.0 - fA01*fA01);
+    const Vector3 kDiff = mOrigin - otherSegment.mOrigin;
+    const Real fA01 = -mDirection.dotProduct(otherSegment.mDirection);
+    const Real fB0 = kDiff.dotProduct(mDirection);
+    const Real fB1 = -kDiff.dotProduct(otherSegment.mDirection);
+    const Real fC = kDiff.squaredLength();
+    const Real fDet = Math::Abs((Real)1.0 - fA01*fA01);
     Real fS0, fS1, fSqrDist, fExtDet0, fExtDet1, fTmpS0, fTmpS1;
 
     if (fDet >= PARALLEL_TOLERANCE)
@@ -110,7 +110,7 @@ Real Segment::squaredDistance(const Segment& otherSegment) const
                     if (fS1 <= fExtDet1)  // region 0 (interior)
                     {
                         // minimum at two interior points of 3D lines
-                        Real fInvDet = ((Real)1.0)/fDet;
+                        const Real fInvDet = ((Real)1.0)/fDet;
                         fS0 *= fInvDet;
                         fS1 *= fInvDet;
                         fSqrDist = fS0*(fS0+fA01*fS1+((Real)2.0)*fB0) +
@@ -381,9 +381,9 @@ Real Segment::squaredDistance(const Segment& otherSegment) const
         // The segments are parallel.  The average b0 term is designed to
         // ensure symmetry of the function.  That is, dist(seg0,seg1) and
         // dist(seg1,seg0) should produce the same number.
-        Real fE0pE1 = mExtent + otherSegment.mExtent;
-        Real fSign = (fA01 > (Real)0.0 ? (Real)-1.0 : (Real)1.0);
-        Real fB0Avr = ((Real)0.5)*(fB0 - fSign*fB1);
+        const Real fE0pE1 = mExtent + otherSegment.mExtent;
+        const Real fSign = (fA01 > (Real)0.0 ? (Real)-1.0 : (Real)1.0);
+        const Real fB0Avr = ((Real)0.5)*(fB0 - fSign*fB1);
         Real fLambda = -fB0Avr;
         if (fLambda < -fE0pE1)
         {
@@ -409,6 +409,6 @@ Real Segment::squaredDistance(const Segment& otherSegment) const
 //----------------------------------------------------------------------------
 bool Segment::intersects(const Capsule &capsule) const
 {
-    Real fDist =  distance(capsule.mSegment);
+    const Real fDist =  distance(capsule.mSegment);
     return fDist <= capsule.mRadius;
 }

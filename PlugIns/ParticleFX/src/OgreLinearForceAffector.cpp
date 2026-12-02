@@ -129,7 +129,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     String LinearForceAffector::CmdForceApp::doGet(const void* target) const
     {
-        ForceApplication app = static_cast<const LinearForceAffector*>(target)->getForceApplication();
+        const ForceApplication app = static_cast<const LinearForceAffector*>(target)->getForceApplication();
         switch(app)
         {
         case LinearForceAffector::FA_AVERAGE:

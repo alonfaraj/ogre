@@ -83,7 +83,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Quake3Shader* Quake3ShaderManager::getByName(const String& name)
     {
-        Quake3ShaderMap::iterator i = mShaderMap.find(name);
+        const Quake3ShaderMap::iterator i = mShaderMap.find(name);
         if (i == mShaderMap.end())
         {
             return 0;
@@ -234,7 +234,7 @@ namespace Ogre {
         StringVector vecparams;
 
         vecparams = StringUtil::split(line, " \t");
-        StringVector::iterator params = vecparams.begin();
+        const StringVector::iterator params = vecparams.begin();
 
         if (params[0] == "skyparms")
         {
@@ -287,7 +287,7 @@ namespace Ogre {
         StringVector vecparams;
 
         vecparams = StringUtil::split(line, " \t");
-        StringVector::iterator params = vecparams.begin();
+        const StringVector::iterator params = vecparams.begin();
 
         StringUtil::toLowerCase(params[0]);
         if (params[0] != "map" && params[0] != "clampmap" && params[0] != "animmap")

@@ -54,7 +54,7 @@ static Ogre::uchar* custom_zlib_compress(Ogre::uchar* data, int data_len, int* o
 {
     unsigned long destLen = compressBound(data_len);
     Ogre::uchar* dest = (Ogre::uchar*)malloc(destLen);
-    int ret = compress(dest, &destLen, data, data_len); // use default quality
+    const int ret = compress(dest, &destLen, data, data_len); // use default quality
     if (ret != Z_OK)
     {
         free(dest);
@@ -93,8 +93,8 @@ namespace Ogre {
         LogManager::getSingleton().logMessage("stb_image - v2.30 - public domain image loader");
         
         // Register codecs
-        String exts = "jpeg,jpg,png,bmp,psd,tga,gif,pic,ppm,pgm,hdr";
-        StringVector extsVector = StringUtil::split(exts, ",");
+        const String exts = "jpeg,jpg,png,bmp,psd,tga,gif,pic,ppm,pgm,hdr";
+        const StringVector extsVector = StringUtil::split(exts, ",");
         for (auto & v : extsVector)
         {
             ImageCodec* codec = OGRE_NEW STBIImageCodec(v);
@@ -181,8 +181,8 @@ namespace Ogre {
     void STBIImageCodec::encodeToFile(const Any& input, const String& outFileName) const
     {
 #if OGRE_PLATFORM != OGRE_PLATFORM_EMSCRIPTEN
-        MemoryDataStreamPtr data = static_pointer_cast<MemoryDataStream>(encode(input));
-        DataStreamPtr f = Root::createFileStream(outFileName, "", true);
+        const MemoryDataStreamPtr data = static_pointer_cast<MemoryDataStream>(encode(input));
+        const DataStreamPtr f = Root::createFileStream(outFileName, "", true);
 
         f->write(data->getPtr(), data->size());
         f->close();
@@ -192,7 +192,7 @@ namespace Ogre {
     void STBIImageCodec::decode(const DataStreamPtr& input, const Any& output) const
     {
         auto image = any_cast<Image*>(output);
-        String contents = input->getAsString();
+        const String contents = input->getAsString();
 
         int width, height, components;
         const int size = static_cast<int>(contents.size());

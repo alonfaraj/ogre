@@ -86,14 +86,14 @@ namespace Ogre
         if (bound.isInfinite()) return true;
 
         // Get centre of the box
-        Vector3 centre = bound.getCenter();
+        const Vector3 centre = bound.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = bound.getHalfSize();
+        const Vector3 halfSize = bound.getHalfSize();
 
         // Check originplane if told to
         if (mUseOriginPlane)
         {
-            Plane::Side side = mOriginPlane.getSide(centre, halfSize);
+            const Plane::Side side = mOriginPlane.getSide(centre, halfSize);
             if (side == Plane::NEGATIVE_SIDE)
             {
                 return false;
@@ -106,7 +106,7 @@ namespace Ogre
         while ( pit != mActiveCullingPlanes.end() )
         {
             PCPlane * plane = *pit;
-            Plane::Side xside = plane->getSide(centre, halfSize);
+            const Plane::Side xside = plane->getSide(centre, halfSize);
             if (xside == Plane::NEGATIVE_SIDE)
             {
                 return false;
@@ -121,10 +121,10 @@ namespace Ogre
         // Check originplane if told to
         if (mUseOriginPlane)
         {
-            Plane::Side side = mOriginPlane.getSide(bound.getCenter());
+            const Plane::Side side = mOriginPlane.getSide(bound.getCenter());
             if (side == Plane::NEGATIVE_SIDE)
             {
-                Real dist = mOriginPlane.getDistance(bound.getCenter());
+                const Real dist = mOriginPlane.getDistance(bound.getCenter());
                 if (dist > bound.getRadius())
                 {
                     return false;
@@ -138,10 +138,10 @@ namespace Ogre
         while ( pit != mActiveCullingPlanes.end() )
         {
             PCPlane * plane = *pit;
-            Plane::Side xside = plane->getSide(bound.getCenter());
+            const Plane::Side xside = plane->getSide(bound.getCenter());
             if (xside == Plane::NEGATIVE_SIDE)
             {
-                Real dist = plane->getDistance(bound.getCenter());
+                const Real dist = plane->getDistance(bound.getCenter());
                 if (dist > bound.getRadius())
                 {
                     return false;
@@ -193,9 +193,9 @@ namespace Ogre
         if (portal->getTypeFlags() == PortalFactory::FACTORY_TYPE_FLAG)
         {
             // check if the portal norm is facing the frustum
-            Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
-            Vector3 portalDirection = portal->getDerivedDirection();
-            Real dotProduct = frustumToPortal.dotProduct(portalDirection);
+            const Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
+            const Vector3 portalDirection = portal->getDerivedDirection();
+            const Real dotProduct = frustumToPortal.dotProduct(portalDirection);
             if ( dotProduct > 0 )
             {
                 // portal is faced away from Frustum 
@@ -214,7 +214,7 @@ namespace Ogre
             // we have to check each corner of the portal
             for (int corner = 0; corner < 4; corner++)
             {
-                Plane::Side side = mOriginPlane.getSide(portal->getDerivedCorner(corner));
+                const Plane::Side side = mOriginPlane.getSide(portal->getDerivedCorner(corner));
                 if (side != Plane::NEGATIVE_SIDE)
                 {
                     visible_flag = true;
@@ -241,7 +241,7 @@ namespace Ogre
             // we have to check each corner of the portal
             for (int corner = 0; corner < 4; corner++)
             {
-                Plane::Side side =plane->getSide(portal->getDerivedCorner(corner));
+                const Plane::Side side =plane->getSide(portal->getDerivedCorner(corner));
                 if (side != Plane::NEGATIVE_SIDE)
                 {
                     visible_flag = true;
@@ -273,14 +273,14 @@ namespace Ogre
         if (bound.isInfinite()) return false;
 
         // Get centre of the box
-        Vector3 centre = bound.getCenter();
+        const Vector3 centre = bound.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = bound.getHalfSize();
+        const Vector3 halfSize = bound.getHalfSize();
 
         // Check originplane if told to
         if (mUseOriginPlane)
         {
-            Plane::Side side = mOriginPlane.getSide(centre, halfSize);
+            const Plane::Side side = mOriginPlane.getSide(centre, halfSize);
             if (side != Plane::POSITIVE_SIDE) return false;
         }
 
@@ -291,7 +291,7 @@ namespace Ogre
         while ( pit != mActiveCullingPlanes.end() )
         {
             PCPlane * plane = *pit;
-            Plane::Side xside = plane->getSide(centre, halfSize);
+            const Plane::Side xside = plane->getSide(centre, halfSize);
             if (xside != Plane::POSITIVE_SIDE)
             {
                 return false;
@@ -372,9 +372,9 @@ namespace Ogre
         if (portal->getTypeFlags() == PortalFactory::FACTORY_TYPE_FLAG)
         {
             // check if the portal norm is facing the frustum
-            Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
-            Vector3 portalDirection = portal->getDerivedDirection();
-            Real dotProduct = frustumToPortal.dotProduct(portalDirection);
+            const Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
+            const Vector3 portalDirection = portal->getDerivedDirection();
+            const Real dotProduct = frustumToPortal.dotProduct(portalDirection);
             if ( dotProduct > 0 )
             {
                 // portal is faced away from Frustum 
@@ -388,7 +388,7 @@ namespace Ogre
             // we have to check each corner of the portal
             for (int corner = 0; corner < 4; corner++)
             {
-                Plane::Side side = mOriginPlane.getSide(portal->getDerivedCorner(corner));
+                const Plane::Side side = mOriginPlane.getSide(portal->getDerivedCorner(corner));
                 if (side == Plane::NEGATIVE_SIDE) return false;
             }
         }
@@ -402,7 +402,7 @@ namespace Ogre
             // we have to check each corner of the portal
             for (int corner = 0; corner < 4; corner++)
             {
-                Plane::Side side =plane->getSide(portal->getDerivedCorner(corner));
+                const Plane::Side side =plane->getSide(portal->getDerivedCorner(corner));
                 if (side == Plane::NEGATIVE_SIDE) return false;
             }
             pit++;
@@ -423,16 +423,16 @@ namespace Ogre
             return NONE;
 
         // Get centre of the box
-        Vector3 centre = bound.getCenter();
+        const Vector3 centre = bound.getCenter();
         // Get the half-size of the box
-        Vector3 halfSize = bound.getHalfSize();
+        const Vector3 halfSize = bound.getHalfSize();
 
         bool all_inside = true;
 
         // Check originplane if told to
         if (mUseOriginPlane)
         {
-            Plane::Side side = mOriginPlane.getSide(centre, halfSize);
+            const Plane::Side side = mOriginPlane.getSide(centre, halfSize);
             if (side == Plane::NEGATIVE_SIDE)
             {
                 return NONE;
@@ -450,7 +450,7 @@ namespace Ogre
         while ( pit != mActiveCullingPlanes.end() )
         {
             PCPlane * plane = *pit;
-            Plane::Side xside = plane->getSide(centre, halfSize);
+            const Plane::Side xside = plane->getSide(centre, halfSize);
             if(xside == Plane::NEGATIVE_SIDE) 
             {
                 return NONE;
@@ -498,9 +498,9 @@ namespace Ogre
         if (portal->getTypeFlags() == AntiPortalFactory::FACTORY_TYPE_FLAG)
         {
             // check if the portal norm is facing the frustum
-            Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
-            Vector3 portalDirection = portal->getDerivedDirection();
-            Real dotProduct = frustumToPortal.dotProduct(portalDirection);
+            const Vector3 frustumToPortal = portal->getDerivedCP() - mOrigin;
+            const Vector3 portalDirection = portal->getDerivedDirection();
+            const Real dotProduct = frustumToPortal.dotProduct(portalDirection);
 
             // it's facing away from the frustum. Flip the planes.
             if (dotProduct > 0) flipPlane = true;
@@ -654,7 +654,7 @@ namespace Ogre
         PCPlane * plane = 0;
         if (mCullingPlaneReservoir.size() > 0)
         {
-            PCPlaneList::iterator pit = mCullingPlaneReservoir.begin();
+            const PCPlaneList::iterator pit = mCullingPlaneReservoir.begin();
             plane = *pit;
             mCullingPlaneReservoir.erase(pit);
             return plane;

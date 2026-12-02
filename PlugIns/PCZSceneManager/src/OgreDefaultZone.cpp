@@ -162,7 +162,7 @@ namespace Ogre
             if (p != ignorePortal)
             {
                 // calculate the direction vector from light to portal
-                Vector3 lightToPortal = p->getDerivedCP() - light->getDerivedPosition();
+                const Vector3 lightToPortal = p->getDerivedCP() - light->getDerivedPosition();
                 if (portalFrustum->isVisible(p))
                 {
                     // portal is facing the light, but some light types need to
@@ -276,9 +276,9 @@ namespace Ogre
         for ( PortalList::iterator it = mPortals.begin(); it != mPortals.end(); ++it )
         {
             Portal * p = *it;
-            bool portalNeedUpdate = p->needUpdate();
+            const bool portalNeedUpdate = p->needUpdate();
 
-            Real pRadius = p->getDerivedRadius();
+            const Real pRadius = p->getDerivedRadius();
 
             // First we check against portals in the SAME zone (and only if they have a
             // target zone different from the home zone)
@@ -443,7 +443,7 @@ namespace Ogre
         {
             portal = *pi;
 
-            Portal::PortalIntersectResult pir = portal->intersects(pczsn);
+            const Portal::PortalIntersectResult pir = portal->intersects(pczsn);
             switch (pir)
             {
             default:
@@ -604,7 +604,7 @@ namespace Ogre
         // whenever we get a portal in the main loop, we can be sure that it is not
         // occluded by AntiPortal. So we do traversal right there and then.
         // This is because the portal list has been sorted.
-        size_t sortedPortalListCount = sortedPortalList.size();
+        const size_t sortedPortalListCount = sortedPortalList.size();
         for (size_t i = 0; i < sortedPortalListCount; ++i)
         {
             PortalBase* portalBase = sortedPortalList[i];
@@ -614,7 +614,7 @@ namespace Ogre
             {
                 Portal* portal = static_cast<Portal*>(portalBase);
                 // portal is visible. Add the portal as extra culling planes to camera
-                int planes_added = camera->addPortalCullingPlanes(portal);
+                const int planes_added = camera->addPortalCullingPlanes(portal);
                 // tell target zone it's visible this frame
                 portal->getTargetZone()->setLastVisibleFrame(mLastVisibleFrame);
                 portal->getTargetZone()->setLastVisibleFromCamera(camera);
@@ -636,7 +636,7 @@ namespace Ogre
             {
                 // this is an anti portal. So we use it to test preceding portals in the list.
                 AntiPortal* antiPortal = static_cast<AntiPortal*>(portalBase);
-                int planes_added = antiPortalFrustum.addPortalCullingPlanes(antiPortal);
+                const int planes_added = antiPortalFrustum.addPortalCullingPlanes(antiPortal);
 
                 for (size_t j = i + 1; j < sortedPortalListCount; ++j)
                 {
@@ -683,10 +683,10 @@ namespace Ogre
             {
                 // make sure node is not already in the list (might have been added in another
                 // zone it was visiting)
-                PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                 if (it2 == list.end())
                 {
-                    bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                    const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                     if ( nsect )
                     {
                         list.insert( pczsn );
@@ -707,10 +707,10 @@ namespace Ogre
                 {
                     // make sure node is not already in the list (might have been added in another
                     // zone it was visiting)
-                    PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                    const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                     if (it2 == list.end())
                     {
-                        bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                        const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                         if ( nsect )
                         {
                             list.insert( pczsn );
@@ -732,7 +732,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -777,10 +777,10 @@ namespace Ogre
             {
                 // make sure node is not already in the list (might have been added in another
                 // zone it was visiting)
-                PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                 if (it2 == list.end())
                 {
-                    bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                    const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                     if ( nsect )
                     {
                         list.insert( pczsn );
@@ -801,10 +801,10 @@ namespace Ogre
                 {
                     // make sure node is not already in the list (might have been added in another
                     // zone it was visiting)
-                    PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                    const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                     if (it2 == list.end())
                     {
-                        bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                        const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                         if ( nsect )
                         {
                             list.insert( pczsn );
@@ -826,7 +826,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -872,10 +872,10 @@ namespace Ogre
             {
                 // make sure node is not already in the list (might have been added in another
                 // zone it was visiting)
-                PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                 if (it2 == list.end())
                 {
-                    bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                    const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                     if ( nsect )
                     {
                         list.insert( pczsn );
@@ -896,10 +896,10 @@ namespace Ogre
                 {
                     // make sure node is not already in the list (might have been added in another
                     // zone it was visiting)
-                    PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                    const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                     if (it2 == list.end())
                     {
-                        bool nsect = t.intersects( pczsn -> _getWorldAABB() );
+                        const bool nsect = t.intersects( pczsn -> _getWorldAABB() );
                         if ( nsect )
                         {
                             list.insert( pczsn );
@@ -921,7 +921,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list
@@ -951,7 +951,7 @@ namespace Ogre
         // if this zone has an enclosure, check against the enclosure AABB first
         if (mEnclosureNode)
         {
-            std::pair<bool, Real> nsect = t.intersects(mEnclosureNode->_getWorldAABB());
+            const std::pair<bool, Real> nsect = t.intersects(mEnclosureNode->_getWorldAABB());
             if (!nsect.first)
             {
                 // AABB of zone does not intersect t, just return.
@@ -968,10 +968,10 @@ namespace Ogre
             {
                 // make sure node is not already in the list (might have been added in another
                 // zone it was visiting)
-                PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                 if (it2 == list.end())
                 {
-                    std::pair<bool, Real> nsect = t.intersects( pczsn -> _getWorldAABB() );
+                    const std::pair<bool, Real> nsect = t.intersects( pczsn -> _getWorldAABB() );
                     if ( nsect.first )
                     {
                         list.insert( pczsn );
@@ -992,10 +992,10 @@ namespace Ogre
                 {
                     // make sure node is not already in the list (might have been added in another
                     // zone it was visiting)
-                    PCZSceneNodeList::iterator it2 = list.find(pczsn);
+                    const PCZSceneNodeList::iterator it2 = list.find(pczsn);
                     if (it2 == list.end())
                     {
-                        std::pair<bool, Real> nsect = t.intersects( pczsn -> _getWorldAABB() );
+                        const std::pair<bool, Real> nsect = t.intersects( pczsn -> _getWorldAABB() );
                         if ( nsect.first )
                         {
                             list.insert( pczsn );
@@ -1017,7 +1017,7 @@ namespace Ogre
                 if (portal->intersects(t))
                 {
                     // make sure portal hasn't already been recursed through
-                    PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
+                    const PortalList::iterator pit2 = std::find(visitedPortals.begin(), visitedPortals.end(), portal);
                     if (pit2 == visitedPortals.end())
                     {
                         // save portal to the visitedPortals list

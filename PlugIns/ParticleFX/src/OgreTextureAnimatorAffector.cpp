@@ -107,10 +107,10 @@ public:
 
         for (auto p : pSystem->_getActiveParticles())
         {
-            float particle_time = 1.0f - (p->mTimeToLive / p->mTotalTimeToLive);
+            const float particle_time = 1.0f - (p->mTimeToLive / p->mTotalTimeToLive);
 
-            float speed = mDuration ? (p->mTotalTimeToLive / mDuration) : 1.0f;
-            uint8 idx = uint8(particle_time * speed * mTexcoordCount + p->mRandomTexcoordOffset) % mTexcoordCount;
+            const float speed = mDuration ? (p->mTotalTimeToLive / mDuration) : 1.0f;
+            const uint8 idx = uint8(particle_time * speed * mTexcoordCount + p->mRandomTexcoordOffset) % mTexcoordCount;
 
             p->mTexcoordIndex = idx + mTexcoordStart;
         }

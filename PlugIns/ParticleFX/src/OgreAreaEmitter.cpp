@@ -129,7 +129,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void AreaEmitter::genAreaAxes(void)
     {
-        Vector3 mLeft = mUp.crossProduct(mDirection);
+        const Vector3 mLeft = mUp.crossProduct(mDirection);
 
         mXRange = mLeft * (mSize.x * 0.5f);
         mYRange = mUp * (mSize.y * 0.5f);

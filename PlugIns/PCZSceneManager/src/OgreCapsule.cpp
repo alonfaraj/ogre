@@ -73,14 +73,14 @@ void Capsule::setRadius(Real newRadius)
 //----------------------------------------------------------------------------
 bool Capsule::intersects(const Capsule& otherCapsule) const
 {
-    Real fDistance = mSegment.distance(otherCapsule.mSegment);
-    Real fRSum = mRadius + otherCapsule.mRadius;
+    const Real fDistance = mSegment.distance(otherCapsule.mSegment);
+    const Real fRSum = mRadius + otherCapsule.mRadius;
     return fDistance <= fRSum;
 }
 //----------------------------------------------------------------------------
 bool Capsule::intersects(const Segment& segment) const
 {
-    Real fDist = segment.distance(mSegment);
+    const Real fDist = segment.distance(mSegment);
     return fDist <= mRadius;
 }
 //----------------------------------------------------------------------------
