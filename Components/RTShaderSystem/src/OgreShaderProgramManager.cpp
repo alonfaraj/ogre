@@ -213,7 +213,7 @@ GpuProgramPtr ProgramManager::createGpuProgram(Program* shaderProgram,
         catch (const Exception&)
         {
             // no cached program yet, write it to the cache directory
-            DataStreamPtr outFile = Root::createFileStream(programFileName, "", true);
+            const DataStreamPtr outFile = Root::createFileStream(programFileName, "", true);
             outFile->write(source.c_str(), source.size());
             outFile->close();
         }
@@ -250,7 +250,7 @@ String ProgramManager::generateHash(const String& programString, const String& d
 {
     //Different programs must have unique hash values.
     uint32_t hash[4];
-    uint32_t seed = FastHash(defines.c_str(), defines.size());
+    const uint32_t seed = FastHash(defines.c_str(), defines.size());
     MurmurHash3_128(programString.c_str(), programString.size(), seed, hash);
 
     //Generate the string

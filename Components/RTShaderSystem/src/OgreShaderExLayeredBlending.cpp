@@ -283,7 +283,7 @@ void LayeredBlending::addPSBlendInvocations(Function* psMain,
     // Add the blending function invocations
     //
 
-    BlendMode mode = getBlendMode(samplerIndex);
+    const BlendMode mode = getBlendMode(samplerIndex);
     
     if ((LB_FFPBlend == mode) || (LB_Invalid == mode))
     {
@@ -350,7 +350,7 @@ void LayeredBlending::addPSModifierInvocation(Function* psMain,
         //add the function of the blend mode
         if (funcName)
         {
-            ParameterPtr& controlParam = mTextureBlends[samplerIndex].modControlParam;
+            const ParameterPtr& controlParam = mTextureBlends[samplerIndex].modControlParam;
             psMain->getStage(groupOrder)
                 .callFunction(funcName, In(modifiedParam).mask(mask), In(controlParam).mask(mask),
                               Out(modifiedParam).mask(mask));
@@ -386,7 +386,7 @@ BlendMode LayeredBlending::getBlendMode(unsigned short index) const
 //-----------------------------------------------------------------------
 bool LayeredBlending::setSourceModifier(unsigned short index, const String& modType, int customNum)
 {
-    SourceModifier mod = stringToSourceModifier(modType);
+    const SourceModifier mod = stringToSourceModifier(modType);
     if (mod == SM_Invalid)
         return false;
 
@@ -440,7 +440,7 @@ SubRenderState* LayeredBlendingFactory::createInstance(const ScriptProperty& pro
         LayeredBlending* layeredBlendState = createOrRetrieveSubRenderState(translator);
 
         //update the layer sub render state
-        unsigned short texIndex = texState->getParent()->getTextureUnitStateIndex(texState);
+        const unsigned short texIndex = texState->getParent()->getTextureUnitStateIndex(texState);
         layeredBlendState->setBlendMode(texIndex, prop.values[0]);
 
         return layeredBlendState;
@@ -453,7 +453,7 @@ SubRenderState* LayeredBlendingFactory::createInstance(const ScriptProperty& pro
         // Read light model type.
         bool isParseSuccess;
         String modifierString;
-        String paramType;
+        const String paramType;
         int customNum;
         
         modifierString = prop.values[0];
@@ -482,7 +482,7 @@ SubRenderState* LayeredBlendingFactory::createInstance(const ScriptProperty& pro
         LayeredBlending* layeredBlendState = createOrRetrieveSubRenderState(translator);
 
         //update the layer sub render state
-        unsigned short texIndex = texState->getParent()->getTextureUnitStateIndex(texState);
+        const unsigned short texIndex = texState->getParent()->getTextureUnitStateIndex(texState);
         layeredBlendState->setSourceModifier(texIndex, modifierString, customNum);
 
         return layeredBlendState;
@@ -496,14 +496,14 @@ SubRenderState* LayeredBlendingFactory::createInstance(const ScriptProperty& pro
 void LayeredBlendingFactory::writeInstance(MaterialSerializer* ser, SubRenderState* subRenderState, 
                                         const TextureUnitState* srcTextureState, const TextureUnitState* dstTextureState)
 {
-    unsigned short texIndex = srcTextureState->getParent()->
+    const unsigned short texIndex = srcTextureState->getParent()->
         getTextureUnitStateIndex(srcTextureState);
     
     //get blend mode for current texture unit
     LayeredBlending* layeredBlendingSubRenderState = static_cast<LayeredBlending*>(subRenderState);
     
     //write the blend mode
-    BlendMode blendMode = layeredBlendingSubRenderState->getBlendMode(texIndex);
+    const BlendMode blendMode = layeredBlendingSubRenderState->getBlendMode(texIndex);
     if (blendMode != LB_Invalid)
     {
         ser->writeAttribute(5, "layered_blend");    

@@ -90,7 +90,7 @@ void CGProgramWriter::writeSharedParams(std::ostream& os, const String& name, in
 {
     // In HLSL/D3D11 constant buffers are bound to register(bN).
     // Only SM4+ (ps_4_0 and up) understands cbuffer/register(b#).
-    bool useRegister = GpuProgramManager::getSingleton().isSyntaxSupported("ps_4_0");
+    const bool useRegister = GpuProgramManager::getSingleton().isSyntaxSupported("ps_4_0");
 
     os << "cbuffer " << name;
     if (useRegister)

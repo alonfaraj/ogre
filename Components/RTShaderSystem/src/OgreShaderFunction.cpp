@@ -115,7 +115,7 @@ static Parameter::Semantic semanticFromContent(int content, bool isVSOut = false
 /// fixed index for texcoords, next free semantic slot else
 static int indexFromContent(int content)
 {
-    int c = int(content);
+    const int c = int(content);
     if(c < Parameter::SPC_TEXTURE_COORDINATE0 || c > Parameter::SPC_TEXTURE_COORDINATE7)
         return -1;
 
@@ -572,7 +572,7 @@ void Function::addAtomInstance(FunctionAtom* atomInstance)
 bool Function::deleteAtomInstance(FunctionAtom* atomInstance)
 {
     FunctionAtomInstanceIterator it;
-    size_t g = atomInstance->getGroupExecutionOrder();
+    const size_t g = atomInstance->getGroupExecutionOrder();
     for (it=mAtomInstances[g].begin(); it != mAtomInstances[g].end(); ++it)
     {
         if (*it == atomInstance)

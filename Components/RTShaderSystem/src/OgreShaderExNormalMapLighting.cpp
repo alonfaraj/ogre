@@ -220,7 +220,7 @@ SubRenderState* NormalMapLightingFactory::createInstance(const ScriptProperty& p
                 SubRenderState* subRenderState = createOrRetrieveInstance(translator);
 
                 TextureUnitState* normalMapTexture = pass->createTextureUnitState();
-                uint16 texureIdx = pass->getNumTextureUnitStates() - 1;
+                const uint16 texureIdx = pass->getNumTextureUnitStates() - 1;
                 normalMapTexture->setTextureName(prop.values[1]);
                 subRenderState->setParameter("texture_index", std::to_string(texureIdx));
 

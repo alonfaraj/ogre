@@ -42,7 +42,7 @@ void SGMaterialSerializerListener::materialEventRaised(MaterialSerializer* ser,
 {
     if (event == MaterialSerializer::MSE_PRE_WRITE)
     {
-        MaterialPtr matPtr = MaterialManager::getSingleton().getByName(mat->getName());
+        const MaterialPtr matPtr = MaterialManager::getSingleton().getByName(mat->getName());
         mSourceMaterial = matPtr.get();
         mSGPassList = ShaderGenerator::getSingleton().createSGPassList(mSourceMaterial);
     }
@@ -117,7 +117,7 @@ void SGMaterialSerializerListener::serializeTextureUnitStateAttributes(MaterialS
 
     //retrive the destintion texture unit state
     TextureUnitState* dstTextureUnit = NULL;
-    unsigned short texIndex = srcTextureUnit->getParent()->getTextureUnitStateIndex(srcTextureUnit);
+    const unsigned short texIndex = srcTextureUnit->getParent()->getTextureUnitStateIndex(srcTextureUnit);
     if (texIndex < passEntry->getDstPass()->getNumTextureUnitStates())
     {
         dstTextureUnit = passEntry->getDstPass()->getTextureUnitState(texIndex);

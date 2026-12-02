@@ -185,7 +185,7 @@ void FFPColour::copyFrom(const SubRenderState& rhs)
 //-----------------------------------------------------------------------
 bool FFPColour::preAddToRenderState(const RenderState* renderState, Pass* srcPass, Pass* dstPass)
 {
-    TrackVertexColourType trackColour = srcPass->getVertexColourTracking();
+    const TrackVertexColourType trackColour = srcPass->getVertexColourTracking();
 
     if (trackColour != 0)
         addResolveStageMask(FFPColour::SF_VS_INPUT_DIFFUSE);

@@ -300,7 +300,7 @@ bool FFPTexturing::addPSFunctionInvocations(TextureUnitParams* textureUnitParams
 
 
     // Add texture sampling code.
-    ParameterPtr texel = psMain->resolveLocalParameter(GCT_FLOAT4, c_ParamTexelEx + StringConverter::toString(textureUnitParams->mTextureSamplerIndex));
+    const ParameterPtr texel = psMain->resolveLocalParameter(GCT_FLOAT4, c_ParamTexelEx + StringConverter::toString(textureUnitParams->mTextureSamplerIndex));
 
     // Build colour argument for source1.
     source1 = getPSArgument(texel, colourBlend.source1, colourBlend.colourArg1, colourBlend.alphaArg1, false);
@@ -357,7 +357,7 @@ bool FFPTexturing::addPSFunctionInvocations(TextureUnitParams* textureUnitParams
 
 //-----------------------------------------------------------------------
 static bool canHaveGammaColour(TextureUnitState* tus) {
-    bool targetLinear = ShaderGenerator::getSingleton().getTargetLinearColours();
+    const bool targetLinear = ShaderGenerator::getSingleton().getTargetLinearColours();
 
     if (tus->getContentType() == TextureUnitState::CONTENT_COMPOSITOR && targetLinear)
         return false;
@@ -624,7 +624,7 @@ void FFPTexturing::setTextureUnit(unsigned short index, TextureUnitState* textur
     if(textureUnitState->isTextureLoadFailing()) // -> will be set to a 2D texture
         return;
 
-    bool isGLES2 = ShaderGenerator::getSingleton().getTargetLanguage() == "glsles";
+    const bool isGLES2 = ShaderGenerator::getSingleton().getTargetLanguage() == "glsles";
 
     switch (curParams.mTextureUnitState->getTextureType())
     {

@@ -135,7 +135,7 @@ ShaderGenerator::ShaderGenerator() :
     mLightCount[1]              = 0;
     mLightCount[2]              = 0;
 
-    HighLevelGpuProgramManager& hmgr = HighLevelGpuProgramManager::getSingleton();
+    const HighLevelGpuProgramManager& hmgr = HighLevelGpuProgramManager::getSingleton();
 
     if (hmgr.isLanguageSupported("glsles"))
     {
@@ -248,7 +248,7 @@ void ShaderGenerator::createBuiltinSRSFactories()
 #endif
 #ifdef RTSHADER_SYSTEM_BUILD_EXT_SHADERS
     // check if we are running an old shader level in d3d11
-    bool d3d11AndLowProfile = ( (GpuProgramManager::getSingleton().isSyntaxSupported("vs_4_0_level_9_1") ||
+    const bool d3d11AndLowProfile = ( (GpuProgramManager::getSingleton().isSyntaxSupported("vs_4_0_level_9_1") ||
         GpuProgramManager::getSingleton().isSyntaxSupported("vs_4_0_level_9_3"))
         && !GpuProgramManager::getSingleton().isSyntaxSupported("vs_4_0"));
     if(!d3d11AndLowProfile)
@@ -389,7 +389,7 @@ void ShaderGenerator::addSubRenderStateFactory(SubRenderStateFactory* factory)
 {
     OGRE_LOCK_AUTO_MUTEX;
 
-    SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(factory->getType());
+    const SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(factory->getType());
 
     if (itFind != mSubRenderStateFactories.end())
     {
@@ -434,7 +434,7 @@ SubRenderStateFactory* ShaderGenerator::getSubRenderStateFactory(const String& t
 {
     OGRE_LOCK_AUTO_MUTEX;
 
-    SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(type);
+    const SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(type);
     return (itFind != mSubRenderStateFactories.end()) ? itFind->second : NULL;
 }
 
@@ -443,7 +443,7 @@ void ShaderGenerator::removeSubRenderStateFactory(SubRenderStateFactory* factory
 {
     OGRE_LOCK_AUTO_MUTEX;
 
-    SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(factory->getType());
+    const SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(factory->getType());
 
     if (itFind != mSubRenderStateFactories.end())
         mSubRenderStateFactories.erase(itFind);
@@ -455,7 +455,7 @@ SubRenderState* ShaderGenerator::createSubRenderState(const String& type)
 {
     OGRE_LOCK_AUTO_MUTEX;
 
-    SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(type);
+    const SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(type);
 
     if (itFind != mSubRenderStateFactories.end())
         return itFind->second->createInstance();
@@ -473,7 +473,7 @@ void ShaderGenerator::destroySubRenderState(SubRenderState* subRenderState)
 {
     OGRE_LOCK_AUTO_MUTEX;
 
-    SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(subRenderState->getType());
+    const SubRenderStateFactoryIterator itFind = mSubRenderStateFactories.find(subRenderState->getType());
 
     if (itFind != mSubRenderStateFactories.end())
     {
@@ -566,7 +566,7 @@ ShaderGenerator::SchemeCreateOrRetrieveResult ShaderGenerator::createOrRetrieveS
     OGRE_LOCK_AUTO_MUTEX;
 
     bool wasCreated = false;
-    SGSchemeIterator itScheme = mSchemeEntriesMap.find(schemeName);
+    const SGSchemeIterator itScheme = mSchemeEntriesMap.find(schemeName);
     SGScheme* schemeEntry = NULL;
 
     if (itScheme == mSchemeEntriesMap.end())
@@ -624,7 +624,7 @@ void ShaderGenerator::addSceneManager(SceneManager* sceneMgr)
 void ShaderGenerator::removeSceneManager(SceneManager* sceneMgr)
 {
     // Make sure this scene manager exists in the map.
-    SceneManagerIterator itFind = mSceneManagerMap.find(sceneMgr);
+    const SceneManagerIterator itFind = mSceneManagerMap.find(sceneMgr);
 
     if (itFind != mSceneManagerMap.end())
     {
@@ -697,7 +697,7 @@ bool ShaderGenerator::hasShaderBasedTechnique(const String& materialName,
         return false;
 
 
-    SGMaterialConstIterator itMatEntry = findMaterialEntryIt(materialName, groupName);
+    const SGMaterialConstIterator itMatEntry = findMaterialEntryIt(materialName, groupName);
 
     // Check if technique already created.
     if (itMatEntry != mMaterialEntriesMap.end())
@@ -765,7 +765,7 @@ bool ShaderGenerator::createShaderBasedTechnique(const Technique* srcTechnique, 
     const String& materialName = srcMat->getName();
     const String& trueGroupName = srcMat->getGroup();
 
-    SGMaterialIterator itMatEntry = findMaterialEntryIt(materialName, trueGroupName);
+    const SGMaterialIterator itMatEntry = findMaterialEntryIt(materialName, trueGroupName);
 
     // Check if technique already created.
     if (itMatEntry != mMaterialEntriesMap.end())
@@ -826,7 +826,7 @@ bool ShaderGenerator::removeShaderBasedTechnique(const Technique* srcTech, const
 
     // Find the material entry.
     Material* srcMat = srcTech->getParent();
-    SGMaterialIterator itMatEntry = findMaterialEntryIt(srcMat->getName(), srcMat->getGroup());
+    const SGMaterialIterator itMatEntry = findMaterialEntryIt(srcMat->getName(), srcMat->getGroup());
 
     // Case material not found.
     if (itMatEntry == mMaterialEntriesMap.end())
@@ -855,7 +855,7 @@ bool ShaderGenerator::removeShaderBasedTechnique(const Technique* srcTech, const
 
     schemeEntry->removeTechniqueEntry(dstTechnique);
 
-    SGTechniqueMapIterator itTechMap = mTechniqueEntriesMap.find(dstTechnique);
+    const SGTechniqueMapIterator itTechMap = mTechniqueEntriesMap.find(dstTechnique);
 
     if (itTechMap != mTechniqueEntriesMap.end())
         mTechniqueEntriesMap.erase(itTechMap);
@@ -871,7 +871,7 @@ bool ShaderGenerator::removeAllShaderBasedTechniques(const String& materialName,
     OGRE_LOCK_AUTO_MUTEX;
 
     // Find the material entry.
-    SGMaterialIterator itMatEntry = findMaterialEntryIt(materialName, groupName);
+    const SGMaterialIterator itMatEntry = findMaterialEntryIt(materialName, groupName);
 
     // Case material not found.
     if (itMatEntry == mMaterialEntriesMap.end())
@@ -883,7 +883,7 @@ bool ShaderGenerator::removeAllShaderBasedTechniques(const String& materialName,
     // Remove all technique entries from material techniques list.
     while (matTechniqueEntires.empty() == false)
     {
-        SGTechniqueIterator itTechEntry = matTechniqueEntires.begin();
+        const SGTechniqueIterator itTechEntry = matTechniqueEntires.begin();
 
         removeShaderBasedTechnique((*itTechEntry)->getSourceTechnique(),
                                    (*itTechEntry)->getDestinationTechniqueSchemeName());
@@ -899,7 +899,7 @@ bool ShaderGenerator::cloneShaderBasedTechniques(Material& srcMat, Material& dst
 {
     if(&srcMat == &dstMat) return true; // nothing to do
 
-    SGMaterialIterator itSrcMatEntry = findMaterialEntryIt(srcMat.getName(), srcMat.getGroup());
+    const SGMaterialIterator itSrcMatEntry = findMaterialEntryIt(srcMat.getName(), srcMat.getGroup());
 
     //remove any techniques in the destination material so the new techniques may be copied
     removeAllShaderBasedTechniques(dstMat);
@@ -951,15 +951,15 @@ bool ShaderGenerator::cloneShaderBasedTechniques(Material& srcMat, Material& dst
         //Go over all rtss techniques in the source material
         for (auto* t : techniqueEntires)
         {
-            String srcFromTechniqueScheme = t->getSourceTechnique()->getSchemeName();
-            String srcToTechniqueScheme = t->getDestinationTechniqueSchemeName();
+            const String srcFromTechniqueScheme = t->getSourceTechnique()->getSchemeName();
+            const String srcToTechniqueScheme = t->getDestinationTechniqueSchemeName();
 
             //for every technique in the source material create a shader based technique in the
             //destination material
             if (createShaderBasedTechnique(dstMat, srcFromTechniqueScheme, srcToTechniqueScheme))
             {
                 //check for custom render states in the source material
-                unsigned short passCount = t->getSourceTechnique()->getNumPasses();
+                const unsigned short passCount = t->getSourceTechnique()->getNumPasses();
                 for(unsigned short pi = 0 ; pi < passCount ; ++pi)
                 {
                     if (t->hasRenderState(pi))
@@ -995,7 +995,7 @@ void ShaderGenerator::removeAllShaderBasedTechniques()
 
     while (!mMaterialEntriesMap.empty())
     {
-        SGMaterialIterator itMatEntry = mMaterialEntriesMap.begin();
+        const SGMaterialIterator itMatEntry = mMaterialEntriesMap.begin();
 
         removeAllShaderBasedTechniques(itMatEntry->first.first, itMatEntry->first.second);
     }
@@ -1157,7 +1157,7 @@ void ShaderGenerator::setShaderCachePath( const String& cachePath )
         if (mShaderCachePath.empty() == false)
         {
             // Make sure this is a valid writable path.
-            String outTestFileName(mShaderCachePath + "ShaderGenerator.tst");
+            const String outTestFileName(mShaderCachePath + "ShaderGenerator.tst");
             try
             {
                 Root::createFileStream(outTestFileName, "", true)->close();
@@ -1272,7 +1272,7 @@ ShaderGenerator::SGPassList ShaderGenerator::createSGPassList(Material* mat) con
 {
     SGPassList passList;
 
-    SGMaterialConstIterator itMatEntry = findMaterialEntryIt(mat->getName(), mat->getGroup());
+    const SGMaterialConstIterator itMatEntry = findMaterialEntryIt(mat->getName(), mat->getGroup());
 
     // Check if material is managed.
     if (itMatEntry == mMaterialEntriesMap.end())
@@ -1449,7 +1449,7 @@ ShaderGenerator::SGTechnique::~SGTechnique()
 
     if (MaterialManager::getSingleton().resourceExists(materialName, groupName))
     {
-        MaterialPtr mat = MaterialManager::getSingleton().getByName(materialName, groupName);
+        const MaterialPtr mat = MaterialManager::getSingleton().getByName(materialName, groupName);
 
         // Remove the destination technique from parent material.
         for (ushort i=0; i < mat->getNumTechniques(); ++i)
@@ -1625,7 +1625,7 @@ RenderState* ShaderGenerator::SGScheme::getRenderState()
 RenderState* ShaderGenerator::SGScheme::getRenderState(const String& materialName, const String& groupName, unsigned short passIndex)
 {
     // Find the desired technique.
-    bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
+    const bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
     for (auto *t : mTechniqueEntries)
     {
         Material* curMat = t->getSourceTechnique()->getParent();
@@ -1708,8 +1708,8 @@ void ShaderGenerator::SGScheme::synchronizeWithLightSettings()
         for (const Light* l : lightList)
             haveAreaLights = haveAreaLights || l->getType() == Light::LT_RECTLIGHT;
 
-        int32 sceneLightCount = lightList.size();
-        int32 currLightCount = mRenderState->getLightCount();
+        const int32 sceneLightCount = lightList.size();
+        const int32 currLightCount = mRenderState->getLightCount();
 
         // Case new light appeared -> invalidate. But dont invalidate the other way as shader compilation is costly.
         if ((currLightCount - sceneLightCount) < 0)
@@ -1742,7 +1742,7 @@ void ShaderGenerator::SGScheme::synchronizeWithFogSettings()
     // Like the light count, only invalidate when fog appears or its mode changes: a scene
     // manager without fog renders the fogged shaders without fog through the neutral fog_params
     // (see AutoParamDataSource::setFog), so dropping fog does not rebuild every technique.
-    FogMode fogMode = sceneManager->getFogMode();
+    const FogMode fogMode = sceneManager->getFogMode();
     if (fogMode != FOG_NONE && fogMode != mFogMode)
     {
         LogManager::getSingleton().stream(LML_TRIVIAL)
@@ -1762,7 +1762,7 @@ bool ShaderGenerator::SGScheme::validate(const String& materialName, const Strin
     synchronizeWithFogSettings();
 
     // Find the desired technique.
-    bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
+    const bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
     for (auto *t : mTechniqueEntries)
     {
         const SGMaterial* curMat = t->getParent();
@@ -1787,7 +1787,7 @@ bool ShaderGenerator::SGScheme::validateIlluminationPasses(const String& materia
 	synchronizeWithFogSettings();
 
 	// Find the desired technique.
-	bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
+	const bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
 	for(SGTechnique* curTechEntry : mTechniqueEntries)
 	{
 		const SGMaterial* curMat = curTechEntry->getParent();
@@ -1807,7 +1807,7 @@ bool ShaderGenerator::SGScheme::validateIlluminationPasses(const String& materia
 void ShaderGenerator::SGScheme::invalidateIlluminationPasses(const String& materialName, const String& groupName)
 {
 	// Find the desired technique.
-	bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
+	const bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
 	for(auto *t : mTechniqueEntries)
 	{
 		const SGMaterial* curMat = t->getParent();
@@ -1822,7 +1822,7 @@ void ShaderGenerator::SGScheme::invalidateIlluminationPasses(const String& mater
 void ShaderGenerator::SGScheme::invalidate(const String& materialName, const String& groupName)
 {
     // Find the desired technique.
-    bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
+    const bool doAutoDetect = groupName == ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME;
     for (SGTechnique* curTechEntry : mTechniqueEntries)
     {
         const SGMaterial* curMaterial = curTechEntry->getParent();

@@ -342,7 +342,7 @@ bool IntegratedPSSM3::addPSInvocation(Program* psProgram, const int groupOrder)
     {
         for(uchar i = 0; i < mMultiLightCount; ++i)
         {
-            ShadowTextureParams& params = mShadowTextureParamsList[i];
+            const ShadowTextureParams& params = mShadowTextureParamsList[i];
             stage.callFunction("SGX_ShadowPCF4",
                                {In(params.mTextureSampler), In(params.mPSInLightPosition),
                                 In(params.mInvTextureSize).xy(), Out(mPSLocalShadowFactor), At(i)});
@@ -427,8 +427,8 @@ SubRenderState* IntegratedPSSM3Factory::createInstance(const ScriptProperty& pro
         auto it = prop.values.begin();
         while(it != prop.values.end())
         {
-            String paramName = (*it);
-            String paramValue = (*++it);
+            const String paramName = (*it);
+            const String paramValue = (*++it);
 
             if (!subRenderState->setParameter(paramName, paramValue))
             {

@@ -75,7 +75,7 @@ bool ProgramProcessor::postCreateGpuPrograms(ProgramSet* programSet)
 //-----------------------------------------------------------------------------
 void ProgramProcessor::bindAutoParameters(Program* pCpuProgram, const GpuProgramPtr& pGpuProgram)
 {
-    GpuProgramParametersSharedPtr pGpuParams = pGpuProgram->getDefaultParameters();
+    const GpuProgramParametersSharedPtr pGpuParams = pGpuProgram->getDefaultParameters();
 
     // Forward shared parameter sets to the concrete GpuProgramParameters,
     for (const auto& sharedParams : pCpuProgram->getSharedParameters())
@@ -117,7 +117,7 @@ void ProgramProcessor::bindAutoParameters(Program* pCpuProgram, const GpuProgram
                 // Update variability in the float map.
                 if (gpuConstDef->isSampler() == false)
                 {
-                    GpuLogicalBufferStructPtr floatLogical = pGpuParams->getLogicalBufferStruct();
+                    const GpuLogicalBufferStructPtr floatLogical = pGpuParams->getLogicalBufferStruct();
                     if (floatLogical.get())
                     {
                         for (GpuLogicalIndexUseMap::const_iterator i = floatLogical->map.begin(); i != floatLogical->map.end(); ++i)
@@ -140,7 +140,7 @@ void ProgramProcessor::bindTextureSamplers(Program* pCpuProgram, const GpuProgra
     if (StringConverter::parseBool(pGpuProgram->getParameter("has_sampler_binding")))
         return;
 
-    GpuProgramParametersSharedPtr pGpuParams = pGpuProgram->getDefaultParameters();
+    const GpuProgramParametersSharedPtr pGpuParams = pGpuProgram->getDefaultParameters();
 
     // Bind the samplers.
     for (const auto& pCurParam : pCpuProgram->getParameters())
@@ -405,7 +405,7 @@ void ProgramProcessor::mergeParametersByPredefinedCombinations(ShaderParameterLi
         if (curUsedSlots + reqSlots > mMaxTexCoordSlots)
             return;
 
-        MergeCombination simpleCombinations[6] =
+        const MergeCombination simpleCombinations[6] =
         {
             // Deal with the float3 parameters.
             MergeCombination(
@@ -542,7 +542,7 @@ void ProgramProcessor::mergeParametersReminders(ShaderParameterList paramsTable[
         // Merge the all the parameters of the current list.
         while (curParamList.size() > 0)
         {
-            ParameterPtr srcParameter  = curParamList.back();
+            const ParameterPtr srcParameter  = curParamList.back();
             int splitCount             = 0;     // How many times the source parameter has been split.
             int srcParameterComponents;
             int srcParameterFloats;
@@ -614,7 +614,7 @@ void ProgramProcessor::rebuildParameterList(Function* func, int paramsUsage, Mer
     {
         for (unsigned int j=0; j < curMergeParameter.getSourceParameterCount(); ++j)
         {
-            ParameterPtr curSrcParam = curMergeParameter.getSourceParameter(j);
+            const ParameterPtr curSrcParam = curMergeParameter.getSourceParameter(j);
 
             if (paramsUsage == Operand::OPS_OUT)
             {
@@ -655,7 +655,7 @@ void ProgramProcessor::generateLocalSplitParameters(Function* func, GpuProgramTy
     // Create the local parameters + map from source to local.
     for (const auto& srcParameter : splitParams)
     {
-        ParameterPtr localParameter = func->resolveLocalParameter(srcParameter->getType(), "lsplit_" + srcParameter->getName());
+        const ParameterPtr localParameter = func->resolveLocalParameter(srcParameter->getType(), "lsplit_" + srcParameter->getName());
 
         localParamsMap[srcParameter.get()] = localParameter;
     }
@@ -667,8 +667,8 @@ void ProgramProcessor::generateLocalSplitParameters(Function* func, GpuProgramTy
 
         for (unsigned int p=0; p < curMergeParameter.getSourceParameterCount(); ++p)
         {
-            ParameterPtr srcMergedParameter    = curMergeParameter.getSourceParameter(p);
-            LocalParameterMap::iterator itFind = localParamsMap.find(srcMergedParameter.get());
+            const ParameterPtr srcMergedParameter    = curMergeParameter.getSourceParameter(p);
+            const LocalParameterMap::iterator itFind = localParamsMap.find(srcMergedParameter.get());
 
             // Case the source parameter is split parameter.
             if (itFind != localParamsMap.end())
@@ -736,13 +736,13 @@ void ProgramProcessor::replaceParametersReferences(MergeParameterList& mergedPar
 
         for (unsigned int j=0; j < curMergeParameter.getSourceParameterCount(); ++j)
         {
-            ParameterPtr      curSrcParam  = curMergeParameter.getSourceParameter(j);
-            ParameterOperandMap::iterator itParamRefs = paramsRefMap.find(curSrcParam.get());
+            const ParameterPtr      curSrcParam  = curMergeParameter.getSourceParameter(j);
+            const ParameterOperandMap::iterator itParamRefs = paramsRefMap.find(curSrcParam.get());
 
             // Case the source parameter has some references
             if (itParamRefs != paramsRefMap.end())
             {
-                OperandPtrVector& srcParamRefs = itParamRefs->second;
+                const OperandPtrVector& srcParamRefs = itParamRefs->second;
                 ParameterPtr dstParameter;
 
                 // Case the source parameter is fully contained within the destination merged parameter.
@@ -790,12 +790,12 @@ void ProgramProcessor::replaceSplitParametersReferences(LocalParameterMap& local
     for (const auto& p : localParamsMap)
     {
         Parameter* curSrcParam = p.first;
-        ParameterOperandMap::iterator itParamRefs = paramsRefMap.find(curSrcParam);
+        const ParameterOperandMap::iterator itParamRefs = paramsRefMap.find(curSrcParam);
 
         if (itParamRefs != paramsRefMap.end())
         {
-            ParameterPtr dstParameter      = p.second;
-            OperandPtrVector& srcParamRefs = itParamRefs->second;
+            const ParameterPtr dstParameter      = p.second;
+            const OperandPtrVector& srcParamRefs = itParamRefs->second;
 
             for (auto srcOperandPtr : srcParamRefs)
             {
@@ -934,7 +934,7 @@ void ProgramProcessor::MergeParameter::addSourceParameter(const ParameterPtr& sr
     }
     else
     {
-        int srcParamFloatCount = Operand::getFloatCount(mask);
+        const int srcParamFloatCount = Operand::getFloatCount(mask);
 
         mDstParameterMask[mSrcParameterCount] = Operand::OpMask(getParameterMaskByFloatCount(srcParamFloatCount) << mUsedFloatCount);
         mUsedFloatCount += srcParamFloatCount;

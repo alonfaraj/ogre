@@ -64,19 +64,19 @@ bool FFPTransform::createCpuSubPrograms(ProgramSet* programSet)
     Function* vsEntry = vsProgram->getEntryPointFunction();
     
     // Resolve World View Projection Matrix.
-    UniformParameterPtr wvpMatrix = vsProgram->resolveParameter(GpuProgramParameters::ACT_WORLDVIEWPROJ_MATRIX);
+    const UniformParameterPtr wvpMatrix = vsProgram->resolveParameter(GpuProgramParameters::ACT_WORLDVIEWPROJ_MATRIX);
 
     // Resolve input position parameter.
-    ParameterPtr positionIn = vsEntry->resolveInputParameter(Parameter::SPC_POSITION_OBJECT_SPACE);
+    const ParameterPtr positionIn = vsEntry->resolveInputParameter(Parameter::SPC_POSITION_OBJECT_SPACE);
     
     // Resolve output position parameter.
-    ParameterPtr positionOut = vsEntry->resolveOutputParameter(Parameter::SPC_POSITION_PROJECTIVE_SPACE);
+    const ParameterPtr positionOut = vsEntry->resolveOutputParameter(Parameter::SPC_POSITION_PROJECTIVE_SPACE);
     //! [param_resolve]
 
     // Add dependency.
     vsProgram->addDependency(FFP_LIB_TRANSFORM);
 
-    bool isHLSL = ShaderGenerator::getSingleton().getTargetLanguage() == "hlsl";
+    const bool isHLSL = ShaderGenerator::getSingleton().getTargetLanguage() == "hlsl";
 
     // This requires GLES3.0
     if (ShaderGenerator::getSingleton().getTargetLanguage() == "glsles" &&
@@ -113,8 +113,8 @@ bool FFPTransform::createCpuSubPrograms(ProgramSet* programSet)
     if(!mSetPointSize || isHLSL) // not supported with DX11
         return true;
 
-    UniformParameterPtr pointParams = vsProgram->resolveParameter(GpuProgramParameters::ACT_POINT_PARAMS);
-    ParameterPtr pointSize = vsEntry->resolveOutputParameter(Parameter::SPC_POINTSPRITE_SIZE);
+    const UniformParameterPtr pointParams = vsProgram->resolveParameter(GpuProgramParameters::ACT_POINT_PARAMS);
+    const ParameterPtr pointSize = vsEntry->resolveOutputParameter(Parameter::SPC_POINTSPRITE_SIZE);
 
     // using eye space depth only instead of the eye real distance
     // its faster to obtain, so lets call it close enough..

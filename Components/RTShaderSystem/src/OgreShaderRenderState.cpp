@@ -145,7 +145,7 @@ void TargetRenderState::addSubRenderStateInstance(SubRenderState* subRenderState
 void TargetRenderState::bindUniformParameters(Program* pCpuProgram, const GpuProgramParametersSharedPtr& passParams)
 {
     // samplers are bound via registers in HLSL & Cg
-    bool samplersBound = ShaderGenerator::getSingleton().getTargetLanguage()[0] != 'g';
+    const bool samplersBound = ShaderGenerator::getSingleton().getTargetLanguage()[0] != 'g';
 
     // Bind each uniform parameter to its GPU parameter.
     for (const auto& param : pCpuProgram->getParameters())
@@ -163,7 +163,7 @@ void TargetRenderState::acquirePrograms(Pass* pass)
     ProgramManager::getSingleton().createGpuPrograms(mProgramSet.get());
 
     bool hasError = false;
-    bool logProgramNames = !ShaderGenerator::getSingleton().getShaderCachePath().empty();
+    const bool logProgramNames = !ShaderGenerator::getSingleton().getShaderCachePath().empty();
     const char* matName = pass->getParent()->getParent()->getName().c_str();
 
     for(auto type : {GPT_VERTEX_PROGRAM, GPT_FRAGMENT_PROGRAM})

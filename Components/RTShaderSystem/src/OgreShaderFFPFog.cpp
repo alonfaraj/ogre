@@ -194,7 +194,7 @@ bool FFPFog::setParameter(const String& name, const String& value)
 {
 	if(name == "calc_mode" && !value.empty())
 	{
-        CalcMode cm = value == "per_vertex" ? CM_PER_VERTEX : CM_PER_PIXEL;
+        const CalcMode cm = value == "per_vertex" ? CM_PER_VERTEX : CM_PER_PIXEL;
 		setCalcMode(cm);
 		return true;
 	}

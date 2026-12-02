@@ -79,7 +79,7 @@ SubRenderState* SubRenderStateFactory::createOrRetrieveInstance(SGScriptTranslat
 //-----------------------------------------------------------------------
 void SubRenderStateFactory::destroyInstance(SubRenderState* subRenderState)
 {
-    SubRenderStateSetIterator it = mSubRenderStateList.find(subRenderState);
+    const SubRenderStateSetIterator it = mSubRenderStateList.find(subRenderState);
 
     if (it != mSubRenderStateList.end())
     {
@@ -118,7 +118,7 @@ SubRenderState& SubRenderState::operator=(const SubRenderState& rhs)
 
     // register with the template rhs was copied from, so intermediate copies
     // (e.g. when merging render states) do not hide the final instances
-    SubRenderStateAccessorPtr rhsAccessor = rhs.mOtherAccessor ? rhs.mOtherAccessor : rhs.getAccessor();
+    const SubRenderStateAccessorPtr rhsAccessor = rhs.mOtherAccessor ? rhs.mOtherAccessor : rhs.getAccessor();
 
     rhsAccessor->addSubRenderStateInstance(this);
     mOtherAccessor = rhsAccessor;

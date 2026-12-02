@@ -172,7 +172,7 @@ bool HardwareSkinning::preAddToRenderState(const RenderState* renderState, Pass*
 
     if (hsAny.has_value())
     {
-        HardwareSkinning::SkinningData pData = any_cast<HardwareSkinning::SkinningData>(hsAny);
+        const HardwareSkinning::SkinningData pData = any_cast<HardwareSkinning::SkinningData>(hsAny);
         isValid = pData.isValid;
         
         //If the skinning data is being passed through the material, we need to create an instance of the appropriate
@@ -188,8 +188,8 @@ bool HardwareSkinning::preAddToRenderState(const RenderState* renderState, Pass*
         setParameter("type", "linear");
     }
 
-    int boneCount = mActiveTechnique->getBoneCount();
-    int weightCount = mActiveTechnique->getWeightCount();
+    const int boneCount = mActiveTechnique->getBoneCount();
+    const int weightCount = mActiveTechnique->getWeightCount();
 
     bool doBoneCalculations =  isValid &&
         (boneCount != 0) && (boneCount <= 256) &&
@@ -424,7 +424,7 @@ static bool extractSkeletonData(const Entity* pEntity, size_t subEntityIndex, us
 
     //Check if we have pose animation which the HS sub render state does not 
     //know how to handle
-    bool hasVertexAnim = pEntity->getMesh()->hasVertexAnimation();
+    const bool hasVertexAnim = pEntity->getMesh()->hasVertexAnimation();
 
     //gather data on the skeleton
     if (!hasVertexAnim && pEntity->hasSkeleton())
@@ -516,7 +516,7 @@ static bool imprintSkeletonData(const MaterialPtr& pMaterial, bool isVaild,
             //do it will be regenerated
             binding.setUserAny(HS_DATA_BIND_NAME, data);
 
-            size_t schemeCount = ShaderGenerator::getSingleton().getRTShaderSchemeCount();
+            const size_t schemeCount = ShaderGenerator::getSingleton().getRTShaderSchemeCount();
             for(size_t i = 0 ; i < schemeCount ; ++i)
             {
                 //invalidate the material so it will be recreated with the correct
@@ -541,17 +541,17 @@ void HardwareSkinningFactory::prepareEntityForSkinning(const Entity* pEntity, Sk
 
     if (pEntity != NULL)
     {
-        size_t lodLevels = pEntity->getNumManualLodLevels() + 1;
+        const size_t lodLevels = pEntity->getNumManualLodLevels() + 1;
         for(size_t indexLod = 0 ; indexLod < lodLevels ; ++indexLod)
         {
             const Entity* pCurEntity = pEntity;
             if (indexLod > 0) pCurEntity = pEntity->getManualLodLevel(indexLod - 1);
 
-            size_t numSubEntities = pCurEntity->getNumSubEntities();
+            const size_t numSubEntities = pCurEntity->getNumSubEntities();
             for(size_t indexSub = 0 ; indexSub < numSubEntities ; ++indexSub)
             {
                 ushort boneCount = 0,weightCount = 0;
-                bool isValid = extractSkeletonData(pCurEntity, indexSub, boneCount, weightCount);
+                const bool isValid = extractSkeletonData(pCurEntity, indexSub, boneCount, weightCount);
 
                 SubEntity* pSubEntity = pCurEntity->getSubEntity(indexSub);
                 const MaterialPtr& pMat = pSubEntity->getMaterial();

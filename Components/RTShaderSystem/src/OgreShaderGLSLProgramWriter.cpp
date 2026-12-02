@@ -203,7 +203,7 @@ void GLSLProgramWriter::writeUniformBlock(std::ostream& os, const String& name, 
                                           const GpuSharedParametersPtr& params)
 {
     // Explicit binding needs GLSL 420 / SPIR-V; otherwise the RS assigns it by block name.
-    bool explicitBinding = mIsVulkan || mGLSLVersion >= 420;
+    const bool explicitBinding = mIsVulkan || mGLSLVersion >= 420;
 
     os << "layout(";
     if (explicitBinding)
@@ -234,7 +234,7 @@ void GLSLProgramWriter::writeMainSourceCode(std::ostream& os, Program* program)
     writeFunctionTitle(os, curFunction);
 
     // Write inout params and fill mInputToGLStatesMap
-    GpuProgramType gpuType = program->getType();
+    const GpuProgramType gpuType = program->getType();
     writeInputParameters(os, curFunction, gpuType);
     writeOutParameters(os, curFunction, gpuType);
 
@@ -260,7 +260,7 @@ void GLSLProgramWriter::writeMainSourceCode(std::ostream& os, Program* program)
             if (gpuType != GPT_VERTEX_PROGRAM || param->getSemantic() != Parameter::SPS_TEXTURE_COORDINATES)
                 continue;
 
-            bool isInputParam = std::find(inParams.begin(), inParams.end(), param) != inParams.end();
+            const bool isInputParam = std::find(inParams.begin(), inParams.end(), param) != inParams.end();
 
             // Now that every texcoord is a vec4 (passed as vertex attributes) we
             // have to swizzle them according the desired type.

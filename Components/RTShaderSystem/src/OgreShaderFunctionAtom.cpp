@@ -318,8 +318,8 @@ bool FunctionInvocation::FunctionInvocationLessThan::operator ()(FunctionInvocat
         if (itLHSOps->getSemantic() > itRHSOps->getSemantic())
             return false;
 
-        uchar leftType    = getSwizzledSize(*itLHSOps);
-        uchar rightType   = getSwizzledSize(*itRHSOps);
+        const uchar leftType    = getSwizzledSize(*itLHSOps);
+        const uchar rightType   = getSwizzledSize(*itRHSOps);
 
         if (leftType < rightType)
             return true;
