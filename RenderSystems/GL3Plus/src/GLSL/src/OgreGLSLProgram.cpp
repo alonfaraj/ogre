@@ -41,14 +41,14 @@ namespace Ogre {
 
     void GLSLProgram::bindFixedAttributes(GLuint program)
     {
-        GLint maxAttribs = Root::getSingleton().getRenderSystem()->getCapabilities()->getNumVertexAttributes();
+        const GLint maxAttribs = Root::getSingleton().getRenderSystem()->getCapabilities()->getNumVertexAttributes();
 
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE
         // must query active attributes on OSX to avoid warning spam
         OGRE_CHECK_GL_ERROR(glLinkProgram( program ));
 #endif
 
-        size_t numAttribs = sizeof(msCustomAttributes) / sizeof(CustomAttribute);
+        const size_t numAttribs = sizeof(msCustomAttributes) / sizeof(CustomAttribute);
         for (size_t i = 0; i < numAttribs; ++i)
         {
             const CustomAttribute& a = msCustomAttributes[i];
@@ -128,7 +128,7 @@ for (const auto & nameString : nameStrings)
         if (!GpuProgramManager::getSingleton().isMicrocodeAvailableInCache(id))
             return false;
 
-        GpuProgramManager::Microcode cacheMicrocode =
+        const GpuProgramManager::Microcode cacheMicrocode =
             GpuProgramManager::getSingleton().getMicrocodeFromCache(id);
 
         cacheMicrocode->seek(0);
@@ -138,7 +138,7 @@ for (const auto & nameString : nameStrings)
         cacheMicrocode->read(&binaryFormat, sizeof(GLenum));
 
         // Get size of binary.
-        GLint binaryLength = static_cast<GLint>(cacheMicrocode->size() - sizeof(GLenum));
+        const GLint binaryLength = static_cast<GLint>(cacheMicrocode->size() - sizeof(GLenum));
 
         // Load binary.
         OGRE_CHECK_GL_ERROR(glProgramBinary(programHandle,

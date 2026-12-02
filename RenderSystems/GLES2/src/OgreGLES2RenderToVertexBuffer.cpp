@@ -69,7 +69,7 @@ namespace Ogre {
 //-----------------------------------------------------------------------------
     void GLES2RenderToVertexBuffer::update(SceneManager* sceneMgr)
     {
-        size_t bufSize = mVertexData->vertexDeclaration->getVertexSize(0) * mMaxVertexCount;
+        const size_t bufSize = mVertexData->vertexDeclaration->getVertexSize(0) * mMaxVertexCount;
         if (!mVertexBuffers[0] || mVertexBuffers[0]->getSizeInBytes() != bufSize)
         {
             // Buffers don't match. Need to reallocate.
@@ -153,7 +153,7 @@ namespace Ogre {
     void GLES2RenderToVertexBuffer::bindVerticesOutput(Pass* pass)
     {
         VertexDeclaration* declaration = mVertexData->vertexDeclaration;
-        size_t elemCount = declaration->getElementCount();
+        const size_t elemCount = declaration->getElementCount();
 
         if (elemCount > 0)
         {
@@ -169,7 +169,7 @@ namespace Ogre {
             for (unsigned short e = 0; e < elemCount; e++)
             {
                 const VertexElement* element = declaration->getElement(e);
-                String varyingName = getSemanticVaryingName(element->getSemantic(), element->getIndex());
+                const String varyingName = getSemanticVaryingName(element->getSemantic(), element->getIndex());
                 names[e] = varyingName.c_str();
             }
 

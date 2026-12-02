@@ -103,9 +103,9 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
         // mMultisampleFB is bound during rendering and is the one with a depth/stencil
 
         // Store basic stats
-        uint32 width = mColour[0].buffer->getWidth();
-        uint32 height = mColour[0].buffer->getHeight();
-        ushort maxSupportedMRTs = rs->getCapabilities()->getNumMultiRenderTargets();
+        const uint32 width = mColour[0].buffer->getWidth();
+        const uint32 height = mColour[0].buffer->getHeight();
+        const ushort maxSupportedMRTs = rs->getCapabilities()->getNumMultiRenderTargets();
 
         // Bind simple buffer to add colour attachments
         OGRE_CHECK_GL_ERROR(glBindFramebuffer(GL_FRAMEBUFFER, mFB));
@@ -115,7 +115,7 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
         {
             if(mColour[x].buffer)
             {
-                bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
                 if(mColour[x].buffer->getWidth() != width || mColour[x].buffer->getHeight() != height)
                 {
                     StringStream ss;
@@ -162,7 +162,7 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
                 // Fill attached colour buffers
                 if(mColour[x].buffer)
                 {
-                    bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                    const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
                     bufs[x] = isDepth ? GL_NONE : (GL_COLOR_ATTACHMENT0 + x);
                     // Keep highest used buffer + 1
                     if(!isDepth)
@@ -263,8 +263,8 @@ GLES2FrameBufferObject::GLES2FrameBufferObject()
             OGRE_CHECK_GL_ERROR(glGetIntegerv(GL_FRAMEBUFFER_BINDING, &oldfb));
 
             // Blit from multisample buffer to final buffer, triggers resolve
-            uint32 width = mColour[0].buffer->getWidth();
-            uint32 height = mColour[0].buffer->getHeight();
+            const uint32 width = mColour[0].buffer->getWidth();
+            const uint32 height = mColour[0].buffer->getHeight();
             OGRE_CHECK_GL_ERROR(glBindFramebuffer(GL_READ_FRAMEBUFFER, mMultisampleFB));
             OGRE_CHECK_GL_ERROR(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, mFB));
 

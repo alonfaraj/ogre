@@ -293,7 +293,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     GLenum GLES2PixelUtil::getGLInternalFormat(PixelFormat pf, bool hwGamma)
     {
-        GLenum ret = _pixelFormats[pf].internalFormat;
+        const GLenum ret = _pixelFormats[pf].internalFormat;
 
         if(OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN && (ret == GL_BGRA_EXT || ret == GL_BGRA8_EXT))
             return GL_NONE; // not supported on WebGL

@@ -119,7 +119,7 @@ GLTextureBuffer::GLTextureBuffer(GLRenderSystem* renderSystem, GLTexture* parent
         mSliceTRT.reserve(mDepth);
         for(uint32 zoffset=0; zoffset<mDepth; ++zoffset)
         {
-            String name = getNameForRenderTexture(parent->getName(), zoffset + face);
+            const String name = getNameForRenderTexture(parent->getName(), zoffset + face);
             GLSurfaceDesc surface;
             surface.buffer = this;
             surface.zoffset = zoffset;
@@ -143,7 +143,7 @@ void GLTextureBuffer::upload(const PixelBox &data, const Box &dest)
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, 
             "Compressed images must be consecutive, in the source format",
             "GLTextureBuffer::upload");
-        GLenum format = GLPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
+        const GLenum format = GLPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
         // Data must be consecutive and at beginning of buffer as PixelStorei not allowed
         // for compressed formats
         switch(mTarget) {
@@ -493,10 +493,10 @@ void GLTextureBuffer::blitFromTexture(GLTextureBuffer *src, const Box &srcBox, c
             bindToFramebuffer(GL_COLOR_ATTACHMENT0_EXT, slice);
         }
         /// Calculate source texture coordinates
-        float u1 = (float)srcBox.left / (float)src->mWidth;
-        float v1 = (float)srcBox.top / (float)src->mHeight;
-        float u2 = (float)srcBox.right / (float)src->mWidth;
-        float v2 = (float)srcBox.bottom / (float)src->mHeight;
+        const float u1 = (float)srcBox.left / (float)src->mWidth;
+        const float v1 = (float)srcBox.top / (float)src->mHeight;
+        const float u2 = (float)srcBox.right / (float)src->mWidth;
+        const float v2 = (float)srcBox.bottom / (float)src->mHeight;
         /// Calculate source slice for this destination slice
         float w = (float)(slice - dstBox.front) / (float)dstBox.getDepth();
         /// Get slice # in source
@@ -594,15 +594,15 @@ void GLTextureBuffer::blitFromMemory(const PixelBox &src, const Box &dstBox)
         return;
     }
 
-    TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
+    const TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
 
     // Set automatic mipmap generation; nice for minimisation
-    TexturePtr tex = TextureManager::getSingleton().createManual(
+    const TexturePtr tex = TextureManager::getSingleton().createManual(
         "GLBlitFromMemoryTMP", ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME, type,
         src.getWidth(), src.getHeight(), src.getDepth(), MIP_UNLIMITED, src.format);
 
     // Upload data to 0,0,0 in temporary texture
-    Box tempTarget(src.getSize());
+    const Box tempTarget(src.getSize());
     tex->getBuffer()->blitFromMemory(src, tempTarget);
 
     // Blit from texture

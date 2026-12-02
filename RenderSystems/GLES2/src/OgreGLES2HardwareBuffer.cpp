@@ -83,7 +83,7 @@ namespace Ogre {
         // Use glMapBuffer
         mRenderSystem->_getStateCacheManager()->bindGLBuffer(mTarget, mBufferId);
 
-        bool writeOnly =
+        const bool writeOnly =
             options == HardwareBuffer::HBL_WRITE_ONLY ||
             ((mUsage & HBU_DETAIL_WRITE_ONLY) &&
              options != HardwareBuffer::HBL_READ_ONLY && options != HardwareBuffer::HBL_NORMAL);
@@ -222,7 +222,7 @@ namespace Ogre {
     {
         if (mShadowBuffer && mShadowUpdated && !mSuppressHardwareUpdate)
         {
-            HardwareBufferLockGuard shadowLock(mShadowBuffer.get(), mLockStart, mLockSize, HBL_READ_ONLY);
+            const HardwareBufferLockGuard shadowLock(mShadowBuffer.get(), mLockStart, mLockSize, HBL_READ_ONLY);
             writeDataImpl(mLockStart, mLockSize, shadowLock.pData, false);
 
             mShadowUpdated = false;

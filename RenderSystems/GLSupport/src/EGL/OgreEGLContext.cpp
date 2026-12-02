@@ -131,7 +131,7 @@ namespace Ogre {
         if(eglGetCurrentSurface(EGL_DRAW) == mDrawable)
             return;
 
-        EGLBoolean ret = eglMakeCurrent(mEglDisplay,
+        const EGLBoolean ret = eglMakeCurrent(mEglDisplay,
                                         mDrawable, mDrawable, mContext);
         EGL_CHECK_ERROR
         if (!ret)

@@ -52,7 +52,7 @@ namespace Ogre {
                 if(auto fbo = target->getFBO())
                 {
                     // Check before notifyContextDestroyed clears it
-                    bool fboWasReset = (fbo->getContext() == context);
+                    const bool fboWasReset = (fbo->getContext() == context);
                     fbo->notifyContextDestroyed(context);
                     if(fboWasReset)
                     {
@@ -115,7 +115,7 @@ namespace Ogre {
         ConfigOption optFSAA;
         optFSAA.name = "FSAA";
         optFSAA.immutable = false;
-        for (int sampleLevel : mGLSupport->getFSAALevels())
+        for (const int sampleLevel : mGLSupport->getFSAALevels())
         {
             optFSAA.possibleValues.push_back(StringUtil::format("%2d", sampleLevel));
         }
@@ -132,10 +132,10 @@ namespace Ogre {
     void GLRenderSystemCommon::refreshConfig()
     {
         // set bpp and refresh rate as appropriate
-        ConfigOptionMap::iterator optVideoMode = mOptions.find("Video Mode");
-        ConfigOptionMap::iterator optDisplayFrequency = mOptions.find("Display Frequency");
-        ConfigOptionMap::iterator optFullScreen = mOptions.find("Full Screen");
-        ConfigOptionMap::iterator optColourDepth = mOptions.find("Colour Depth");
+        const ConfigOptionMap::iterator optVideoMode = mOptions.find("Video Mode");
+        const ConfigOptionMap::iterator optDisplayFrequency = mOptions.find("Display Frequency");
+        const ConfigOptionMap::iterator optFullScreen = mOptions.find("Full Screen");
+        const ConfigOptionMap::iterator optColourDepth = mOptions.find("Colour Depth");
 
         // coulour depth is optional
         if (optColourDepth != mOptions.end())
@@ -167,7 +167,7 @@ namespace Ogre {
             {
                 if (mode.getDescription() == optVideoMode->second.currentValue)
                 {
-                    String frequency = StringConverter::toString(mode.refreshRate) + " Hz";
+                    const String frequency = StringConverter::toString(mode.refreshRate) + " Hz";
                     optDisplayFrequency->second.possibleValues.push_back(frequency);
 
                     if(optColourDepth != mOptions.end())
@@ -191,7 +191,7 @@ namespace Ogre {
     //-------------------------------------------------------------------------------------------------//
     void GLRenderSystemCommon::setConfigOption(const String &name, const String &value)
     {
-        ConfigOptionMap::iterator option = mOptions.find(name);
+        const ConfigOptionMap::iterator option = mOptions.find(name);
         if (option == mOptions.end()) {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Option named '" + name + "' does not exist.");
         }

@@ -58,12 +58,12 @@ namespace Ogre {
 
         GLint infologLength = 0;
 
-        GLboolean isShader = glIsShader(obj);
-        GLboolean isProgramPipeline =
+        const GLboolean isShader = glIsShader(obj);
+        const GLboolean isProgramPipeline =
             Root::getSingleton().getRenderSystem()->getCapabilities()->hasCapability(
                 RSC_SEPARATE_SHADER_OBJECTS) &&
             glIsProgramPipeline(obj);
-        GLboolean isProgram = glIsProgram(obj);
+        const GLboolean isProgram = glIsProgram(obj);
 
         if (isShader)
         {

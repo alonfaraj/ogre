@@ -89,7 +89,7 @@ void GLSLProgramCommon::useTightAttributeLayout() {
     //  6  gl_MultiTexCoord3    uv3, tangent
     //  7  gl_MultiTexCoord4    uv4, binormal
 
-    size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
+    const size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
     for (size_t i = 0; i < numAttribs; ++i)
     {
         CustomAttribute& a = msCustomAttributes[i];

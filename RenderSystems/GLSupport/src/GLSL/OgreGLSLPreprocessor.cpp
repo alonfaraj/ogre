@@ -1000,7 +1000,7 @@ namespace Ogre {
         Macro* cur = MacroList.IsDefined(iToken.View());
         if (!cur || cur->Expanding || iToken.Str.IsDisabled(cur->Name))
             return iToken;
-        MacroTable::Pin pin(MacroList, *cur);
+        const MacroTable::Pin pin(MacroList, *cur);
 
         std::vector<Token> args;
         const int old_line = Lex.GetLine();
@@ -1039,7 +1039,7 @@ namespace Ogre {
 
     CPreprocessor::Token CPreprocessor::Processor::Expand(Macro& iMacro, const std::vector<Token>& iArgs)
     {
-        ScopedFlag expanding(iMacro.Expanding);
+        const ScopedFlag expanding(iMacro.Expanding);
 
         // Expand with a sub-processor in which every parameter is a macro
         Processor cpp(MacroList);
@@ -1366,7 +1366,7 @@ namespace Ogre {
             // Macro expansion yields text that may be a whole expression
             Processor cpp(MacroList, iToken, iLine);
             Token r;
-            Token t = cpp.GetExpression(r, iLine);
+            const Token t = cpp.GetExpression(r, iLine);
             if (t.Type == Token::TK_ERROR)
                 return false;
             if (t.Type != Token::TK_EOS)
@@ -1389,9 +1389,9 @@ namespace Ogre {
             Macro* m = MacroList.IsDefined(iToken.View());
             if (m && !m->Expanding && !iToken.Str.IsDisabled(m->Name))
             {
-                MacroTable::Pin pin(MacroList, *m);
-                Token x = ExpandMacro(iToken.Borrow());
-                ScopedFlag expanding(m->Expanding);
+                const MacroTable::Pin pin(MacroList, *m);
+                const Token x = ExpandMacro(iToken.Borrow());
+                const ScopedFlag expanding(m->Expanding);
                 return GetValue(x, oValue, iLine);
             }
             // Undefined macro, "expand" to 0 (mimic cpp behaviour)
@@ -1587,7 +1587,7 @@ namespace Ogre {
     {
         Processor cpp(MacroList, iBody, iLine);
 
-        Token t = cpp.GetToken(false);
+        const Token t = cpp.GetToken(false);
         if (t.Type != Token::TK_KEYWORD)
         {
             Error(iLine, "Expecting a macro name after #undef, got", &t);
@@ -1614,7 +1614,7 @@ namespace Ogre {
     {
         Processor cpp(MacroList, iBody, iLine);
 
-        Token t = cpp.GetToken(false);
+        const Token t = cpp.GetToken(false);
         if (t.Type != Token::TK_KEYWORD)
         {
             Error(iLine, "Expecting a macro name after #ifdef, got", &t);

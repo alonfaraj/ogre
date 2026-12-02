@@ -93,12 +93,12 @@ GLFrameBufferObject::GLFrameBufferObject(uint fsaa)
         // mMultisampleFB is bound during rendering and is the one with a depth/stencil
 
         // Store basic stats
-        uint32 width = mColour[0].buffer->getWidth();
-        uint32 height = mColour[0].buffer->getHeight();
-        GLuint format = mColour[0].buffer->getGLFormat();
+        const uint32 width = mColour[0].buffer->getWidth();
+        const uint32 height = mColour[0].buffer->getHeight();
+        const GLuint format = mColour[0].buffer->getGLFormat();
 
         auto rsc = Root::getSingleton().getRenderSystem()->getCapabilities();
-        ushort maxSupportedMRTs = rsc->getNumMultiRenderTargets();
+        const ushort maxSupportedMRTs = rsc->getNumMultiRenderTargets();
 
         // Bind simple buffer to add colour attachments
         glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, mFB);
@@ -119,7 +119,7 @@ GLFrameBufferObject::GLFrameBufferObject(uint fsaa)
                     OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, ss.str(), "GLFrameBufferObject::initialise");
                 }
 
-                bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
                 mColour[x].buffer->bindToFramebuffer(
                     isDepth ? GL_DEPTH_ATTACHMENT_EXT : (GL_COLOR_ATTACHMENT0_EXT + x), mColour[x].zoffset);
             }
@@ -149,7 +149,7 @@ GLFrameBufferObject::GLFrameBufferObject(uint fsaa)
             // Fill attached colour buffers
             if(mColour[x].buffer)
             {
-                bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
                 bufs[x] = isDepth ? GL_NONE : (GL_COLOR_ATTACHMENT0_EXT + x);
                 // Keep highest used buffer + 1
                 if(!isDepth)
@@ -204,8 +204,8 @@ GLFrameBufferObject::GLFrameBufferObject(uint fsaa)
             glGetIntegerv(GL_FRAMEBUFFER_BINDING_EXT, &oldfb);
 
             // Blit from multisample buffer to final buffer, triggers resolve
-            uint32 width = mColour[0].buffer->getWidth();
-            uint32 height = mColour[0].buffer->getHeight();
+            const uint32 width = mColour[0].buffer->getWidth();
+            const uint32 height = mColour[0].buffer->getHeight();
             glBindFramebufferEXT(GL_READ_FRAMEBUFFER_EXT, mMultisampleFB);
             glBindFramebufferEXT(GL_DRAW_FRAMEBUFFER_EXT, mFB);
             glBlitFramebufferEXT(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST);

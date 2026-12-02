@@ -27,7 +27,7 @@ namespace Ogre {
         initConfigOptions();
 
         // create params
-        GpuLogicalBufferStructPtr logicalBufferStruct(new GpuLogicalBufferStruct());
+        const GpuLogicalBufferStructPtr logicalBufferStruct(new GpuLogicalBufferStruct());
         mFixedFunctionParams.reset(new GpuProgramParameters);
         mFixedFunctionParams->_setLogicalIndexes(logicalBufferStruct);
         mFixedFunctionParams->setAutoConstant(0, GpuProgramParameters::ACT_WORLDVIEWPROJ_MATRIX);
@@ -306,7 +306,7 @@ namespace Ogre {
     {
         if(image)
         {
-            vec2 uv = var_uv[0]*bar.x + var_uv[1]*bar.y + var_uv[2]*bar.z;
+            const vec2 uv = var_uv[0]*bar.x + var_uv[1]*bar.y + var_uv[2]*bar.z;
 
             const vec4b& tex = sample2D(*image, uv);
 
@@ -318,8 +318,8 @@ namespace Ogre {
 
         if(uniform_doLighting)
         {
-            vec3 n = var_normal[0]*bar.x + var_normal[1]*bar.y + var_normal[2]*bar.z;
-            float diffuse = std::max(0.f, n.dotProduct(uniform_lightDir));
+            const vec3 n = var_normal[0]*bar.x + var_normal[1]*bar.y + var_normal[2]*bar.z;
+            const float diffuse = std::max(0.f, n.dotProduct(uniform_lightDir));
             gl_FragColor *= diffuse;
             gl_FragColor += uniform_ambientCol;
         }
@@ -346,7 +346,7 @@ namespace Ogre {
         // Call super class.
         RenderSystem::_render(op);
 
-        bool isStrip = op.operationType == RenderOperation::OT_TRIANGLE_STRIP;
+        const bool isStrip = op.operationType == RenderOperation::OT_TRIANGLE_STRIP;
 
         if(!isStrip && op.operationType != RenderOperation::OT_TRIANGLE_LIST) // only triangle list/ strip supported
             return;

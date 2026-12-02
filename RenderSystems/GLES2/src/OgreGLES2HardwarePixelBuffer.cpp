@@ -48,7 +48,7 @@ namespace Ogre {
 
         // Construct a temp PixelBox that is RGBA because GL_RGBA/GL_UNSIGNED_BYTE is the only combination that is
         // guaranteed to work on all platforms.
-        size_t sizeInBytes = PixelUtil::getMemorySize(mWidth, mHeight, mDepth, PF_A8B8G8R8);
+        const size_t sizeInBytes = PixelUtil::getMemorySize(mWidth, mHeight, mDepth, PF_A8B8G8R8);
         PixelBox tempBox = PixelBox(mWidth, mHeight, mDepth, PF_A8B8G8R8);
         tempBox.data = new uint8[sizeInBytes];
 
@@ -95,7 +95,7 @@ namespace Ogre {
             mSliceTRT.reserve(mDepth);
             for(uint32 zoffset=0; zoffset<mDepth; ++zoffset)
             {
-                String name = getNameForRenderTexture(parent->getName(), zoffset + face);
+                const String name = getNameForRenderTexture(parent->getName(), zoffset + face);
                 GLSurfaceDesc surface;
                 surface.buffer = this;
                 surface.zoffset = zoffset;
@@ -125,7 +125,7 @@ namespace Ogre {
 
         rs->_getStateCacheManager()->bindGLTexture(mTarget, mTextureID);
 
-        bool hasGLES30 = rs->hasMinGLVersion(3, 0);
+        const bool hasGLES30 = rs->hasMinGLVersion(3, 0);
         // PBO handling is broken
 #if 0// OGRE_NO_GLES3_SUPPORT == 0
         // Calculate size for all mip levels of the texture
@@ -155,7 +155,7 @@ namespace Ogre {
                             "Compressed images must be consecutive, in the source format",
                             "GLES2TextureBuffer::upload");
 
-            GLenum format = GLES2PixelUtil::getGLInternalFormat(mFormat);
+            const GLenum format = GLES2PixelUtil::getGLInternalFormat(mFormat);
             // Data must be consecutive and at beginning of buffer as PixelStorei not allowed
             // for compressed formats
             switch(mTarget) {
@@ -383,15 +383,15 @@ namespace Ogre {
             return;
         }
 
-        TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
+        const TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
 
         // Set automatic mipmap generation; nice for minimisation
-        TexturePtr tex = TextureManager::getSingleton().createManual(
+        const TexturePtr tex = TextureManager::getSingleton().createManual(
             "GLBlitFromMemoryTMP", ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME, type,
             src.getWidth(), src.getHeight(), src.getDepth(), MIP_UNLIMITED, src.format);
 
         // Upload data to 0,0,0 in temporary texture
-        Box tempTarget(src.getSize());
+        const Box tempTarget(src.getSize());
         tex->getBuffer()->blitFromMemory(src);
 
         // Blit from texture

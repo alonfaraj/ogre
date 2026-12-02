@@ -98,13 +98,13 @@ namespace Ogre {
 
             mGLProgramHandle = (size_t)glCreateProgramObjectARB();
 
-            GLenum glErr = glGetError();
+            const GLenum glErr = glGetError();
             if(glErr != GL_NO_ERROR)
             {
                 reportGLSLError( glErr, "GLSLLinkProgram::activate", "Error Creating GLSL Program Object", 0 );
             }
 
-            uint32 hash = getCombinedHash();
+            const uint32 hash = getCombinedHash();
 
             if ( GpuProgramManager::getSingleton().canGetCompiledShaderBuffer() &&
                  GpuProgramManager::getSingleton().isMicrocodeAvailableInCache(hash) &&
@@ -124,7 +124,7 @@ namespace Ogre {
         {
             glUseProgramObjectARB( (GLhandleARB)mGLProgramHandle );
 
-            GLenum glErr = glGetError();
+            const GLenum glErr = glGetError();
             if(glErr != GL_NO_ERROR)
             {
                 reportGLSLError( glErr, "GLSLLinkProgram::Activate",
@@ -135,12 +135,12 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void GLSLLinkProgram::getMicrocodeFromCache(uint32 id)
     {
-        GpuProgramManager::Microcode cacheMicrocode = 
+        const GpuProgramManager::Microcode cacheMicrocode = 
             GpuProgramManager::getSingleton().getMicrocodeFromCache(id);
         
-        GLenum binaryFormat = *((GLenum *)(cacheMicrocode->getPtr()));
+        const GLenum binaryFormat = *((GLenum *)(cacheMicrocode->getPtr()));
         uint8 * programBuffer = cacheMicrocode->getPtr() + sizeof(GLenum);
-        size_t sizeOfBuffer = cacheMicrocode->size() - sizeof(GLenum);
+        const size_t sizeOfBuffer = cacheMicrocode->size() - sizeof(GLenum);
         glProgramBinary(mGLProgramHandle,
                         binaryFormat, 
                         programBuffer,
@@ -161,12 +161,12 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void GLSLLinkProgram::extractAttributes(void)
     {
-        size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
+        const size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
 
         for (size_t i = 0; i < numAttribs; ++i)
         {
             const CustomAttribute& a = msCustomAttributes[i];
-            GLint attrib = glGetAttribLocationARB((GLhandleARB)mGLProgramHandle, a.name);
+            const GLint attrib = glGetAttribLocationARB((GLhandleARB)mGLProgramHandle, a.name);
 
             if (attrib != -1)
             {
@@ -221,10 +221,10 @@ namespace Ogre {
     {
         // iterate through uniform reference list and update uniform values
         GLUniformReferenceIterator currentUniform = mGLUniformReferences.begin();
-        GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
+        const GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
 
         // determine if we need to transpose matrices when binding
-        bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
+        const bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
 
         for (;currentUniform != endUniform; ++currentUniform)
         {
@@ -237,12 +237,12 @@ namespace Ogre {
                 if (def->variability & mask)
                 {
 
-                    GLsizei glArraySize = (GLsizei)def->arraySize;
+                    const GLsizei glArraySize = (GLsizei)def->arraySize;
 
                     void* val = def->isSampler() ? (void*)params->getRegPointer(def->physicalIndex)
                                                  : (void*)params->getFloatPointer(def->physicalIndex);
 
-                    bool shouldUpdate = mUniformCache->updateUniform(currentUniform->mLocation, val,
+                    const bool shouldUpdate = mUniformCache->updateUniform(currentUniform->mLocation, val,
                                                                      def->elementSize * def->arraySize * 4);
                     if(!shouldUpdate)
                         continue;
@@ -380,7 +380,7 @@ namespace Ogre {
             // Because we can't ask GL whether an attribute is used in the shader
             // until it is linked (chicken and egg!) we have to parse the source
 
-            size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
+            const size_t numAttribs = sizeof(msCustomAttributes)/sizeof(CustomAttribute);
             const String& vpSource = mShaders[GPT_VERTEX_PROGRAM]->getSource();
             
             hash = mShaders[GPT_VERTEX_PROGRAM]->_getHash(hash);
@@ -403,7 +403,7 @@ namespace Ogre {
                     if (startpos != String::npos && startpos < pos)
                     {
                         // final check 
-                        String expr = vpSource.substr(startpos, pos + strlen(a.name) - startpos);
+                        const String expr = vpSource.substr(startpos, pos + strlen(a.name) - startpos);
                         StringVector vec = StringUtil::split(expr);
                         if ((vec[0] == "in" || vec[0] == "attribute") && vec[2] == a.name)
                         {
@@ -425,11 +425,11 @@ namespace Ogre {
 
             if (GLAD_GL_EXT_geometry_shader4)
             {
-                RenderOperation::OperationType inputOperationType = gshader->getInputOperationType();
+                const RenderOperation::OperationType inputOperationType = gshader->getInputOperationType();
                 glProgramParameteriEXT(mGLProgramHandle, GL_GEOMETRY_INPUT_TYPE_EXT,
                                        getGLGeometryInputPrimitiveType(inputOperationType));
 
-                RenderOperation::OperationType outputOperationType = gshader->getOutputOperationType();
+                const RenderOperation::OperationType outputOperationType = gshader->getOutputOperationType();
 
                 glProgramParameteriEXT(mGLProgramHandle, GL_GEOMETRY_OUTPUT_TYPE_EXT,
                                        getGLGeometryOutputPrimitiveType(outputOperationType));
@@ -452,7 +452,7 @@ namespace Ogre {
         glGetObjectParameterivARB( (GLhandleARB)mGLProgramHandle, GL_OBJECT_LINK_STATUS_ARB, &mLinked );
 
         // force logging and raise exception if not linked
-        GLenum glErr = glGetError();
+        const GLenum glErr = glGetError();
         if(glErr != GL_NO_ERROR)
         {
             reportGLSLError( glErr, "GLSLLinkProgram::compileAndLink",

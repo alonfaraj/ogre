@@ -48,7 +48,7 @@ namespace Ogre {
     {
         if (!mLinked)
         {
-            uint32 hash = getCombinedHash();
+            const uint32 hash = getCombinedHash();
 
             if(mGLProgramHandle == 0)
             {
@@ -145,10 +145,10 @@ namespace Ogre {
     {
         // Iterate through uniform reference list and update uniform values
         GLUniformReferenceIterator currentUniform = mGLUniformReferences.begin();
-        GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
+        const GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
 
         // determine if we need to transpose matrices when binding
-        bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
+        const bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
 
         for (;currentUniform != endUniform; ++currentUniform)
         {
@@ -160,7 +160,7 @@ namespace Ogre {
                 const GpuConstantDefinition* def = currentUniform->mConstantDef;
                 if (def->variability & mask)
                 {
-                    GLsizei glArraySize = (GLsizei)def->arraySize;
+                    const GLsizei glArraySize = (GLsizei)def->arraySize;
 
                     // Get the index in the parameter real list
                     switch (def->constType)

@@ -62,7 +62,7 @@ namespace Ogre {
 
             OGRE_CHECK_GL_ERROR(mGLProgramHandle = glCreateProgram());
 
-            uint32 hash = getCombinedHash();
+            const uint32 hash = getCombinedHash();
             mLinked = getMicrocodeFromCache(hash, mGLProgramHandle);
             if (!mLinked)
             {
@@ -114,7 +114,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void GLSLESLinkProgram::compileAndLink()
     {
-        uint32 hash = getCombinedHash();
+        const uint32 hash = getCombinedHash();
 
         // attach Vertex Program
         mShaders[GPT_VERTEX_PROGRAM]->attachToProgramObject(mGLProgramHandle);
@@ -164,7 +164,7 @@ namespace Ogre {
     {
         // Iterate through uniform reference list and update uniform values
         GLUniformReferenceIterator currentUniform = mGLUniformReferences.begin();
-        GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
+        const GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
 
         for (;currentUniform != endUniform; ++currentUniform)
         {
@@ -176,14 +176,14 @@ namespace Ogre {
                 const GpuConstantDefinition* def = currentUniform->mConstantDef;
                 if (def->variability & mask)
                 {
-                    GLsizei glArraySize = (GLsizei)def->arraySize;
+                    const GLsizei glArraySize = (GLsizei)def->arraySize;
 
                     // this is a monolitic program so we can use the cache of any attached shader
                     GLUniformCache* uniformCache =  mShaders[GPT_VERTEX_PROGRAM]->getUniformCache();
                     void* val = def->isSampler() ? (void*)params->getRegPointer(def->physicalIndex)
                                                  : (void*)params->getFloatPointer(def->physicalIndex);
 
-                    bool shouldUpdate = uniformCache->updateUniform(currentUniform->mLocation, val,
+                    const bool shouldUpdate = uniformCache->updateUniform(currentUniform->mLocation, val,
                                                                     def->elementSize * glArraySize * 4);
                     if(!shouldUpdate)
                         continue;

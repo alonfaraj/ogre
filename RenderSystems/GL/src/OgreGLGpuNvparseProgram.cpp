@@ -71,8 +71,8 @@ void GLGpuNvparseProgram::bindProgramParameters(GpuProgramParametersSharedPtr pa
     const float* floatList = params->getFloatPointer(0);
     for (size_t i = 0; i < params->getConstantList().size()/4; ++i)
     {
-        GLenum combinerStage = GL_COMBINER0_NV + (unsigned int)(i / 2);
-        GLenum pname = GL_CONSTANT_COLOR0_NV + (i % 2);
+        const GLenum combinerStage = GL_COMBINER0_NV + (unsigned int)(i / 2);
+        const GLenum pname = GL_CONSTANT_COLOR0_NV + (i % 2);
         glCombinerStageParameterfvNV(combinerStage, pname, floatList + i);
     }
 }
@@ -88,9 +88,9 @@ void GLGpuNvparseProgram::loadFromSource(void)
     String::size_type pos = mSource.find("!!");
 
     while (pos != String::npos) {
-        String::size_type newPos = mSource.find("!!", pos + 1);
+        const String::size_type newPos = mSource.find("!!", pos + 1);
 
-        String script = mSource.substr(pos, newPos - pos);
+        const String script = mSource.substr(pos, newPos - pos);
         nvparse(script.c_str(), 0);
 
         for (char* const * errors= nvparse_get_errors(); *errors; errors++)

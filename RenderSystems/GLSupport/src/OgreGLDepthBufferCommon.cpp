@@ -45,7 +45,7 @@ bool GLDepthBufferCommon::isCompatible(RenderTarget* renderTarget) const
     if (!fbo)
         return false;
 
-    PixelFormat internalFormat = fbo->getFormat();
+    const PixelFormat internalFormat = fbo->getFormat();
     uint32 depthFormat, stencilFormat;
     mRenderSystem->_getDepthStencilFormatFor(internalFormat, &depthFormat, &stencilFormat);
 

@@ -97,7 +97,7 @@ namespace Ogre {
         if(mFormat == PF_BYTE_RGB && mHwGamma)
             mFormat = PF_BYTE_RGBA; // we want a colour renderable format for mipmaps, so switch to RGBA
 
-        GLenum texTarget = getGLES2TextureTarget();
+        const GLenum texTarget = getGLES2TextureTarget();
 
         // Generate texture name
         OGRE_CHECK_GL_ERROR(glGenTextures(1, &mTextureID));
@@ -122,7 +122,7 @@ namespace Ogre {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Mipmaps are not available for TEX_TYPE_EXTERNAL_OES", "GLES2Texture::_createGLTexResource");
         }
 
-        bool hasGLES30 = mRenderSystem->hasMinGLVersion(3, 0);
+        const bool hasGLES30 = mRenderSystem->hasMinGLVersion(3, 0);
 
         // Set up texture swizzling (not available in WebGL2)
         if (hasGLES30 && (OGRE_PLATFORM != OGRE_PLATFORM_EMSCRIPTEN))
@@ -155,8 +155,8 @@ namespace Ogre {
 
         // Allocate internal buffer so that glTexSubImageXD can be used
         // Internal format
-        GLenum format = GLES2PixelUtil::getGLOriginFormat(mFormat);
-        GLenum internalformat = GLES2PixelUtil::getGLInternalFormat(mFormat, mHwGamma);
+        const GLenum format = GLES2PixelUtil::getGLOriginFormat(mFormat);
+        const GLenum internalformat = GLES2PixelUtil::getGLInternalFormat(mFormat, mHwGamma);
         uint32 width = mWidth;
         uint32 height = mHeight;
         uint32 depth = mDepth;
@@ -246,7 +246,7 @@ namespace Ogre {
             }
             return;
         }
-        GLenum datatype = GLES2PixelUtil::getGLOriginDataType(mFormat);
+        const GLenum datatype = GLES2PixelUtil::getGLOriginDataType(mFormat);
 
         // Run through this process to pregenerate mipmap pyramid
         for(uint32 mip = 0; mip <= mNumMipmaps; mip++)

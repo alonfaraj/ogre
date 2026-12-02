@@ -243,7 +243,7 @@ namespace Ogre {
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT,
             GL_RENDERBUFFER, packedRB);
 
-        GLuint status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+        const GLuint status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
 
         // Detach and destroy
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, 0);
@@ -260,7 +260,7 @@ namespace Ogre {
     void GLES2FBOManager::detectFBOFormats()
     {
         GLES2RenderSystem* rs = getGLES2RenderSystem();
-        bool hasGLES3 = rs->hasMinGLVersion(3, 0);
+        const bool hasGLES3 = rs->hasMinGLVersion(3, 0);
 #if OGRE_PLATFORM == OGRE_PLATFORM_EMSCRIPTEN
         memset(mProps, 0, sizeof(mProps));
 
@@ -287,9 +287,9 @@ namespace Ogre {
             mProps[x].valid = false;
 
             // Fetch GL format token
-            GLint internalFormat = GLES2PixelUtil::getGLInternalFormat((PixelFormat)x);
-            GLenum fmt = GLES2PixelUtil::getGLOriginFormat((PixelFormat)x);
-            GLenum type = GLES2PixelUtil::getGLOriginDataType((PixelFormat)x);
+            const GLint internalFormat = GLES2PixelUtil::getGLInternalFormat((PixelFormat)x);
+            const GLenum fmt = GLES2PixelUtil::getGLOriginFormat((PixelFormat)x);
+            const GLenum type = GLES2PixelUtil::getGLOriginDataType((PixelFormat)x);
 
             // Note: letting PF_UNKNOWN pass here is for pure depth/ stencil formats
             // however there are reports that this crashes some unspecified android devices
@@ -414,7 +414,7 @@ namespace Ogre {
         // [best supported for internal format]
         size_t bestmode = 0;
         int bestscore = -1;
-        bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
+        const bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
 
         for(size_t mode = 0; mode < props.modes.size(); mode++)
         {

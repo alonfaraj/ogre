@@ -102,7 +102,7 @@ namespace Ogre  {
     
     GLenum GLPixelUtil::getGLInternalFormat(PixelFormat pf, bool hwGamma)
     {
-        GLenum ret = _pixelFormats[pf].internalFormat;
+        const GLenum ret = _pixelFormats[pf].internalFormat;
 
         if(!hwGamma)
             return ret;

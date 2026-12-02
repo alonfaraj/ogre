@@ -90,7 +90,7 @@ namespace Ogre {
         if (miscParams)
         {
             NameValuePairList::const_iterator opt;
-            NameValuePairList::const_iterator end = miscParams->end();
+            const NameValuePairList::const_iterator end = miscParams->end();
 
             if ((opt = miscParams->find("parentWindowHandle")) != end ||
                 (opt = miscParams->find("externalWindowHandle")) != end)
@@ -247,7 +247,7 @@ namespace Ogre {
         if (miscParams)
         {
             NameValuePairList::const_iterator opt;
-            NameValuePairList::const_iterator end = miscParams->end();
+            const NameValuePairList::const_iterator end = miscParams->end();
 
             if ((opt = miscParams->find("currentGLContext")) != end &&
                 StringConverter::parseBool(opt->second))

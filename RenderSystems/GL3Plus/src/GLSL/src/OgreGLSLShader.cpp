@@ -301,11 +301,11 @@ namespace Ogre {
 
         const RenderSystemCapabilities* rsc = Root::getSingleton().getRenderSystem()->getCapabilities();
 
-        bool clipDistBug =
+        const bool clipDistBug =
             ((OGRE_PLATFORM == OGRE_PLATFORM_WIN32) || (OGRE_PLATFORM == OGRE_PLATFORM_WINRT)) &&
             rsc->getVendor() == GPU_INTEL;
 
-        size_t versionPos = mSource.find("#version");
+        const size_t versionPos = mSource.find("#version");
         size_t belowVersionPos = 0;
 
         if(versionPos != String::npos)
@@ -314,27 +314,27 @@ namespace Ogre {
         }
 
         // OSX driver only supports glsl150+ in core profile
-        bool shouldUpgradeToVersion150 = !rsc->isShaderProfileSupported("glsl130") && mShaderVersion < 150;
+        const bool shouldUpgradeToVersion150 = !rsc->isShaderProfileSupported("glsl130") && mShaderVersion < 150;
 
         // Add standard shader input and output blocks, if missing.
         // Assume blocks are missing if gl_Position is missing.
         if (rsc->hasCapability(RSC_GLSL_SSO_REDECLARE) && (mSource.find("vec4 gl_Position") == String::npos))
         {
             size_t insertPos = belowVersionPos;
-            size_t extensionPos = mSource.rfind("#extension");
+            const size_t extensionPos = mSource.rfind("#extension");
             if(extensionPos != String::npos)
             {
                 insertPos = mSource.find('\n', extensionPos) + 1;
             }
 
-            size_t mainPos = mSource.find("void main");
+            const size_t mainPos = mSource.find("void main");
             // Only add blocks if shader is not a child
             // shader, i.e. has a main function.
             if (mainPos != String::npos)
             {
-                String clipDistDecl = clipDistBug ? "float gl_ClipDistance[1];" : "float gl_ClipDistance[];";
-                String inBlock = "in gl_PerVertex\n{\nvec4 gl_Position;\nfloat gl_PointSize;\n"+clipDistDecl+"\n} gl_in[];\n\n";
-                String outBlock = "out gl_PerVertex\n{\nvec4 gl_Position;\nfloat gl_PointSize;\n"+clipDistDecl+"\n};\n\n";
+                const String clipDistDecl = clipDistBug ? "float gl_ClipDistance[1];" : "float gl_ClipDistance[];";
+                const String inBlock = "in gl_PerVertex\n{\nvec4 gl_Position;\nfloat gl_PointSize;\n"+clipDistDecl+"\n} gl_in[];\n\n";
+                const String outBlock = "out gl_PerVertex\n{\nvec4 gl_Position;\nfloat gl_PointSize;\n"+clipDistDecl+"\n};\n\n";
 
                 if (mShaderVersion >= 150 || shouldUpgradeToVersion150)
                 {
@@ -406,7 +406,7 @@ namespace Ogre {
         OGRE_CHECK_GL_ERROR(glProgramParameteri(mGLProgramHandle, GL_PROGRAM_SEPARABLE, GL_TRUE));
         OGRE_CHECK_GL_ERROR(glProgramParameteri(mGLProgramHandle, GL_PROGRAM_BINARY_RETRIEVABLE_HINT, GL_TRUE));
 
-        uint32 hash = _getHash();
+        const uint32 hash = _getHash();
 
         // Use precompiled program if possible.
         mLinked = GLSLProgram::getMicrocodeFromCache(hash, mGLProgramHandle);
@@ -438,7 +438,7 @@ namespace Ogre {
     void GLSLShader::loadFromSource()
     {
         // Create shader object.
-        GLenum GLShaderType = getGLShaderType(mType);
+        const GLenum GLShaderType = getGLShaderType(mType);
         OGRE_CHECK_GL_ERROR(mGLShaderHandle = glCreateShader(GLShaderType));
 
         auto caps = Root::getSingleton().getRenderSystem()->getCapabilities();
@@ -452,7 +452,7 @@ namespace Ogre {
         int compiled = 0;
         OGRE_CHECK_GL_ERROR(glGetShaderiv(mGLShaderHandle, GL_COMPILE_STATUS, &compiled));
 
-        String compileInfo = getObjectInfo(mGLShaderHandle);
+        const String compileInfo = getObjectInfo(mGLShaderHandle);
 
         // also create program object
         if (compiled && caps->hasCapability(RSC_SEPARATE_SHADER_OBJECTS))
@@ -523,7 +523,7 @@ namespace Ogre {
             // increment physical buffer location
 
             convertGLUniformtoOgreType(values[1], def);
-            bool doPadding = block > -1;
+            const bool doPadding = block > -1;
             def.elementSize = GpuConstantDefinition::getElementSize(def.constType, doPadding);
 
             // also allow index based referencing
@@ -586,12 +586,12 @@ namespace Ogre {
             std::vector<char> nameData(values[1]);
             OGRE_CHECK_GL_ERROR(glGetProgramResourceName(mGLProgramHandle, type, blockIdx,
                                                          values[1], NULL, &nameData[0]));
-            String name(nameData.begin(), nameData.end() - 1);
+            const String name(nameData.begin(), nameData.end() - 1);
 
             if (name == "OgreUniforms") // default buffer
             {
                 extractUniforms(blockIdx);
-                int binding = mType == GPT_COMPUTE_PROGRAM ? 0 : (int(mType) % GPT_PIPELINE_COUNT);
+                const int binding = mType == GPT_COMPUTE_PROGRAM ? 0 : (int(mType) % GPT_PIPELINE_COUNT);
                 if (binding > 1)
                     LogManager::getSingleton().logWarning(
                         getResourceLogName() +
@@ -688,7 +688,7 @@ namespace Ogre {
         logObjectInfo( "Error detaching " + mName + " shader object from GLSL Program Object", programObject);
         // attach child objects
         GLSLProgramContainerIterator childprogramcurrent = mAttachedGLSLPrograms.begin();
-        GLSLProgramContainerIterator childprogramend = mAttachedGLSLPrograms.end();
+        const GLSLProgramContainerIterator childprogramend = mAttachedGLSLPrograms.end();
 
         while (childprogramcurrent != childprogramend)
         {

@@ -82,7 +82,7 @@ namespace Ogre {
 
         // Create a texture object and identify its GL type.
         OGRE_CHECK_GL_ERROR(glGenTextures(1, &mTextureID));
-        GLenum texTarget = getGL3PlusTextureTarget();
+        const GLenum texTarget = getGL3PlusTextureTarget();
 
         // Calculate size for all mip levels of the texture.
         uint32 width, height, depth;
@@ -127,8 +127,8 @@ namespace Ogre {
         }
         OGRE_CHECK_GL_ERROR(glTexParameteriv(texTarget, GL_TEXTURE_SWIZZLE_RGBA, swizzleMask.data()));
 
-        GLenum format = GL3PlusPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
-        GLenum datatype = GL3PlusPixelUtil::getGLOriginDataType(mFormat);
+        const GLenum format = GL3PlusPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
+        const GLenum datatype = GL3PlusPixelUtil::getGLOriginDataType(mFormat);
         width = mWidth;
         height = mHeight;
         depth = mDepth;
@@ -233,7 +233,7 @@ namespace Ogre {
             }
             else
             {
-                GLenum originFormat = GL3PlusPixelUtil::getGLOriginFormat(mFormat);
+                const GLenum originFormat = GL3PlusPixelUtil::getGLOriginFormat(mFormat);
 
                 // Run through this process to pregenerate mipmap pyramid
                 for(uint32 mip = 0; mip <= mNumMipmaps; mip++)
@@ -362,8 +362,8 @@ namespace Ogre {
         }
 
         if (format == PF_UNKNOWN) format = mFormat;
-        GLenum GlFormat = GL3PlusPixelUtil::getClosestGLImageInternalFormat(format);
-        GLboolean isArrayTexture = mTextureType == TEX_TYPE_2D_ARRAY;
+        const GLenum GlFormat = GL3PlusPixelUtil::getClosestGLImageInternalFormat(format);
+        const GLboolean isArrayTexture = mTextureType == TEX_TYPE_2D_ARRAY;
 
         // TODO
         // * add memory barrier

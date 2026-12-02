@@ -286,7 +286,7 @@ namespace Ogre {
                     break;
                 case GpuProgramParameters::ACT_SPOTLIGHT_PARAMS:
                 {
-                    float cutoff = ptr[3] ? Math::RadiansToDegrees(std::acos(ptr[1])) : 180;
+                    const float cutoff = ptr[3] ? Math::RadiansToDegrees(std::acos(ptr[1])) : 180;
                     glLightf(GL_LIGHT0 + ac.data, GL_SPOT_CUTOFF, cutoff);
                     glLightf(GL_LIGHT0 + ac.data, GL_SPOT_EXPONENT, ptr[2]);
                     break;
@@ -1122,7 +1122,7 @@ namespace Ogre {
     {
         setFFPLightParams(index, lt);
 
-        GLenum gl_index = GL_LIGHT0 + index;
+        const GLenum gl_index = GL_LIGHT0 + index;
 
         if (!lt)
         {
@@ -1282,13 +1282,13 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void GLRenderSystem::_setTexture(size_t stage, bool enabled, const TexturePtr &texPtr)
     {
-        GLenum lastTextureType = mTextureTypes[stage];
+        const GLenum lastTextureType = mTextureTypes[stage];
 
         mStateCacheManager->activateGLTextureUnit(stage);
 
         if (enabled)
         {
-            GLTexturePtr tex = static_pointer_cast<GLTexture>(texPtr);
+            const GLTexturePtr tex = static_pointer_cast<GLTexture>(texPtr);
 
             // note used
             tex->touch();
@@ -1331,7 +1331,7 @@ namespace Ogre {
     {
         mStateCacheManager->activateGLTextureUnit(unit);
 
-        GLenum target = mTextureTypes[unit];
+        const GLenum target = mTextureTypes[unit];
 
         const Sampler::UVWAddressingMode& uvw = sampler.getAddressingMode();
         mStateCacheManager->setTexParameteri(target, GL_TEXTURE_WRAP_S, getTextureAddressingMode(uvw.u));
@@ -1583,7 +1583,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void GLRenderSystem::_setAlphaRejectSettings(CompareFunction func, unsigned char value, bool alphaToCoverage)
     {
-        bool enable = func != CMPF_ALWAYS_PASS;
+        const bool enable = func != CMPF_ALWAYS_PASS;
 
         mStateCacheManager->setEnabled(GL_ALPHA_TEST, enable);
 
@@ -1645,7 +1645,7 @@ namespace Ogre {
         mCullingMode = mode;
 
         GLenum cullMode;
-        bool flip = flipFrontFace();
+        const bool flip = flipFrontFace();
         glFrontFace(flip ? GL_CW : GL_CCW);
 
         switch( mode )
@@ -1680,7 +1680,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void GLRenderSystem::_setDepthBias(float constantBias, float slopeScaleBias)
     {
-        bool enable = constantBias != 0 || slopeScaleBias != 0;
+        const bool enable = constantBias != 0 || slopeScaleBias != 0;
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_FILL, enable);
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_POINT, enable);
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_LINE, enable);
@@ -2131,12 +2131,12 @@ namespace Ogre {
         for (elemIter = decl.begin(); elemIter != elemEnd; ++elemIter)
         {
             const VertexElement & elem = *elemIter;
-            size_t source = elem.getSource();
+            const size_t source = elem.getSource();
 
             if (!op.vertexData->vertexBufferBinding->isBufferBound(source))
                 continue; // skip unbound elements
 
-            HardwareVertexBufferSharedPtr vertexBuffer =
+            const HardwareVertexBufferSharedPtr vertexBuffer =
                 op.vertexData->vertexBufferBinding->getBuffer(source);
 
             bindVertexElementToGpu(elem, vertexBuffer, op.vertexData->vertexStart);
@@ -2144,7 +2144,7 @@ namespace Ogre {
 
         auto numberOfInstances = op.numberOfInstances;
 
-        bool multitexturing = (getCapabilities()->getNumTextureUnits() > 1);
+        const bool multitexturing = (getCapabilities()->getNumTextureUnits() > 1);
         if (multitexturing)
             glClientActiveTextureARB(GL_TEXTURE0);
 
@@ -2194,7 +2194,7 @@ namespace Ogre {
             pBufferData = VBO_BUFFER_OFFSET(
                 op.indexData->indexStart * op.indexData->indexBuffer->getIndexSize());
 
-            GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
+            const GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
 
             do
             {
@@ -2228,7 +2228,7 @@ namespace Ogre {
         // only valid up to GL_MAX_TEXTURE_UNITS, which is recorded in mFixedFunctionTextureUnits
         if (multitexturing)
         {
-            unsigned short mNumEnabledTextures = std::max(std::min((unsigned short)mDisabledTexUnitsFrom, mFixedFunctionTextureUnits), (unsigned short)(mMaxBuiltInTextureAttribIndex + 1));		
+            const unsigned short mNumEnabledTextures = std::max(std::min((unsigned short)mDisabledTexUnitsFrom, mFixedFunctionTextureUnits), (unsigned short)(mMaxBuiltInTextureAttribIndex + 1));		
             for (unsigned short i = 0; i < mNumEnabledTextures; i++)
             {
                 // No need to disable for texture units that weren't used
@@ -2248,13 +2248,13 @@ namespace Ogre {
             glDisableClientState( GL_SECONDARY_COLOR_ARRAY );
         }
         // unbind any custom attributes
-        for (unsigned int & ai : mRenderAttribsBound)
+        for (const unsigned int & ai : mRenderAttribsBound)
         {
             glDisableVertexAttribArrayARB(ai);
         }
 
         // unbind any instance attributes
-        for (unsigned int & ai : mRenderInstanceAttribsBound)
+        for (const unsigned int & ai : mRenderInstanceAttribsBound)
         {
             glVertexAttribDivisorARB(ai, 0);
         }
@@ -2415,7 +2415,7 @@ namespace Ogre {
         numClipPlanes = clipPlanes.size();
         for (i = 0; i < numClipPlanes; ++i)
         {
-            GLenum clipPlaneId = static_cast<GLenum>(GL_CLIP_PLANE0 + i);
+            const GLenum clipPlaneId = static_cast<GLenum>(GL_CLIP_PLANE0 + i);
             const Plane& plane = clipPlanes[i];
 
             if (i >= 6/*GL_MAX_CLIP_PLANES*/)
@@ -2451,10 +2451,10 @@ namespace Ogre {
             return;
 
         // If request texture flipping, use "upper-left", otherwise use "lower-left"
-        bool flipping = mActiveRenderTarget->requiresTextureFlipping();
+        const bool flipping = mActiveRenderTarget->requiresTextureFlipping();
         //  GL measures from the bottom, not the top
-        long targetHeight = mActiveRenderTarget->getHeight();
-        long top = flipping ? rect.top : targetHeight - rect.bottom;
+        const long targetHeight = mActiveRenderTarget->getHeight();
+        const long top = flipping ? rect.top : targetHeight - rect.bottom;
         // NB GL uses width / height rather than right / bottom
         glScissor(rect.left, top, rect.width(), rect.height());
     }
@@ -2462,7 +2462,7 @@ namespace Ogre {
     void GLRenderSystem::clearFrameBuffer(unsigned int buffers,
                                           const ColourValue& colour, float depth, unsigned short stencil)
     {
-        bool colourMask =
+        const bool colourMask =
             !(mCurrentBlend.writeR && mCurrentBlend.writeG && mCurrentBlend.writeB && mCurrentBlend.writeA);
 
         if(mCurrentContext)
@@ -2498,8 +2498,8 @@ namespace Ogre {
             glClearStencil(stencil);
         }
 
-        Rect vpRect = mActiveViewport->getActualDimensions();
-        bool needScissorBox =
+        const Rect vpRect = mActiveViewport->getActualDimensions();
+        const bool needScissorBox =
             vpRect != Rect(0, 0, mActiveRenderTarget->getWidth(), mActiveRenderTarget->getHeight());
         if (needScissorBox)
         {
@@ -2717,8 +2717,8 @@ namespace Ogre {
             pBufferData = static_cast<char*>(pBufferData) + vertexStart * vertexBuffer->getVertexSize();
         }
 
-        VertexElementSemantic sem = elem.getSemantic();
-        bool multitexturing = (getCapabilities()->getNumTextureUnits() > 1);
+        const VertexElementSemantic sem = elem.getSemantic();
+        const bool multitexturing = (getCapabilities()->getNumTextureUnits() > 1);
 
         bool isCustomAttrib = false;
         if (mCurrentVertexProgram)
@@ -2740,7 +2740,7 @@ namespace Ogre {
         if (isCustomAttrib)
         {
             GLint attrib = GLSLProgramCommon::getFixedAttributeIndex(sem, elem.getIndex());
-            unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
+            const unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
             GLboolean normalised = GL_FALSE;
             switch(elem.getType())
             {
@@ -2884,8 +2884,8 @@ namespace Ogre {
 
     void GLRenderSystem::_copyContentsToMemory(Viewport* vp, const Box& src, const PixelBox &dst, RenderWindow::FrameBuffer buffer)
     {
-        GLenum format = GLPixelUtil::getGLOriginFormat(dst.format);
-        GLenum type = GLPixelUtil::getGLOriginDataType(dst.format);
+        const GLenum format = GLPixelUtil::getGLOriginFormat(dst.format);
+        const GLenum type = GLPixelUtil::getGLOriginDataType(dst.format);
 
         if ((format == GL_NONE) || (type == 0))
         {
@@ -2902,7 +2902,7 @@ namespace Ogre {
 
         glReadBuffer((buffer == RenderWindow::FB_FRONT)? GL_FRONT : GL_BACK);
 
-        uint32_t height = vp->getTarget()->getHeight();
+        const uint32_t height = vp->getTarget()->getHeight();
 
         glReadPixels((GLint)src.left, (GLint)(height - src.bottom),
                      (GLsizei)dst.getWidth(), (GLsizei)dst.getHeight(),

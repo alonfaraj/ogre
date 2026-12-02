@@ -102,7 +102,7 @@ namespace Ogre
 
             #define GL_MESH_SHADER_BIT_NV 0x00000040
             #define GL_TASK_SHADER_BIT_NV 0x00000080
-            GLenum ogre2gltype[GPT_COUNT] = {
+            const GLenum ogre2gltype[GPT_COUNT] = {
                 GL_VERTEX_SHADER_BIT,
                 GL_FRAGMENT_SHADER_BIT,
                 GL_GEOMETRY_SHADER_BIT,
@@ -147,13 +147,13 @@ namespace Ogre
                                               uint16 mask, GpuProgramType fromProgType)
     {
         // determine if we need to transpose matrices when binding
-        bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
+        const bool transpose = !mShaders[fromProgType] || mShaders[fromProgType]->getColumnMajorMatrices();
 
         OgreAssert(mShaders[fromProgType], "invalid program type");
-        GLuint progID = mShaders[fromProgType]->getGLProgramHandle();
+        const GLuint progID = mShaders[fromProgType]->getGLProgramHandle();
         GLUniformCache* uniformCache = mShaders[fromProgType]->getUniformCache();
 
-        bool usesUBO = !params->hasLogicalIndexedParameters();
+        const bool usesUBO = !params->hasLogicalIndexedParameters();
 
         // Iterate through uniform reference list and update uniform values
         for (const auto& it : params->getConstantDefinitions().map)
@@ -162,14 +162,14 @@ namespace Ogre
             if ((def->variability & mask) == 0) // masked
                 continue;
 
-            GLsizei glArraySize = (GLsizei)def->arraySize;
+            const GLsizei glArraySize = (GLsizei)def->arraySize;
 
             if(usesUBO && !def->isSampler())
                 continue; // already handled above
 
             void* val = def->isSampler() ? (void*)params->getRegPointer(def->physicalIndex)
                                          : (void*)params->getFloatPointer(def->physicalIndex);
-            bool shouldUpdate =
+            const bool shouldUpdate =
                 uniformCache->updateUniform(def->logicalIndex, val, def->elementSize * def->arraySize * 4);
             if (!shouldUpdate)
                 continue;

@@ -224,7 +224,7 @@ namespace Ogre {
         int compiled = 0;
         glGetObjectParameterivARB((GLhandleARB)mGLShaderHandle, GL_OBJECT_COMPILE_STATUS_ARB, &compiled);
 
-        String compileInfo = getObjectInfo(mGLShaderHandle);
+        const String compileInfo = getObjectInfo(mGLShaderHandle);
 
         if (!compiled)
             OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, getResourceLogName() + " " + compileInfo, "compile");
@@ -318,7 +318,7 @@ namespace Ogre {
             childShader->attachToProgramObject(programObject);
         }
         glAttachObjectARB( (GLhandleARB)programObject, (GLhandleARB)mGLShaderHandle );
-        GLenum glErr = glGetError();
+        const GLenum glErr = glGetError();
         if(glErr != GL_NO_ERROR)
         {
             reportGLSLError( glErr, "GLSLProgram::attachToProgramObject",
@@ -331,7 +331,7 @@ namespace Ogre {
     {
         glDetachObjectARB((GLhandleARB)programObject, (GLhandleARB)mGLShaderHandle);
 
-        GLenum glErr = glGetError();
+        const GLenum glErr = glGetError();
         if(glErr != GL_NO_ERROR)
         {
             reportGLSLError( glErr, "GLSLProgram::detachFromProgramObject",
@@ -339,7 +339,7 @@ namespace Ogre {
         }
         // attach child objects
         GLSLProgramContainerIterator childprogramcurrent = mAttachedGLSLPrograms.begin();
-        GLSLProgramContainerIterator childprogramend = mAttachedGLSLPrograms.end();
+        const GLSLProgramContainerIterator childprogramend = mAttachedGLSLPrograms.end();
 
         while (childprogramcurrent != childprogramend)
         {

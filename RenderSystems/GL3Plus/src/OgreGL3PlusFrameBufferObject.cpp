@@ -77,9 +77,9 @@ GL3PlusFrameBufferObject::GL3PlusFrameBufferObject()
         // mMultisampleFB is bound during rendering and is the one with a depth/stencil
 
         // Store basic stats
-        uint32 width = mColour[0].buffer->getWidth();
-        uint32 height = mColour[0].buffer->getHeight();
-        ushort maxSupportedMRTs = Root::getSingleton().getRenderSystem()->getCapabilities()->getNumMultiRenderTargets();
+        const uint32 width = mColour[0].buffer->getWidth();
+        const uint32 height = mColour[0].buffer->getHeight();
+        const ushort maxSupportedMRTs = Root::getSingleton().getRenderSystem()->getCapabilities()->getNumMultiRenderTargets();
 
         // Bind simple buffer to add colour attachments
         auto rs = static_cast<GL3PlusRenderSystem*>(Root::getSingleton().getRenderSystem());
@@ -90,7 +90,7 @@ GL3PlusFrameBufferObject::GL3PlusFrameBufferObject()
         {
             if(mColour[x].buffer)
             {
-                bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
 
                 if(mColour[x].buffer->getWidth() != width || mColour[x].buffer->getHeight() != height)
                 {
@@ -137,7 +137,7 @@ GL3PlusFrameBufferObject::GL3PlusFrameBufferObject()
             // Fill attached colour buffers
             if(mColour[x].buffer)
             {
-                bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
+                const bool isDepth = PixelUtil::isDepth(mColour[x].buffer->getFormat());
 
                 bufs[x] = isDepth ? GL_NONE : (GL_COLOR_ATTACHMENT0 + x);
                 // Keep highest used buffer + 1
@@ -234,8 +234,8 @@ GL3PlusFrameBufferObject::GL3PlusFrameBufferObject()
             OGRE_CHECK_GL_ERROR(glGetIntegerv(GL_FRAMEBUFFER_BINDING, &oldfb));
 
             // Blit from multisample buffer to final buffer, triggers resolve
-            uint32 width = mColour[0].buffer->getWidth();
-            uint32 height = mColour[0].buffer->getHeight();
+            const uint32 width = mColour[0].buffer->getWidth();
+            const uint32 height = mColour[0].buffer->getHeight();
             rs->_getStateCacheManager()->bindGLFrameBuffer( GL_READ_FRAMEBUFFER, mMultisampleFB );
             rs->_getStateCacheManager()->bindGLFrameBuffer( GL_DRAW_FRAMEBUFFER, mFB );
 

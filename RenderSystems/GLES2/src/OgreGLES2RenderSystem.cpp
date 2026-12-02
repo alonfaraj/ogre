@@ -658,7 +658,7 @@ namespace Ogre {
         mStateCacheManager->activateGLTextureUnit(stage);
         if (enabled)
         {
-            GLES2TexturePtr tex = static_pointer_cast<GLES2Texture>(texPtr);
+            const GLES2TexturePtr tex = static_pointer_cast<GLES2Texture>(texPtr);
 
             mCurTexMipCount = 0;
 
@@ -698,11 +698,11 @@ namespace Ogre {
     {
         mStateCacheManager->activateGLTextureUnit(unit);
 
-        GLenum target = mTextureTypes[unit];
+        const GLenum target = mTextureTypes[unit];
 
         const Sampler::UVWAddressingMode& uvw = sampler.getAddressingMode();
 
-        bool hasBorderClamp = hasMinGLVersion(3, 2) || checkExtension("GL_EXT_texture_border_clamp") ||
+        const bool hasBorderClamp = hasMinGLVersion(3, 2) || checkExtension("GL_EXT_texture_border_clamp") ||
                               checkExtension("GL_OES_texture_border_clamp");
 
         mStateCacheManager->setTexParameteri(target, GL_TEXTURE_WRAP_S, getTextureAddressingMode(uvw.u, hasBorderClamp));
@@ -855,7 +855,7 @@ namespace Ogre {
         // face by glFrontFace anywhere.
 
         GLenum cullMode;
-        bool flip = flipFrontFace();
+        const bool flip = flipFrontFace();
         OGRE_CHECK_GL_ERROR(glFrontFace(flip ? GL_CW : GL_CCW));
 
         switch (mode)
@@ -936,7 +936,7 @@ namespace Ogre {
             mStateCacheManager->setDisabled(GL_BLEND);
         }
 
-        bool hasMinMax = hasMinGLVersion(3, 0) || checkExtension("GL_EXT_blend_minmax");
+        const bool hasMinMax = hasMinGLVersion(3, 0) || checkExtension("GL_EXT_blend_minmax");
         mStateCacheManager->setBlendEquation(getBlendOp(state.operation, hasMinMax),
                                              getBlendOp(state.alphaOperation, hasMinMax));
         mStateCacheManager->setColourMask(state.writeR, state.writeG, state.writeB, state.writeA);
@@ -1078,13 +1078,13 @@ namespace Ogre {
                 break;
         }
 
-        GLenum polyMode = mPolygonMode;
+        const GLenum polyMode = mPolygonMode;
         if (op.useIndexes)
         {
             pBufferData = VBO_BUFFER_OFFSET(op.indexData->indexStart *
                                             op.indexData->indexBuffer->getIndexSize());
 
-            GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
+            const GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
 
             do
             {
@@ -1145,11 +1145,11 @@ namespace Ogre {
         mStateCacheManager->setEnabled(GL_SCISSOR_TEST);
 
         // If request texture flipping, use "upper-left", otherwise use "lower-left"
-        bool flipping = mActiveRenderTarget->requiresTextureFlipping();
+        const bool flipping = mActiveRenderTarget->requiresTextureFlipping();
 
         //  GL measures from the bottom, not the top
-        long targetHeight = mActiveRenderTarget->getHeight();
-        long top = flipping ? rect.top : targetHeight - rect.bottom;
+        const long targetHeight = mActiveRenderTarget->getHeight();
+        const long top = flipping ? rect.top : targetHeight - rect.bottom;
         // NB GL uses width / height rather than right / bottom
         OGRE_CHECK_GL_ERROR(glScissor(rect.left, top, rect.width(), rect.height()));
     }
@@ -1159,9 +1159,9 @@ namespace Ogre {
                                             float depth, unsigned short stencil)
     {
         uchar* colourWrite = mStateCacheManager->getColourMask();
-        bool colourMask = !colourWrite[0] || !colourWrite[1] ||
+        const bool colourMask = !colourWrite[0] || !colourWrite[1] ||
                           !colourWrite[2] || !colourWrite[3];
-        GLuint stencilMask = mStateCacheManager->getStencilMask();
+        const GLuint stencilMask = mStateCacheManager->getStencilMask();
         GLbitfield flags = 0;
 
         if (buffers & FBT_COLOUR)
@@ -1189,8 +1189,8 @@ namespace Ogre {
             OGRE_CHECK_GL_ERROR(glClearStencil(stencil));
         }
 
-        Rect vpRect = mActiveViewport->getActualDimensions();
-        bool needScissorBox =
+        const Rect vpRect = mActiveViewport->getActualDimensions();
+        const bool needScissorBox =
             vpRect != Rect(0, 0, mActiveRenderTarget->getWidth(), mActiveRenderTarget->getHeight());
         if (needScissorBox)
         {
@@ -1275,8 +1275,8 @@ namespace Ogre {
         // clearFrameBuffer would be wrong because the value we are recorded may be
         // difference with the really state stored in GL context.
         uchar* colourWrite = mStateCacheManager->getColourMask();
-        GLuint stencilMask = mStateCacheManager->getStencilMask();
-        GLboolean depthMask = mStateCacheManager->getDepthMask();
+        const GLuint stencilMask = mStateCacheManager->getStencilMask();
+        const GLboolean depthMask = mStateCacheManager->getDepthMask();
         mStateCacheManager->setStencilMask(stencilMask);
         mStateCacheManager->setColourMask(colourWrite[0], colourWrite[1], colourWrite[2], colourWrite[3]);
         mStateCacheManager->setDepthMask(depthMask);
@@ -1382,7 +1382,7 @@ namespace Ogre {
         {
             // Non-multisampled screen buffer is FBO #1 on iOS, multisampled is yet another,
             // so give the target ability to influence decision which FBO to use
-            GLuint mainfbo = 0;
+            const GLuint mainfbo = 0;
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE_IOS
             target->getCustomAttribute("GLFBO", &mainfbo);
 #endif
@@ -1593,15 +1593,15 @@ namespace Ogre {
         const VertexElement& elem, const HardwareVertexBufferSharedPtr& vertexBuffer,
         const size_t vertexStart)
     {
-        VertexElementSemantic sem = elem.getSemantic();
-        unsigned short elemIndex = elem.getIndex();
+        const VertexElementSemantic sem = elem.getSemantic();
+        const unsigned short elemIndex = elem.getIndex();
 
         const GLES2HardwareBuffer* hwGlBuffer = vertexBuffer->_getImpl<GLES2HardwareBuffer>();
 
         mStateCacheManager->bindGLBuffer(GL_ARRAY_BUFFER, hwGlBuffer->getGLBufferId());
         void* pBufferData = VBO_BUFFER_OFFSET(elem.getOffset() + vertexStart * vertexBuffer->getVertexSize());
 
-        unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
+        const unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
         GLboolean normalised = GL_FALSE;
         GLuint attrib = 0;
 
@@ -1646,8 +1646,8 @@ namespace Ogre {
 
     void GLES2RenderSystem::_copyContentsToMemory(Viewport* vp, const Box& src, const PixelBox& dst,
                                                   RenderWindow::FrameBuffer buffer) {
-        GLenum format = GLES2PixelUtil::getGLOriginFormat(dst.format);
-        GLenum type = GLES2PixelUtil::getGLOriginDataType(dst.format);
+        const GLenum format = GLES2PixelUtil::getGLOriginFormat(dst.format);
+        const GLenum type = GLES2PixelUtil::getGLOriginDataType(dst.format);
 
         if (dst.format != PF_BYTE_RGBA)
         {
@@ -1656,7 +1656,7 @@ namespace Ogre {
                 "GLES2RenderSystem::_copyContentsToMemory" );
         }
 
-        bool hasPackImage = hasMinGLVersion(3, 0) || checkExtension("GL_NV_pack_subimage");
+        const bool hasPackImage = hasMinGLVersion(3, 0) || checkExtension("GL_NV_pack_subimage");
         OgreAssert(dst.getWidth() == dst.rowPitch || hasPackImage, "GL_PACK_ROW_LENGTH not supported");
 
         // Switch context if different from current one
@@ -1674,7 +1674,7 @@ namespace Ogre {
             glReadBuffer((buffer == RenderWindow::FB_FRONT) ? GL_FRONT : GL_BACK);
         }
 
-        uint32_t height = vp->getTarget()->getHeight();
+        const uint32_t height = vp->getTarget()->getHeight();
 
         glReadPixels((GLint)src.left, (GLint)(height - src.bottom),
                      (GLsizei)dst.getWidth(), (GLsizei)dst.getHeight(),
@@ -1698,7 +1698,7 @@ namespace Ogre {
 
         // format explained here:
         // https://www.khronos.org/opengles/sdk/docs/man/xhtml/glGetString.xml
-        size_t offset = sizeof("OpenGL ES ") - 1;
+        const size_t offset = sizeof("OpenGL ES ") - 1;
         if(tmpStr.length() > offset) {
             mDriverVersion.fromString(tmpStr.substr(offset, tmpStr.find(' ', offset)));
         }

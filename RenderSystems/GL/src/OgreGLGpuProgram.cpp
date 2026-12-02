@@ -114,10 +114,10 @@ void GLArbGpuProgram::unbindProgram(void)
 
 void GLArbGpuProgram::bindProgramParameters(GpuProgramParametersSharedPtr params, uint16 mask)
 {
-    GLenum type = getProgramType();
+    const GLenum type = getProgramType();
 
     // only supports float constants
-    GpuLogicalBufferStructPtr floatStruct = params->getLogicalBufferStruct();
+    const GpuLogicalBufferStructPtr floatStruct = params->getLogicalBufferStruct();
 
     for (const auto& m : floatStruct->map)
     {

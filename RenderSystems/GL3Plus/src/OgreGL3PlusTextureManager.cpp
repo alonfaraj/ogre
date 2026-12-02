@@ -117,7 +117,7 @@ namespace Ogre {
         OGRE_CHECK_GL_ERROR(glSamplerParameteri(mSamplerId, GL_TEXTURE_WRAP_R,
                                                 getTextureAddressingMode(mAddressMode.w)));
 
-        bool reversedZ = Root::getSingleton().getRenderSystem()->isReverseDepthBufferEnabled();
+        const bool reversedZ = Root::getSingleton().getRenderSystem()->isReverseDepthBufferEnabled();
 
         if (mAddressMode.u == TAM_BORDER || mAddressMode.v == TAM_BORDER || mAddressMode.w == TAM_BORDER)
         {

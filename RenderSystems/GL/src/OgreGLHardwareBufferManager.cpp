@@ -168,7 +168,7 @@ namespace Ogre {
                 // split? And enough space for control block
                 if(pNext->size > size + sizeof(GLScratchBufferAlloc))
                 {
-                    uint32 offset = (uint32)sizeof(GLScratchBufferAlloc) + size;
+                    const uint32 offset = (uint32)sizeof(GLScratchBufferAlloc) + size;
 
                     GLScratchBufferAlloc* pSplitAlloc = (GLScratchBufferAlloc*)
                         (mScratchBufferPool + bufferPos + offset);
@@ -225,7 +225,7 @@ namespace Ogre {
                 }
 
                 // merge with next
-                uint32 offset = bufferPos + pCurrent->size + (uint32)sizeof(GLScratchBufferAlloc);
+                const uint32 offset = bufferPos + pCurrent->size + (uint32)sizeof(GLScratchBufferAlloc);
                 if (offset < SCRATCH_POOL_SIZE)
                 {
                     GLScratchBufferAlloc* pNext = (GLScratchBufferAlloc*)(

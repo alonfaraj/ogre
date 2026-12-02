@@ -70,15 +70,15 @@ namespace Ogre {
 
         for (const auto& elem : mElementList)
         {
-            uint16 source = elem.getSource();
+            const uint16 source = elem.getSource();
 
             if (!vertexBufferBinding->isBufferBound(source))
                 continue; // Skip unbound elements
 
-            VertexElementSemantic sem = elem.getSemantic();
-            unsigned short elemIndex = elem.getIndex();
+            const VertexElementSemantic sem = elem.getSemantic();
+            const unsigned short elemIndex = elem.getIndex();
 
-            uint32 attrib = (uint32)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
+            const uint32 attrib = (uint32)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
 
             const HardwareVertexBufferSharedPtr& vertexBuffer = vertexBufferBinding->getBuffer(source);
             if (std::find(mAttribsBound.begin(), mAttribsBound.end(),
@@ -107,15 +107,15 @@ namespace Ogre {
 
         for (const auto& elem : mElementList)
         {
-            uint16 source = elem.getSource();
+            const uint16 source = elem.getSource();
 
             if (!vertexBufferBinding->isBufferBound(source))
                 continue; // Skip unbound elements
 
-            VertexElementSemantic sem = elem.getSemantic();
-            unsigned short elemIndex = elem.getIndex();
+            const VertexElementSemantic sem = elem.getSemantic();
+            const unsigned short elemIndex = elem.getIndex();
 
-            uint32 attrib = (uint32)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
+            const uint32 attrib = (uint32)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
 
             const HardwareVertexBufferSharedPtr& vertexBuffer = vertexBufferBinding->getBuffer(source);
 

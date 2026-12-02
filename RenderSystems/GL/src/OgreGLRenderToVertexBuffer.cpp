@@ -70,7 +70,7 @@ namespace Ogre {
 
         if (foundError && (logError || throwException))
         {
-            String fullErrorMessage = "GL Error : " + msg + " in " + sectionName;
+            const String fullErrorMessage = "GL Error : " + msg + " in " + sectionName;
             if (logError)
             {
                 LogManager::getSingleton().getDefaultLog()->logMessage(fullErrorMessage, LML_CRITICAL);
@@ -102,7 +102,7 @@ namespace Ogre {
     {
         checkGLError(true, false, "start of GLRenderToVertexBuffer::update");
 
-        size_t bufSize = mVertexData->vertexDeclaration->getVertexSize(0) * mMaxVertexCount;
+        const size_t bufSize = mVertexData->vertexDeclaration->getVertexSize(0) * mMaxVertexCount;
         if (!mVertexBuffers[0] || mVertexBuffers[0]->getSizeInBytes() != bufSize)
         {
             //Buffers don't match. Need to reallocate.
@@ -135,7 +135,7 @@ namespace Ogre {
         }
 
         GLHardwareBuffer* vertexBuffer = mVertexBuffers[targetBufferIndex]->_getImpl<GLHardwareBuffer>();
-        GLuint bufferId = vertexBuffer->getGLBufferId();
+        const GLuint bufferId = vertexBuffer->getGLBufferId();
 
         //Bind the target buffer
         glBindBufferOffsetNV(GL_TRANSFORM_FEEDBACK_BUFFER_NV, 0, bufferId, 0);
@@ -222,14 +222,14 @@ namespace Ogre {
         {
             //Have GLSL shaders, using varying attributes
             GLSL::GLSLLinkProgram* linkProgram = GLSL::GLSLLinkProgramManager::getSingleton().getActiveLinkProgram();
-            uint linkProgramId = linkProgram->getGLHandle();
+            const uint linkProgramId = linkProgram->getGLHandle();
             
             std::vector<GLint> locations;
             for (unsigned short e=0; e < declaration->getElementCount(); e++)
             {
                 const VertexElement* element =declaration->getElement(e);
-                String varyingName = getSemanticVaryingName(element->getSemantic(), element->getIndex());
-                GLint location = glGetVaryingLocationNV(linkProgramId, varyingName.c_str());
+                const String varyingName = getSemanticVaryingName(element->getSemantic(), element->getIndex());
+                const GLint location = glGetVaryingLocationNV(linkProgramId, varyingName.c_str());
                 if (location < 0)
                 {
                     OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, 

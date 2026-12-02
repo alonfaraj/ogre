@@ -73,7 +73,7 @@ namespace Ogre {
         if (activeKey > 0)
         {
             // find the key in the hash map
-            ProgramIterator programFound = mPrograms.find(activeKey);
+            const ProgramIterator programFound = mPrograms.find(activeKey);
             // program object not found for key so need to create it
             if (programFound == mPrograms.end())
             {

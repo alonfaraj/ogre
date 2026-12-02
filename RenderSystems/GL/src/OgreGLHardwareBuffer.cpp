@@ -209,7 +209,7 @@ namespace Ogre {
     {
         if (mShadowBuffer && mShadowUpdated && !mSuppressHardwareUpdate)
         {
-            HardwareBufferLockGuard shadowLock(mShadowBuffer.get(), mLockStart, mLockSize, HBL_READ_ONLY);
+            const HardwareBufferLockGuard shadowLock(mShadowBuffer.get(), mLockStart, mLockSize, HBL_READ_ONLY);
 
             mRenderSystem->_getStateCacheManager()->bindGLBuffer(mTarget, mBufferId);
 

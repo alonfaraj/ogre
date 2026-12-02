@@ -108,13 +108,13 @@ namespace Ogre {
         
         // Allocate internal buffer so that glTexSubImageXD can be used
         // Internal format
-        GLenum internalformat = GLPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
+        const GLenum internalformat = GLPixelUtil::getGLInternalFormat(mFormat, mHwGamma);
         uint32 width = mWidth;
         uint32 height = mHeight;
         uint32 depth = mDepth;
 
-        GLenum format = GLPixelUtil::getGLOriginFormat(mFormat);
-        GLenum datatype = GLPixelUtil::getGLOriginDataType(mFormat);
+        const GLenum format = GLPixelUtil::getGLOriginFormat(mFormat);
+        const GLenum datatype = GLPixelUtil::getGLOriginDataType(mFormat);
 
         if(PixelUtil::isCompressed(mFormat))
         {

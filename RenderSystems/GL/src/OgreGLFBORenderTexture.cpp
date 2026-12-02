@@ -210,7 +210,7 @@ static const uchar depthBits[] =
         if(glGetError() != GL_NO_ERROR) // NV hack
             failed = true;
 
-        GLuint status = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
+        const GLuint status = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
 
         /// Detach and destroy
         glFramebufferRenderbufferEXT(GL_FRAMEBUFFER_EXT, GL_DEPTH_ATTACHMENT_EXT, GL_RENDERBUFFER_EXT, 0);
@@ -238,9 +238,9 @@ static const uchar depthBits[] =
             mProps[x].valid = false;
 
             // Fetch GL format token
-            GLint internalFormat = GLPixelUtil::getGLInternalFormat((PixelFormat)x);
-            GLenum fmt = GLPixelUtil::getGLOriginFormat((PixelFormat)x);
-            GLenum type = GLPixelUtil::getGLOriginDataType((PixelFormat)x);
+            const GLint internalFormat = GLPixelUtil::getGLInternalFormat((PixelFormat)x);
+            const GLenum fmt = GLPixelUtil::getGLOriginFormat((PixelFormat)x);
+            const GLenum type = GLPixelUtil::getGLOriginDataType((PixelFormat)x);
 
             if(fmt == GL_NONE && x != 0)
                 continue;
@@ -259,7 +259,7 @@ static const uchar depthBits[] =
             _createTempFramebuffer(internalFormat, fmt, type, fb, tid);
 
             // Check status
-            GLuint status = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
+            const GLuint status = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
 
             // Ignore status in case of fmt==GL_NONE, because no implementation will accept
             // a buffer without *any* attachment. Buffers with only stencil and depth attachment
@@ -376,7 +376,7 @@ static const uchar depthBits[] =
         /// [best supported for internal format]
         size_t bestmode=0;
         int bestscore=-1;
-        bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
+        const bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
         for(size_t mode=0; mode<props.modes.size(); mode++)
         {
 #if 0

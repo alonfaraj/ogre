@@ -101,7 +101,7 @@ namespace Ogre {
         if(mLinked)
             return true;
 
-        uint32 hash = _getHash();
+        const uint32 hash = _getHash();
 
         if (GLSLESProgramCommon::getMicrocodeFromCache(hash, mGLProgramHandle))
         {
@@ -159,7 +159,7 @@ namespace Ogre {
         // Add preprocessor extras and main source
         if (!mSource.empty())
         {
-            size_t versionPos = mSource.find("#version");
+            const size_t versionPos = mSource.find("#version");
             size_t belowVersionPos = 0;
 
             if(versionPos != String::npos)
@@ -202,7 +202,7 @@ namespace Ogre {
         int compiled;
         OGRE_CHECK_GL_ERROR(glGetShaderiv(mGLShaderHandle, GL_COMPILE_STATUS, &compiled));
 
-        String compileInfo = GLSLES::getObjectInfo(mGLShaderHandle);
+        const String compileInfo = GLSLES::getObjectInfo(mGLShaderHandle);
 
         if (!compiled)
             OGRE_EXCEPT(Exception::ERR_RENDERINGAPI_ERROR, getResourceLogName() + " " + compileInfo, "compile");

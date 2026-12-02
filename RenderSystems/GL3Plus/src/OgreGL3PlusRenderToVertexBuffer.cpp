@@ -76,7 +76,7 @@ namespace Ogre {
     void GL3PlusRenderToVertexBuffer::bindVerticesOutput(Pass* pass)
     {
         VertexDeclaration* declaration = mVertexData->vertexDeclaration;
-        size_t elemCount = declaration->getElementCount();
+        const size_t elemCount = declaration->getElementCount();
 
         if (elemCount == 0)
             return;
@@ -89,7 +89,7 @@ namespace Ogre {
         for (uint e = 0; e < elemCount; e++)
         {
             const VertexElement* element = declaration->getElement(e);
-            String name = getSemanticVaryingName(element->getSemantic(), element->getIndex());
+            const String name = getSemanticVaryingName(element->getSemantic(), element->getIndex());
             nameStrings.push_back(name);
         }
 

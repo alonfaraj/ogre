@@ -197,7 +197,7 @@ namespace Ogre {
             }
         }
 
-        for(unsigned int & i : keysToErase)
+        for(const unsigned int & i : keysToErase)
         {
             mPrograms.erase(mPrograms.find(i));
         }
@@ -233,7 +233,7 @@ namespace Ogre {
         for (auto & part : parts)
         {
             // Is this a type?
-            StringToEnumMap::iterator typei = mTypeEnumMap.find(part);
+            const StringToEnumMap::iterator typei = mTypeEnumMap.find(part);
             if (typei != mTypeEnumMap.end())
             {
                 def.constType = typei->second;
@@ -265,7 +265,7 @@ namespace Ogre {
 
                     // N-dimensional arrays
                     while (arrayStart != String::npos) {
-                        String::size_type arrayEnd = part.find("]", arrayStart);
+                        const String::size_type arrayEnd = part.find("]", arrayStart);
                         String arrayDimTerm = part.substr(arrayStart + 1, arrayEnd - arrayStart - 1);
                         StringUtil::trim(arrayDimTerm);
                         //TODO
@@ -372,7 +372,7 @@ namespace Ogre {
         }
 
         // Find out which params object this comes from
-        bool foundSource = findUniformDataSource(paramName, constantDefs, refToUpdate);
+        const bool foundSource = findUniformDataSource(paramName, constantDefs, refToUpdate);
 
         if(!foundSource)
             return false;
@@ -407,14 +407,14 @@ namespace Ogre {
             bool inLargerString = false;
             if (currPos != 0)
             {
-                char prev = src.at(currPos - 1);
+                const char prev = src.at(currPos - 1);
                 if (prev != ' ' && prev != '\t' && prev != '\r' && prev != '\n'
                     && prev != ';')
                     inLargerString = true;
             }
             if (!inLargerString && currPos + 7 < src.size())
             {
-                char next = src.at(currPos + 7);
+                const char next = src.at(currPos + 7);
                 if (next != ' ' && next != '\t' && next != '\r' && next != '\n')
                     inLargerString = true;
             }
@@ -429,7 +429,7 @@ namespace Ogre {
 
                 // Check for a type. If there is one, then the semicolon is missing
                 // otherwise treat as if it is a uniform block
-                String::size_type lineEndPos = src.find_first_of("\n\r", currPos);
+                const String::size_type lineEndPos = src.find_first_of("\n\r", currPos);
                 line = src.substr(currPos, lineEndPos - currPos);
                 StringVector parts = StringUtil::split(line, " \t");
 
@@ -441,14 +441,14 @@ namespace Ogre {
                 else
                     typeString = parts[0];
 
-                StringToEnumMap::iterator typei = mTypeEnumMap.find(typeString);
+                const StringToEnumMap::iterator typei = mTypeEnumMap.find(typeString);
                 if (typei == mTypeEnumMap.end())
                 {
                     // Gobble up the external name
-                    String externalName = parts.front();
+                    const String externalName = parts.front();
 
                     // Now there should be an opening brace
-                    String::size_type openBracePos = src.find('{', currPos);
+                    const String::size_type openBracePos = src.find('{', currPos);
                     if (openBracePos != String::npos)
                     {
                         currPos = openBracePos + 1;
@@ -461,7 +461,7 @@ namespace Ogre {
                     }
 
                     // First we need to find the internal name for the uniform block
-                    String::size_type endBracePos = src.find('}', currPos);
+                    const String::size_type endBracePos = src.find('}', currPos);
 
                     // Find terminating semicolon
                     currPos = endBracePos + 1;

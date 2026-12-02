@@ -172,7 +172,7 @@ bool getXVideoModes(Display* display, VideoMode& currentMode, VideoModes& videoM
     XRRScreenSize* screenSizes;
     int nSizes = 0;
     Rotation currentRotation;
-    int currentSizeID = XRRConfigCurrentConfiguration(screenConfig, &currentRotation);
+    const int currentSizeID = XRRConfigCurrentConfiguration(screenConfig, &currentRotation);
 
     screenSizes = XRRConfigSizes(screenConfig, &nSizes);
 

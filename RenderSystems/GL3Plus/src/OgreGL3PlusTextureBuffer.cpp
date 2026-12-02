@@ -86,7 +86,7 @@ namespace Ogre {
             mSliceTRT.reserve(depth);
             for(uint32 zoffset=0; zoffset<depth; ++zoffset)
             {
-                String name = getNameForRenderTexture(parent->getName(), zoffset + face);
+                const String name = getNameForRenderTexture(parent->getName(), zoffset + face);
                 GLSurfaceDesc surface;
                 surface.buffer = this;
                 surface.zoffset = zoffset;
@@ -146,7 +146,7 @@ namespace Ogre {
                             "Compressed images must be consecutive and in the designated source format",
                             "GL3PlusTextureBuffer::upload");
 
-            GLenum format = GL3PlusPixelUtil::getGLInternalFormat(mFormat);
+            const GLenum format = GL3PlusPixelUtil::getGLInternalFormat(mFormat);
             // Data must be consecutive and at beginning of buffer as
             // PixelStorei not allowed for compressed formats.
             switch(mTarget)
@@ -397,7 +397,7 @@ namespace Ogre {
         mRenderSystem->_getStateCacheManager()->bindGLFrameBuffer( GL_DRAW_FRAMEBUFFER, tempFBO[0] );
         mRenderSystem->_getStateCacheManager()->bindGLFrameBuffer( GL_READ_FRAMEBUFFER, tempFBO[1] );
 
-        bool isDepth = PixelUtil::isDepth(mFormat);
+        const bool isDepth = PixelUtil::isDepth(mFormat);
 
         // Process each destination slice
         for(uint32 slice = dstBox.front; slice < dstBox.back; ++slice)
@@ -500,15 +500,15 @@ namespace Ogre {
             return;
         }
 
-        TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
+        const TextureType type = (src.getDepth() != 1) ? TEX_TYPE_3D : TEX_TYPE_2D;
 
         // no mipmaps. blitFromTexture does not use them
-        TexturePtr tex = TextureManager::getSingleton().createManual(
+        const TexturePtr tex = TextureManager::getSingleton().createManual(
             "GLBlitFromMemoryTMP", ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME, type,
             src.getWidth(), src.getHeight(), src.getDepth(), 0, src.format);
 
         // Upload data to 0,0,0 in temporary texture
-        Box tempTarget(src.getSize());
+        const Box tempTarget(src.getSize());
         tex->getBuffer()->blitFromMemory(src, tempTarget);
 
         // Blit from texture

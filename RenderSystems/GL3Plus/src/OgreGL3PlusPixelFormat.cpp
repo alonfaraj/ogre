@@ -194,7 +194,7 @@ namespace Ogre  {
 
     GLenum GL3PlusPixelUtil::getGLInternalFormat(PixelFormat pf, bool hwGamma)
     {
-        GLenum ret = _pixelFormats[pf].internalFormat;
+        const GLenum ret = _pixelFormats[pf].internalFormat;
 
         if(!hwGamma)
             return ret;
@@ -326,7 +326,7 @@ namespace Ogre  {
 
     GLenum GL3PlusPixelUtil::getClosestGLImageInternalFormat(PixelFormat format)
     {
-        GLenum GLformat = getGLImageInternalFormat(format);
+        const GLenum GLformat = getGLImageInternalFormat(format);
         return (GLformat == GL_NONE ? GL_RGBA8 : GLformat);
     }
 

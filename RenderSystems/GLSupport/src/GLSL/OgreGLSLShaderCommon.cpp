@@ -59,7 +59,7 @@ namespace Ogre {
         // Preprocess the GLSL shader in order to get a clean source
         CPreprocessor cpp;
 
-        bool isGLES = getLanguage() == "glsles";
+        const bool isGLES = getLanguage() == "glsles";
         // Define "predefined" macros.
         if(isGLES)
             cpp.Define("GL_ES", 5, "1", 1);
@@ -82,7 +82,7 @@ namespace Ogre {
                 StringUtil::format("#version %d%s", mShaderVersion, (isGLES && mShaderVersion > 100) ? " es" : ""));
         }
 
-        String verStr = std::to_string(mShaderVersion);
+        const String verStr = std::to_string(mShaderVersion);
 
 #if OGRE_PLATFORM == OGRE_PLATFORM_APPLE
         auto rsc = renderSystem->getCapabilities();
@@ -105,7 +105,7 @@ namespace Ogre {
 
         size_t out_size = 0;
         const char *src = mSource.c_str ();
-        size_t src_len = mSource.size ();
+        const size_t src_len = mSource.size ();
         char *out = cpp.Parse (src, src_len, out_size);
         if (!out || !out_size)
             // Failed to preprocess, break out
@@ -139,7 +139,7 @@ namespace Ogre {
         //get all the shader program names: there could be more than one
         StringVector vecShaderNames = StringUtil::split(shaderNames, " \t", 0);
 
-        size_t programNameCount = vecShaderNames.size();
+        const size_t programNameCount = vecShaderNames.size();
         for ( size_t i = 0; i < programNameCount; ++i )
         {
             static_cast<GLSLShaderCommon*>(target)->attachChildShader(vecShaderNames[i]);
@@ -150,7 +150,7 @@ namespace Ogre {
     {
         // is the name valid and already loaded?
         // check with the high level program manager to see if it was loaded
-        HighLevelGpuProgramPtr hlProgram = HighLevelGpuProgramManager::getSingleton().getByName(
+        const HighLevelGpuProgramPtr hlProgram = HighLevelGpuProgramManager::getSingleton().getByName(
             name, ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME);
         if (hlProgram && hlProgram->getSyntaxCode() == "glsl")
         {

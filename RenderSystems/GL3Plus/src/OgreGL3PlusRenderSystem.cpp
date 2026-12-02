@@ -335,7 +335,7 @@ namespace Ogre {
         rsc->addShaderProfile("glsl");
 
         // Support for specific shader profiles
-        bool limitedOSXCoreProfile = OGRE_PLATFORM == OGRE_PLATFORM_APPLE && hasMinGLVersion(3, 2);
+        const bool limitedOSXCoreProfile = OGRE_PLATFORM == OGRE_PLATFORM_APPLE && hasMinGLVersion(3, 2);
 
         for (uint16 ver = getNativeShadingLanguageVersion(); ver >= 400; ver -= 10)
             rsc->addShaderProfile("glsl" + StringConverter::toString(ver));
@@ -641,7 +641,7 @@ namespace Ogre {
         mStateCacheManager->activateGLTextureUnit(stage);
         if (enabled)
         {
-            GL3PlusTexturePtr tex = static_pointer_cast<GL3PlusTexture>(texPtr);
+            const GL3PlusTexturePtr tex = static_pointer_cast<GL3PlusTexture>(texPtr);
 
             // Note used
             tex->touch();
@@ -754,7 +754,7 @@ namespace Ogre {
         mCullingMode = mode;
 
         GLenum cullMode;
-        bool flip = flipFrontFace();
+        const bool flip = flipFrontFace();
         OGRE_CHECK_GL_ERROR(glFrontFace(flip ? GL_CW : GL_CCW));
 
         switch( mode )
@@ -796,7 +796,7 @@ namespace Ogre {
 
     void GL3PlusRenderSystem::_setDepthBias(float constantBias, float slopeScaleBias)
     {
-        bool enable = constantBias != 0 || slopeScaleBias != 0;
+        const bool enable = constantBias != 0 || slopeScaleBias != 0;
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_FILL, enable);
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_POINT, enable);
         mStateCacheManager->setEnabled(GL_POLYGON_OFFSET_LINE, enable);
@@ -879,7 +879,7 @@ namespace Ogre {
 
         if(!state.enabled)
             return;
-        bool flip = false;
+        const bool flip = false;
         mStencilWriteMask = state.writeMask;
 
         auto compareOp = convertCompareFunction(state.compareOp);
@@ -937,7 +937,7 @@ namespace Ogre {
             LogManager::getSingleton().logError("Failed to create shader program.");
         }
 
-        bool hasMeshShader = mCurrentShader[GPT_MESH_PROGRAM] != 0;
+        const bool hasMeshShader = mCurrentShader[GPT_MESH_PROGRAM] != 0;
         if(hasMeshShader)
         {
             for(auto it : op.vertexData->vertexBufferBinding->getBindings())
@@ -951,7 +951,7 @@ namespace Ogre {
             static_cast<GLVertexArrayObject*>(op.vertexData->vertexDeclaration);
         // Bind VAO (set of per-vertex attributes: position, normal, etc.).
         vao->bind(this);
-        bool updateVAO = vao->needsUpdate(op.vertexData->vertexBufferBinding, 0);
+        const bool updateVAO = vao->needsUpdate(op.vertexData->vertexBufferBinding, 0);
 
         if (updateVAO)
             vao->bindToGpu(this, op.vertexData->vertexBufferBinding, 0);
@@ -1042,7 +1042,7 @@ namespace Ogre {
             {
                 void *pBufferData = VBO_BUFFER_OFFSET(op.indexData->indexStart *
                                                      op.indexData->indexBuffer->getIndexSize());
-                GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
+                const GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
                 OGRE_CHECK_GL_ERROR(glDrawElementsBaseVertex(GL_PATCHES, op.indexData->indexCount, indexType, pBufferData, op.vertexData->vertexStart));
                 //OGRE_CHECK_GL_ERROR(glDrawElements(GL_PATCHES, op.indexData->indexCount, indexType, pBufferData));
                 //                OGRE_CHECK_GL_ERROR(glDrawArraysInstanced(GL_PATCHES, 0, primCount, 1));
@@ -1067,7 +1067,7 @@ namespace Ogre {
             void *pBufferData = VBO_BUFFER_OFFSET(op.indexData->indexStart *
                                                  op.indexData->indexBuffer->getIndexSize());
 
-            GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
+            const GLenum indexType = (op.indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_16BIT) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT;
 
             do
             {
@@ -1129,11 +1129,11 @@ namespace Ogre {
             return;
 
         // If request texture flipping, use "upper-left", otherwise use "lower-left"
-        bool flipping = mActiveRenderTarget->requiresTextureFlipping();
+        const bool flipping = mActiveRenderTarget->requiresTextureFlipping();
 
         //  GL measures from the bottom, not the top
-        long targetHeight = mActiveRenderTarget->getHeight();
-        long top = flipping ? rect.top : targetHeight - rect.bottom;
+        const long targetHeight = mActiveRenderTarget->getHeight();
+        const long top = flipping ? rect.top : targetHeight - rect.bottom;
         // NB GL uses width / height rather than right / bottom
         OGRE_CHECK_GL_ERROR(glScissor(rect.left, top, rect.width(), rect.height()));
     }
@@ -1142,7 +1142,7 @@ namespace Ogre {
                                                const ColourValue& colour,
                                                float depth, unsigned short stencil)
     {
-        bool colourMask =
+        const bool colourMask =
             !(mCurrentBlend.writeR && mCurrentBlend.writeG && mCurrentBlend.writeB && mCurrentBlend.writeA);
 
         GLbitfield flags = 0;
@@ -1181,8 +1181,8 @@ namespace Ogre {
         }
 
 
-        Rect vpRect = mActiveViewport->getActualDimensions();
-        bool needScissorBox =
+        const Rect vpRect = mActiveViewport->getActualDimensions();
+        const bool needScissorBox =
             vpRect != Rect(0, 0, mActiveRenderTarget->getWidth(), mActiveRenderTarget->getHeight());
         if (needScissorBox)
         {
@@ -1588,7 +1588,7 @@ namespace Ogre {
         {
             auto& ubo = updateDefaultUniformBuffer(gptype, params->getConstantList());
 
-            int binding = gptype == GPT_COMPUTE_PROGRAM ? 0 : (int(gptype) % GPT_PIPELINE_COUNT);
+            const int binding = gptype == GPT_COMPUTE_PROGRAM ? 0 : (int(gptype) % GPT_PIPELINE_COUNT);
             static_cast<GL3PlusHardwareBuffer*>(ubo.get())->setGLBufferBinding(binding);
         }
 
@@ -1628,10 +1628,10 @@ namespace Ogre {
                                                      const HardwareVertexBufferSharedPtr& vertexBuffer,
                                                      const size_t vertexStart)
     {
-        VertexElementSemantic sem = elem.getSemantic();
-        unsigned short elemIndex = elem.getIndex();
+        const VertexElementSemantic sem = elem.getSemantic();
+        const unsigned short elemIndex = elem.getIndex();
 
-        GLuint attrib = (GLuint)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
+        const GLuint attrib = (GLuint)GLSLProgramCommon::getFixedAttributeIndex(sem, elemIndex);
 
         const GL3PlusHardwareBuffer* hwGlBuffer = vertexBuffer->_getImpl<GL3PlusHardwareBuffer>();
         mStateCacheManager->bindGLBuffer(GL_ARRAY_BUFFER, hwGlBuffer->getGLBufferId());
@@ -1642,7 +1642,7 @@ namespace Ogre {
             OGRE_CHECK_GL_ERROR(glVertexAttribDivisor(attrib, vertexBuffer->getInstanceDataStepRate()));
         }
 
-        unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
+        const unsigned short typeCount = VertexElement::getTypeCount(elem.getType());
         GLboolean normalised = GL_FALSE;
         switch(elem.getType())
         {
@@ -1707,8 +1707,8 @@ namespace Ogre {
 
     void GL3PlusRenderSystem::_copyContentsToMemory(Viewport* vp, const Box& src, const PixelBox &dst, RenderWindow::FrameBuffer buffer)
     {
-        GLenum format = GL3PlusPixelUtil::getGLOriginFormat(dst.format);
-        GLenum type = GL3PlusPixelUtil::getGLOriginDataType(dst.format);
+        const GLenum format = GL3PlusPixelUtil::getGLOriginFormat(dst.format);
+        const GLenum type = GL3PlusPixelUtil::getGLOriginDataType(dst.format);
 
         if ((format == GL_NONE) || (type == 0))
         {
@@ -1723,7 +1723,7 @@ namespace Ogre {
         // Must change the packing to ensure no overruns!
         glPixelStorei(GL_PACK_ALIGNMENT, 1);
 
-        uint32_t height = vp->getTarget()->getHeight();
+        const uint32_t height = vp->getTarget()->getHeight();
 
         glReadBuffer((buffer == RenderWindow::FB_FRONT)? GL_FRONT : GL_BACK);
         glReadPixels((GLint)src.left, (GLint)(height - src.bottom),

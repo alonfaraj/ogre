@@ -187,8 +187,8 @@ namespace Ogre {
         retval.buffer = 0; // Return 0 buffer if GL_NONE is requested
         if (format != 0)
         {
-            uint32 key = getKey(format, width, height, fsaa, poolId, mrtIndex);
-            RenderBufferMap::iterator it = mRenderBufferMap.find(key);
+            const uint32 key = getKey(format, width, height, fsaa, poolId, mrtIndex);
+            const RenderBufferMap::iterator it = mRenderBufferMap.find(key);
             if (it != mRenderBufferMap.end())
             {
                 retval.buffer = it->second.buffer;
@@ -216,9 +216,9 @@ namespace Ogre {
     {
         if(surface.buffer == 0)
             return;
-        uint32 key = getKey(surface.buffer->getGLFormat(), surface.buffer->getWidth(), surface.buffer->getHeight(),
+        const uint32 key = getKey(surface.buffer->getGLFormat(), surface.buffer->getWidth(), surface.buffer->getHeight(),
                             surface.numSamples, surface.poolId, surface.mrtIndex);
-        RenderBufferMap::iterator it = mRenderBufferMap.find(key);
+        const RenderBufferMap::iterator it = mRenderBufferMap.find(key);
         if(it != mRenderBufferMap.end())
         {
             // Decrease refcount

@@ -221,7 +221,7 @@ namespace Ogre {
         // is glGetInternalformativ supported?
         // core since GL 4.2: see https://www.opengl.org/wiki/GLAPI/glGetInternalformat
         // NOTE! GL_FRAMEBUFFER_RENDERABLE is supported only if the GL version is 4.3 or higher
-        bool hasInternalFormatQuery = mRenderSystem->hasMinGLVersion(4, 3) || mRenderSystem->checkExtension("GL_ARB_internalformat_query2");
+        const bool hasInternalFormatQuery = mRenderSystem->hasMinGLVersion(4, 3) || mRenderSystem->checkExtension("GL_ARB_internalformat_query2");
 
         // Try all formats, and report which ones work as target
         GLuint fb = 0, tid = 0;
@@ -234,9 +234,9 @@ namespace Ogre {
             mProps[x].valid = false;
 
             // Fetch GL format token
-            GLenum internalFormat = GL3PlusPixelUtil::getGLInternalFormat((PixelFormat)x);
-            GLenum originFormat = GL3PlusPixelUtil::getGLOriginFormat((PixelFormat)x);
-            GLenum dataType = GL3PlusPixelUtil::getGLOriginDataType((PixelFormat)x);
+            const GLenum internalFormat = GL3PlusPixelUtil::getGLInternalFormat((PixelFormat)x);
+            const GLenum originFormat = GL3PlusPixelUtil::getGLOriginFormat((PixelFormat)x);
+            const GLenum dataType = GL3PlusPixelUtil::getGLOriginDataType((PixelFormat)x);
             if(internalFormat == GL_NONE && x != 0)
                 continue;
 
@@ -307,7 +307,7 @@ namespace Ogre {
                             {
                                 // Add mode to allowed modes
                                 str << StringUtil::format("D%dS%d ", depthBits[depth], stencilBits[stencil]);
-                                FormatProperties::Mode mode = {depth, stencil};
+                                const FormatProperties::Mode mode = {depth, stencil};
                                 mProps[x].modes.push_back(mode);
                             }
                         }
@@ -328,7 +328,7 @@ namespace Ogre {
                         {
                             // Add mode to allowed modes
                             str << "Packed-D" << int(depthBits[depth]) << "S8 ";
-                            FormatProperties::Mode mode = {depth, 0}; // stencil unused
+                            const FormatProperties::Mode mode = {depth, 0}; // stencil unused
                             mProps[x].modes.push_back(mode);
                         }
                     }
@@ -366,7 +366,7 @@ namespace Ogre {
         // [best supported for internal format]
         size_t bestmode=0;
         int bestscore=-1;
-        bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
+        const bool requestDepthOnly = PixelUtil::isDepth(internalFormat);
         for(size_t mode=0; mode<props.modes.size(); mode++)
         {
             int desirability = 0;

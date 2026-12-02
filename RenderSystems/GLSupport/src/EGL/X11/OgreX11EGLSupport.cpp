@@ -167,7 +167,7 @@ namespace Ogre {
     {
         if (miscParams)
         {
-            NameValuePairList::const_iterator end = miscParams->end();
+            const NameValuePairList::const_iterator end = miscParams->end();
 
             // A Wayland window cannot be presented here. Without this check it
             // would be silently ignored when no X display is available and the

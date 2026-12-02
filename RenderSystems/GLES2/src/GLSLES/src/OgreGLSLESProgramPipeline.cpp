@@ -157,12 +157,12 @@ namespace Ogre
                                            uint16 mask, GpuProgramType fromProgType)
     {
         OgreAssert(mShaders[fromProgType], "invalid program type");
-        GLuint progID = mShaders[fromProgType]->getGLProgramHandle();
+        const GLuint progID = mShaders[fromProgType]->getGLProgramHandle();
         GLUniformCache* uniformCache = mShaders[fromProgType]->getUniformCache();
 
         // Iterate through uniform reference list and update uniform values
         GLUniformReferenceIterator currentUniform = mGLUniformReferences.begin();
-        GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
+        const GLUniformReferenceIterator endUniform = mGLUniformReferences.end();
         for (;currentUniform != endUniform; ++currentUniform)
         {
             // Only pull values from buffer it's supposed to be in (vertex or fragment)
@@ -173,11 +173,11 @@ namespace Ogre
                 const GpuConstantDefinition* def = currentUniform->mConstantDef;
                 if (def->variability & mask)
                 {
-                    GLsizei glArraySize = (GLsizei)def->arraySize;
+                    const GLsizei glArraySize = (GLsizei)def->arraySize;
                     void* val = def->isSampler() ? (void*)params->getRegPointer(def->physicalIndex)
                                                  : (void*)params->getFloatPointer(def->physicalIndex);
 
-                    bool shouldUpdate = uniformCache->updateUniform(currentUniform->mLocation, val,
+                    const bool shouldUpdate = uniformCache->updateUniform(currentUniform->mLocation, val,
                                                                     def->elementSize * def->arraySize * 4);
                     if(!shouldUpdate)
                         continue;
