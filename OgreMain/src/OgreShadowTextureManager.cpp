@@ -101,8 +101,8 @@ namespace Ogre
             if (!found)
             {
                 // Create a new texture
-                String targName = StringUtil::format("Ogre/ShadowTexture%zu", mCount++);
-                TexturePtr shadowTex = TextureManager::getSingleton().createManual(
+                const String targName = StringUtil::format("Ogre/ShadowTexture%zu", mCount++);
+                const TexturePtr shadowTex = TextureManager::getSingleton().createManual(
                     targName, RGN_INTERNAL, config.type, config.width, config.height, config.depth, 0, config.format,
                     TU_RENDERTARGET | config.extraFlags, NULL, false, config.fsaa);
                 OgreAssert(shadowTex, "Unsupported shadow texture configuration");
@@ -133,7 +133,7 @@ namespace Ogre
         // not found, create a new one
         // A 1x1 texture of the correct format, not a render target
         static const String baseName = "Ogre/ShadowTextureNull";
-        String targName = baseName + StringConverter::toString(mCount++);
+        const String targName = baseName + StringConverter::toString(mCount++);
         TexturePtr shadowTex = TextureManager::getSingleton().createManual(
             targName, 
             ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME, 
@@ -144,7 +144,7 @@ namespace Ogre
         if(PixelUtil::isDepth(format))
             return shadowTex;
 
-        HardwareBufferLockGuard shadowTexLock(shadowTex->getBuffer(), HardwareBuffer::HBL_DISCARD);
+        const HardwareBufferLockGuard shadowTexLock(shadowTex->getBuffer(), HardwareBuffer::HBL_DISCARD);
         const PixelBox& box = shadowTex->getBuffer()->getCurrentLock();
 
         // set high-values across all bytes of the format 

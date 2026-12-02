@@ -103,7 +103,7 @@ void SceneManager::StencilShadowRenderer::renderAdditiveStencilShadowedQueueGrou
             lightList[0] = l;
 
             // set up scissor, will cover shadow vol and regular light rendering
-            ClipResult scissored = mSceneManager->buildAndSetScissor(lightList, mSceneManager->mCameraInProgress);
+            const ClipResult scissored = mSceneManager->buildAndSetScissor(lightList, mSceneManager->mCameraInProgress);
             ClipResult clipped = CLIPPED_NONE;
             if (mShadowAdditiveLightClip)
                 clipped = mSceneManager->buildAndSetLightClip(lightList);
@@ -238,7 +238,7 @@ void SceneManager::StencilShadowRenderer::renderShadowVolumesToStencil(const Lig
 
     // Do we have access to vertex programs?
     bool extrudeInSoftware = true;
-    bool finiteExtrude = !mShadowUseInfiniteFarPlane;
+    const bool finiteExtrude = !mShadowUseInfiniteFarPlane;
     if (const auto& fprog = mShadowStencilPass->getFragmentProgram())
     {
         extrudeInSoftware = false;
@@ -571,21 +571,21 @@ void SceneManager::StencilShadowRenderer::initShadowVolumeMaterials()
     if (!mShadowDebugPass)
     {
         ShadowVolumeExtrudeProgram::initialise();
-        MaterialPtr matDebug = MaterialManager::getSingleton().getByName("Ogre/Debug/ShadowVolumes");
+        const MaterialPtr matDebug = MaterialManager::getSingleton().getByName("Ogre/Debug/ShadowVolumes");
         mShadowDebugPass = matDebug->getTechnique(0)->getPass(0);
         msInfiniteExtrusionParams = mShadowDebugPass->getVertexProgramParameters();
     }
 
     if (!mShadowStencilPass)
     {
-        MaterialPtr matStencil = MaterialManager::getSingleton().getByName("Ogre/StencilShadowVolumes");
+        const MaterialPtr matStencil = MaterialManager::getSingleton().getByName("Ogre/StencilShadowVolumes");
         mShadowStencilPass = matStencil->getTechnique(0)->getPass(0);
         msFiniteExtrusionParams = mShadowStencilPass->getVertexProgramParameters();
     }
 
     if (!mShadowModulativePass)
     {
-        MaterialPtr matModStencil = MaterialManager::getSingleton().getByName("Ogre/StencilShadowModulationPass");
+        const MaterialPtr matModStencil = MaterialManager::getSingleton().getByName("Ogre/StencilShadowModulationPass");
         matModStencil->load();
         mShadowModulativePass = matModStencil->getTechnique(0)->getPass(0);
     }
@@ -627,8 +627,8 @@ bool ShadowCasterSceneQueryListener::queryResult(MovableObject* object)
         if (mFarDistSquared)
         {
             // Check object is within the shadow far distance
-            Real dist =  object->getParentNode()->getSquaredViewDepth(mCamera);
-            Real radius = object->getBoundingRadiusScaled();
+            const Real dist =  object->getParentNode()->getSquaredViewDepth(mCamera);
+            const Real radius = object->getBoundingRadiusScaled();
             if (dist - (radius * radius) > mFarDistSquared)
             {
                 // skip, beyond max range
@@ -679,7 +679,7 @@ SceneManager::StencilShadowRenderer::findShadowCastersForLight(const Light* ligh
         AxisAlignedBox aabb;
         const Vector3* corners = camera->getWorldSpaceCorners();
         Vector3 min, max;
-        Vector3 extrude = light->getDerivedDirection() * -mShadowDirLightExtrudeDist;
+        const Vector3 extrude = light->getDerivedDirection() * -mShadowDirLightExtrudeDist;
         // do first corner
         min = max = corners[0];
         min.makeFloor(corners[0] + extrude);
@@ -707,7 +707,7 @@ SceneManager::StencilShadowRenderer::findShadowCastersForLight(const Light* ligh
     }
     else
     {
-        Sphere s(light->getDerivedPosition(), light->getAttenuationRange());
+        const Sphere s(light->getDerivedPosition(), light->getAttenuationRange());
         // eliminate early if camera cannot see light sphere
         if (camera->isVisible(s))
         {
@@ -717,7 +717,7 @@ SceneManager::StencilShadowRenderer::findShadowCastersForLight(const Light* ligh
                 mShadowCasterSphereQuery->setSphere(s);
 
             // Determine if light is inside or outside the frustum
-            bool lightInFrustum = camera->isVisible(light->getDerivedPosition());
+            const bool lightInFrustum = camera->isVisible(light->getDerivedPosition());
             const PlaneBoundedVolumeList* volList = 0;
             if (!lightInFrustum)
             {

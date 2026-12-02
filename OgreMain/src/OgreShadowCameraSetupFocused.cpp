@@ -113,12 +113,12 @@ namespace Ogre
             // so receivers below the casters are still covered (#2928), while a huge receiver-only
             // plane is still limited to the casters' footprint.
             const Vector3& d = light.getDerivedDirection();
-            Vector3 u = d.perpendicular();
-            Vector3 v = d.crossProduct(u);
+            const Vector3 u = d.perpendicular();
+            const Vector3 v = d.crossProduct(u);
             Vector3 minP(Math::POS_INFINITY), maxP(Math::NEG_INFINITY);
             for (const auto& c : sceneBB.getAllCorners())
             {
-                Vector3 p(u.dotProduct(c), v.dotProduct(c), d.dotProduct(c));
+                const Vector3 p(u.dotProduct(c), v.dotProduct(c), d.dotProduct(c));
                 minP.makeFloor(p);
                 maxP.makeCeil(p);
             }
@@ -130,12 +130,12 @@ namespace Ogre
             mBodyB.clip(Plane(-d, -minP.z));
 
             // Also clip based on shadow far distance if appropriate
-            Real farDist = light.getShadowFarDistance();
+            const Real farDist = light.getShadowFarDistance();
             if (farDist)
             {
-                Vector3 pointOnPlane = cam.getDerivedPosition() + 
+                const Vector3 pointOnPlane = cam.getDerivedPosition() + 
                     (cam.getDerivedDirection() * farDist);
-                Plane p(cam.getDerivedDirection(), pointOnPlane);
+                const Plane p(cam.getDerivedDirection(), pointOnPlane);
                 mBodyB.clip(p);
             }
 
@@ -223,7 +223,7 @@ namespace Ogre
             const Vector3& vWorld = bodyLVS.getPoint(i);
 
             // comparison is done from the viewer
-            Vector3 vEye = viewMatrix * vWorld;
+            const Vector3 vEye = viewMatrix * vWorld;
 
             if (vEye.z > nearEye.z)
             {
@@ -285,7 +285,7 @@ namespace Ogre
         // build scene bounding box
         const VisibleObjectsBoundsInfo& visInfo = sm->getVisibleObjectsBoundsInfo(texCam);
         AxisAlignedBox sceneBB = visInfo.aabb;
-        AxisAlignedBox receiverAABB = sm->getVisibleObjectsBoundsInfo(cam).receiverAabb;
+        const AxisAlignedBox receiverAABB = sm->getVisibleObjectsBoundsInfo(cam).receiverAabb;
 
         // in case the sceneBB is empty (e.g. no casters visible to the light) simply
         // return the standard shadow mapping matrix
@@ -362,7 +362,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void FocusedShadowCameraSetup::PointListBody::merge(const PointListBody& plb)
     {
-        size_t size = plb.getPointCount();
+        const size_t size = plb.getPointCount();
         for (size_t i = 0; i < size; ++i)
         {
             this->addPoint(plb.getPoint(i));
@@ -437,7 +437,7 @@ namespace Ogre
             // fetch current polygon
             const Polygon& p = body.getPolygon(iPoly);
 
-            size_t pointCount = p.getVertexCount();
+            const size_t pointCount = p.getVertexCount();
             for (size_t iPoint = 0; iPoint < pointCount ; ++iPoint)
             {
                 // base point
@@ -447,7 +447,7 @@ namespace Ogre
                 this->addPoint(pt);
 
                 // intersection ray
-                Ray ray(pt, dir);
+                const Ray ray(pt, dir);
 
                 const Vector3 ptIntersect = ray.getPoint(extrudeDist);
                 this->addPoint(ptIntersect);

@@ -75,7 +75,7 @@ void SceneManager::TextureShadowRenderer::renderTextureShadowCasterQueueGroupObj
     // Iterate through priorities
 
     // Override auto param ambient to force vertex programs and fixed function to
-    ColourValue currAmbient = mSceneManager->getAmbientLight();
+    const ColourValue currAmbient = mSceneManager->getAmbientLight();
     if (mSceneManager->isShadowTechniqueAdditive())
     {
         // Use simple black / white mask if additive
@@ -308,7 +308,7 @@ void SceneManager::TextureShadowRenderer::renderAdditiveTextureShadowedQueueGrou
                 lightList[0] = l;
 
                 // set up light scissoring, always useful in additive modes
-                ClipResult scissored = mSceneManager->buildAndSetScissor(lightList, mSceneManager->mCameraInProgress);
+                const ClipResult scissored = mSceneManager->buildAndSetScissor(lightList, mSceneManager->mCameraInProgress);
                 ClipResult clipped = CLIPPED_NONE;
                 if(mSceneManager->getShadowUseLightClipPlanes())
                     clipped = mSceneManager->buildAndSetLightClip(lightList);
@@ -342,7 +342,7 @@ void SceneManager::TextureShadowRenderer::renderTextureShadowReceiverQueueGroupO
     // Iterate through priorities
 
     // Override auto param ambient to force vertex programs to go full-bright
-    ColourValue currAmbient = mSceneManager->getAmbientLight();
+    const ColourValue currAmbient = mSceneManager->getAmbientLight();
     mSceneManager->setAmbientLight(ColourValue::White);
     auto visitor = mSceneManager->getQueuedRenderableVisitor();
 
@@ -372,7 +372,7 @@ void SceneManager::TextureShadowRenderer::setupRenderTarget(const String& camNam
     // Don't update automatically - we'll do it when required
     rendTarget->setAutoUpdated(false);
 
-    float aspectRatio = (Real)rendTarget->getWidth() / (Real)rendTarget->getHeight();
+    const float aspectRatio = (Real)rendTarget->getWidth() / (Real)rendTarget->getHeight();
 
     // Create camera for this texture, but note that we have to rebind
     // in prepareShadowTextures to coexist with multiple SMs
@@ -426,10 +426,10 @@ void SceneManager::TextureShadowRenderer::ensureShadowTexturesCreated()
         // Recreate shadow textures
         for (auto& shadowTex : mShadowTextures)
         {
-            uint16 depthBufferId = mShadowTextureConfigList[__i].depthBufferPoolId;
+            const uint16 depthBufferId = mShadowTextureConfigList[__i].depthBufferPoolId;
             for(uint32 i = 0; i < shadowTex->getNumLayers(); i++)
             {
-                String camName = StringUtil::format("%sCam%d", shadowTex->getName().c_str(), i);
+                const String camName = StringUtil::format("%sCam%d", shadowTex->getName().c_str(), i);
                 auto rtidx = shadowTex->getUsage() & TU_TARGET_ALL_LAYERS ? 0 : i;
                 setupRenderTarget(camName, shadowTex->getRenderTarget(rtidx), depthBufferId);
             }
@@ -489,7 +489,7 @@ void SceneManager::TextureShadowRenderer::prepareTexCam(Camera* texCam, Camera* 
         texCam->getParentSceneNode()->setPosition(light->getDerivedPosition());
 
     // update shadow cam - light mapping
-    ShadowCamLightMapping::iterator camLightIt = mShadowCamLightMapping.find(texCam);
+    const ShadowCamLightMapping::iterator camLightIt = mShadowCamLightMapping.find(texCam);
     assert(camLightIt != mShadowCamLightMapping.end());
     camLightIt->second = light;
 
@@ -510,11 +510,11 @@ void SceneManager::TextureShadowRenderer::updateShadowTextures(Camera* cam, View
         // need a shadow distance, make one up
         shadowDist = cam->getNearClipDistance() * 300;
     }
-    Real shadowOffset = shadowDist * mShadowTextureOffset;
+    const Real shadowOffset = shadowDist * mShadowTextureOffset;
     // Precalculate fading info
-    Real shadowEnd = shadowDist + shadowOffset;
-    Real fadeStart = shadowEnd * mShadowTextureFadeStart;
-    Real fadeEnd = shadowEnd * mShadowTextureFadeEnd;
+    const Real shadowEnd = shadowDist + shadowOffset;
+    const Real fadeStart = shadowEnd * mShadowTextureFadeStart;
+    const Real fadeEnd = shadowEnd * mShadowTextureFadeEnd;
     // Additive lighting should not use fogging, since it will overbrighten; use border clamp
     if (!mSceneManager->isShadowTechniqueAdditive())
     {
@@ -552,13 +552,13 @@ void SceneManager::TextureShadowRenderer::updateShadowTextures(Camera* cam, View
         mDestRenderSystem->_setDepthClamp(light->getType() == Light::LT_DIRECTIONAL);
 
         // texture iteration per light.
-        size_t textureCountPerLight = mShadowTextureCountPerType[light->getType()];
+        const size_t textureCountPerLight = mShadowTextureCountPerType[light->getType()];
         for (size_t j = 0; j < textureCountPerLight && si != siend; ++j)
         {
-            TexturePtr &shadowTex = *si;
+            const TexturePtr &shadowTex = *si;
 
-            size_t layer = j < shadowTex->getDepth() ? j : 0;
-            size_t face = j < shadowTex->getNumFaces() ? j : 0;
+            const size_t layer = j < shadowTex->getDepth() ? j : 0;
+            const size_t face = j < shadowTex->getNumFaces() ? j : 0;
             RenderTarget *shadowRTT = shadowTex->getBuffer(face)->getRenderTarget(layer);
             Viewport *shadowView = shadowRTT->getViewport(0);
             Camera *texCam = *ci;
@@ -577,8 +577,8 @@ void SceneManager::TextureShadowRenderer::updateShadowTextures(Camera* cam, View
             // Set the viewport visibility flags
             shadowView->setVisibilityMask(light->getLightMask() & vp->getVisibilityMask());
 
-            bool allLayers = shadowTex->getUsage() & TU_TARGET_ALL_LAYERS;
-            size_t layers = std::max(shadowTex->getDepth(), shadowTex->getNumFaces());
+            const bool allLayers = shadowTex->getUsage() & TU_TARGET_ALL_LAYERS;
+            const size_t layers = std::max(shadowTex->getDepth(), shadowTex->getNumFaces());
 
             prepareTexCam(texCam, cam, vp, light, j);
             if(allLayers && layers <= textureCountPerLight)
@@ -693,7 +693,7 @@ void SceneManager::TextureShadowRenderer::setShadowTechnique(ShadowTechnique tec
     // init shadow caster material for texture shadows
     if (!mShadowCasterPlainBlackPass)
     {
-        MaterialPtr matPlainBlack = MaterialManager::getSingleton().getByName("Ogre/TextureShadowCaster");
+        const MaterialPtr matPlainBlack = MaterialManager::getSingleton().getByName("Ogre/TextureShadowCaster");
         matPlainBlack->load();
         mShadowCasterPlainBlackPass = matPlainBlack->getTechnique(0)->getPass(0);
     }
@@ -743,7 +743,7 @@ const Pass* SceneManager::TextureShadowRenderer::deriveShadowCasterPass(const Pa
 
         // So we allow the texture units, but override the colour functions
         // Copy texture state, shift up one since 0 is shadow texture
-        unsigned short origPassTUCount = pass->getNumTextureUnitStates();
+        const unsigned short origPassTUCount = pass->getNumTextureUnitStates();
         for (unsigned short t = 0; t < origPassTUCount; ++t)
         {
             TextureUnitState* tex;
@@ -820,10 +820,10 @@ const Pass* SceneManager::TextureShadowRenderer::deriveShadowReceiverPass(const 
         retPass->setAlphaRejectSettings(pass->getAlphaRejectFunction(),
             pass->getAlphaRejectValue());
         // Copy texture state, shift up one since 0 is shadow texture
-        unsigned short origPassTUCount = pass->getNumTextureUnitStates();
+        const unsigned short origPassTUCount = pass->getNumTextureUnitStates();
         for (unsigned short t = 0; t < origPassTUCount; ++t)
         {
-            unsigned short targetIndex = t+1;
+            const unsigned short targetIndex = t+1;
             TextureUnitState* tex;
             if (retPass->getNumTextureUnitStates() <= targetIndex)
             {
@@ -889,7 +889,7 @@ const Pass* SceneManager::TextureShadowRenderer::deriveTextureShadowPass(const P
 const VisibleObjectsBoundsInfo&
 SceneManager::TextureShadowRenderer::getShadowCasterBoundsInfo( const Light* light, size_t iteration ) const
 {
-    static VisibleObjectsBoundsInfo nullBox;
+    static const VisibleObjectsBoundsInfo nullBox;
 
     // find light
     unsigned int foundCount = 0;
@@ -1141,7 +1141,7 @@ void SceneManager::TextureShadowRenderer::sortLightsAffectingFrustum(LightList& 
 //---------------------------------------------------------------------
 void SceneManager::TextureShadowRenderer::fireShadowTexturesUpdated(size_t numberOfShadowTextures)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
 
     for (auto *l : listenersCopy)
     {
@@ -1160,7 +1160,7 @@ void SceneManager::TextureShadowRenderer::fireShadowTexturesPreCaster(Light* lig
 //---------------------------------------------------------------------
 void SceneManager::TextureShadowRenderer::fireShadowTexturesPreReceiver(Light* light, Frustum* f)
 {
-    ListenerList listenersCopy = mListeners;
+    const ListenerList listenersCopy = mListeners;
     for (auto *l : listenersCopy)
     {
         l->shadowTextureReceiverPreViewProj(light, f);

@@ -59,7 +59,7 @@ namespace Ogre
             // need a shadow distance, make one up
             shadowDist = cam->getNearClipDistance() * 300;
         }
-        Real shadowOffset = shadowDist * (sm->getShadowDirLightTextureOffset());
+        const Real shadowOffset = shadowDist * (sm->getShadowDirLightTextureOffset());
 
         // Directional lights 
         if (light->getType() == Light::LT_DIRECTIONAL)
@@ -76,7 +76,7 @@ namespace Ogre
             // Calculate look at position
             // We want to look at a spot shadowOffset away from near plane
             // 0.5 is a little too close for angles
-            Vector3 target = cam->getDerivedPosition() + 
+            const Vector3 target = cam->getDerivedPosition() + 
                 (cam->getDerivedDirection() * shadowOffset);
 
             // Calculate direction, which same as directional light direction
@@ -95,7 +95,7 @@ namespace Ogre
             //~ pos.x -= fmod(pos.x, worldTexelSize);
             //~ pos.y -= fmod(pos.y, worldTexelSize);
             //~ pos.z -= fmod(pos.z, worldTexelSize);
-            Real worldTexelSize = (shadowDist * 2) / texCam->getViewport()->getActualWidth();
+            const Real worldTexelSize = (shadowDist * 2) / texCam->getViewport()->getActualWidth();
 
              //get texCam orientation
 
@@ -106,7 +106,7 @@ namespace Ogre
                 // Use camera up
                 up = Vector3::UNIT_Z;
              }
-             Matrix3 rot = Math::lookRotation(dir, up);
+             const Matrix3 rot = Math::lookRotation(dir, up);
 
              //convert world space camera position into light space
              Vector3 lightSpacePos = rot.transpose() * pos;
@@ -146,7 +146,7 @@ namespace Ogre
             // Calculate look at position
             // We want to look at a spot shadowOffset away from near plane
             // 0.5 is a little too close for angles
-            Vector3 target = cam->getDerivedPosition() + 
+            const Vector3 target = cam->getDerivedPosition() + 
                 (cam->getDerivedDirection() * shadowOffset);
 
             // Calculate position, which same as point light position

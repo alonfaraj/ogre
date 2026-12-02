@@ -61,8 +61,8 @@ namespace Ogre
         mSplitPoints[0] = nearDist;
         for (size_t i = 1; i < mSplitCount; i++)
         {
-            Real fraction = (Real)i / (Real)mSplitCount;
-            Real splitPoint = lambda * nearDist * Math::Pow(farDist / nearDist, fraction) +
+            const Real fraction = (Real)i / (Real)mSplitCount;
+            const Real splitPoint = lambda * nearDist * Math::Pow(farDist / nearDist, fraction) +
                 (1.0f - lambda) * (nearDist + fraction * (farDist - nearDist));
 
             mSplitPoints[i] = splitPoint;
@@ -118,8 +118,8 @@ namespace Ogre
         // Ouch, I know this is hacky, but it's the easiest way to re-use LiSPSM / Focused
         // functionality right now without major changes
         Camera* _cam = const_cast<Camera*>(cam);
-        Real oldNear = _cam->getNearClipDistance();
-        Real oldFar = _cam->getFarClipDistance();
+        const Real oldNear = _cam->getNearClipDistance();
+        const Real oldFar = _cam->getFarClipDistance();
         Frustum* oldCull = _cam->getCullingFrustum();
         _cam->setNearClipDistance(nearDist);
         _cam->setFarClipDistance(farDist);

@@ -57,7 +57,7 @@ namespace Ogre
 
         Matrix4 ret;
         int i;
-        bool incrPrecision = false; // use to control numerical solving
+        const bool incrPrecision = false; // use to control numerical solving
 
         if(fpoint.size() < 4 || constraint.size() < 4) {
             return Matrix4::IDENTITY;
@@ -83,7 +83,7 @@ namespace Ogre
 
         // we choose a nonzero element of the last row to set to the arbitrary
         // constant 1.0.
-        int nzind = 3;
+        const int nzind = 3;
         double col[11];
         double backcol[11];
 
@@ -224,7 +224,7 @@ namespace Ogre
         // the world plane of interest
         // NOTE: recall we perturbed the last fpoint off the plane, so we'll again modify
         // this one since we want 3 points on the plane = far plane, and 1 on the near plane
-        int nearind = 3;
+        const int nearind = 3;
         for(i=0; i<3; i++)
         {
             mat[i][0] = fpoint[i].x;
@@ -259,7 +259,7 @@ namespace Ogre
 
 
         // check for clip 
-        Vector4 testCoord = ret * fpoint[0];
+        const Vector4 testCoord = ret * fpoint[0];
         if(testCoord.w < 0.0) 
             ret = ret *  (-1.0);
 
@@ -300,7 +300,7 @@ namespace Ogre
         worldPlane.normalise();
 
         // get camera's projection matrix
-        Matrix4 camProjection = cam->getProjectionMatrix() * cam->getViewMatrix();
+        const Matrix4 camProjection = cam->getProjectionMatrix() * cam->getViewMatrix();
 
         // get the world points to constrain
         std::vector<Vector4> vhull;
@@ -325,7 +325,7 @@ namespace Ogre
                 // there are no finite points, which means camera doesn't see plane of interest.
                 // so we don't care what the shadow map matrix is
                 // We'll map points off the shadow map so they aren't even stored
-                Matrix4 crazyMat(0.0, 0.0, 0.0, 5.0,
+                const Matrix4 crazyMat(0.0, 0.0, 0.0, 5.0,
                                  0.0, 0.0, 0.0, 5.0,
                                  0.0, 0.0, 0.0, 5.0,
                                  0.0, 0.0, 0.0, 1.0);
@@ -360,16 +360,16 @@ namespace Ogre
         else
         {
             // It's point or spotlight
-            Vector4 displacement = oldPt - pinhole;
-            Vector3 displace3    = Vector3(displacement.x, displacement.y, displacement.z);
-            Real dotProd = std::fabs(displace3.dotProduct(worldPlane.normal));
+            const Vector4 displacement = oldPt - pinhole;
+            const Vector3 displace3    = Vector3(displacement.x, displacement.y, displacement.z);
+            const Real dotProd = std::fabs(displace3.dotProduct(worldPlane.normal));
             static const Real NEAR_FACTOR = 0.05;
             newPt = pinhole + (displacement * (cam->getNearClipDistance() * NEAR_FACTOR / dotProd));
         }
         vhull.back() = newPt;
 
         // solve for the matrix that stabilizes the plane
-        Matrix4 customMatrix = computeConstrainedProjection(pinhole, vhull, constraint);
+        const Matrix4 customMatrix = computeConstrainedProjection(pinhole, vhull, constraint);
 
         if (pinhole.w == 0)
         {
@@ -381,13 +381,13 @@ namespace Ogre
             return;
         }
 
-        Vector3 tempPos = Vector3(pinhole.x, pinhole.y, pinhole.z);
+        const Vector3 tempPos = Vector3(pinhole.x, pinhole.y, pinhole.z);
 
         // factor into view and projection pieces
-        Affine3    translation(1.0, 0.0, 0.0,  tempPos.x,
+        const Affine3    translation(1.0, 0.0, 0.0,  tempPos.x,
             0.0, 1.0, 0.0,  tempPos.y,
             0.0, 0.0, 1.0,  tempPos.z);
-        Affine3 invTranslation(1.0, 0.0, 0.0, -tempPos.x,
+        const Affine3 invTranslation(1.0, 0.0, 0.0, -tempPos.x,
             0.0, 1.0, 0.0, -tempPos.y,
             0.0, 0.0, 1.0, -tempPos.z);
         Matrix4 tempMatrix = customMatrix * translation;
@@ -401,8 +401,8 @@ namespace Ogre
 
         Affine3 rotation = Affine3::IDENTITY;
         rotation = Math::lookRotation(zRow, up);
-        Matrix4 customProj = tempMatrix * rotation;
-        Affine3 customView(rotation.transpose() * invTranslation);
+        const Matrix4 customProj = tempMatrix * rotation;
+        const Affine3 customView(rotation.transpose() * invTranslation);
         // note: now customProj * (0,0,0,1)^t = (0, 0, k, 0)^t for k some constant
         // note: also customProj's 4th row is (0, 0, c, 0) for some negative c.
 

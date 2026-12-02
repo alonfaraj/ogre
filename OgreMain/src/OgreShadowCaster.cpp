@@ -45,7 +45,7 @@ namespace Ogre {
         mRenderOp.vertexData = OGRE_NEW VertexData();
         // Map in position data
         mRenderOp.vertexData->vertexDeclaration->addElement(0,0,VET_FLOAT3, VES_POSITION);
-        ushort origPosBind =
+        const ushort origPosBind =
             vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION)->getSource();
         mPositionBuffer = vertexData->vertexBufferBinding->getBuffer(origPosBind);
         mRenderOp.vertexData->vertexBufferBinding->setBinding(0, mPositionBuffer);
@@ -95,7 +95,7 @@ namespace Ogre {
     const LightList& ShadowRenderable::getLights(void) const 
     {
         // return empty
-        static LightList ll;
+        static const LightList ll;
         return ll;
     }
     //-----------------------------------------------------------------------
@@ -103,7 +103,7 @@ namespace Ogre {
         const Light* light, const HardwareIndexBufferPtr& indexBuffer, size_t& indexBufferUsedSize,
         float extrusionDist, int flags)
     {
-        static ShadowRenderableList dummyList;
+        static const ShadowRenderableList dummyList;
         return dummyList;
     }
     //-----------------------------------------------------------------------
@@ -148,7 +148,7 @@ namespace Ogre {
             // Calculate angular size one more time using edge corners angular distance comparision,
             // Determine lit sides of the bound, store in mask
             enum { L = 1, R = 2, B = 4, T = 8, F = 16, N = 32 }; // left, right, bottom, top, far, near
-            unsigned lightSidesMask = 
+            const unsigned lightSidesMask = 
                 (lightPosition.x < lightCapBounds.getMinimum().x ? L : 0) | // left
                 (lightPosition.x > lightCapBounds.getMaximum().x ? R : 0) | // right
                 (lightPosition.y < lightCapBounds.getMinimum().y ? B : 0) | // bottom
@@ -174,9 +174,9 @@ namespace Ogre {
                 for(unsigned i1 = i0 + 1; i1 < edgeCornersCount; ++i1)
                 {
                     // 4~6 edge corners, 6~15 angular distance calculations
-                    Vector3 a = (edgeCorners[i0] - lightPosition).normalisedCopy();
-                    Vector3 b = (edgeCorners[i1] - lightPosition).normalisedCopy();
-                    Real cosAB = a.dotProduct(b);
+                    const Vector3 a = (edgeCorners[i0] - lightPosition).normalisedCopy();
+                    const Vector3 b = (edgeCorners[i1] - lightPosition).normalisedCopy();
+                    const Real cosAB = a.dotProduct(b);
                     if(cosAngle > cosAB)
                         cosAngle  = cosAB;
                 }
@@ -195,12 +195,12 @@ namespace Ogre {
         // Edge groups should be 1:1 with shadow renderables
         assert(edgeData->edgeGroups.size() == shadowRenderables.size());
 
-        Light::LightTypes lightType = light->getType();
+        const Light::LightTypes lightType = light->getType();
 
         // Whether to use the McGuire method, a triangle fan covering all silhouette
         // This won't work properly with multiple separate edge groups (should be one fan per group, not implemented)
         // or when light position is too close to light cap bound.
-        bool useMcGuire = edgeData->edgeGroups.size() <= 1 && 
+        const bool useMcGuire = edgeData->edgeGroups.size() <= 1 && 
             (lightType == Light::LT_DIRECTIONAL || isBoundOkForMcGuire(getLightCapBounds(), light->getDerivedPosition()));
         ShadowRenderableList::const_iterator si;
 
@@ -216,7 +216,7 @@ namespace Ogre {
             {
                 // Silhouette edge, when two tris has opposite light facing, or
                 // degenerate edge where only tri 1 is valid and the tri light facing
-                char lightFacing = edgeData->triangleLightFacings[edge.triIndex[0]];
+                const char lightFacing = edgeData->triangleLightFacings[edge.triIndex[0]];
                 if ((edge.degenerate && lightFacing) ||
                     (!edge.degenerate && (lightFacing != edgeData->triangleLightFacings[edge.triIndex[1]])))
                 {
@@ -277,7 +277,7 @@ namespace Ogre {
             else
             {
                 // Do both caps
-                int increment = ((flags & SRF_INCLUDE_DARK_CAP) ? 3 : 0) + ((flags & SRF_INCLUDE_LIGHT_CAP) ? 3 : 0);
+                const int increment = ((flags & SRF_INCLUDE_DARK_CAP) ? 3 : 0) + ((flags & SRF_INCLUDE_LIGHT_CAP) ? 3 : 0);
                 if(increment != 0)
                 {
                     // Iterate over the triangles which are using this vertex set
@@ -327,7 +327,7 @@ namespace Ogre {
         }
 
         // Lock index buffer for writing, just enough length as we need
-        HardwareBufferLockGuard indexLock(indexBuffer,
+        const HardwareBufferLockGuard indexLock(indexBuffer,
             sizeof(unsigned short) * indexBufferUsedSize, sizeof(unsigned short) * preCountIndexes,
             indexBufferUsedSize == 0 ? HardwareBuffer::HBL_DISCARD : HardwareBuffer::HBL_NO_OVERWRITE);
         unsigned short* pIdx = static_cast<unsigned short*>(indexLock.pData);
@@ -349,7 +349,7 @@ namespace Ogre {
 
             indexData->indexStart = numIndices;
             // original number of verts (without extruded copy)
-            uint32 originalVertexCount = eg.vertexData->vertexCount;
+            const uint32 originalVertexCount = eg.vertexData->vertexCount;
             bool  firstDarkCapTri = true;
             unsigned short darkCapStart = 0;
 
@@ -357,7 +357,7 @@ namespace Ogre {
             {
                 // Silhouette edge, when two tris has opposite light facing, or
                 // degenerate edge where only tri 1 is valid and the tri light facing
-                char lightFacing = edgeData->triangleLightFacings[edge.triIndex[0]];
+                const char lightFacing = edgeData->triangleLightFacings[edge.triIndex[0]];
                 if ((edge.degenerate && lightFacing) ||
                     (!edge.degenerate && (lightFacing != edgeData->triangleLightFacings[edge.triIndex[1]])))
                 {
@@ -525,7 +525,7 @@ namespace Ogre {
         // Lock the entire buffer for writing, even though we'll only be
         // updating the latter because you can't have 2 locks on the same
         // buffer
-        HardwareBufferLockGuard vertexLock(vertexBuffer, HardwareBuffer::HBL_NORMAL);
+        const HardwareBufferLockGuard vertexLock(vertexBuffer, HardwareBuffer::HBL_NORMAL);
         float* pSrc = static_cast<float*>(vertexLock.pData);
 
         // TODO: We should add extra (ununsed) vertices ensure source and

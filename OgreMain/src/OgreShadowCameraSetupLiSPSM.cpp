@@ -86,11 +86,11 @@ namespace Ogre
         lightSpaceTranslation.setTrans(-C);
 
         // range from bMin to bMax; d = |B_z_far - B_z_near|
-        Real d = Math::Abs(bodyBAAB_ls.getMaximum().z - bodyBAAB_ls.getMinimum().z);
+        const Real d = Math::Abs(bodyBAAB_ls.getMaximum().z - bodyBAAB_ls.getMinimum().z);
 
         // set up the LiSPSM perspective transformation
         // build up frustum to map P onto the unit cube with (-1/-1/-1) and (+1/+1/+1)
-        Matrix4 P = Math::makePerspectiveMatrix(-1, 1, -1, 1, n_opt + d, n_opt);
+        const Matrix4 P = Math::makePerspectiveMatrix(-1, 1, -1, 1, n_opt + d, n_opt);
 
         return P * lightSpaceTranslation;
     }
@@ -100,7 +100,7 @@ namespace Ogre
         const Camera& cam) const
     {
         // get inverse light space matrix
-        Matrix4 invLightSpace = lightSpace.inverse();
+        const Matrix4 invLightSpace = lightSpace.inverse();
 
         // get view matrix
         const Affine3& viewMatrix = cam.getViewMatrix();
@@ -211,7 +211,7 @@ namespace Ogre
 
         // if the direction of the light and the direction of the camera tend to be parallel,
         // then tweak up the adjust factor
-        Real dot = Math::Abs(cam->getDerivedDirection().dotProduct(light->getDerivedDirection()));
+        const Real dot = Math::Abs(cam->getDerivedDirection().dotProduct(light->getDerivedDirection()));
         if (dot >= mCosCamLightDirThreshold)
         {
             mOptAdjustFactorTweak = 1.0f + (20.0f * ((dot - mCosCamLightDirThreshold) / (1.0f - mCosCamLightDirThreshold)) );
@@ -224,7 +224,7 @@ namespace Ogre
         // build scene bounding box
         const VisibleObjectsBoundsInfo& visInfo = sm->getVisibleObjectsBoundsInfo(texCam);
         AxisAlignedBox sceneBB = visInfo.aabb;
-        AxisAlignedBox receiverAABB = sm->getVisibleObjectsBoundsInfo(cam).receiverAabb;
+        const AxisAlignedBox receiverAABB = sm->getVisibleObjectsBoundsInfo(cam).receiverAabb;
 
         // in case the sceneBB is empty (e.g. no casters visible to the light) simply
         // return the standard shadow mapping matrix
