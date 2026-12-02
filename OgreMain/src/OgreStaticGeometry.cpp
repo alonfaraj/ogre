@@ -284,7 +284,7 @@ namespace Ogre {
         // also build the lists of geometry to be used for the source of lods
         for (uint i = 0; i < ent->getNumSubEntities(); ++i)
         {
-            SubEntity* se = ent->getSubEntity(i);
+            const SubEntity* se = ent->getSubEntity(i);
             QueuedSubMesh* q = OGRE_NEW QueuedSubMesh();
 
             // Get the geometry for this SubMesh
@@ -443,7 +443,7 @@ namespace Ogre {
                 assert (r.first < vd->vertexCount);
                 assert (r.second < newBuf->getNumVertices());
 
-                uchar* pSrc = static_cast<uchar*>(oldBufLock.pData) + r.first * vertexSize;
+                const uchar* pSrc = static_cast<uchar*>(oldBufLock.pData) + r.first * vertexSize;
                 uchar* pDst = static_cast<uchar*>(newBufLock.pData) + r.second * vertexSize;
                 memcpy(pDst, pSrc, vertexSize);
             }
@@ -863,7 +863,7 @@ namespace Ogre {
         if(!mVisible || mBeyondFarDistance)
             return false;
 
-        SceneManager* sm = Root::getSingleton()._getCurrentSceneManager();
+        const SceneManager* sm = Root::getSingleton()._getCurrentSceneManager();
         if (sm && !(mVisibilityFlags & sm->_getCombinedVisibilityMask()))
             return false;
 
@@ -1003,10 +1003,10 @@ namespace Ogre {
             if (stencilShadows)
             {
                 // Check if we have vertex programs here
-                Technique* t = mat->getMaterial()->getBestTechnique();
+                const Technique* t = mat->getMaterial()->getBestTechnique();
                 if (t)
                 {
-                    Pass* p = t->getPass(0);
+                    const Pass* p = t->getPass(0);
                     if (p)
                     {
                         if (p->hasVertexProgram())
@@ -1016,7 +1016,7 @@ namespace Ogre {
                     }
                 }
 
-                for (GeometryBucket* geom : mat->getGeometryList())
+                for (const GeometryBucket* geom : mat->getGeometryList())
                 {
                     // Check we're dealing with 16-bit indexes here
                     // Since stencil shadows can only deal with 16-bit
@@ -1213,7 +1213,7 @@ namespace Ogre {
         uint8 group, Real lodValue)
     {
         // Get region
-        Region *region = mParent->getParent();
+        const Region *region = mParent->getParent();
 
         // Get material LOD strategy
         const LodStrategy *materialLodStrategy = mMaterial->getLodStrategy();
@@ -1414,7 +1414,7 @@ namespace Ogre {
         // Ok, here's where we transfer the vertices and indexes to the shared
         // buffers
         // Shortcuts
-        VertexDeclaration* dcl = mVertexData->vertexDeclaration;
+        const VertexDeclaration* dcl = mVertexData->vertexDeclaration;
         VertexBufferBinding* binds = mVertexData->vertexBufferBinding;
 
         // create index buffer, and lock
@@ -1453,23 +1453,23 @@ namespace Ogre {
         const Vector3 regionCentre = mParent->getParent()->getParent()->getCentre();
         for (gi = mQueuedGeometry.begin(); gi != giend; ++gi)
         {
-            QueuedGeometry* geom = *gi;
+            const QueuedGeometry* geom = *gi;
             // Copy indexes across with offset
-            IndexData* srcIdxData = geom->geometry->indexData;
+            const IndexData* srcIdxData = geom->geometry->indexData;
             HardwareBufferLockGuard srcIdxLock(srcIdxData->indexBuffer,
                                                srcIdxData->indexStart * srcIdxData->indexBuffer->getIndexSize(),
                                                srcIdxData->indexCount * srcIdxData->indexBuffer->getIndexSize(),
                                                HardwareBuffer::HBL_READ_ONLY);
             if (indexType == HardwareIndexBuffer::IT_32BIT)
             {
-                uint32* pSrc = static_cast<uint32*>(srcIdxLock.pData);
+                const uint32* pSrc = static_cast<uint32*>(srcIdxLock.pData);
                 copyIndexes(pSrc, p32Dest, srcIdxData->indexCount, indexOffset);
                 p32Dest += srcIdxData->indexCount;
             }
             else
             {
                 // Lock source indexes
-                uint16* pSrc = static_cast<uint16*>(srcIdxLock.pData);
+                const uint16* pSrc = static_cast<uint16*>(srcIdxLock.pData);
                 copyIndexes(pSrc, p16Dest, srcIdxData->indexCount, indexOffset);
                 p16Dest += srcIdxData->indexCount;
             }
@@ -1477,8 +1477,8 @@ namespace Ogre {
 
             // Now deal with vertex buffers
             // we can rely on buffer counts / formats being the same
-            VertexData* srcVData = geom->geometry->vertexData;
-            VertexBufferBinding* srcBinds = srcVData->vertexBufferBinding;
+            const VertexData* srcVData = geom->geometry->vertexData;
+            const VertexBufferBinding* srcBinds = srcVData->vertexBufferBinding;
             for (b = 0; b < binds->getBufferCount(); ++b)
             {
                 // lock source

@@ -307,7 +307,7 @@ namespace Ogre
         const InstancedEntityVec::const_iterator end   = usedEntities.end();
 
         Vector3 vMinPos = Vector3::ZERO, firstPos = Vector3::ZERO;
-        InstancedEntity *first = 0;
+        const InstancedEntity *first = 0;
 
         if( !usedEntities.empty() )
         {

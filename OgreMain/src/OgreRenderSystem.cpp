@@ -361,7 +361,7 @@ namespace Ogre {
     //---------------------------------------------------------------------------------------------
     void RenderSystem::destroyRenderTarget(const String& name)
     {
-        RenderTarget* rt = detachRenderTarget(name);
+        const RenderTarget* rt = detachRenderTarget(name);
         OGRE_DELETE rt;
     }
     //---------------------------------------------------------------------------------------------
@@ -578,7 +578,7 @@ namespace Ogre {
         // Remove all the render targets. Destroy primary target last since others may depend on it.
         // Keep mRenderTargets valid all the time, so that render targets could receive
         // appropriate notifications, for example FBO based about GL context destruction.
-        RenderTarget* primary = 0;
+        const RenderTarget* primary = 0;
         for (RenderTargetMap::iterator it = mRenderTargets.begin(); it != mRenderTargets.end(); /* note - no increment */)
         {
             RenderTarget* current = it->second;

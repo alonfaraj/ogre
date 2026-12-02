@@ -218,7 +218,7 @@ namespace {
     const GpuProgramManager::SyntaxCodes& GpuProgramManager::getSupportedSyntax(void)
     {
         // Use the current render system
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
 
         // Get the supported syntaxed from RenderSystemCapabilities 
         return rs->getCapabilities()->getSupportedShaderProfiles();
@@ -228,7 +228,7 @@ namespace {
     bool GpuProgramManager::isSyntaxSupported(const String& syntaxCode)
     {
         // Use the current render system
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
 
         // Get the supported syntax from RenderSystemCapabilities 
         return rs && rs->getCapabilities()->isShaderProfileSupported(syntaxCode);
@@ -272,7 +272,7 @@ namespace {
     bool GpuProgramManager::canGetCompiledShaderBuffer()
     {
         // Use the current render system
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
 
         // Check if the supported  
         return rs->getCapabilities()->hasCapability(RSC_CAN_GET_COMPILED_SHADER_BUFFER);
@@ -295,7 +295,7 @@ namespace {
     String GpuProgramManager::addRenderSystemToName( const String & name )
     {
         // Use the current render system
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
 
         return rs->getName() + "_" + name;
     }

@@ -1301,7 +1301,7 @@ namespace Ogre
     size_t GpuProgramParameters::_getConstantPhysicalIndex(
         size_t logicalIndex, size_t requestedSize, uint16 variability, BaseConstantType type)
     {
-        GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(logicalIndex, requestedSize, variability, type);
+        const GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(logicalIndex, requestedSize, variability, type);
         return indexUse ? indexUse->physicalIndex : 0;
     }
     //-----------------------------------------------------------------------------
@@ -1406,7 +1406,7 @@ namespace Ogre
             sz += 4 - (sz % 4);
         }
 
-        GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
+        const GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
 
         if(indexUse)
             _setRawAutoConstant(indexUse->physicalIndex, acType, extraInfo, indexUse->variability, sz);
@@ -1462,7 +1462,7 @@ namespace Ogre
     //-----------------------------------------------------------------------------
     void GpuProgramParameters::clearAutoConstant(size_t index)
     {
-        GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, 0, GPV_GLOBAL, BCT_FLOAT);
+        const GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, 0, GPV_GLOBAL, BCT_FLOAT);
 
         if (indexUse)
         {
@@ -1527,7 +1527,7 @@ namespace Ogre
             sz += 4 - (sz % 4);
         }
 
-        GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
+        const GpuLogicalIndexUse* indexUse = getConstantLogicalIndexUse(index, sz, deriveVariability(acType), BCT_FLOAT);
 
         _setRawAutoConstantReal(indexUse->physicalIndex, acType, rData, indexUse->variability, sz);
     }
@@ -1611,7 +1611,7 @@ namespace Ogre
                     break;
                 case ACT_VERTEX_WINDING:
                     {
-                        RenderSystem* rsys = Root::getSingleton().getRenderSystem();
+                        const RenderSystem* rsys = Root::getSingleton().getRenderSystem();
                         _writeRawConstant(ac.physicalIndex, rsys->getInvertVertexWinding() ? -1.f : +1.f);
                     }
                     break;

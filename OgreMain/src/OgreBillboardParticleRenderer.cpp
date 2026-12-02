@@ -201,7 +201,7 @@ namespace Ogre {
         mBillboardSet->beginBillboards(currentParticles.size());
         Billboard bb;
 
-        for (Particle* p : currentParticles)
+        for (const Particle* p : currentParticles)
         {
             bb.mPosition = p->mPosition;
 

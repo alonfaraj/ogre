@@ -169,7 +169,7 @@ namespace Ogre
             }
             else
             {
-                Affine3* matrices = mBatchOwner->useBoneWorldMatrices() ? mBoneWorldMatrices : mBoneMatrices;
+                const Affine3* matrices = mBatchOwner->useBoneWorldMatrices() ? mBoneWorldMatrices : mBoneMatrices;
                 const Mesh::IndexMap *indexMap = mBatchOwner->_getIndexToBoneMap();
                 Mesh::IndexMap::const_iterator itor = indexMap->begin();
                 const Mesh::IndexMap::const_iterator end  = indexMap->end();

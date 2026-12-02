@@ -147,7 +147,7 @@ int _findnext(intptr_t id, struct _finddata_t *data)
 int _findclose(intptr_t id)
 {
     int ret;
-    _find_search_t *fs = reinterpret_cast<_find_search_t *>(id);
+    const _find_search_t *fs = reinterpret_cast<_find_search_t *>(id);
     
     ret = fs->dirfd ? closedir (fs->dirfd) : 0;
     free (fs->pattern);

@@ -58,7 +58,7 @@ namespace Ogre {
 #endif
             
         // Set the default material scheme
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
         mMaterialSchemeName = rs->_getDefaultViewportMaterialScheme();
         
         // Calculate actual dimensions

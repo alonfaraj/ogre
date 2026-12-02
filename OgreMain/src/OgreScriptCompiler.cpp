@@ -440,7 +440,7 @@ namespace Ogre
             const AbstractNodeList::iterator cur = i++;
             if((*cur)->type == ANT_IMPORT)
             {
-                ImportAbstractNode *import = (ImportAbstractNode*)(*cur).get();
+                const ImportAbstractNode *import = (ImportAbstractNode*)(*cur).get();
                 // Only process if the file's contents haven't been loaded
                 if(mImports.find(import->source) == mImports.end())
                 {
@@ -674,7 +674,7 @@ namespace Ogre
                 // Find the matching name node
                 for(size_t j = 0; j < overrides.size(); ++j)
                 {
-                    ObjectAbstractNode *temp = overrides[j].first.get();
+                    const ObjectAbstractNode *temp = overrides[j].first.get();
                     // Consider a match a node that has a wildcard and matches an input name
                     const bool wildcardMatch = nodeHasWildcard &&
                         (StringUtil::match(temp->name,node->name,true) ||
@@ -745,7 +745,7 @@ namespace Ogre
                         // Search for minimum matching override
                         for(size_t j = overrideIndex; j < overrides.size(); ++j)
                         {
-                            ObjectAbstractNode *temp = overrides[j].first.get();
+                            const ObjectAbstractNode *temp = overrides[j].first.get();
                             if(temp->name.empty() && node->name.empty() && temp->cls == node->cls && overrides[j].second == dest.children.end())
                             {
                                 overrides[j] = std::make_pair(overrides[j].first, i);
@@ -801,7 +801,7 @@ namespace Ogre
             // emitters or affectors inside a particle_system are excluded
             while(parent && parent->type == ANT_OBJECT)
             {
-                ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
+                const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
                 if(obj->id == ID_PARTICLE_SYSTEM)
                     return true;
                 parent = obj->parent;
@@ -812,7 +812,7 @@ namespace Ogre
             // passes inside compositors are excluded
             while(parent && parent->type == ANT_OBJECT)
             {
-                ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
+                const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
                 if(obj->id == ID_TARGET || obj->id == ID_TARGET_OUTPUT)
                     return true;
                 parent = obj->parent;
@@ -823,7 +823,7 @@ namespace Ogre
             // Parent must be texture_unit
             while(parent && parent->type == ANT_OBJECT)
             {
-                ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
+                const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(parent);
                 if(obj->id == ID_TEXTURE_UNIT)
                     return true;
                 parent = obj->parent;
@@ -858,10 +858,10 @@ namespace Ogre
             }
             else if((*cur)->type == ANT_VARIABLE_ACCESS)
             {
-                VariableAccessAbstractNode *var = (VariableAccessAbstractNode*)(*cur).get();
+                const VariableAccessAbstractNode *var = (VariableAccessAbstractNode*)(*cur).get();
 
                 // Look up the enclosing scope
-                ObjectAbstractNode *scope = 0;
+                const ObjectAbstractNode *scope = 0;
                 AbstractNode *temp = var->parent;
                 while(temp)
                 {

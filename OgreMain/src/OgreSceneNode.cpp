@@ -65,7 +65,7 @@ namespace Ogre {
 
         if (parent)
         {
-            SceneNode* sceneParent = static_cast<SceneNode*>(parent);
+            const SceneNode* sceneParent = static_cast<SceneNode*>(parent);
             setInSceneGraph(sceneParent->isInSceneGraph());
         }
         else
@@ -215,7 +215,7 @@ namespace Ogre {
         // Merge with children
         for (auto child : getChildren())
         {
-            SceneNode* sceneChild = static_cast<SceneNode*>(child);
+            const SceneNode* sceneChild = static_cast<SceneNode*>(child);
             mWorldAABB.merge(sceneChild->mWorldAABB);
         }
 

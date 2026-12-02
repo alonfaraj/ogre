@@ -460,7 +460,7 @@ namespace Ogre
                                           idxData->indexStart * sizeof(TIndexType),
                                           idxData->indexCount * sizeof(TIndexType),
                                           HardwareBuffer::HBL_READ_ONLY);
-        TIndexType *data = (TIndexType*)indexLock.pData;
+        const TIndexType *data = (TIndexType*)indexLock.pData;
 
         for (size_t i = 0; i < idxData->indexCount; i++)
         {
@@ -506,7 +506,7 @@ namespace Ogre
         size_t curVertexOffset = 0;
 
         // Access shared vertices
-        VertexData* sharedVertexData = mesh->sharedVertexData;
+        const VertexData* sharedVertexData = mesh->sharedVertexData;
 
         for (size_t subMeshIdx = 0; subMeshIdx < mesh->getNumSubMeshes(); subMeshIdx++)
         {

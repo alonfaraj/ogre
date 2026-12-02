@@ -49,7 +49,7 @@ namespace Ogre {
     template<int INCLUDE_W>
     static void pack_10_10_10_2(uint8* pDst, uint8* pSrc, int elemOffset)
     {
-        float* pFloat = (float*)(pSrc + elemOffset);
+        const float* pFloat = (float*)(pSrc + elemOffset);
         int_10_10_10_2 packed = {int(INT10_MAX * pFloat[0]), int(INT10_MAX * pFloat[1]), int(INT10_MAX * pFloat[2]), 1};
         if(INCLUDE_W)
             packed.w = int(pFloat[3]);
@@ -59,7 +59,7 @@ namespace Ogre {
     template<int INCLUDE_W>
     static void unpack_10_10_10_2(uint8* pDst, uint8* pSrc, int elemOffset)
     {
-        int_10_10_10_2* pPacked = (int_10_10_10_2*)(pSrc + elemOffset);
+        const int_10_10_10_2* pPacked = (int_10_10_10_2*)(pSrc + elemOffset);
         float* pFloat = (float*)(pDst + elemOffset);
 
         pFloat[0] = float(pPacked->x) / INT10_MAX;
@@ -85,7 +85,7 @@ namespace Ogre {
 
     static void float_to_half_3(uint8* pDst, uint8* pSrc, int elemOffset)
     {
-        float* pFloat = (float*)(pSrc + elemOffset);
+        const float* pFloat = (float*)(pSrc + elemOffset);
         uint16* pHalf = (uint16*)(pDst + elemOffset);
         pHalf[0] = Bitwise::floatToHalf(pFloat[0]);
         pHalf[1] = Bitwise::floatToHalf(pFloat[1]);
@@ -965,7 +965,7 @@ namespace Ogre {
             j = 0;
             for (i = 0; i < nTriangles; ++i)
             {
-                Triangle *t = &triangles[destlist[i]];
+                const Triangle *t = &triangles[destlist[i]];
                 if(source)
                 {
                     source[j++] = (uint16)t->a;
@@ -1021,7 +1021,7 @@ namespace Ogre {
                 inCache(shortbuffer[i]);
         else
         {
-            uint32 *buffer = (uint32 *)shortbuffer;
+            const uint32 *buffer = (uint32 *)shortbuffer;
             for (unsigned int i = 0; i < indexBuffer->getNumIndexes(); ++i)
                 inCache(buffer[i]);
         }

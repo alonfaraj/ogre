@@ -171,7 +171,7 @@ void SceneManager::StencilShadowRenderer::renderModulativeStencilShadowedQueueGr
     }
 
     // Iterate over lights, render all volumes to stencil
-    for (Light* l : mSceneManager->_getLightsAffectingFrustum())
+    for (const Light* l : mSceneManager->_getLightsAffectingFrustum())
     {
         if (l->getCastShadows())
         {

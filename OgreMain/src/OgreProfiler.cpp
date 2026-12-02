@@ -116,7 +116,7 @@ namespace Ogre {
     {                                        
         for(auto & it : children)
         {
-            ProfileInstance* instance = it.second;
+            const ProfileInstance* instance = it.second;
             OGRE_DELETE instance;
         }
         children.clear();

@@ -349,12 +349,12 @@ namespace Ogre {
                                              HardwareBuffer::HBL_READ_ONLY);
             if (idx32bit)
             {
-                unsigned int* pIdx32 = static_cast<unsigned int*>(ibufLock.pData);
+                const unsigned int* pIdx32 = static_cast<unsigned int*>(ibufLock.pData);
                 writeInts(pIdx32, s->indexData->indexCount);
             }
             else
             {
-                unsigned short* pIdx16 = static_cast<unsigned short*>(ibufLock.pData);
+                const unsigned short* pIdx16 = static_cast<unsigned short*>(ibufLock.pData);
                 writeShorts(pIdx16, s->indexData->indexCount);
             }
         }
@@ -389,7 +389,7 @@ namespace Ogre {
         bool has_extremes = false;
         for (unsigned short i = 0; i < pMesh->getNumSubMeshes(); ++i)
         {
-            SubMesh *sm = pMesh->getSubMesh(i);
+            const SubMesh *sm = pMesh->getSubMesh(i);
             if (sm->extremityPoints.empty())
                 continue;
             if (!has_extremes)
@@ -1318,7 +1318,7 @@ namespace Ogre {
         writeFloats(&userValue, 1);
         for (ushort i = 0; i < pMesh->getNumSubMeshes(); i++)
         {
-            SubMesh* submesh = pMesh->getSubMesh(i);
+            const SubMesh* submesh = pMesh->getSubMesh(i);
             writeLodUsageGeneratedSubmesh(submesh, lodNum);
         }
     }
@@ -2079,7 +2079,7 @@ namespace Ogre {
 
         for (unsigned short a = 0; a < pMesh->getNumAnimations(); ++a)
         {
-            Animation* anim = pMesh->getAnimation(a);
+            const Animation* anim = pMesh->getAnimation(a);
             size += calcAnimationSize(anim);
         }
         return size;
@@ -2114,7 +2114,7 @@ namespace Ogre {
         {
             for (unsigned short i = 0; i < track->getNumKeyFrames(); ++i)
             {
-                VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(i);
+                const VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(i);
                 size += calcMorphKeyframeSize(kf, track->getAssociatedVertexData()->vertexCount);
             }
         }
@@ -2122,7 +2122,7 @@ namespace Ogre {
         {
             for (unsigned short i = 0; i < track->getNumKeyFrames(); ++i)
             {
-                VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(i);
+                const VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(i);
                 size += calcPoseKeyframeSize(kf);
             }
         }
@@ -2272,7 +2272,7 @@ namespace Ogre {
         pushInnerChunk(mStream);
         for (unsigned short a = 0; a < pMesh->getNumAnimations(); ++a)
         {
-            Animation* anim = pMesh->getAnimation(a);
+            const Animation* anim = pMesh->getAnimation(a);
             LogManager::getSingleton().logMessage("Exporting animation " + anim->getName());
             writeAnimation(anim);
             LogManager::getSingleton().logMessage("Animation exported.");
@@ -2330,7 +2330,7 @@ namespace Ogre {
             {
                 for (unsigned short i = 0; i < track->getNumKeyFrames(); ++i)
                 {
-                    VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(i);
+                    const VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(i);
                     writeMorphKeyframe(kf, track->getAssociatedVertexData()->vertexCount);
                 }
             }
@@ -2338,7 +2338,7 @@ namespace Ogre {
             {
                 for (unsigned short i = 0; i < track->getNumKeyFrames(); ++i)
                 {
-                    VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(i);
+                    const VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(i);
                     writePoseKeyframe(kf);
                 }
             }
@@ -2940,12 +2940,12 @@ namespace Ogre {
         const HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_READ_ONLY);
         if (is32BitIndices)
         {
-            unsigned int* pIdx = static_cast<unsigned int*>(ibufLock.pData);
+            const unsigned int* pIdx = static_cast<unsigned int*>(ibufLock.pData);
             writeInts(pIdx + indexData->indexStart, indexCount);
         }
         else
         {
-            unsigned short* pIdx = static_cast<unsigned short*>(ibufLock.pData);
+            const unsigned short* pIdx = static_cast<unsigned short*>(ibufLock.pData);
             writeShorts(pIdx + indexData->indexStart, indexCount);
         }
     }
@@ -3725,7 +3725,7 @@ namespace Ogre {
             }
 
             bool isGrouped = true;
-            EdgeData::EdgeGroup* lastEdgeGroup = 0;
+            const EdgeData::EdgeGroup* lastEdgeGroup = 0;
             for (size_t t = 0; t < numTriangles; ++t)
             {
                 // Gets the edge group that the triangle belongs to

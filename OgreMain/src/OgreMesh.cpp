@@ -462,7 +462,7 @@ namespace Ogre {
             const Vector3 basePos(pFloat[0], pFloat[1], pFloat[2]);
             outAABB.setExtents(basePos, basePos);
         }
-        unsigned char* vEnd = vertex + vertexData->vertexCount * vSize;
+        const unsigned char* vEnd = vertex + vertexData->vertexCount * vSize;
         Real radiusSqr = outRadius * outRadius;
         // Loop through all vertices.
         for (; vertex < vEnd; vertex += vSize) {
@@ -1027,12 +1027,12 @@ namespace Ogre {
                 // for each bone,
                 for (uint16 iBone = 0; iBone < numBones; ++iBone)
                 {
-                    Bone* bone = mSkeleton->getBone( iBone );
+                    const Bone* bone = mSkeleton->getBone( iBone );
                     bonePositions[ iBone ] = bone->_getDerivedPosition();
                     boneChildren[ iBone ].reserve( bone->numChildren() );
                     for (uint16 iChild = 0; iChild < bone->numChildren(); ++iChild)
                     {
-                        Bone* child = static_cast<Bone*>( bone->getChild( iChild ) );
+                        const Bone* child = static_cast<Bone*>( bone->getChild( iChild ) );
                         boneChildren[ iBone ].push_back( child->getHandle() );
                     }
                 }
@@ -1369,7 +1369,7 @@ namespace Ogre {
             // Now copy the original data across
             const HardwareBufferLockGuard srcLock(origBuffer, HardwareBuffer::HBL_READ_ONLY);
             const HardwareBufferLockGuard dstLock(newBuffer, HardwareBuffer::HBL_DISCARD);
-            unsigned char* pSrc = static_cast<unsigned char*>(srcLock.pData);
+            const unsigned char* pSrc = static_cast<unsigned char*>(srcLock.pData);
             unsigned char* pDest = static_cast<unsigned char*>(dstLock.pData);
             const size_t vertSize = origBuffer->getVertexSize();
             for (size_t v = 0; v < vertexData->vertexCount; ++v)
@@ -1795,12 +1795,12 @@ namespace Ogre {
         const Affine3* const* blendMatrices, size_t numMatrices,
         bool blendNormals)
     {
-        float *pSrcPos = 0;
-        float *pSrcNorm = 0;
+        const float *pSrcPos = 0;
+        const float *pSrcNorm = 0;
         float *pDestPos = 0;
         float *pDestNorm = 0;
-        float *pBlendWeight = 0;
-        unsigned char* pBlendIdx = 0;
+        const float *pBlendWeight = 0;
+        const unsigned char* pBlendIdx = 0;
         size_t srcNormStride = 0;
         size_t destNormStride = 0;
 
@@ -2099,7 +2099,7 @@ namespace Ogre {
         {
             for (const auto& vit : ai.second->_getVertexTrackList())
             {
-                VertexAnimationTrack* track = vit.second;
+                const VertexAnimationTrack* track = vit.second;
                 const ushort handle = vit.first;
                 if (handle == 0)
                 {

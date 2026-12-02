@@ -319,7 +319,7 @@ namespace Ogre {
     {
         // Read from float, convert to double
         float* tmp = OGRE_ALLOC_T(float, count, MEMCATEGORY_GENERAL);
-        float* ptmp = tmp;
+        const float* ptmp = tmp;
         stream->read(tmp, sizeof(float) * count);
         flipFromLittleEndian(tmp, sizeof(float), count);
         // Convert to doubles (no cast required)

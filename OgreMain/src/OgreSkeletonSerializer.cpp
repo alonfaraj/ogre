@@ -85,7 +85,7 @@ namespace Ogre {
             << "Exporting animations, count=" << numAnims;
         for (unsigned short i = 0; i < numAnims; ++i)
         {
-            Animation* pAnim = pSkeleton->getAnimation(i);
+            const Animation* pAnim = pSkeleton->getAnimation(i);
             LogManager::getSingleton().stream()
                 << "Exporting animation: " << pAnim->getName();
             writeAnimation(pSkeleton, pAnim, ver);
@@ -185,15 +185,15 @@ namespace Ogre {
         }
         
         // Write each bone
-        for (Bone* pBone : pSkel->getBones())
+        for (const Bone* pBone : pSkel->getBones())
         {
             writeBone(pSkel, pBone);
         }
         // Write parents
-        for (Bone* pBone : pSkel->getBones())
+        for (const Bone* pBone : pSkel->getBones())
         {
             const unsigned short handle = pBone->getHandle();
-            Bone* pParent = static_cast<Bone*>(pBone->getParent());
+            const Bone* pParent = static_cast<Bone*>(pBone->getParent());
             if (pParent != NULL) 
             {
                 writeBoneParent(pSkel, handle, pParent->getHandle());             
@@ -286,7 +286,7 @@ namespace Ogre {
         writeChunkHeader(SKELETON_ANIMATION_TRACK, calcAnimationTrackSize(pSkel, track));
 
         // unsigned short boneIndex     : Index of bone to apply to
-        Bone* bone = static_cast<Bone*>(track->getAssociatedNode());
+        const Bone* bone = static_cast<Bone*>(track->getAssociatedNode());
         const unsigned short boneid = bone->getHandle();
         writeShorts(&boneid, 1);
         pushInnerChunk(mStream);

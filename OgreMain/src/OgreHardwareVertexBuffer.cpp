@@ -70,7 +70,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void HardwareVertexBuffer::setIsInstanceData( const bool val )
     {
-        RenderSystem* rs = Root::getSingleton().getRenderSystem();
+        const RenderSystem* rs = Root::getSingleton().getRenderSystem();
 
         OgreAssert(!val || rs->getCapabilities()->hasCapability(RSC_VERTEX_BUFFER_INSTANCE_DATA),
                    "unsupported by rendersystem");

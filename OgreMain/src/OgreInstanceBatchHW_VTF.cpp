@@ -278,7 +278,7 @@ namespace Ogre
             //Calculate UV offsets, which change per instance
             for( size_t i=0; i<mInstancesPerBatch; ++i )
             {
-                InstancedEntity* entity = useMatrixLookup ? mInstancedEntities[i] : NULL;
+                const InstancedEntity* entity = useMatrixLookup ? mInstancedEntities[i] : NULL;
                 if  //Update if we are not using a lookup bone matrix method. In this case the function will 
                     //be called only once
                     (!useMatrixLookup || 
@@ -353,7 +353,7 @@ namespace Ogre
     {
         size_t retVal = 0;
 
-        RenderSystem *renderSystem = Root::getSingleton().getRenderSystem();
+        const RenderSystem *renderSystem = Root::getSingleton().getRenderSystem();
         const RenderSystemCapabilities *capabilities = renderSystem->getCapabilities();
 
         //VTF & HW Instancing must be supported

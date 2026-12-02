@@ -375,7 +375,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool ResourceGroupManager::isResourceGroupInitialised(const String& name) const
     {
-        ResourceGroup* grp = getResourceGroup(name, true);
+        const ResourceGroup* grp = getResourceGroup(name, true);
         return (grp->groupStatus != ResourceGroup::UNINITIALSED &&
             grp->groupStatus != ResourceGroup::INITIALISING);
     }
@@ -393,7 +393,7 @@ namespace Ogre {
     bool ResourceGroupManager::resourceLocationExists(const String& name, 
         const String& resGroup) const
     {
-        ResourceGroup* grp = getResourceGroup(resGroup);
+        const ResourceGroup* grp = getResourceGroup(resGroup);
         if (!grp)
             return false;
 
@@ -401,7 +401,7 @@ namespace Ogre {
 
         for (auto& li : grp->locationList)
         {
-            Archive* pArch = li.archive;
+            const Archive* pArch = li.archive;
             if (pArch->getName() == name)
                 // Delete indexes
                 return true;
@@ -529,7 +529,7 @@ namespace Ogre {
             return DataStreamPtr();
         }
 
-        Archive* pArch = resourceExists(grp, resourceName);
+        const Archive* pArch = resourceExists(grp, resourceName);
 
         if (pArch == NULL && (searchGroupsIfNotFound ||
             groupName == AUTODETECT_RESOURCE_GROUP_NAME || grp->inGlobalPool ||
@@ -564,7 +564,7 @@ namespace Ogre {
     DataStreamList ResourceGroupManager::openResources(
         const String& pattern, const String& groupName) const
     {
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate through all the archives and build up a combined list of
@@ -1234,7 +1234,7 @@ namespace Ogre {
         auto vec = std::make_shared<StringVector>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate over the archives
@@ -1254,7 +1254,7 @@ namespace Ogre {
         auto vec = std::make_shared<FileInfoList>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate over the archives
@@ -1274,7 +1274,7 @@ namespace Ogre {
         auto vec = std::make_shared<StringVector>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
             // Iterate over the archives
@@ -1293,7 +1293,7 @@ namespace Ogre {
         auto vec = std::make_shared<FileInfoList>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate over the archives
@@ -1393,7 +1393,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     const String& ResourceGroupManager::findGroupContainingResource(const String& filename) const
     {
-        ResourceGroup* grp = resourceExistsInAnyGroupImpl(filename).second;
+        const ResourceGroup* grp = resourceExistsInAnyGroupImpl(filename).second;
 
         if(grp)
             return grp->name;
@@ -1410,7 +1410,7 @@ namespace Ogre {
         auto vec = std::make_shared<StringVector>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate over the archives
@@ -1427,7 +1427,7 @@ namespace Ogre {
         auto vec = std::make_shared<StringVector>();
 
         // Try to find in resource index first
-        ResourceGroup* grp = getResourceGroup(groupName, true);
+        const ResourceGroup* grp = getResourceGroup(groupName, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Iterate over the archives
@@ -1453,7 +1453,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     uint32 ResourceGroupManager::getCustomStagesForResourceGroup(const String& group)
     {
-        ResourceGroup* grp = getResourceGroup(group, true);
+        const ResourceGroup* grp = getResourceGroup(group, true);
         OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
         return grp->customStageCount;
     }

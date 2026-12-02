@@ -213,7 +213,7 @@ namespace Ogre {
         if (mCachedCamera == cam)
             return mCachedCameraDist;
 
-        Node* n = mParentEntity->getParentNode();
+        const Node* n = mParentEntity->getParentNode();
         assert(n);
         Real dist;
         if (!mSubMesh->extremityPoints.empty())

@@ -182,7 +182,7 @@ namespace Ogre
         for (size_t i = 0; i < mIDataList.size(); ++i)
         {
 
-            IndexData* idata = mIDataList[i];
+            const IndexData* idata = mIDataList[i];
             // Now do index data
             // no new buffer required, same size but some triangles remapped
             const HardwareBufferLockGuard indexLock(idata->indexBuffer, HardwareBuffer::HBL_NORMAL);
@@ -251,14 +251,14 @@ namespace Ogre
 
         for (size_t i = 0; i < mIDataList.size(); ++i)
         {
-            IndexData* i_in = mIDataList[i];
+            const IndexData* i_in = mIDataList[i];
             const RenderOperation::OperationType opType = mOpTypes[i];
 
             // Read data from buffers
             const HardwareIndexBufferSharedPtr ibuf = i_in->indexBuffer;
             const HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_READ_ONLY);
-            uint16 *p16 = static_cast<uint16*>(ibufLock.pData) + i_in->indexStart;
-            uint32 *p32 = static_cast<uint32*>(ibufLock.pData) + i_in->indexStart;
+            const uint16 *p16 = static_cast<uint16*>(ibufLock.pData) + i_in->indexStart;
+            const uint32 *p32 = static_cast<uint32*>(ibufLock.pData) + i_in->indexStart;
             const bool isIT32 = ibuf->getType() == HardwareIndexBuffer::IT_32BIT;
 
             // current triangle
@@ -532,8 +532,8 @@ namespace Ogre
     void TangentSpaceCalc::populateVertexArray(unsigned short sourceTexCoordSet)
     {
         // Just pull data out into more friendly structures
-        VertexDeclaration *dcl = mVData->vertexDeclaration;
-        VertexBufferBinding *bind = mVData->vertexBufferBinding;
+        const VertexDeclaration *dcl = mVData->vertexDeclaration;
+        const VertexBufferBinding *bind = mVData->vertexBufferBinding;
 
         // Get the incoming UV element
         const auto* uvElem = dcl->findElementBySemantic(VES_TEXTURE_COORDINATES, sourceTexCoordSet);
@@ -660,7 +660,7 @@ namespace Ogre
                    "tangents. You should delete this existing entry first");
 
         HardwareVertexBufferSharedPtr targetBuffer, origBuffer;
-        unsigned char* pSrc = NULL;
+        const unsigned char* pSrc = NULL;
 
         if (!tangentsElem)
         {

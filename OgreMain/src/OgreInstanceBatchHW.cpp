@@ -52,7 +52,7 @@ namespace Ogre
     {
         size_t retVal = 0;
 
-        RenderSystem *renderSystem = Root::getSingleton().getRenderSystem();
+        const RenderSystem *renderSystem = Root::getSingleton().getRenderSystem();
         const RenderSystemCapabilities *capabilities = renderSystem->getCapabilities();
 
         if( capabilities->hasCapability( RSC_VERTEX_BUFFER_INSTANCE_DATA ) )
@@ -145,7 +145,7 @@ namespace Ogre
         size_t retVal = 0;
 
         //Now lock the vertex buffer and copy the 4x3 matrices, only those who need it!
-        VertexBufferBinding* binding = mRenderOperation.vertexData->vertexBufferBinding; 
+        const VertexBufferBinding* binding = mRenderOperation.vertexData->vertexBufferBinding; 
         const ushort bufferIdx = ushort(binding->getBufferCount()-1);
         const HardwareBufferLockGuard vertexLock(binding->getBuffer(bufferIdx), HardwareBuffer::HBL_DISCARD);
         float *pDest = static_cast<float*>(vertexLock.pData);

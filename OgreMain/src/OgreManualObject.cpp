@@ -214,7 +214,7 @@ ManualObject::ManualObject(const String& name)
         if (!mCurrentSection)
             return 0;
         
-        RenderOperation* rop = mCurrentSection->getRenderOperation();
+        const RenderOperation* rop = mCurrentSection->getRenderOperation();
 
         // There's an unfinished vertex being defined, so include it in count
         if (mTempVertexPending)
@@ -229,7 +229,7 @@ ManualObject::ManualObject(const String& name)
         if (!mCurrentSection)
             return 0;
 
-        RenderOperation* rop = mCurrentSection->getRenderOperation();
+        const RenderOperation* rop = mCurrentSection->getRenderOperation();
         if (rop->indexData)
             return rop->indexData->indexCount;
         else
@@ -240,7 +240,7 @@ ManualObject::ManualObject(const String& name)
     void ManualObject::copyTempVertexToBuffer(void)
     {
         mTempVertexPending = false;
-        RenderOperation* rop = mCurrentSection->getRenderOperation();
+        const RenderOperation* rop = mCurrentSection->getRenderOperation();
         if (rop->vertexData->vertexCount == 0 && !mCurrentUpdating)
         {
             // first vertex, autoorganise decl
@@ -320,7 +320,7 @@ ManualObject::ManualObject(const String& name)
         // pointer that will be returned
         ManualObjectSection* result = NULL;
 
-        RenderOperation* rop = mCurrentSection->getRenderOperation();
+        const RenderOperation* rop = mCurrentSection->getRenderOperation();
         // Check for empty content
         if (rop->vertexData->vertexCount == 0 ||
             (rop->useIndexes && rop->indexData->indexCount == 0))
@@ -494,7 +494,7 @@ ManualObject::ManualObject(const String& name)
         for (auto & i : mSectionList)
         {
             // Skip empty sections (only happens if non-empty first, then updated)
-            RenderOperation* rop = i->getRenderOperation();
+            const RenderOperation* rop = i->getRenderOperation();
             if (rop->vertexData->vertexCount == 0 ||
                 (rop->useIndexes && rop->indexData->indexCount == 0))
                 continue;
@@ -531,7 +531,7 @@ ManualObject::ManualObject(const String& name)
             bool anyBuilt = false;
             for (auto & i : mSectionList)
             {
-                RenderOperation* rop = i->getRenderOperation();
+                const RenderOperation* rop = i->getRenderOperation();
                 // Only indexed triangle geometry supported for stencil shadows
                 if (rop->useIndexes && rop->indexData->indexCount != 0 && 
                     (rop->operationType == RenderOperation::OT_TRIANGLE_FAN ||
@@ -598,7 +598,7 @@ ManualObject::ManualObject(const String& name)
                 const MaterialPtr mat = (*seci)->getMaterial();
                 mat->load();
                 bool vertexProgram = false;
-                Technique* t = mat->getBestTechnique(0, *seci);
+                const Technique* t = mat->getBestTechnique(0, *seci);
                 for (auto pass : t->getPasses())
                 {
                     if (pass->hasVertexProgram())
@@ -689,7 +689,7 @@ ManualObject::ManualObject(const String& name)
     //-----------------------------------------------------------------------------
     Real ManualObject::ManualObjectSection::getSquaredViewDepth(const Ogre::Camera *cam) const
     {
-        Node* n = mParent->getParentNode();
+        const Node* n = mParent->getParentNode();
         return n ? n->getSquaredViewDepth(cam) : 0;
     }
     //-----------------------------------------------------------------------------

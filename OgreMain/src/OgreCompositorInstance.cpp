@@ -185,7 +185,7 @@ public:
         // Fire listener
         instance->_fireNotifyMaterialRender(pass_id, mat);
 
-        Viewport* vp = rs->_getViewport();
+        const Viewport* vp = rs->_getViewport();
         Rectangle2D *rect = static_cast<Rectangle2D*>(CompositorManager::getSingleton()._getTexturedRectangle2D());
 
         if (mQuadCornerModified)
@@ -323,7 +323,7 @@ void CompositorInstance::collectPasses(TargetOperation &finalState, const Compos
     Technique *srctech;
     MaterialPtr mat, srcmat;
 
-    for (CompositionPass* pass : target->getPasses())
+    for (const CompositionPass* pass : target->getPasses())
     {
         bool isCompute = false;
         switch(pass->getType())
@@ -804,7 +804,7 @@ void CompositorInstance::deriveOptionsFromRenderTarget(CompositionTechnique::Tex
                 // Can't check mPreviousInstance against mChain->_getOriginalSceneCompositor()
                 // at this time, so check the position
                 renderingScene = true;
-                for(CompositorInstance* inst : mChain->getCompositorInstances())
+                for(const CompositorInstance* inst : mChain->getCompositorInstances())
                 {
                     if (inst == this)
                         break;
@@ -825,7 +825,7 @@ void CompositorInstance::deriveOptionsFromRenderTarget(CompositionTechnique::Tex
 
                 for (;pit != tp->getPasses().end(); ++pit)
                 {
-                    CompositionPass* pass = *pit;
+                    const CompositionPass* pass = *pit;
                     if (pass->getType() == CompositionPass::PT_RENDERSCENE)
                     {
                         renderingScene = true;
@@ -840,7 +840,7 @@ void CompositorInstance::deriveOptionsFromRenderTarget(CompositionTechnique::Tex
     if (renderingScene)
     {
         // Ok, inherit settings from target
-        RenderTarget* target = mChain->getViewport()->getTarget();
+        const RenderTarget* target = mChain->getViewport()->getTarget();
         def.hwGammaWrite = def.hwGammaWrite || target->isHardwareGammaEnabled();
         if(def.fsaa == 1)
         {
@@ -962,7 +962,7 @@ CompositorInstance::resolveTexReference(const CompositionTechnique::TextureDefin
     CompositionTechnique::TextureDefinition* refTexDef = 0;
 
     //Try chain first
-    if (CompositorInstance* refCompInst = mChain->getCompositor(texDef->refCompName))
+    if (const CompositorInstance* refCompInst = mChain->getCompositor(texDef->refCompName))
     {
         refTexDef = refCompInst->getCompositor()
                         ->getSupportedTechnique(refCompInst->getScheme())
@@ -1008,7 +1008,7 @@ RenderTarget *CompositorInstance::getRenderTarget(const String &name, int slice)
         return mi->second;
     
     //Try reference : Find the instance and check if it is before us
-    CompositionTechnique::TextureDefinition* texDef = mTechnique->getTextureDefinition(name);
+    const CompositionTechnique::TextureDefinition* texDef = mTechnique->getTextureDefinition(name);
     if (texDef != 0 && !texDef->refCompName.empty()) 
     {
         auto refTexDef = resolveTexReference(texDef);
@@ -1058,7 +1058,7 @@ RenderTarget *CompositorInstance::getRenderTarget(const String &name, int slice)
 //-----------------------------------------------------------------------
 const TexturePtr &CompositorInstance::getSourceForTex(const String &name, size_t mrtIndex)
 {
-    CompositionTechnique::TextureDefinition* texDef = mTechnique->getTextureDefinition(name);
+    const CompositionTechnique::TextureDefinition* texDef = mTechnique->getTextureDefinition(name);
     OgreAssert(texDef, "Referencing non-existent TextureDefinition");
     
     //Check if texture definition is reference

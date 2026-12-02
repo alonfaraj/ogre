@@ -348,7 +348,7 @@ void SceneManager::TextureShadowRenderer::renderTextureShadowReceiverQueueGroupO
 
     for (const auto& pg : pGroup->getPriorityGroups())
     {
-        RenderPriorityGroup* pPriorityGrp = pg.second;
+        const RenderPriorityGroup* pPriorityGrp = pg.second;
 
         // Do solids, override light list incase any vertex programs use them
         visitor->renderObjects(pPriorityGrp->getSolidsBasic(), om, false, false);
@@ -782,7 +782,7 @@ const Pass* SceneManager::TextureShadowRenderer::deriveShadowCasterPass(const Pa
     // give the RTSS a chance to generate a better technique
     retPass->getParent()->getParent()->load();
 
-    Technique* btech = retPass->getParent()->getParent()->getBestTechnique();
+    const Technique* btech = retPass->getParent()->getParent()->getBestTechnique();
     if( btech )
     {
         retPass = btech->getPass(0);
@@ -860,7 +860,7 @@ const Pass* SceneManager::TextureShadowRenderer::deriveShadowReceiverPass(const 
     // give the RTSS a chance to generate a better technique
     retPass->getParent()->getParent()->load();
 
-    Technique* btech = retPass->getParent()->getParent()->getBestTechnique();
+    const Technique* btech = retPass->getParent()->getParent()->getBestTechnique();
     if( btech )
     {
         retPass = btech->getPass(0);

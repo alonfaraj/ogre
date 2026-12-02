@@ -873,7 +873,7 @@ namespace Ogre {
         if (mQueuedForDeletion)
             return;
 
-        Material* mat = mParent->getParent();
+        const Material* mat = mParent->getParent();
         if (mat->isLoading() || mat->isLoaded())
         {
             OGRE_LOCK_MUTEX(msDirtyHashListMutex);

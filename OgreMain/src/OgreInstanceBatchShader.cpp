@@ -47,7 +47,7 @@ namespace Ogre
         const size_t numBones = std::max<size_t>( 1, baseSubMesh->blendIndexToBoneIndexMap.size() );
 
         mMaterial->load();
-        Technique *technique = mMaterial->getBestTechnique();
+        const Technique *technique = mMaterial->getBestTechnique();
         if( technique )
         {
             const GpuProgramParametersSharedPtr vertexParam = technique->getPass(0)->getVertexProgramParameters();
@@ -163,7 +163,7 @@ namespace Ogre
             const HardwareBufferLockGuard thisLock(vertexBuffer, HardwareBuffer::HBL_DISCARD);
             const HardwareBufferLockGuard baseLock(baseVertexBuffer, HardwareBuffer::HBL_READ_ONLY);
             char* thisBuf = static_cast<char*>(thisLock.pData);
-            char* baseBuf = static_cast<char*>(baseLock.pData) +
+            const char* baseBuf = static_cast<char*>(baseLock.pData) +
                             baseVertexData->vertexStart * baseVertexBuffer->getVertexSize();
 
             //Copy and repeat
@@ -207,7 +207,7 @@ namespace Ogre
         mRemoveOwnIndexData = true; //Raise flag to remove our own index data in the end (not always needed)
 
         IndexData *thisIndexData = mRenderOperation.indexData;
-        IndexData *baseIndexData = baseSubMesh->indexData;
+        const IndexData *baseIndexData = baseSubMesh->indexData;
 
         thisIndexData->indexStart = 0;
         thisIndexData->indexCount = baseIndexData->indexCount * mInstancesPerBatch;

@@ -459,7 +459,7 @@ namespace Ogre {
                 // for each submesh,
                 for (uint16 iSubMesh = 0; iSubMesh < mMesh->getNumSubMeshes(); ++iSubMesh)
                 {
-                    SubMesh* submesh = mMesh->getSubMesh( iSubMesh );
+                    const SubMesh* submesh = mMesh->getSubMesh( iSubMesh );
                     // if the submesh has own vertices,
                     if ( ! submesh->useSharedVertices )
                     {
@@ -526,7 +526,7 @@ namespace Ogre {
         for(auto child : mChildObjectList)
         {
             aa_box = child->getBoundingBox();
-            TagPoint* tp = static_cast<TagPoint*>(child->getParentNode());
+            const TagPoint* tp = static_cast<TagPoint*>(child->getParentNode());
             // Use transform local to skeleton since world xform comes later
             aa_box.transform(tp->_getFullLocalTransform());
 
@@ -662,7 +662,7 @@ namespace Ogre {
                     //Check if the bone exists in the current LOD
 
                     //The child is connected to a tagpoint which is connected to a bone
-                    Bone* bone = static_cast<Bone*>(child->getParentNode()->getParent());
+                    const Bone* bone = static_cast<Bone*>(child->getParentNode()->getParent());
                     if (!displayEntity->getSkeleton()->hasBone(bone->getName()))
                     {
                         //Current LOD entity does not have the bone that the
@@ -680,7 +680,7 @@ namespace Ogre {
         // HACK to display bones
         if (mDisplaySkeleton && hasSkeleton() && mManager && mManager->getDebugDrawer())
         {
-            for (Bone* bone : mSkeletonInstance->getBones())
+            for (const Bone* bone : mSkeletonInstance->getBones())
             {
                 mManager->getDebugDrawer()->drawBone(bone, mParentNode->_getFullTransform());
             }
@@ -1626,7 +1626,7 @@ namespace Ogre {
             const MaterialPtr& m = sub->getMaterial();
             // Make sure it's loaded
             m->load();
-            Technique* t = m->getBestTechnique(0, sub);
+            const Technique* t = m->getBestTechnique(0, sub);
             if (!t)
             {
                 // No supported techniques
@@ -1637,7 +1637,7 @@ namespace Ogre {
                 // No passes, invalid
                 continue;
             }
-            Pass* p = t->getPass(0);
+            const Pass* p = t->getPass(0);
             if (p->hasVertexProgram())
             {
                 if (mVertexProgramInUse == false)
@@ -1764,7 +1764,7 @@ namespace Ogre {
             assert( static_cast< size_t >( mMeshLodIndex - 1 ) < mLodEntityList.size() &&
                 "No LOD EntityList - did you build the manual LODs after creating the entity?");
 
-            Entity* requiredEntity = mLodEntityList[mMeshLodIndex-1];
+            const Entity* requiredEntity = mLodEntityList[mMeshLodIndex-1];
             if (requiredEntity != this) {
                 // delegate, we're using manual LOD and not the top lod index
                 if (hasSkeleton() && mLodEntityList[mMeshLodIndex-1]->hasSkeleton())
@@ -2315,8 +2315,8 @@ namespace Ogre {
             assert(!destNormalBuffer);
         }
 
-        VertexDeclaration* decl = sourceData->vertexDeclaration;
-        VertexBufferBinding* bind = sourceData->vertexBufferBinding;
+        const VertexDeclaration* decl = sourceData->vertexDeclaration;
+        const VertexBufferBinding* bind = sourceData->vertexBufferBinding;
         const VertexElement *posElem = decl->findElementBySemantic(VES_POSITION);
         const VertexElement *normElem = decl->findElementBySemantic(VES_NORMAL);
 

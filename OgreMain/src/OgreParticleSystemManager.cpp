@@ -208,7 +208,7 @@ namespace Ogre {
         const String& templateName)
     {
         // Look up template
-        ParticleSystem* pTemplate = getTemplate(templateName);
+        const ParticleSystem* pTemplate = getTemplate(templateName);
         if (!pTemplate)
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Cannot find required template '" + templateName + "'", "ParticleSystemManager::createSystem");

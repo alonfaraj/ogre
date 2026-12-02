@@ -125,7 +125,7 @@ namespace Ogre {
         // Include Entity transform
         if (mParentEntity)
         {
-            Node* entityParentNode = mParentEntity->getParentNode();
+            const Node* entityParentNode = mParentEntity->getParentNode();
             if (entityParentNode)
             {
                 // Note: orientation/scale inherits from parent node already take care with

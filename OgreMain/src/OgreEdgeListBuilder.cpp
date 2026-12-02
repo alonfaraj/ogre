@@ -234,8 +234,8 @@ namespace Ogre {
         // Get the indexes ready for reading
         const bool idx32bit = (indexData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT);
         const HardwareBufferLockGuard indexLock(indexData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
-        unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData) + indexData->indexStart;
-        unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData) + indexData->indexStart;
+        const unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData) + indexData->indexStart;
+        const unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData) + indexData->indexStart;
 
         // Iterate over all the groups of 3 indexes
         unsigned int index[3];
@@ -492,8 +492,8 @@ namespace Ogre {
             "operationType " + StringConverter::toString(mGeometryList[i].opType));
             // Get the indexes ready for reading
             const HardwareBufferLockGuard indexLock(iData->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
-            unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData);
-            unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData);
+            const unsigned short* p16Idx = static_cast<unsigned short*>(indexLock.pData);
+            const unsigned int* p32Idx = static_cast<unsigned int*>(indexLock.pData);
             const bool isIT32 = iData->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT;
 
             for (j = 0; j < iData->indexCount;  )

@@ -172,7 +172,7 @@ void Compositor::createGlobalTextures()
     StringSet globalTextureNames;
 
     //Initialize global textures from first supported technique
-    CompositionTechnique* firstTechnique = mSupportedTechniques[0];
+    const CompositionTechnique* firstTechnique = mSupportedTechniques[0];
 
     for (auto *def : firstTechnique->getTextureDefinitions())
     {
@@ -245,7 +245,7 @@ void Compositor::createGlobalTextures()
     {
         bool isConsistent = true;
         size_t numGlobals = 0;
-        CompositionTechnique* technique = mSupportedTechniques[i];
+        const CompositionTechnique* technique = mSupportedTechniques[i];
         for (auto *texDef : technique->getTextureDefinitions())
         {
             if (texDef->scope == CompositionTechnique::TS_GLOBAL)

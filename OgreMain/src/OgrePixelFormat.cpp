@@ -681,7 +681,7 @@ namespace Ogre {
 
         // The easy case
         if(src.format == dst.format) {
-            uint8 *srcptr = src.getTopLeftFrontPixelPtr();
+            const uint8 *srcptr = src.getTopLeftFrontPixelPtr();
             uint8 *dstptr = dst.getTopLeftFrontPixelPtr();
 
             // Everything consecutive?
@@ -753,7 +753,7 @@ namespace Ogre {
 
         const size_t srcPixelSize = PixelUtil::getNumElemBytes(src.format);
         const size_t dstPixelSize = PixelUtil::getNumElemBytes(dst.format);
-        uint8* srcptr = src.getTopLeftFrontPixelPtr();
+        const uint8* srcptr = src.getTopLeftFrontPixelPtr();
         uint8* dstptr = dst.getTopLeftFrontPixelPtr();
 
         // Old way, not taking into account box dimensions

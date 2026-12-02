@@ -399,7 +399,7 @@ namespace {
             flipEndian(&ddsHeader, 4, sizeof(DDSHeader) / 4);
 
             char *tmpData = 0;
-            char *dataPtr = (char*)image->getData();
+            const char *dataPtr = (char*)image->getData();
 
             if( image->getFormat() == PF_B8G8R8 )
             {

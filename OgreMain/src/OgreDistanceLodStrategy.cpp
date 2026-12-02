@@ -49,7 +49,7 @@ namespace Ogre {
             assert(camera->getProjectionType() == PT_PERSPECTIVE && "Camera projection type must be perspective!");
 
             // Get camera viewport
-            Viewport *viewport = camera->getViewport();
+            const Viewport *viewport = camera->getViewport();
 
             // Get viewport area
             const Real viewportArea = static_cast<Real>(viewport->getActualWidth() * viewport->getActualHeight());

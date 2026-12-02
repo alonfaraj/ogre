@@ -636,7 +636,7 @@ const Pass* SceneManager::_setPass(const Pass* pass, bool shadowDerivation)
     //If using late material resolving, swap now.
     if (isLateMaterialResolving())
     {
-        Technique* lateTech = pass->getParent()->getParent()->getBestTechnique();
+        const Technique* lateTech = pass->getParent()->getParent()->getBestTechnique();
         if (lateTech->getNumPasses() > pass->getIndex())
         {
             pass = lateTech->getPass(pass->getIndex());
@@ -816,7 +816,7 @@ const Pass* SceneManager::_setPass(const Pass* pass, bool shadowDerivation)
         }
         if (pTex->getContentType() == TextureUnitState::CONTENT_COMPOSITOR)
         {
-            CompositorChain* currentChain = _getActiveCompositorChain();
+            const CompositorChain* currentChain = _getActiveCompositorChain();
             if (!currentChain)
                 OGRE_EXCEPT(Exception::ERR_INVALID_STATE,
                             "TextureUnitState references a compositor, but current viewport of '" +
@@ -1343,7 +1343,7 @@ void SceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p, Rendera
 
     OgreGpuEventScope(mUsedPass->getParent()->getParent()->getName());
 
-    SubMesh* lastsm = 0;
+    const SubMesh* lastsm = 0;
     RenderableList instances;
 
     const bool useInstancing = mUsedPass->hasVertexProgram() && mUsedPass->getVertexProgram()->isInstancingIncluded();
@@ -1454,7 +1454,7 @@ bool SceneManager::validatePassForRendering(const Pass* pass)
     // as this one in the 'late' material. If not, skip.
     if (isLateMaterialResolving())
     {
-        Technique* lateTech = pass->getParent()->getParent()->getBestTechnique();
+        const Technique* lateTech = pass->getParent()->getParent()->getBestTechnique();
         if (lateTech->getNumPasses() <= pass->getIndex())
         {
             return false;
@@ -2125,7 +2125,7 @@ void SceneManager::destroyAllAnimations(void)
 AnimationState* SceneManager::createAnimationState(const String& animName)
 {
     // Get animation, this will throw an exception if not found
-    Animation* anim = getAnimation(animName);
+    const Animation* anim = getAnimation(animName);
 
     // Create new state
     return mAnimationStates.createAnimationState(animName, 0, anim->getLength());
@@ -2161,7 +2161,7 @@ void SceneManager::_applySceneAnimations(void)
     // Iterate twice, once to reset, once to apply, to allow blending
     for(auto *state : mAnimationStates.getEnabledAnimationStates())
     {
-        Animation* anim = getAnimation(state->getAnimationName());
+        const Animation* anim = getAnimation(state->getAnimationName());
 
         // Reset any nodes involved
         for (const auto& it : anim->_getNodeTrackList())
@@ -2891,7 +2891,7 @@ void SceneManager::_resumeRendering(SceneManager::RenderContext* context)
     mRenderQueue.reset(context->renderQueue);
     _setActiveCompositorChain(context->activeChain);
     Ogre::Viewport* vp = context->viewport;
-    Ogre::Camera* camera = context->camera;
+    const Ogre::Camera* camera = context->camera;
 
     // Set the viewport - this is deliberately after the shadow texture update
     setViewport(vp);
@@ -3373,7 +3373,7 @@ bool SceneManager::hasMovableObject(const String& name, const String& typeName) 
 const SceneManager::MovableObjectMap&
 SceneManager::getMovableObjects(const String& typeName)
 {
-    MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
+    const MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
     return objectMap->map;
 }
 SceneManager::MovableObjectIterator

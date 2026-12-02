@@ -142,7 +142,7 @@ Renderable *CompositorManager::_getTexturedRectangle2D()
         mRectangle = OGRE_NEW Rectangle2D(true, HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE);
     }
     RenderSystem* rs = Root::getSingleton().getRenderSystem();
-    Viewport* vp = rs->_getViewport();
+    const Viewport* vp = rs->_getViewport();
     const Real hOffset = rs->getHorizontalTexelOffset() / (0.5f * vp->getActualWidth());
     const Real vOffset = rs->getVerticalTexelOffset() / (0.5f * vp->getActualHeight());
     mRectangle->setCorners(-1 + hOffset, 1 - vOffset, 1 + hOffset, -1 - vOffset);
@@ -188,7 +188,7 @@ void CompositorManager::_reconstructAllCompositorResources()
     InstVec instancesToReenable;
     for (auto & it : mChains)
     {
-        CompositorChain* chain = it.second;
+        const CompositorChain* chain = it.second;
         for (CompositorInstance* inst : chain->getCompositorInstances())
         {
             if (inst->getEnabled())
@@ -348,7 +348,7 @@ bool CompositorManager::isInputPreviousTarget(CompositorInstance* inst, const Te
 //---------------------------------------------------------------------
 bool CompositorManager::isInputToOutputTarget(CompositorInstance* inst, const Ogre::String& localName)
 {
-    CompositionTargetPass* tp = inst->getTechnique()->getOutputTargetPass();
+    const CompositionTargetPass* tp = inst->getTechnique()->getOutputTargetPass();
     for (auto *p : tp->getPasses())
     {
         for (size_t i = 0; i < p->getNumInputs(); ++i)
@@ -364,7 +364,7 @@ bool CompositorManager::isInputToOutputTarget(CompositorInstance* inst, const Og
 //---------------------------------------------------------------------()
 bool CompositorManager::isInputToOutputTarget(CompositorInstance* inst, const TexturePtr& tex)
 {
-    CompositionTargetPass* tp = inst->getTechnique()->getOutputTargetPass();
+    const CompositionTargetPass* tp = inst->getTechnique()->getOutputTargetPass();
     for (auto *p : tp->getPasses())
     {
         for (size_t i = 0; i < p->getNumInputs(); ++i)

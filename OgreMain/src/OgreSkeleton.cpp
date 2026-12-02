@@ -340,7 +340,7 @@ namespace Ogre {
            
         for (auto& a : mAnimationsList)
         {
-            Animation* anim = a.second;
+            const Animation* anim = a.second;
             // Create animation at time index 0, default params mean this has weight 1 and is disabled
             const String& animName = anim->getName();
             animSet->createAnimationState(animName, 0.0, anim->getLength());
@@ -361,7 +361,7 @@ namespace Ogre {
         // Merge in any new animations
         for (auto& a : mAnimationsList)
         {
-            Animation* anim = a.second;
+            const Animation* anim = a.second;
             // Create animation at time index 0, default params mean this has weight 1 and is disabled
             const String& animName = anim->getName();
             if (!animSet->hasAnimationState(animName))
@@ -501,21 +501,21 @@ namespace Ogre {
 
         for (auto& a : s.mAnimationsList)
         {
-            Animation* anim = a.second;
+            const Animation* anim = a.second;
 
             o << "-- Animation '" << anim->getName() << "' (length " << anim->getLength() << ") --" << std::endl;
             o << "Number of tracks: " << anim->getNumNodeTracks() << std::endl;
 
             for (unsigned short ti = 0; ti < anim->getNumNodeTracks(); ++ti)
             {
-                NodeAnimationTrack* track = anim->getNodeTrack(ti);
+                const NodeAnimationTrack* track = anim->getNodeTrack(ti);
                 o << "  -- AnimationTrack " << ti << " --" << std::endl;
                 o << "  Affects bone: " << static_cast<Bone*>(track->getAssociatedNode())->getHandle() << std::endl;
                 o << "  Number of keyframes: " << track->getNumKeyFrames() << std::endl;
 
                 for (unsigned short ki = 0; ki < track->getNumKeyFrames(); ++ki)
                 {
-                    TransformKeyFrame* key = track->getNodeKeyFrame(ki);
+                    const TransformKeyFrame* key = track->getNodeKeyFrame(ki);
                     o << "    -- KeyFrame " << ki << " --" << std::endl;
                     o << "    Time index: " << key->getTime();
                     o << "    Translation: " << key->getTranslate() << std::endl;
@@ -660,11 +660,11 @@ namespace Ogre {
             // Does it exists in target skeleton?
             if (dstHandle < numDstBones)
             {
-                Bone* destBone = this->getBone(dstHandle);
+                const Bone* destBone = this->getBone(dstHandle);
 
                 // Check both bones have identical parent, or both are root bone.
                 const Bone* srcParent = static_cast<Bone*>(srcBone->getParent());
-                Bone* destParent = static_cast<Bone*>(destBone->getParent());
+                const Bone* destParent = static_cast<Bone*>(destBone->getParent());
                 if ((srcParent || destParent) &&
                     (!srcParent || !destParent ||
                      boneHandleMap[srcParent->getHandle()] != destParent->getHandle()))
@@ -767,7 +767,7 @@ namespace Ogre {
             {
                 // Common bone, calculate delta-transform
 
-                Bone* dstBone = this->getBone(dstHandle);
+                const Bone* dstBone = this->getBone(dstHandle);
 
                 deltaTransform.translate = srcBone->getInitialPosition() - dstBone->getInitialPosition();
                 deltaTransform.rotate = dstBone->getInitialOrientation().Inverse() * srcBone->getInitialOrientation();

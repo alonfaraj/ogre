@@ -368,7 +368,7 @@ namespace Ogre {
             // RGM has one (this one) and RM has 2 (by name and by handle)
             if (i->second.use_count() == ResourceGroupManager::RESOURCE_SYSTEM_NUM_REFERENCE_COUNTS)
             {
-                Resource* res = (i++)->second.get();
+                const Resource* res = (i++)->second.get();
                 if (!reloadableOnly || res->isReloadable())
                 {
                     remove(res->getHandle());

@@ -267,7 +267,7 @@ namespace Ogre {
                 type = ext;
         }
 
-        Codec * pCodec = 0;
+        const Codec * pCodec = 0;
         if (!type.empty())
         {
             // use named codec
@@ -308,7 +308,7 @@ namespace Ogre {
         stream->read(magicBuf, magicLen);
         // return to start
         stream->seek(0);
-        Codec* pCodec = Codec::getCodec(magicBuf, magicLen);
+        const Codec* pCodec = Codec::getCodec(magicBuf, magicLen);
 
         if(pCodec)
             return pCodec->getType();
@@ -584,7 +584,7 @@ namespace Ogre {
 
                 // now selectively add the alpha
                 const PixelBox srcAlpha = alpha.getPixelBox(face, mip);
-                uchar* psrcAlpha = srcAlpha.data;
+                const uchar* psrcAlpha = srcAlpha.data;
                 uchar* pdst = dst.data;
                 for (uint32 d = 0; d < mDepth; ++d)
                 {

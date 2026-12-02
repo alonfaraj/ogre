@@ -67,7 +67,7 @@ namespace Ogre
         }
 
 #if OGRE_PLATFORM != OGRE_PLATFORM_WINRT
-        char* val = getenv("OGRE_MIN_LOGLEVEL");
+        const char* val = getenv("OGRE_MIN_LOGLEVEL");
         int min_lml;
         if(val && StringConverter::parse(val, min_lml))
             setMinLogLevel(LogMessageLevel(min_lml));

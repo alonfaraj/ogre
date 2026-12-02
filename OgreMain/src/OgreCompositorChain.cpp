@@ -244,7 +244,7 @@ void CompositorChain::setCompositorEnabled(size_t position, bool state)
             CompositionTechnique::TargetPasses::const_iterator tpit = tps.begin();
             for(;tpit != tps.end(); ++tpit)
             {
-                CompositionTargetPass* tp = *tpit;
+                const CompositionTargetPass* tp = *tpit;
                 if (tp->getInputMode() == CompositionTargetPass::IM_PREVIOUS)
                 {
                     if (nextInstance->getTechnique()->getTextureDefinition(tp->getOutputName())->pooled)
@@ -310,7 +310,7 @@ void CompositorChain::preRenderTargetUpdate(const RenderTargetEvent& evt)
         auto vp = op.target->getViewport(0);
         if (!op.cameraOverride.empty())
         {
-            SceneManager *sm = cam->getSceneManager();
+            const SceneManager *sm = cam->getSceneManager();
             cam = sm->getCamera(op.cameraOverride);
             vp->setCamera(cam);
         }
@@ -329,7 +329,7 @@ void CompositorChain::preRenderTargetUpdate(const RenderTargetEvent& evt)
 //-----------------------------------------------------------------------
 void CompositorChain::postRenderTargetUpdate(const RenderTargetEvent& evt)
 {
-    Camera *cam = mViewport->getCamera();
+    const Camera *cam = mViewport->getCamera();
     if (cam)
     {
         cam->getSceneManager()->_setActiveCompositorChain(0);

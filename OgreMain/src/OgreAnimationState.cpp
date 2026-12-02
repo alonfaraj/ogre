@@ -237,7 +237,7 @@ namespace Ogre
 
         for (const auto & mAnimationState : rhs.mAnimationStates)
         {
-            AnimationState* src = mAnimationState.second;
+            const AnimationState* src = mAnimationState.second;
             mAnimationStates[src->getAnimationName()] = OGRE_NEW AnimationState(this, *src);
         }
 

@@ -720,8 +720,8 @@ namespace Ogre {
             const Real t = getKeyFramesAtTime(timeIndex, &kf1, &kf2);
             
             VertexPoseKeyFrame* vkfOut = static_cast<VertexPoseKeyFrame*>(kf);
-            VertexPoseKeyFrame* vkf1 = static_cast<VertexPoseKeyFrame*>(kf1);
-            VertexPoseKeyFrame* vkf2 = static_cast<VertexPoseKeyFrame*>(kf2);
+            const VertexPoseKeyFrame* vkf1 = static_cast<VertexPoseKeyFrame*>(kf1);
+            const VertexPoseKeyFrame* vkf2 = static_cast<VertexPoseKeyFrame*>(kf2);
             
             // For each pose reference in key 1, we need to locate the entry in
             // key 2 and interpolate the influence
@@ -817,8 +817,8 @@ namespace Ogre {
 
         if (mAnimationType == VAT_MORPH)
         {
-            VertexMorphKeyFrame* vkf1 = static_cast<VertexMorphKeyFrame*>(kf1);
-            VertexMorphKeyFrame* vkf2 = static_cast<VertexMorphKeyFrame*>(kf2);
+            const VertexMorphKeyFrame* vkf1 = static_cast<VertexMorphKeyFrame*>(kf1);
+            const VertexMorphKeyFrame* vkf2 = static_cast<VertexMorphKeyFrame*>(kf2);
 
             if (mTargetMode == TM_HARDWARE)
             {
@@ -854,8 +854,8 @@ namespace Ogre {
         {
             // Pose
             OgreAssert(poseList, "Pose list required for pose animation");
-            VertexPoseKeyFrame* vkf1 = static_cast<VertexPoseKeyFrame*>(kf1);
-            VertexPoseKeyFrame* vkf2 = static_cast<VertexPoseKeyFrame*>(kf2);
+            const VertexPoseKeyFrame* vkf1 = static_cast<VertexPoseKeyFrame*>(kf1);
+            const VertexPoseKeyFrame* vkf2 = static_cast<VertexPoseKeyFrame*>(kf2);
             // For each pose reference in key 1, we need to locate the entry in
             // key 2 and interpolate the influence
             const VertexPoseKeyFrame::PoseRefList& poseList1 = vkf1->getPoseReferences();
@@ -879,7 +879,7 @@ namespace Ogre {
                 influence = weight * influence;
                 // Get pose
                 assert (p1.poseIndex < poseList->size());
-                Pose* pose = (*poseList)[p1.poseIndex];
+                const Pose* pose = (*poseList)[p1.poseIndex];
                 // apply
                 applyPoseToVertexData(pose, data, influence);
             }

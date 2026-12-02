@@ -837,7 +837,7 @@ namespace Ogre {
             pluginDir = baseDir + pluginDir;
         }
 
-        if(char* val = getenv("OGRE_PLUGIN_DIR"))
+        if(const char* val = getenv("OGRE_PLUGIN_DIR"))
         {
             pluginDir = val;
             LogManager::getSingleton().logMessage(

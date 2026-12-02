@@ -62,8 +62,8 @@ namespace Ogre {
                            PatchSurface::VisibleSide visibleSide)
     {
         mSurface.defineSurface(controlPointBuffer, mDeclaration, width, height, PatchSurface::PST_BEZIER, uMaxSubdivisionLevel, vMaxSubdivisionLevel, visibleSide);
-        Ogre::SubMesh* sm = this->getSubMesh(0);
-        Ogre::VertexData* vertex_data = sm->useSharedVertices ? this->sharedVertexData : sm->vertexData;
+        const Ogre::SubMesh* sm = this->getSubMesh(0);
+        const Ogre::VertexData* vertex_data = sm->useSharedVertices ? this->sharedVertexData : sm->vertexData;
         const Ogre::VertexElement* posElem = vertex_data->vertexDeclaration->findElementBySemantic(Ogre::VES_POSITION);
         const Ogre::HardwareVertexBufferSharedPtr vbuf = vertex_data->vertexBufferBinding->getBuffer(posElem->getSource());
 
@@ -74,7 +74,7 @@ namespace Ogre {
     void PatchMesh::setSubdivision(Real factor)
     {
         mSurface.setSubdivisionFactor(factor);
-        SubMesh* sm = this->getSubMesh(0);
+        const SubMesh* sm = this->getSubMesh(0);
         sm->indexData->indexCount = mSurface.getCurrentIndexCount();
         
     }

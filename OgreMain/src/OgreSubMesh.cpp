@@ -228,7 +228,7 @@ namespace Ogre {
          * detailed as it's possible.
          */
 
-        VertexData *vert = useSharedVertices ?
+        const VertexData *vert = useSharedVertices ?
             parent->sharedVertexData : vertexData;
         const VertexElement *poselem = vert->vertexDeclaration->
             findElementBySemantic (VES_POSITION);

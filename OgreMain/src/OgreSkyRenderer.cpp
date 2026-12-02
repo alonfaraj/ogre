@@ -152,7 +152,7 @@ void SceneManager::SkyBoxRenderer::create(
     bool valid = m->getBestTechnique() && m->getBestTechnique()->getNumPasses();
     if(valid)
     {
-        Pass* pass = m->getBestTechnique()->getPass(0);
+        const Pass* pass = m->getBestTechnique()->getPass(0);
         valid = valid && pass->getNumTextureUnitStates() &&
                 pass->getTextureUnitState(0)->getTextureType() == TEX_TYPE_CUBE_MAP;
     }

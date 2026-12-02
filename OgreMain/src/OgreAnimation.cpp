@@ -685,7 +685,7 @@ namespace Ogre {
     {
         if (mUseBaseKeyFrame)
         {
-            Animation* baseAnim = this;
+            const Animation* baseAnim = this;
             if (!mBaseKeyFrameAnimationName.empty() && mContainer)
                 baseAnim = mContainer->getAnimation(mBaseKeyFrameAnimationName);
 

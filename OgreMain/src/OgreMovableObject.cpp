@@ -105,7 +105,7 @@ namespace Ogre {
     {
         if (mParentIsTagPoint)
         {
-            TagPoint* tp = static_cast<TagPoint*>(mParentNode);
+            const TagPoint* tp = static_cast<TagPoint*>(mParentNode);
             return tp->getParentEntity()->getParentSceneNode();
         }
         else
@@ -120,7 +120,7 @@ namespace Ogre {
         {
             if (mParentIsTagPoint)
             {
-                TagPoint* tp = static_cast<TagPoint*>(mParentNode);
+                const TagPoint* tp = static_cast<TagPoint*>(mParentNode);
                 tp->getParentEntity()->detachObjectFromBone(this);
             }
             else
@@ -137,12 +137,12 @@ namespace Ogre {
         {
             if (mParentIsTagPoint)
             {
-                TagPoint* tp = static_cast<TagPoint*>(mParentNode);
+                const TagPoint* tp = static_cast<TagPoint*>(mParentNode);
                 return tp->getParentEntity()->isInScene();
             }
             else
             {
-                SceneNode* sn = static_cast<SceneNode*>(mParentNode);
+                const SceneNode* sn = static_cast<SceneNode*>(mParentNode);
                 return sn->isInSceneGraph();
             }
         }
@@ -170,7 +170,7 @@ namespace Ogre {
         if (!mVisible || mBeyondFarDistance || mRenderingDisabled)
             return false;
 
-        SceneManager* sm = Root::getSingleton()._getCurrentSceneManager();
+        const SceneManager* sm = Root::getSingleton()._getCurrentSceneManager();
         if (sm && !(getVisibilityFlags() & sm->_getCombinedVisibilityMask()))
             return false;
 
@@ -320,13 +320,13 @@ namespace Ogre {
         // Query from parent entity if exists
         if (mParentIsTagPoint)
         {
-            TagPoint* tp = static_cast<TagPoint*>(mParentNode);
+            const TagPoint* tp = static_cast<TagPoint*>(mParentNode);
             return tp->getParentEntity()->queryLights();
         }
 
         if (mParentNode)
         {
-            SceneNode* sn = static_cast<SceneNode*>(mParentNode);
+            const SceneNode* sn = static_cast<SceneNode*>(mParentNode);
 
             // Make sure we only update this only if need.
             const ulong frame = sn->getCreator()->_getLightsDirtyCounter();

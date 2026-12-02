@@ -532,7 +532,7 @@ namespace Ogre{
     {
         if (node->type != ANT_ATOM)
             return false;
-        AtomAbstractNode *atom = (AtomAbstractNode*)node.get();
+        const AtomAbstractNode *atom = (AtomAbstractNode*)node.get();
 		 if (atom->id == 1 || atom->id == 2)
 		{
 			*result = atom->id == 1 ? true : false;
@@ -546,7 +546,7 @@ namespace Ogre{
     {
         if(node->type != ANT_ATOM)
             return false;
-        AtomAbstractNode *atom = (AtomAbstractNode*)node.get();
+        const AtomAbstractNode *atom = (AtomAbstractNode*)node.get();
         *result = atom->value;
         return true;
     }
@@ -1728,7 +1728,7 @@ namespace Ogre{
                             {
                                 if((*i1)->type == ANT_ATOM)
                                 {
-                                    AtomAbstractNode *atom = (AtomAbstractNode*)(*i1).get();
+                                    const AtomAbstractNode *atom = (AtomAbstractNode*)(*i1).get();
                                     switch(atom->id)
                                     {
                                     case ID_NONE:
@@ -2275,7 +2275,7 @@ namespace Ogre{
     }
     void SamplerTranslator::translate(ScriptCompiler *compiler, const Ogre::AbstractNodePtr &node)
     {
-        ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
+        const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
 
         if(obj->name.empty())
         {
@@ -2396,7 +2396,7 @@ namespace Ogre{
                             {
                                 if((*j)->type == ANT_ATOM)
                                 {
-                                    AtomAbstractNode *atom = (AtomAbstractNode*)(*j).get();
+                                    const AtomAbstractNode *atom = (AtomAbstractNode*)(*j).get();
                                     switch(atom->id)
                                     {
                                     case ID_1D:
@@ -2538,7 +2538,7 @@ namespace Ogre{
                             i1 = getNodeAt(prop->values, 1);
                         if((*i0)->type == ANT_ATOM && (*i1)->type == ANT_ATOM)
                         {
-                            AtomAbstractNode *atom0 = (AtomAbstractNode*)(*i0).get();
+                            const AtomAbstractNode *atom0 = (AtomAbstractNode*)(*i0).get();
 
                             mUnit->setTextureName(processResourceName(compiler, ResourceType::TEXTURE, atom0->value), TEX_TYPE_CUBE_MAP);
 
@@ -3041,10 +3041,10 @@ namespace Ogre{
         }
 
         // Set up the technique, pass, and texunit levels
-        TextureUnitState *texunit = any_cast<TextureUnitState*>(obj->parent->context);
-        Pass *pass = texunit->getParent();
-        Technique *technique = pass->getParent();
-        Material *material = technique->getParent();
+        const TextureUnitState *texunit = any_cast<TextureUnitState*>(obj->parent->context);
+        const Pass *pass = texunit->getParent();
+        const Technique *technique = pass->getParent();
+        const Material *material = technique->getParent();
 
         unsigned short techniqueIndex = 0, passIndex = 0, texUnitIndex = 0;
         for(unsigned short i = 0; i < material->getNumTechniques(); i++)
@@ -3774,7 +3774,7 @@ namespace Ogre{
     //-------------------------------------------------------------------------
     void SharedParamsTranslator::translate(ScriptCompiler *compiler, const AbstractNodePtr &node)
     {
-        ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
+        const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
 
         // Must have a name
         if (obj->name.empty())
@@ -4242,7 +4242,7 @@ namespace Ogre{
                                 compiler->addError(*prop);
                                 return;
                             }
-                            AtomAbstractNode *atom = (AtomAbstractNode*)(*it).get();
+                            const AtomAbstractNode *atom = (AtomAbstractNode*)(*it).get();
 
                             switch(atom->id)
                             {
@@ -4561,7 +4561,7 @@ namespace Ogre{
             return;
         }
 
-        AtomAbstractNode* atom = static_cast<AtomAbstractNode*>(obj->values.front().get());
+        const AtomAbstractNode* atom = static_cast<AtomAbstractNode*>(obj->values.front().get());
 
         CompositionPass::PassType ptype;
         switch(atom->id)
@@ -4845,8 +4845,8 @@ namespace Ogre{
 
         if(node->type == ANT_OBJECT)
         {
-            ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
-            ObjectAbstractNode *parent = obj->parent && obj->parent->type == ANT_OBJECT ? static_cast<ObjectAbstractNode*>(obj->parent) : 0;
+            const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());
+            const ObjectAbstractNode *parent = obj->parent && obj->parent->type == ANT_OBJECT ? static_cast<ObjectAbstractNode*>(obj->parent) : 0;
             if(obj->id == ID_MATERIAL)
                 translator = &mMaterialTranslator;
             else if(obj->id == ID_TECHNIQUE && parent && parent->id == ID_MATERIAL)

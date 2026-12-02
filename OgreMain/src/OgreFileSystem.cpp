@@ -318,7 +318,7 @@ namespace {
         // (quicker than streaming to the end and back)
         const size_t st_size = FileSystemUtil::getFileSize(full_path);
 
-        std::istream* baseStream = 0;
+        const std::istream* baseStream = 0;
         std::ifstream* roStream = 0;
         std::fstream* rwStream = 0;
 
