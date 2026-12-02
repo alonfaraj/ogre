@@ -64,7 +64,7 @@ namespace OgreBites {
     bool Sample_Isosurf::frameRenderingQueued(const FrameEvent& evt)
     {
         const Real seconds = (Real)(Root::getSingleton().getTimer()->getMilliseconds()) / 1000.0;
-        Ogre::Pass* renderPass = tetrahedra->getSubEntity(0)->getMaterial()->getTechnique(0)->getPass(0);
+        const Ogre::Pass* renderPass = tetrahedra->getSubEntity(0)->getMaterial()->getTechnique(0)->getPass(0);
         if (renderPass->hasVertexProgram())
         {
             const Ogre::Vector4 constParam = Ogre::Vector4(-0.5, 0.0, 0.0, 0.2);

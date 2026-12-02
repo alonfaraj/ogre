@@ -78,7 +78,7 @@ void RTShaderSRSTexturedFog::updateGpuProgramsParams(Renderable* rend, const Pas
     {
         setFogProperties(pass->getFogStart(), pass->getFogEnd(), pass->getFogDensity());
     }
-    else if (SceneManager* sceneMgr = ShaderGenerator::getSingleton().getActiveSceneManager())
+    else if (const SceneManager* sceneMgr = ShaderGenerator::getSingleton().getActiveSceneManager())
     {
         if (sceneMgr->getFogMode() != FOG_NONE)
             setFogProperties(sceneMgr->getFogStart(), sceneMgr->getFogEnd(), sceneMgr->getFogDensity());

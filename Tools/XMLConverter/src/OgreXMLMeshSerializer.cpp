@@ -372,8 +372,8 @@ namespace Ogre {
         // Set num verts on parent
         mParentNode.append_attribute("vertexcount") = StringConverter::toString(vertexData->vertexCount).c_str();
 
-        VertexDeclaration* decl = vertexData->vertexDeclaration;
-        VertexBufferBinding* bind = vertexData->vertexBufferBinding;
+        const VertexDeclaration* decl = vertexData->vertexDeclaration;
+        const VertexBufferBinding* bind = vertexData->vertexBufferBinding;
 
         VertexBufferBinding::VertexBufferBindingMap::const_iterator b, bend;
         bend = bind->getBindings().end();
@@ -1332,7 +1332,7 @@ namespace Ogre {
             SubMesh* sub = pMesh->getSubMesh(subi);
             subNode.append_attribute("submeshindex") = StringConverter::toString(subi).c_str();
             // NB level - 1 because SubMeshes don't store the first index in geometry
-            IndexData* facedata = sub->mLodFaceList[levelNum - 1];
+            const IndexData* facedata = sub->mLodFaceList[levelNum - 1];
             subNode.append_attribute("numfaces") =  StringConverter::toString(facedata->indexCount / 3).c_str();
 
             if (facedata->indexCount > 0)
@@ -1389,7 +1389,7 @@ namespace Ogre {
         const size_t submeshCount = m->getNumSubMeshes();
         for (size_t idx = 0; idx < submeshCount; ++idx)
         {
-            SubMesh *sm = m->getSubMesh(idx);
+            const SubMesh *sm = m->getSubMesh(idx);
             if (sm->extremityPoints.empty())
                 continue; // do nothing
 
@@ -1957,7 +1957,7 @@ namespace Ogre {
 
         for (unsigned short a = 0; a < m->getNumAnimations(); ++a)
         {
-            Animation* anim = m->getAnimation(a);
+            const Animation* anim = m->getAnimation(a);
 
             pugi::xml_node animNode =
                 animationsNode.append_child("animation");
@@ -2018,7 +2018,7 @@ namespace Ogre {
 
         for (unsigned short k = 0; k < track->getNumKeyFrames(); ++k)
         {
-            VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(k);
+            const VertexMorphKeyFrame* kf = track->getVertexMorphKeyFrame(k);
             pugi::xml_node keyNode = keyframesNode.append_child("keyframe");
             keyNode.append_attribute("time") =
                 StringConverter::toString(kf->getTime()).c_str();
@@ -2055,7 +2055,7 @@ namespace Ogre {
 
         for (unsigned short k = 0; k < track->getNumKeyFrames(); ++k)
         {
-            VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(k);
+            const VertexPoseKeyFrame* kf = track->getVertexPoseKeyFrame(k);
             pugi::xml_node keyNode = keyframesNode.append_child("keyframe");
             keyNode.append_attribute("time") =
                 StringConverter::toString(kf->getTime()).c_str();

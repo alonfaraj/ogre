@@ -270,7 +270,7 @@ void recalcBounds(Mesh* mesh)
         recalcBounds(mesh->sharedVertexData, aabb, radius);
     }
     for (unsigned short i = 0; i < mesh->getNumSubMeshes(); ++i) {
-        SubMesh* sm = mesh->getSubMesh(i);
+        const SubMesh* sm = mesh->getSubMesh(i);
         if (!sm->useSharedVertices) {
             recalcBounds(sm->vertexData, aabb, radius);
     }
@@ -385,7 +385,7 @@ void resolveColourAmbiguities(Mesh* mesh)
         checkColour(mesh->sharedVertexData, hasColour, hasAmbiguousColour, originalType);
     }
     for (unsigned short i = 0; i < mesh->getNumSubMeshes(); ++i) {
-        SubMesh* sm = mesh->getSubMesh(i);
+        const SubMesh* sm = mesh->getSubMesh(i);
         if (sm->useSharedVertices == false) {
             checkColour(sm->vertexData, hasColour, hasAmbiguousColour, originalType);
         }

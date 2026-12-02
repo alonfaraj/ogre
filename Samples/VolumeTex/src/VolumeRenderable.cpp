@@ -62,7 +62,7 @@ void VolumeRenderable::_notifyCurrentCamera( Camera* cam )
     rotMat = tempMat * mFakeOrientation;
     rotMat.setTrans(Vector3(0.5f, 0.5f, 0.5f));
 
-    Technique* tech = mMaterial->getBestTechnique();
+    const Technique* tech = mMaterial->getBestTechnique();
 
     // set the texture transform anyway, so the RTSS picks it up when it runs
     if(!tech)

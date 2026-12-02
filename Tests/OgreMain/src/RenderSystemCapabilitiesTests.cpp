@@ -123,7 +123,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeBlank)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps Blank");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps Blank");
 
     // if we have a non-NULL it's good enough
     EXPECT_TRUE(rsc != 0);
@@ -133,7 +133,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeEnumCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps enum Capabilities");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps enum Capabilities");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
@@ -146,7 +146,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeStringCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set String");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set String");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
@@ -158,8 +158,8 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeBoolCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rscTrue = rscManager->loadParsedCapabilities("TestCaps set bool (true)");
-    RenderSystemCapabilities* rscFalse = rscManager->loadParsedCapabilities("TestCaps set bool (false)");
+    const RenderSystemCapabilities* rscTrue = rscManager->loadParsedCapabilities("TestCaps set bool (true)");
+    const RenderSystemCapabilities* rscFalse = rscManager->loadParsedCapabilities("TestCaps set bool (false)");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rscTrue != 0);
@@ -170,7 +170,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeIntCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set int");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set int");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
@@ -183,7 +183,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeRealCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set Real");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps set Real");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
@@ -195,7 +195,7 @@ TEST_F(RenderSystemCapabilitiesTests,SerializeShaderCapability)
 {
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps addShaderProfile");
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities("TestCaps addShaderProfile");
 
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
@@ -487,7 +487,7 @@ TEST_F(RenderSystemCapabilitiesTests,WriteAndReadComplexCapabilities)
 
     RenderSystemCapabilitiesManager* rscManager = RenderSystemCapabilitiesManager::getSingletonPtr();
 
-    RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities(name);
+    const RenderSystemCapabilities* rsc = rscManager->loadParsedCapabilities(name);
     // confirm that RSC was loaded
     EXPECT_TRUE(rsc != 0);
 

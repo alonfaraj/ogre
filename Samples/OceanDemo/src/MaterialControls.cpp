@@ -86,7 +86,7 @@ void loadMaterialControlsFile(MaterialControlsContainer& controlsContainer, cons
                 
                 const Ogre::MaterialPtr curMat = Ogre::MaterialManager::getSingleton().getByName(materialName);
                 curMat->load();
-                Ogre::Technique * curTec = curMat->getBestTechnique();
+                const Ogre::Technique * curTec = curMat->getBestTechnique();
                 if (!curTec || !curTec->isSupported())
                 {
                     continue;

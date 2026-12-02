@@ -112,11 +112,11 @@ namespace
         const unsigned short numTechniques = mat->getNumTechniques();
         for (unsigned short i = 0; i < numTechniques; ++i)
         {
-            Ogre::Technique* tech = mat->getTechnique(i);
+            const Ogre::Technique* tech = mat->getTechnique(i);
             const unsigned short numPasses = tech->getNumPasses();
             for (unsigned short j = 0; j < numPasses; ++j)
             {
-                Ogre::Pass* pass = tech->getPass(j);
+                const Ogre::Pass* pass = tech->getPass(j);
                 const unsigned short numTUs = pass->getNumTextureUnitStates();
                 for (unsigned short k = 0; k < numTUs; ++k)
                 {

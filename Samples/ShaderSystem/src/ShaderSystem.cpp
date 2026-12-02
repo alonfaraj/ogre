@@ -496,7 +496,7 @@ void Sample_ShaderSystem::setPerPixelFogEnable( bool enable )
         mPerPixelFogEnable = enable;
 
         // Grab the scheme render state.
-        RenderState* schemRenderState = mShaderGenerator->getRenderState(MSN_SHADERGEN);
+        const RenderState* schemRenderState = mShaderGenerator->getRenderState(MSN_SHADERGEN);
         // Search for the fog sub state.
         auto fogSubRenderState = schemRenderState->getSubRenderState(SRS_FOG);
 
@@ -1004,7 +1004,7 @@ void Sample_ShaderSystem::updateTargetObjInfo()
 
     if (mTargetObj->getMovableType() == MOT_ENTITY)
     {
-        Entity* targetEnt = static_cast<Entity*>(mTargetObj);
+        const Entity* targetEnt = static_cast<Entity*>(mTargetObj);
         targetObjMaterialName = targetEnt->getSubEntity(0)->getMaterialName();
     }
     
@@ -1016,7 +1016,7 @@ void Sample_ShaderSystem::updateTargetObjInfo()
 
         if (!matMainEnt == false)
         {
-            Technique* shaderGeneratedTech = NULL;
+            const Technique* shaderGeneratedTech = NULL;
 
             for (auto* curTech : matMainEnt->getTechniques())
             {

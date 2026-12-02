@@ -28,7 +28,7 @@ Technique* GBufferSchemeHandler::handleSchemeNotFound(unsigned short schemeIndex
     Ogre::MaterialManager& matMgr = Ogre::MaterialManager::getSingleton();
     const String curSchemeName = matMgr.getActiveScheme();
     matMgr.setActiveScheme(MSN_DEFAULT);
-    Technique* originalTechnique = originalMaterial->getBestTechnique(lodIndex, rend);
+    const Technique* originalTechnique = originalMaterial->getBestTechnique(lodIndex, rend);
     matMgr.setActiveScheme(curSchemeName);
 
     RTShader::ShaderGenerator& rtShaderGen = RTShader::ShaderGenerator::getSingleton();

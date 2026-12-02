@@ -438,7 +438,7 @@ void TestContext::finishedTests()
 
         Ogre::ConfigFile info;
         bool foundReference = true;
-        TestBatch* ref = 0;
+        const TestBatch* ref = 0;
 
         // look for a reference set first (either "Reference" or a user-specified image set)
         try

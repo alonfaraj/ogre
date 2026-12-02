@@ -72,7 +72,7 @@ public:
 Ogre::CompositorInstance::Listener* HDRLogic::createListener(Ogre::CompositorInstance* instance)
 {
     auto listener = std::make_unique<HDRListener>();
-    Ogre::Viewport* vp = instance->getChain()->getViewport();
+    const Ogre::Viewport* vp = instance->getChain()->getViewport();
     listener->notifyViewportSize(vp->getActualWidth(), vp->getActualHeight());
     listener->notifyCompositor(instance);
     return listener.release();
@@ -86,7 +86,7 @@ Ogre::CompositorInstance::Listener* HeatVisionLogic::createListener(Ogre::Compos
 Ogre::CompositorInstance::Listener* GaussianBlurLogic::createListener(Ogre::CompositorInstance* instance)
 {
     auto listener = std::make_unique<GaussianListener>();
-    Ogre::Viewport* vp = instance->getChain()->getViewport();
+    const Ogre::Viewport* vp = instance->getChain()->getViewport();
     listener->notifyViewportSize(vp->getActualWidth(), vp->getActualHeight());
     return listener.release();
 }

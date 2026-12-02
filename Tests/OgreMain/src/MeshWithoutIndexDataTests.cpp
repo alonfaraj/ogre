@@ -421,7 +421,7 @@ TEST_F(MeshWithoutIndexDataTests,GenerateExtremes)
     }
     for (ushort i = 0; i < mesh->getNumSubMeshes(); ++i)
     {
-        SubMesh* subMesh = mesh->getSubMesh(i);
+        const SubMesh* subMesh = mesh->getSubMesh(i);
         // According to generateExtremes, extremes are built based upon the bounding box indices.
         // But it also creates indices for all bounding boxes even if the mesh does not have any.
         // So...there should always be some extremity points. The number of which may vary.

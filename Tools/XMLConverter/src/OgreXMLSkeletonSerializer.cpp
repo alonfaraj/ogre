@@ -391,7 +391,7 @@ namespace Ogre {
 
         for (unsigned short i = 0; i < numAnims; ++i)
         {
-            Animation* pAnim = pSkeleton->getAnimation(i);
+            const Animation* pAnim = pSkeleton->getAnimation(i);
             msg = "Exporting animation: " + pAnim->getName();
             LogManager::getSingleton().logMessage(msg);
             writeAnimation(animsNode, pAnim);
@@ -433,7 +433,7 @@ namespace Ogre {
 
         const unsigned short numBones = pSkel->getNumBones();
         LogManager::getSingleton().logMessage("There are " + StringConverter::toString(numBones) + " bones.");
-        for (Bone* pBone : pSkel->getBones())
+        for (const Bone* pBone : pSkel->getBones())
         {
             LogManager::getSingleton().logMessage("   Exporting Bone number " + StringConverter::toString(pBone->getHandle()));
             writeBone(bonesElem, pBone);
@@ -441,7 +441,7 @@ namespace Ogre {
 
         // Write parents
         pugi::xml_node hierElem;
-        for (Bone* pBone : pSkel->getBones())
+        for (const Bone* pBone : pSkel->getBones())
         {
             const String name = pBone->getName() ;
 
@@ -550,7 +550,7 @@ namespace Ogre {
         pugi::xml_node trackNode = tracksNode.append_child("track");
 
         // unsigned short boneIndex     : Index of bone to apply to
-        Bone* bone = (Bone*)track->getAssociatedNode();
+        const Bone* bone = (Bone*)track->getAssociatedNode();
         //unsigned short boneid = bone->getHandle();
         const String boneName = bone->getName();
         trackNode.append_attribute("bone") = boneName.c_str();

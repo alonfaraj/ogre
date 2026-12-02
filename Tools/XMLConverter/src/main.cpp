@@ -107,8 +107,8 @@ XmlOptions parseArgs(int numArgs, char **args)
     opts.endian = Serializer::ENDIAN_NATIVE;
 
     // ignore program name
-    char* source = 0;
-    char* dest = 0;
+    const char* source = 0;
+    const char* dest = 0;
 
     // Set up options
     UnaryOptionList unOpt;

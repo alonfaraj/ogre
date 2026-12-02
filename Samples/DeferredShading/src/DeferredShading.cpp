@@ -202,7 +202,7 @@ void DeferredShadingSystem::logCurrentMode(void)
         return;
     }
 
-    CompositorInstance* ci = mInstance[mCurrentMode];
+    const CompositorInstance* ci = mInstance[mCurrentMode];
     assert(ci->getEnabled()==true);
 
     LogManager::getSingleton().logMessage("Current Mode: ");

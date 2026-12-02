@@ -589,7 +589,7 @@ TEST_F(MeshSerializerBufferRange, ExportsUsedRange)
     const MeshPtr imported = MeshManager::getSingleton().createManual("BufferRangeDst", RGN_DEFAULT);
     serializer.importMesh(readStream, imported.get());
 
-    SubMesh* importedSubMesh = imported->getSubMesh(0);
+    const SubMesh* importedSubMesh = imported->getSubMesh(0);
     ASSERT_TRUE(importedSubMesh->vertexData);
     EXPECT_EQ(importedSubMesh->vertexData->vertexStart, 0u);
     EXPECT_EQ(importedSubMesh->vertexData->vertexCount, 3u);
@@ -765,7 +765,7 @@ TEST(Image, FlipAllFacesSlicesAndMipmaps)
     cube.create(PF_FLOAT16_RGBA, 2, 2, 1, 6, 1);
     volume.create(PF_FLOAT16_RGBA, 2, 2, 2);
 
-    for (Image* src : {&cube, &volume})
+    for (const Image* src : {&cube, &volume})
     {
         for (uint32 face = 0; face < src->getNumFaces(); face++)
             for (uint32 mip = 0; mip <= src->getNumMipmaps(); mip++)

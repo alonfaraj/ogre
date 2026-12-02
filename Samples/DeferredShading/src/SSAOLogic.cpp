@@ -30,10 +30,10 @@ public:
             return;
 
         // this is the camera you're using
-        Ogre::Camera *cam = mInstance->getChain()->getViewport()->getCamera();
+        const Ogre::Camera *cam = mInstance->getChain()->getViewport()->getCamera();
 
         // get the pass
-        Ogre::Pass *pass = mat->getBestTechnique()->getPass(0);
+        const Ogre::Pass *pass = mat->getBestTechnique()->getPass(0);
 
         // get the fragment shader parameters
         auto params = pass->getFragmentProgramParameters();

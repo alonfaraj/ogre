@@ -104,7 +104,7 @@ void DeferredLightRenderOperation::execute(SceneManager *sm, RenderSystem *rs)
             sm->updateShadowTextures(cam, mViewport, &ll);
             sm->_resumeRendering(context);
 
-            Pass* pass = tech->getPass(0);
+            const Pass* pass = tech->getPass(0);
             TextureUnitState* tus = pass->getTextureUnitState("ShadowMap");
             assert(tus);
             const TexturePtr& shadowTex = sm->getShadowTexture(0);

@@ -287,7 +287,7 @@ bool TextureAtlasSampler::preAddToRenderState(const RenderState* renderState, Pa
     const unsigned short texCount = srcPass->getNumTextureUnitStates();
     for(unsigned short i = 0 ; i < texCount ; ++i)
     {
-        TextureUnitState* pState = srcPass->getTextureUnitState(i);
+        const TextureUnitState* pState = srcPass->getTextureUnitState(i);
         
         const TextureAtlasTablePtr& table = factory.getTextureAtlasTable(pState->getTextureName()); 
         if (table)

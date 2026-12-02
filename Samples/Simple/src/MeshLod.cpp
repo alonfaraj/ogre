@@ -447,7 +447,7 @@ bool Sample_MeshLod::getResourceFullPath(MeshPtr& mesh, String& outPath)
     const ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
     const String group = mesh->getGroup();
     const String name = mesh->getName();
-    Ogre::FileInfo* info = NULL;
+    const Ogre::FileInfo* info = NULL;
     const FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
     for (auto& fileInfo : *locPtr) {
         if (StringUtil::startsWith(name, fileInfo.filename)) {

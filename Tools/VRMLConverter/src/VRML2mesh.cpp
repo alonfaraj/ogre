@@ -220,11 +220,11 @@ try
     LogManager &log = LogManager::getSingleton();
     log.logMessage("Found a Shape...");
 
-    IndexedFaceSet *ifs = dynamic_cast<IndexedFaceSet *>(sh->geometry);
+    const IndexedFaceSet *ifs = dynamic_cast<IndexedFaceSet *>(sh->geometry);
     if (!ifs)
         throw "Geometry was not an IndexedFaceSet, keep looking";
 
-    Coordinate *coord = dynamic_cast<Coordinate *>(ifs->coord);
+    const Coordinate *coord = dynamic_cast<Coordinate *>(ifs->coord);
     if (!coord)
         throw "Invalid Coordinate node";
     if (coord->point.empty())
@@ -240,9 +240,9 @@ try
     }
 
     Appearance *app = dynamic_cast<Appearance *>(sh->appearance);
-    TextureCoordinate *tcs = dynamic_cast<TextureCoordinate *>(ifs->texCoord);
-    Normal *norm = dynamic_cast<Normal *>(ifs->normal);
-    Color *color = dynamic_cast<Color *>(ifs->color);
+    const TextureCoordinate *tcs = dynamic_cast<TextureCoordinate *>(ifs->texCoord);
+    const Normal *norm = dynamic_cast<Normal *>(ifs->normal);
+    const Color *color = dynamic_cast<Color *>(ifs->color);
 
     String message = "Found: geometry";
     if (tcs)
@@ -322,7 +322,7 @@ catch (const char *e) {
 void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertices,
     const Shape *sh, const Matrix4 &mat)
 {
-    IndexedFaceSet *ifs = dynamic_cast<IndexedFaceSet *>(sh->geometry);
+    const IndexedFaceSet *ifs = dynamic_cast<IndexedFaceSet *>(sh->geometry);
     Coordinate *coord = dynamic_cast<Coordinate *>(ifs->coord);
     TextureCoordinate *tcs = dynamic_cast<TextureCoordinate *>(ifs->texCoord);
     Normal *norm = dynamic_cast<Normal *>(ifs->normal);
@@ -417,9 +417,9 @@ void copyToSubMesh(SubMesh *sub, const TriVec &triangles, const VertVec &vertice
 void triangulateAndExpand(TriVec &triangles, VertVec &vertices, const FaceVec &faces, const Shape *sh)
 {
     IndexedFaceSet *ifs = dynamic_cast<IndexedFaceSet *>(sh->geometry);
-    TextureCoordinate *tcs = dynamic_cast<TextureCoordinate *>(ifs->texCoord);
-    Normal *norm = dynamic_cast<Normal *>(ifs->normal);
-    Color *color = dynamic_cast<Color *>(ifs->color);
+    const TextureCoordinate *tcs = dynamic_cast<TextureCoordinate *>(ifs->texCoord);
+    const Normal *norm = dynamic_cast<Normal *>(ifs->normal);
+    const Color *color = dynamic_cast<Color *>(ifs->color);
 
     VertMap vertexMap;
 
@@ -524,7 +524,7 @@ void parseFaces(FaceVec &faces, const IndexedFaceSet *ifs)
 
 Ogre::MaterialPtr parseMaterial(const Appearance *app, const String &name)
 {
-    vrmllib::Material *vm = app ? dynamic_cast<vrmllib::Material *>(app->material) : 0;
+    const vrmllib::Material *vm = app ? dynamic_cast<vrmllib::Material *>(app->material) : 0;
     vrmllib::ImageTexture *texture = app ? dynamic_cast<vrmllib::ImageTexture *>(app->texture) : 0;
 
     MaterialPtr m = MaterialManager::getSingleton().getByName(name,

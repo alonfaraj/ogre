@@ -188,7 +188,7 @@ void WaterMesh::push(Real x, Real y, Real depth, bool absolute)
 Real WaterMesh::getHeight(Real x, Real y)
 {
 #define hat(_x,_y) buf[3*((int)_y*(complexity+1)+(int)(_x))]
-    float *buf = vertexBuffers[currentBuffNumber].data() ;
+    const float *buf = vertexBuffers[currentBuffNumber].data() ;
     const Real xa = floor(x);
     const Real xb = xa + 1 ;
     const Real ya = floor(y);
@@ -207,9 +207,9 @@ void WaterMesh::calculateFakeNormals()
         0,normVertexBuffer->getSizeInBytes(), HardwareBuffer::HBL_DISCARD);
     for(y=1;y<complexity;y++) {
         float *nrow = pNormals + 3*y*(complexity+1);
-        float *row = buf + 3*y*(complexity+1) ;
-        float *rowup = buf + 3*(y-1)*(complexity+1) ;
-        float *rowdown = buf + 3*(y+1)*(complexity+1) ;
+        const float *row = buf + 3*y*(complexity+1) ;
+        const float *rowup = buf + 3*(y-1)*(complexity+1) ;
+        const float *rowdown = buf + 3*(y+1)*(complexity+1) ;
         for(x=1;x<complexity;x++) {
             const Real xdiff = row[3*x+3] - row[3*x-3] ;
             const Real ydiff = rowup[3*x] - rowdown[3*x-3] ;
@@ -226,14 +226,14 @@ void WaterMesh::calculateFakeNormals()
 void WaterMesh::calculateNormals()
 {
     int i,x,y;
-    float *buf = NULL;
+    const float *buf = NULL;
     // zero normals
     for(i=0;i<numVertices;i++) {
         vNormals[i] = Vector3::ZERO;
     }
     // first, calculate normals for faces, add them to proper vertices
     buf = vertexBuffers[currentBuffNumber].data() ;
-    unsigned short* vinds = (unsigned short*) indexBuffer->lock(
+    const unsigned short* vinds = (unsigned short*) indexBuffer->lock(
         0, indexBuffer->getSizeInBytes(), HardwareBuffer::HBL_READ_ONLY);
     float *pNormals = (float*) normVertexBuffer->lock(
         0, normVertexBuffer->getSizeInBytes(), HardwareBuffer::HBL_DISCARD);
@@ -294,10 +294,10 @@ void WaterMesh::updateMesh(Real timeSinceLastFrame)
         const Real TERM3 = ( 2.0f * C*C*T*T/(D*D) ) / (U*T+2) ;
         for(y=1;y<complexity;y++) { // don't do anything with border values
             float *row = buf + 3*y*(complexity+1) ;
-            float *row1 = buf1 + 3*y*(complexity+1) ;
-            float *row1up = buf1 + 3*(y-1)*(complexity+1) ;
-            float *row1down = buf1 + 3*(y+1)*(complexity+1) ;
-            float *row2 = buf2 + 3*y*(complexity+1) ;
+            const float *row1 = buf1 + 3*y*(complexity+1) ;
+            const float *row1up = buf1 + 3*(y-1)*(complexity+1) ;
+            const float *row1down = buf1 + 3*(y+1)*(complexity+1) ;
+            const float *row2 = buf2 + 3*y*(complexity+1) ;
             for(x=1;x<complexity;x++) {
                 row[3*x] = TERM1 * row1[3*x]
                     + TERM2 * row2[3*x]

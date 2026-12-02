@@ -130,7 +130,7 @@ TEST_F(PixelFormatTests,WideFormatsNotPacked)
 // Pure 32 bit float precision brute force pixel conversion; for comparison
 static void naiveBulkPixelConversion(const PixelBox &src, const PixelBox &dst)
 {
-    uint8 *srcptr = src.data;
+    const uint8 *srcptr = src.data;
     uint8 *dstptr = dst.data;
     const size_t srcPixelSize = PixelUtil::getNumElemBytes(src.format);
     const size_t dstPixelSize = PixelUtil::getNumElemBytes(dst.format);

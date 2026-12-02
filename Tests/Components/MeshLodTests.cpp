@@ -61,7 +61,7 @@ void MeshLodTests::addProfile(LodConfig& config)
     // Get the first two vertices and put the edge into the profile
     // It doesn't matter if there is no such edge, because edges are removed and created dynamically.
     // The vertex positions should exist or you get an assert.
-    VertexData* vertexData = config.mesh->getSubMesh(0)->vertexData;
+    const VertexData* vertexData = config.mesh->getSubMesh(0)->vertexData;
     const VertexElement* elemPos = vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION);
     const HardwareVertexBufferSharedPtr vbuf = vertexData->vertexBufferBinding->getBuffer(elemPos->getSource());
     assert(vbuf->getNumVertices() > 2);

@@ -65,7 +65,7 @@ const MaterialPtr &MaterialGenerator::getMaterial(Perm permutation)
         std::cerr << name << " " << vs->getName() << " " << fs->getName() << std::endl;
         /// Create material from template, and set shaders
         const MaterialPtr mat = templ->clone(name);
-        Technique *tech = mat->getTechnique(0);
+        const Technique *tech = mat->getTechnique(0);
         Pass *pass = tech->getPass(0);
         pass->setFragmentProgram(fs->getName());
         pass->setVertexProgram(vs->getName());

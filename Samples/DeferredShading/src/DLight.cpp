@@ -293,7 +293,7 @@ void DLight::updateFromCamera(Ogre::Camera* camera)
     {
         mat->load();
     }
-    Ogre::Technique* tech = mat->getBestTechnique();
+    const Ogre::Technique* tech = mat->getBestTechnique();
     const Ogre::Vector3 farCorner = camera->getViewMatrix(true) * camera->getWorldSpaceCorners()[4];
 
     for (auto* pass : tech->getPasses())
@@ -333,7 +333,7 @@ void DLight::updateFromCamera(Ogre::Camera* camera)
         Camera shadowCam("ShadowCameraSetupCam", 0);
         dummyNode.attachObject(&shadowCam);
         shadowCam._notifyViewport(camera->getViewport());
-        SceneManager* sm = mParentLight->_getManager();
+        const SceneManager* sm = mParentLight->_getManager();
         sm->getShadowCameraSetup()->getShadowCamera(sm, 
             camera, camera->getViewport(), mParentLight, &shadowCam, 0);
             

@@ -419,8 +419,8 @@ void MeshSerializerTests::assertMeshClone(Mesh* a, Mesh* b, MeshVersion version 
 
             for (size_t j = 0; j < it->second->getNumKeyFrames(); j++)
             {
-                VertexPoseKeyFrame* aKeyFrame = it->second->getVertexPoseKeyFrame(j);
-                VertexPoseKeyFrame* bKeyFrame = bList.at(it->first)->getVertexPoseKeyFrame(j);
+                const VertexPoseKeyFrame* aKeyFrame = it->second->getVertexPoseKeyFrame(j);
+                const VertexPoseKeyFrame* bKeyFrame = bList.at(it->first)->getVertexPoseKeyFrame(j);
                 ASSERT_EQ(bKeyFrame->getPoseReferences(), aKeyFrame->getPoseReferences());
             }
         }
@@ -488,7 +488,7 @@ void MeshSerializerTests::assertVertexDataClone(VertexData* a, VertexData* b, Me
                 const size_t avSize = abuf->getVertexSize();
                 const size_t bvSize = bbuf->getVertexSize();
                 const size_t elemSize = VertexElement::getTypeSize(aElem.getType());
-                unsigned char* avEnd = avertex + a->vertexCount * avSize;
+                const unsigned char* avEnd = avertex + a->vertexCount * avSize;
                 bool error = false;
                 for (; avertex < avEnd; avertex += avSize, bvertex += bvSize) {
                     float* afloat, * bfloat;
@@ -566,8 +566,8 @@ void MeshSerializerTests::assertIndexDataClone(IndexData* a, IndexData* b, MeshV
             char* abuf = (char*) a->indexBuffer->lock(HardwareBuffer::HBL_READ_ONLY);
             char* bbuf = (char*) b->indexBuffer->lock(HardwareBuffer::HBL_READ_ONLY);
             const size_t size = a->indexBuffer->getIndexSize();
-            char* astart = abuf + a->indexStart * size;
-            char* bstart = bbuf + b->indexStart * size;
+            const char* astart = abuf + a->indexStart * size;
+            const char* bstart = bbuf + b->indexStart * size;
             EXPECT_TRUE(memcmp(astart, bstart, a->indexCount * size) == 0);
             a->indexBuffer->unlock();
             b->indexBuffer->unlock();
@@ -600,7 +600,7 @@ void MeshSerializerTests::getResourceFullPath(const ResourcePtr& resource, Strin
     const ResourceGroupManager& resourceGroupMgr = ResourceGroupManager::getSingleton();
     const String group = resource->getGroup();
     const String name = resource->getName();
-    FileInfo* info = NULL;
+    const FileInfo* info = NULL;
     const FileInfoListPtr locPtr = resourceGroupMgr.listResourceFileInfo(group);
     FileInfoList::iterator it, itEnd;
     it = locPtr->begin();
@@ -685,8 +685,8 @@ TEST_F(MeshSerializerTests, VertexColour)
     ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem", RGN_DEFAULT);
     mesh = MeshManager::getSingleton().load("colourtest.mesh", RGN_DEFAULT);
 
-    SubMesh* sub = mesh->getSubMesh(0);
-    VertexData* vdata = sub->vertexData;
+    const SubMesh* sub = mesh->getSubMesh(0);
+    const VertexData* vdata = sub->vertexData;
 
     auto elem = vdata->vertexDeclaration->findElementBySemantic(Ogre::VES_COLOUR);
     auto buf = vdata->vertexBufferBinding->getBuffer(elem->getSource());
