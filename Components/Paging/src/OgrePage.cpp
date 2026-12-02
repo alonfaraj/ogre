@@ -94,7 +94,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     bool Page::isHeld() const
     {
-        unsigned long nextFrame = Root::getSingleton().getNextFrameNumber();
+        const unsigned long nextFrame = Root::getSingleton().getNextFrameNumber();
         unsigned long dist;
         if (nextFrame < mFrameLastHeld)
         {
@@ -225,7 +225,7 @@ namespace Ogre
     void Page::handleResponse(const WorkQueue::Response* res, const WorkQueue* srcQ)
     {
         // Main thread
-        PageResponse pres = any_cast<PageResponse>(res->getData());
+        const PageResponse pres = any_cast<PageResponse>(res->getData());
 
         // final loading behaviour
         if (res->succeeded() && !mInUnload)
@@ -250,9 +250,9 @@ namespace Ogre
         else
         {
             // Background loading
-            String filename = generateFilename();
+            const String filename = generateFilename();
 
-            DataStreamPtr stream = Root::getSingleton().openFileStream(filename, 
+            const DataStreamPtr stream = Root::getSingleton().openFileStream(filename, 
                 getManager()->getPageResourceGroup());
             StreamSerialiser ser(stream);
             return prepareImpl(ser, dataToPopulate);
@@ -273,13 +273,13 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Page::save()
     {
-        String filename = generateFilename();
+        const String filename = generateFilename();
         save(filename);
     }
     //---------------------------------------------------------------------
     void Page::save(const String& filename)
     {
-        DataStreamPtr stream = Root::getSingleton().createFileStream(filename, 
+        const DataStreamPtr stream = Root::getSingleton().createFileStream(filename, 
             getManager()->getPageResourceGroup(), true);
         StreamSerialiser ser(stream);
         save(ser);
@@ -343,7 +343,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Page::updateDebugDisplay()
     {
-        uint8 dbglvl = getManager()->getDebugDisplayLevel();
+        const uint8 dbglvl = getManager()->getDebugDisplayLevel();
         if (dbglvl > 0)
         {
             // update debug display
@@ -372,7 +372,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Page::destroyContentCollection(PageContentCollection* coll)
     {
-        ContentCollectionList::iterator i = std::find(
+        const ContentCollectionList::iterator i = std::find(
             mContentCollections.begin(), mContentCollections.end(), coll);
         if (i != mContentCollections.end())
         {

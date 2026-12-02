@@ -157,7 +157,7 @@ namespace Ogre
     void Grid2DPageStrategyData::determineGridLocation(const Vector2& gridpos, int32 *x, int32 *y)
     {
         Vector2 relPos = gridpos - mOrigin;
-        Real offset = mCellSize * 0.5f;
+        const Real offset = mCellSize * 0.5f;
         relPos.x += offset;
         relPos.y += offset;
 
@@ -168,7 +168,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Grid2DPageStrategyData::getBottomLeftGridSpace(int32 x, int32 y, Vector2& bl)
     {
-        Real offset = mCellSize * 0.5f;
+        const Real offset = mCellSize * 0.5f;
         bl.x = mOrigin.x - offset + x * mCellSize;
         bl.y = mOrigin.y - offset + y * mCellSize;
     }
@@ -209,12 +209,12 @@ namespace Ogre
     PageID Grid2DPageStrategyData::calculatePageID(int32 x, int32 y)
     {
         // Convert to signed 16-bit so sign bit is in bit 15
-        int16 xs16 = static_cast<int16>(x);
-        int16 ys16 = static_cast<int16>(y);
+        const int16 xs16 = static_cast<int16>(x);
+        const int16 ys16 = static_cast<int16>(y);
 
         // convert to unsigned because we do not want to propagate sign bit to 32-bits
-        uint16 x16 = static_cast<uint16>(xs16);
-        uint16 y16 = static_cast<uint16>(ys16);
+        const uint16 x16 = static_cast<uint16>(xs16);
+        const uint16 y16 = static_cast<uint16>(ys16);
 
         uint32 key = 0;
         key = (x16 << 16) | y16;
@@ -227,8 +227,8 @@ namespace Ogre
     {
         // inverse of calculatePageID
         // unsigned versions
-        uint16 y16 = static_cast<uint16>(inPageID & 0xFFFF);
-        uint16 x16 = static_cast<uint16>((inPageID >> 16) & 0xFFFF);
+        const uint16 y16 = static_cast<uint16>(inPageID & 0xFFFF);
+        const uint16 x16 = static_cast<uint16>((inPageID >> 16) & 0xFFFF);
 
         *x = static_cast<int16>(x16);
         *y = static_cast<int16>(y16);
@@ -265,7 +265,7 @@ namespace Ogre
     {
         ser.writeChunkBegin(CHUNK_ID, CHUNK_VERSION);
 
-        uint8 readMode = (uint8)mMode;
+        const uint8 readMode = (uint8)mMode;
         ser.write(&readMode);
 
         ser.write(&mWorldOrigin);
@@ -302,8 +302,8 @@ namespace Ogre
         int32 x, y;
         stratData->determineGridLocation(gridpos, &x, &y);
 
-        Real loadRadius = stratData->getLoadRadiusInCells();
-        Real holdRadius = stratData->getHoldRadiusInCells();
+        const Real loadRadius = stratData->getLoadRadiusInCells();
+        const Real holdRadius = stratData->getHoldRadiusInCells();
         // scan the whole Hold range
         Real fxmin = (Real)x - holdRadius;
         Real fxmax = (Real)x + holdRadius;
@@ -326,16 +326,16 @@ namespace Ogre
         fymin = (Real)y - loadRadius;
         fymax = (Real)y + loadRadius;
         // Round UP max, round DOWN min
-        int32 loadxmin = fxmin < xmin ? xmin : (int32)floor(fxmin);
-        int32 loadxmax = fxmax > xmax ? xmax : (int32)ceil(fxmax);
-        int32 loadymin = fymin < ymin ? ymin : (int32)floor(fymin);
-        int32 loadymax = fymax > ymax ? ymax : (int32)ceil(fymax);
+        const int32 loadxmin = fxmin < xmin ? xmin : (int32)floor(fxmin);
+        const int32 loadxmax = fxmax > xmax ? xmax : (int32)ceil(fxmax);
+        const int32 loadymin = fymin < ymin ? ymin : (int32)floor(fymin);
+        const int32 loadymax = fymax > ymax ? ymax : (int32)ceil(fymax);
 
         for (int32 cy = ymin; cy <= ymax; ++cy)
         {
             for (int32 cx = xmin; cx <= xmax; ++cx)
             {
-                PageID pageID = stratData->calculatePageID(cx, cy);
+                const PageID pageID = stratData->calculatePageID(cx, cy);
                 if (cx >= loadxmin && cx <= loadxmax && cy >= loadymin && cy <= loadymax)
                 {
                     // in the 'load' range, request it
@@ -366,7 +366,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Grid2DPageStrategy::updateDebugDisplay(Page* p, SceneNode* sn)
     {
-        uint8 dbglvl = mManager->getDebugDisplayLevel();
+        const uint8 dbglvl = mManager->getDebugDisplayLevel();
         if (dbglvl)
         {
             // we could try to avoid updating the geometry every time here, but this 
@@ -401,7 +401,7 @@ namespace Ogre
                 worldCorners[i] -= worldMidPoint;
             }
 
-            String matName = "Ogre/G2D/Debug";
+            const String matName = "Ogre/G2D/Debug";
             MaterialPtr mat = MaterialManager::getSingleton().getByName(matName);
             if (!mat)
             {
@@ -426,7 +426,7 @@ namespace Ogre
                 mo->beginUpdate(0);
             }
 
-            ColourValue vcol = ColourValue::Green;
+            const ColourValue vcol = ColourValue::Green;
             for(int i = 0; i < 5; ++i)
             {
                 mo->position(worldCorners[i%4]);

@@ -58,7 +58,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void SimplePageContentCollection::destroyContent(PageContent* c)
     {
-        ContentList::iterator i = std::find(mContentList.begin(), mContentList.end(), c);
+        const ContentList::iterator i = std::find(mContentList.begin(), mContentList.end(), c);
         if (i != mContentList.end())
             mContentList.erase(i);
         getManager()->destroyContent(c);

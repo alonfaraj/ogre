@@ -142,7 +142,7 @@ namespace Ogre
                         "PagedWorldSection::load");
         }
         // Page Strategy Data
-        bool strategyDataOk = mStrategyData->load(ser);
+        const bool strategyDataOk = mStrategyData->load(ser);
         if (!strategyDataOk)
             LogManager::getSingleton().stream(LML_CRITICAL) << "Error: PageStrategyData for section '"
             << mName << "' was not loaded correctly, check file contents";
@@ -193,7 +193,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     Page* PagedWorldSection::loadOrCreatePage(const Vector3& worldPos)
     {
-        PageID id = getPageID(worldPos);
+        const PageID id = getPageID(worldPos);
         // this will create a Page instance no matter what, even if load fails
         // we force the load attempt to happen immediately (forceSynchronous)
         loadPage(id, true);
@@ -205,12 +205,12 @@ namespace Ogre
         if (!mParent->getManager()->getPagingOperationsEnabled())
             return;
 
-        PageMap::iterator i = mPages.find(pageID);
+        const PageMap::iterator i = mPages.find(pageID);
         if (i == mPages.end())
         {
             Page* page = OGRE_NEW Page(pageID, this);
             // try to insert
-            std::pair<PageMap::iterator, bool> ret = mPages.emplace(page->getID(), page);
+            const std::pair<PageMap::iterator, bool> ret = mPages.emplace(page->getID(), page);
 
             if (!ret.second)
             {
@@ -233,7 +233,7 @@ namespace Ogre
         if (!mParent->getManager()->getPagingOperationsEnabled())
             return;
 
-        PageMap::iterator i = mPages.find(pageID);
+        const PageMap::iterator i = mPages.find(pageID);
         if (i != mPages.end())
         {
             Page* page = i->second;
@@ -297,14 +297,14 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PagedWorldSection::holdPage(PageID pageID)
     {
-        PageMap::iterator i = mPages.find(pageID);
+        const PageMap::iterator i = mPages.find(pageID);
         if (i != mPages.end())
             i->second->touch();
     }
     //---------------------------------------------------------------------
     Page* PagedWorldSection::getPage(PageID pageID)
     {
-        PageMap::iterator i = mPages.find(pageID);
+        const PageMap::iterator i = mPages.find(pageID);
         if (i != mPages.end())
             return i->second;
         else

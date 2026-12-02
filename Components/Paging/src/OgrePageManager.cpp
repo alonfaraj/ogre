@@ -123,7 +123,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::destroyWorld(const String& name)
     {
-        WorldMap::iterator i = mWorlds.find(name);
+        const WorldMap::iterator i = mWorlds.find(name);
         if (i != mWorlds.end())
         {
             OGRE_DELETE i->second;
@@ -171,7 +171,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PagedWorld* PageManager::getWorld(const String& name)
     {
-        WorldMap::iterator i = mWorlds.find(name);
+        const WorldMap::iterator i = mWorlds.find(name);
         if (i != mWorlds.end())
             return i->second;
         else
@@ -186,7 +186,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::removeStrategy(PageStrategy* strategy)
     {
-        StrategyMap::iterator i = mStrategies.find(strategy->getName());
+        const StrategyMap::iterator i = mStrategies.find(strategy->getName());
         if (i != mStrategies.end() && i->second == strategy)
         {
             mStrategies.erase(i);
@@ -195,7 +195,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PageStrategy* PageManager::getStrategy(const String& name)
     {
-        StrategyMap::iterator i = mStrategies.find(name);
+        const StrategyMap::iterator i = mStrategies.find(name);
         if (i != mStrategies.end())
             return i->second;
         else
@@ -216,7 +216,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::removeContentCollectionFactory(PageContentCollectionFactory* f)
     {
-        ContentCollectionFactoryMap::iterator i = mContentCollectionFactories.find(f->getName());
+        const ContentCollectionFactoryMap::iterator i = mContentCollectionFactories.find(f->getName());
         if (i != mContentCollectionFactories.end() && i->second == f)
         {
             mContentCollectionFactories.erase(i);
@@ -225,7 +225,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PageContentCollectionFactory* PageManager::getContentCollectionFactory(const String& name)
     {
-        ContentCollectionFactoryMap::iterator i = mContentCollectionFactories.find(name);
+        const ContentCollectionFactoryMap::iterator i = mContentCollectionFactories.find(name);
         if (i != mContentCollectionFactories.end())
             return i->second;
         else
@@ -266,7 +266,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::removeContentFactory(PageContentFactory* f)
     {
-        ContentFactoryMap::iterator i = mContentFactories.find(f->getName());
+        const ContentFactoryMap::iterator i = mContentFactories.find(f->getName());
         if (i != mContentFactories.end() && i->second == f)
         {
             mContentFactories.erase(i);
@@ -275,7 +275,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PageContentFactory* PageManager::getContentFactory(const String& name)
     {
-        ContentFactoryMap::iterator i = mContentFactories.find(name);
+        const ContentFactoryMap::iterator i = mContentFactories.find(name);
         if (i != mContentFactories.end())
             return i->second;
         else
@@ -316,7 +316,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::removeWorldSectionFactory(PagedWorldSectionFactory* f)
     {
-        WorldSectionFactoryMap::iterator i = mWorldSectionFactories.find(f->getName());
+        const WorldSectionFactoryMap::iterator i = mWorldSectionFactories.find(f->getName());
         if (i != mWorldSectionFactories.end() && i->second == f)
         {
             mWorldSectionFactories.erase(i);
@@ -325,7 +325,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PagedWorldSectionFactory* PageManager::getWorldSectionFactory(const String& name)
     {
-        WorldSectionFactoryMap::iterator i = mWorldSectionFactories.find(name);
+        const WorldSectionFactoryMap::iterator i = mWorldSectionFactories.find(name);
         if (i != mWorldSectionFactories.end())
             return i->second;
         else
@@ -370,7 +370,7 @@ namespace Ogre
             StringStream nameStr;
             nameStr << section->getWorld()->getName() << "_" << section->getName() 
                 << "_" << pageID << ".page";
-            DataStreamPtr stream = ResourceGroupManager::getSingleton().openResource(nameStr.str());
+            const DataStreamPtr stream = ResourceGroupManager::getSingleton().openResource(nameStr.str());
 
             ser = OGRE_NEW StreamSerialiser(stream);
 
@@ -393,7 +393,7 @@ namespace Ogre
                 << "_" << pageID << ".page";
             
             // create file, overwrite if necessary
-            DataStreamPtr stream = ResourceGroupManager::getSingleton().createResource(
+            const DataStreamPtr stream = ResourceGroupManager::getSingleton().createResource(
                 nameStr.str(), mPageResourceGroup, true);
 
             ser = OGRE_NEW StreamSerialiser(stream);
@@ -412,7 +412,7 @@ namespace Ogre
         if (!ser)
         {
             // use default implementation
-            DataStreamPtr stream = ResourceGroupManager::getSingleton().openResource(
+            const DataStreamPtr stream = ResourceGroupManager::getSingleton().openResource(
                 filename);
 
             ser = OGRE_NEW StreamSerialiser(stream);
@@ -432,7 +432,7 @@ namespace Ogre
         {
             // use default implementation
             // create file, overwrite if necessary
-            DataStreamPtr stream = ResourceGroupManager::getSingleton().createResource(
+            const DataStreamPtr stream = ResourceGroupManager::getSingleton().createResource(
                 filename, mPageResourceGroup, true);
 
             ser = OGRE_NEW StreamSerialiser(stream);
@@ -490,7 +490,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PageManager::removeCamera(Camera* c)
     {
-        CameraList::iterator i = std::find(mCameraList.begin(), mCameraList.end(), c);
+        const CameraList::iterator i = std::find(mCameraList.begin(), mCameraList.end(), c);
         if (i != mCameraList.end())
         {
             c->removeListener(&mEventRouter);

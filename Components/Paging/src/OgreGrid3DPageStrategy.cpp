@@ -113,7 +113,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Grid3DPageStrategyData::determineGridLocation(const Vector3& pos, int32 *x, int32 *y, int32 *z)
     {
-        Vector3 relPos = pos - mOrigin + mCellSize * 0.5f;
+        const Vector3 relPos = pos - mOrigin + mCellSize * 0.5f;
 
         *x = static_cast<int32>(std::floor(relPos.x / mCellSize.x));
         *y = static_cast<int32>(std::floor(relPos.y / mCellSize.y));
@@ -178,9 +178,9 @@ namespace Ogre
     void Grid3DPageStrategyData::calculateCell(PageID inPageID, int32 *x, int32 *y, int32* z)
     {
         // Pop bits from page index:
-        int32 ox = inPageID & 1023; inPageID >>= 10;
-        int32 oy = inPageID & 1023; inPageID >>= 10;
-        int32 oz = inPageID & 1023;
+        const int32 ox = inPageID & 1023; inPageID >>= 10;
+        const int32 oy = inPageID & 1023; inPageID >>= 10;
+        const int32 oz = inPageID & 1023;
         //// Hand made sign extension from 10bits to 32:
         //NOT NEEDED ANYMORE because this is crafted positive...
         //if( ox > 511 ) ox = 1024 - ox;
@@ -251,8 +251,8 @@ namespace Ogre
         int32 x, y, z;
         stratData->determineGridLocation(pos, &x, &y, &z);
 
-        Real loadRadius = stratData->getLoadRadius();
-        Real holdRadius = stratData->getHoldRadius();
+        const Real loadRadius = stratData->getLoadRadius();
+        const Real holdRadius = stratData->getHoldRadius();
         // scan the whole Hold range
         Real fxmin = (Real)x - holdRadius/stratData->getCellSize().x;
         Real fxmax = (Real)x + holdRadius/stratData->getCellSize().x;
@@ -283,12 +283,12 @@ namespace Ogre
         fzmin = (Real)z - loadRadius/stratData->getCellSize().z;
         fzmax = (Real)z + loadRadius/stratData->getCellSize().z;
         // Round UP max, round DOWN min
-        int32 loadxmin = fxmin < xmin ? xmin : (int32)floor(fxmin);
-        int32 loadxmax = fxmax > xmax ? xmax : (int32)ceil(fxmax);
-        int32 loadymin = fymin < ymin ? ymin : (int32)floor(fymin);
-        int32 loadymax = fymax > ymax ? ymax : (int32)ceil(fymax);
-        int32 loadzmin = fzmin < zmin ? zmin : (int32)floor(fzmin);
-        int32 loadzmax = fzmax > zmax ? zmax : (int32)ceil(fzmax);
+        const int32 loadxmin = fxmin < xmin ? xmin : (int32)floor(fxmin);
+        const int32 loadxmax = fxmax > xmax ? xmax : (int32)ceil(fxmax);
+        const int32 loadymin = fymin < ymin ? ymin : (int32)floor(fymin);
+        const int32 loadymax = fymax > ymax ? ymax : (int32)ceil(fymax);
+        const int32 loadzmin = fzmin < zmin ? zmin : (int32)floor(fzmin);
+        const int32 loadzmax = fzmax > zmax ? zmax : (int32)ceil(fzmax);
 
         for (int32 cz = zmin; cz <= zmax; ++cz)
         {
@@ -296,7 +296,7 @@ namespace Ogre
             {
                 for (int32 cx = xmin; cx <= xmax; ++cx)
                 {
-                    PageID pageID = stratData->calculatePageID(cx, cy, cz);
+                    const PageID pageID = stratData->calculatePageID(cx, cy, cz);
 
                     if (cx >= loadxmin && cx <= loadxmax 
                      && cy >= loadymin && cy <= loadymax
@@ -304,7 +304,7 @@ namespace Ogre
                     {
                         Vector3 bl;
                         stratData->getBottomLeftGridSpace(cx, cy, cz, bl);
-                        Ogre::AxisAlignedBox bbox(bl, bl+stratData->getCellSize());
+                        const Ogre::AxisAlignedBox bbox(bl, bl+stratData->getCellSize());
 
                         if( cam->isVisible(bbox) )
                             section->loadPage(pageID);
@@ -334,7 +334,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void Grid3DPageStrategy::updateDebugDisplay(Page* p, SceneNode* sn)
     {
-        uint8 dbglvl = mManager->getDebugDisplayLevel();
+        const uint8 dbglvl = mManager->getDebugDisplayLevel();
         if (dbglvl)
         {
             // we could try to avoid updating the geometry every time here, but this 
@@ -354,7 +354,7 @@ namespace Ogre
 
             //--- Get coordinates, relative to midPoint :
             Vector3 corners[8];
-            Vector3 hSize = 0.500f * stratData->getCellSize();
+            const Vector3 hSize = 0.500f * stratData->getCellSize();
             for (int i = 0; i < 8; ++i)
             {
                 corners[i].x = i&1 ? hSize.x : -hSize.x;
@@ -363,7 +363,7 @@ namespace Ogre
             }
 
             //--- Get a material
-            String matName = "Ogre/G3D/Debug";
+            const String matName = "Ogre/G3D/Debug";
             MaterialPtr mat = MaterialManager::getSingleton().getByName(matName);
             if (!mat)
             {
@@ -376,7 +376,7 @@ namespace Ogre
             }
 
             ManualObject* mo = 0;
-            bool update = sn->numAttachedObjects() > 0;
+            const bool update = sn->numAttachedObjects() > 0;
             if( update )
             {
                 mo = static_cast<ManualObject*>(sn->getAttachedObject(0));
@@ -388,7 +388,7 @@ namespace Ogre
                 mo->begin(matName, RenderOperation::OT_LINE_STRIP);
             }
 
-            ColourValue vcol = ColourValue::Green;
+            const ColourValue vcol = ColourValue::Green;
             mo->position(corners[0]); mo->colour(vcol); // First Square...
             mo->position(corners[1]); mo->colour(vcol);
             mo->position(corners[3]); mo->colour(vcol);

@@ -78,7 +78,7 @@ namespace Ogre
             ser.readChunkEnd(CHUNK_SECTIONDECLARATION_ID);
             // Scene manager will be loaded
             PagedWorldSection* sec = createSection(0, sectionType, sectionName);
-            bool sectionsOk = sec->load(ser);
+            const bool sectionsOk = sec->load(ser);
             if (!sectionsOk)
                 destroySection(sec);
         }
@@ -188,7 +188,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void PagedWorld::destroySection(const String& name)
     {
-        SectionMap::iterator i = mSections.find(name);
+        const SectionMap::iterator i = mSections.find(name);
         if (i != mSections.end())
         {
             OGRE_DELETE i->second;
@@ -210,7 +210,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     PagedWorldSection* PagedWorld::getSection(const String& name)
     {
-        SectionMap::iterator i = mSections.find(name);
+        const SectionMap::iterator i = mSections.find(name);
         if (i != mSections.end())
             return i->second;
         else
