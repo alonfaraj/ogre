@@ -56,8 +56,8 @@ namespace Ogre {
 
         
         // Work out which segment this is in
-        Real fSeg = t * (mPoints.size() - 1);
-        unsigned int segIdx = (unsigned int)fSeg;
+        const Real fSeg = t * (mPoints.size() - 1);
+        const unsigned int segIdx = (unsigned int)fSeg;
         // Apportion t 
         t = fSeg - segIdx;
 
@@ -91,7 +91,7 @@ namespace Ogre {
 
         // Set up matrix
         // Hermite polynomial
-        static Matrix4 hCoeffs = {
+        static const Matrix4 hCoeffs = {
              2, -2,  1,  1,
             -3,  3, -2, -1,
              0,  0,  1,  0,
@@ -103,7 +103,7 @@ namespace Ogre {
         Real t2, t3;
         t2 = t * t;
         t3 = t2 * t;
-        Vector4 powers(t3, t2, t, 1);
+        const Vector4 powers(t3, t2, t, 1);
 
 
         // Algorithm is ret = powers * hCoeffs * Matrix4(point1, point2, tangent1, tangent2)
@@ -130,7 +130,7 @@ namespace Ogre {
         pt[3][2] = tan2.z;
         pt[3][3] = 1.0f;
 
-        Vector4 ret = powers * hCoeffs * pt;
+        const Vector4 ret = powers * hCoeffs * pt;
 
 
         return Vector3(ret.x, ret.y, ret.z);

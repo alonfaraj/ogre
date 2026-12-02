@@ -176,7 +176,7 @@ namespace Ogre
         rkInverse[2][2] = m[0][0]*m[1][1] -
             m[0][1]*m[1][0];
 
-        Real fDet =
+        const Real fDet =
             m[0][0]*rkInverse[0][0] +
             m[0][1]*rkInverse[1][0]+
             m[0][2]*rkInverse[2][0];
@@ -184,7 +184,7 @@ namespace Ogre
         if ( Math::Abs(fDet) <= fTolerance )
             return false;
 
-        Real fInvDet = 1.0f/fDet;
+        const Real fInvDet = 1.0f/fDet;
         for (size_t iRow = 0; iRow < 3; iRow++)
         {
             for (size_t iCol = 0; iCol < 3; iCol++)
@@ -290,9 +290,9 @@ namespace Ogre
             kA[1][2] += afW[2];
             kA[2][2] += afV[2]*afW[2];
 
-            Real fA = 1.0f+fT2;
-            Real fB = fT2*afV[2];
-            Real fC = 1.0f+fB*afV[2];
+            const Real fA = 1.0f+fT2;
+            const Real fB = fT2*afV[2];
+            const Real fC = 1.0f+fB*afV[2];
 
             if ( bIdentity )
             {
@@ -307,8 +307,8 @@ namespace Ogre
             {
                 for (int iRow = 0; iRow < 3; iRow++)
                 {
-                    Real fTmp0 = kL[iRow][1];
-                    Real fTmp1 = kL[iRow][2];
+                    const Real fTmp0 = kL[iRow][1];
+                    const Real fTmp1 = kL[iRow][2];
                     kL[iRow][1] = fA*fTmp0+fB*fTmp1;
                     kL[iRow][2] = fB*fTmp0+fC*fTmp1;
                 }
@@ -319,14 +319,14 @@ namespace Ogre
     void Matrix3::GolubKahanStep (Matrix3& kA, Matrix3& kL,
         Matrix3& kR)
     {
-        Real fT11 = kA[0][1]*kA[0][1]+kA[1][1]*kA[1][1];
-        Real fT22 = kA[1][2]*kA[1][2]+kA[2][2]*kA[2][2];
-        Real fT12 = kA[1][1]*kA[1][2];
-        Real fTrace = fT11+fT22;
-        Real fDiff = fT11-fT22;
-        Real fDiscr = Math::Sqrt(fDiff*fDiff+4.0f*fT12*fT12);
-        Real fRoot1 = 0.5f*(fTrace+fDiscr);
-        Real fRoot2 = 0.5f*(fTrace-fDiscr);
+        const Real fT11 = kA[0][1]*kA[0][1]+kA[1][1]*kA[1][1];
+        const Real fT22 = kA[1][2]*kA[1][2]+kA[2][2]*kA[2][2];
+        const Real fT12 = kA[1][1]*kA[1][2];
+        const Real fTrace = fT11+fT22;
+        const Real fDiff = fT11-fT22;
+        const Real fDiscr = Math::Sqrt(fDiff*fDiff+4.0f*fT12*fT12);
+        const Real fRoot1 = 0.5f*(fTrace+fDiscr);
+        const Real fRoot2 = 0.5f*(fTrace-fDiscr);
 
         // adjust right
         Real fY = kA[0][0] - (Math::Abs(fRoot1-fT22) <=
@@ -434,7 +434,7 @@ namespace Ogre
         // Compute 'threshold = multiplier*epsilon*|kA|' as the threshold for
         // diagonal entries effectively zero; that is, |d| <= |threshold|
         // implies that d is (effectively) zero. We will use the L2-norm |kA|.
-        Real norm = Math::Sqrt(kA[0][0] * kA[0][0] + kA[0][1] * kA[0][1] +
+        const Real norm = Math::Sqrt(kA[0][0] * kA[0][0] + kA[0][1] * kA[0][1] +
             kA[1][1] * kA[1][1] + kA[1][2] * kA[1][2] + kA[2][2] * kA[2][2]);
         Real const multiplier = (Real)8;
         Real const epsilon = std::numeric_limits<Real>::epsilon();
@@ -455,8 +455,8 @@ namespace Ogre
             Real fSin0, fCos0, fTan0;
             Real fSin1, fCos1, fTan1;
 
-            bool bTest1 = (Math::Abs(kA[0][1]) <= threshold);
-            bool bTest2 = (Math::Abs(kA[1][2]) <= threshold);
+            const bool bTest1 = (Math::Abs(kA[0][1]) <= threshold);
+            const bool bTest2 = (Math::Abs(kA[1][2]) <= threshold);
             if ( bTest1 )
             {
                 if ( bTest2 )
@@ -641,7 +641,7 @@ namespace Ogre
         kD[2] = kR[2][2];
 
         // the shear component
-        Real fInvD0 = 1.0f/kD[0];
+        const Real fInvD0 = 1.0f/kD[0];
         kU[0] = kR[0][1]*fInvD0;
         kU[1] = kR[0][2]*fInvD0;
         kU[2] = kR[1][2]/kD[1];
@@ -656,7 +656,7 @@ namespace Ogre
         // quick out for uniform scale (triple root)
         const Real fOneThird = 1.0/3.0;
         const Real fEpsilon = 1e-06;
-        Real fDiscr = afCoeff[2]*afCoeff[2] - 3.0f*afCoeff[1];
+        const Real fDiscr = afCoeff[2]*afCoeff[2] - 3.0f*afCoeff[1];
         if ( fDiscr <= fEpsilon )
             return -fOneThird*afCoeff[2];
 
@@ -677,14 +677,14 @@ namespace Ogre
         }
 
         // Newton's method to find root
-        Real fTwoC2 = 2.0f*afCoeff[2];
+        const Real fTwoC2 = 2.0f*afCoeff[2];
         for (int i = 0; i < 16; i++)
         {
             fPoly = afCoeff[0]+fX*(afCoeff[1]+fX*(afCoeff[2]+fX));
             if ( Math::Abs(fPoly) <= fEpsilon )
                 return fX;
 
-            Real fDeriv = afCoeff[1]+fX*(fTwoC2+3.0f*fX);
+            const Real fDeriv = afCoeff[1]+fX*(fTwoC2+3.0f*fX);
             fX -= fPoly/fDeriv;
         }
 
@@ -711,7 +711,7 @@ namespace Ogre
             }
         }
 
-        Real fInvPmax = 1.0f/fPmax;
+        const Real fInvPmax = 1.0f/fPmax;
         for (iRow = 0; iRow < 3; iRow++)
         {
             for (iCol = 0; iCol < 3; iCol++)
@@ -727,8 +727,8 @@ namespace Ogre
             kP[1][1]*kP[2][2]-kP[1][2]*kP[2][1];
         afCoeff[2] = -(kP[0][0]+kP[1][1]+kP[2][2]);
 
-        Real fRoot = MaxCubicRoot(afCoeff);
-        Real fNorm = Math::Sqrt(fPmax*fRoot);
+        const Real fRoot = MaxCubicRoot(afCoeff);
+        const Real fNorm = Math::Sqrt(fPmax*fRoot);
         return fNorm;
     }
     //-----------------------------------------------------------------------
@@ -756,8 +756,8 @@ namespace Ogre
         // z^2-1.  We can solve these for axis (x,y,z).  Because the angle is pi,
         // it does not matter which sign you choose on the square roots.
 
-        Real fTrace = m[0][0] + m[1][1] + m[2][2];
-        Real fCos = 0.5f*(fTrace-1.0f);
+        const Real fTrace = m[0][0] + m[1][1] + m[2][2];
+        const Real fCos = 0.5f*(fTrace-1.0f);
         rfRadians = Math::ACos(fCos);  // in [0,PI]
 
         if ( rfRadians > Radian(0.0) )
@@ -831,18 +831,18 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void Matrix3::FromAngleAxis (const Vector3& rkAxis, const Radian& fRadians)
     {
-        Real fCos = Math::Cos(fRadians);
-        Real fSin = Math::Sin(fRadians);
-        Real fOneMinusCos = 1.0f-fCos;
-        Real fX2 = rkAxis.x*rkAxis.x;
-        Real fY2 = rkAxis.y*rkAxis.y;
-        Real fZ2 = rkAxis.z*rkAxis.z;
-        Real fXYM = rkAxis.x*rkAxis.y*fOneMinusCos;
-        Real fXZM = rkAxis.x*rkAxis.z*fOneMinusCos;
-        Real fYZM = rkAxis.y*rkAxis.z*fOneMinusCos;
-        Real fXSin = rkAxis.x*fSin;
-        Real fYSin = rkAxis.y*fSin;
-        Real fZSin = rkAxis.z*fSin;
+        const Real fCos = Math::Cos(fRadians);
+        const Real fSin = Math::Sin(fRadians);
+        const Real fOneMinusCos = 1.0f-fCos;
+        const Real fX2 = rkAxis.x*rkAxis.x;
+        const Real fY2 = rkAxis.y*rkAxis.y;
+        const Real fZ2 = rkAxis.z*rkAxis.z;
+        const Real fXYM = rkAxis.x*rkAxis.y*fOneMinusCos;
+        const Real fXZM = rkAxis.x*rkAxis.z*fOneMinusCos;
+        const Real fYZM = rkAxis.y*rkAxis.z*fOneMinusCos;
+        const Real fXSin = rkAxis.x*fSin;
+        const Real fYSin = rkAxis.y*fSin;
+        const Real fZSin = rkAxis.z*fSin;
 
         m[0][0] = fX2*fOneMinusCos+fCos;
         m[0][1] = fXYM-fZSin;
@@ -873,7 +873,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(m[1][0],m[1][1]);
+                const Radian fRmY = Math::ATan2(m[1][0],m[1][1]);
                 zAngle = Radian(0.0);  // any angle works
                 xAngle = zAngle - fRmY;
                 return false;
@@ -882,7 +882,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(m[1][0],m[1][1]);
+            const Radian fRpY = Math::ATan2(m[1][0],m[1][1]);
             zAngle = Radian(0.0);  // any angle works
             xAngle = fRpY - zAngle;
             return false;
@@ -907,7 +907,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[2][0],m[2][2]);
+                const Radian fRmY = Math::ATan2(-m[2][0],m[2][2]);
                 yAngle = Radian(0.0);  // any angle works
                 xAngle = yAngle - fRmY;
                 return false;
@@ -916,7 +916,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(-m[2][0],m[2][2]);
+            const Radian fRpY = Math::ATan2(-m[2][0],m[2][2]);
             yAngle = Radian(0.0);  // any angle works
             xAngle = fRpY - yAngle;
             return false;
@@ -941,7 +941,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[0][1],m[0][0]);
+                const Radian fRmY = Math::ATan2(-m[0][1],m[0][0]);
                 zAngle = Radian(0.0);  // any angle works
                 yAngle = zAngle - fRmY;
                 return false;
@@ -950,7 +950,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(-m[0][1],m[0][0]);
+            const Radian fRpY = Math::ATan2(-m[0][1],m[0][0]);
             zAngle = Radian(0.0);  // any angle works
             yAngle = fRpY - zAngle;
             return false;
@@ -975,7 +975,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(m[2][1],m[2][2]);
+                const Radian fRmY = Math::ATan2(m[2][1],m[2][2]);
                 xAngle = Radian(0.0);  // any angle works
                 yAngle = xAngle - fRmY;
                 return false;
@@ -984,7 +984,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(m[2][1],m[2][2]);
+            const Radian fRpY = Math::ATan2(m[2][1],m[2][2]);
             xAngle = Radian(0.0);  // any angle works
             yAngle = fRpY - xAngle;
             return false;
@@ -1009,7 +1009,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(m[0][2],m[0][0]);
+                const Radian fRmY = Math::ATan2(m[0][2],m[0][0]);
                 yAngle = Radian(0.0);  // any angle works
                 zAngle = yAngle - fRmY;
                 return false;
@@ -1018,7 +1018,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(m[0][2],m[0][0]);
+            const Radian fRpY = Math::ATan2(m[0][2],m[0][0]);
             yAngle = Radian(0.0);  // any angle works
             zAngle = fRpY - yAngle;
             return false;
@@ -1043,7 +1043,7 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[0][1],m[0][2]);
+                const Radian fRmY = Math::ATan2(-m[0][1],m[0][2]);
                 xAngle = Radian(0.0);  // any angle works
                 zAngle = xAngle - fRmY;
                 return false;
@@ -1052,7 +1052,7 @@ namespace Ogre
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(-m[0][1],m[0][2]);
+            const Radian fRpY = Math::ATan2(-m[0][1],m[0][2]);
             xAngle = Radian(0.0);  // any angle works
             zAngle = fRpY - xAngle;
             return false;
@@ -1065,15 +1065,15 @@ namespace Ogre
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         *this = kXMat*(kYMat*kZMat);
     }
@@ -1084,15 +1084,15 @@ namespace Ogre
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         *this = kXMat*(kZMat*kYMat);
     }
@@ -1103,15 +1103,15 @@ namespace Ogre
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         *this = kYMat*(kXMat*kZMat);
     }
@@ -1122,15 +1122,15 @@ namespace Ogre
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         *this = kYMat*(kZMat*kXMat);
     }
@@ -1141,15 +1141,15 @@ namespace Ogre
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         *this = kZMat*(kXMat*kYMat);
     }
@@ -1160,15 +1160,15 @@ namespace Ogre
 
         fCos = Math::Cos(zAngle);
         fSin = Math::Sin(zAngle);
-        Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
+        const Matrix3 kZMat(fCos,-fSin,0.0,fSin,fCos,0.0,0.0,0.0,1.0);
 
         fCos = Math::Cos(yAngle);
         fSin = Math::Sin(yAngle);
-        Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
+        const Matrix3 kYMat(fCos,0.0,fSin,0.0,1.0,0.0,-fSin,0.0,fCos);
 
         fCos = Math::Cos(xAngle);
         fSin = Math::Sin(xAngle);
-        Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
+        const Matrix3 kXMat(1.0,0.0,0.0,0.0,fCos,-fSin,0.0,fSin,fCos);
 
         *this = kZMat*(kYMat*kXMat);
     }
@@ -1183,22 +1183,22 @@ namespace Ogre
         //     diag, diagonal entries of T
         //     subd, subdiagonal entries of T (T is symmetric)
 
-        Real fA = m[0][0];
+        const Real fA = m[0][0];
         Real fB = m[0][1];
         Real fC = m[0][2];
-        Real fD = m[1][1];
-        Real fE = m[1][2];
-        Real fF = m[2][2];
+        const Real fD = m[1][1];
+        const Real fE = m[1][2];
+        const Real fF = m[2][2];
 
         afDiag[0] = fA;
         afSubDiag[2] = 0.0;
         if ( Math::Abs(fC) >= EPSILON )
         {
-            Real fLength = Math::Sqrt(fB*fB+fC*fC);
-            Real fInvLength = 1.0f/fLength;
+            const Real fLength = Math::Sqrt(fB*fB+fC*fC);
+            const Real fInvLength = 1.0f/fLength;
             fB *= fInvLength;
             fC *= fInvLength;
-            Real fQ = 2.0f*fB*fE+fC*(fF-fD);
+            const Real fQ = 2.0f*fB*fE+fC*(fF-fD);
             afDiag[1] = fD+fC*fQ;
             afDiag[2] = fF-fC*fQ;
             afSubDiag[0] = fLength;
@@ -1245,7 +1245,7 @@ namespace Ogre
                 int i1;
                 for (i1 = i0; i1 <= 1; i1++)
                 {
-                    Real fSum = Math::Abs(afDiag[i1]) +
+                    const Real fSum = Math::Abs(afDiag[i1]) +
                         Math::Abs(afDiag[i1+1]);
                     if ( Math::Abs(afSubDiag[i1]) + fSum == fSum )
                         break;
@@ -1265,7 +1265,7 @@ namespace Ogre
                 for (int i2 = i1-1; i2 >= i0; i2--)
                 {
                     Real fTmp3 = fSin*afSubDiag[i2];
-                    Real fTmp4 = fCos*afSubDiag[i2];
+                    const Real fTmp4 = fCos*afSubDiag[i2];
                     if ( Math::Abs(fTmp3) >= Math::Abs(fTmp0) )
                     {
                         fCos = fTmp0/fTmp3;
@@ -1328,8 +1328,8 @@ namespace Ogre
         }
 
         // make eigenvectors form a right--handed system
-        Vector3 kCross = akEigenvector[1].crossProduct(akEigenvector[2]);
-        Real fDet = akEigenvector[0].dotProduct(kCross);
+        const Vector3 kCross = akEigenvector[1].crossProduct(akEigenvector[2]);
+        const Real fDet = akEigenvector[0].dotProduct(kCross);
         if ( fDet < 0.0 )
         {
             akEigenvector[2][0] = - akEigenvector[2][0];

@@ -55,13 +55,13 @@ namespace Ogre
             double *tptr = coeff[j];
             coeff[j] = coeff[nonzeroIndex];
             coeff[nonzeroIndex] = tptr;
-            double tval = col[j];
+            const double tval = col[j];
             col[j] = col[nonzeroIndex];
             col[nonzeroIndex] = tval;
             nonzeroIndex = j;
 
             // normalize row to have leading coeff of 1 and kill other rows' entries
-            double invelt = 1.0 / coeff[nonzeroIndex][j];
+            const double invelt = 1.0 / coeff[nonzeroIndex][j];
             int k;
             for (k=j; k<n; k++)
                 coeff[nonzeroIndex][k] *= invelt;
@@ -69,7 +69,7 @@ namespace Ogre
             for (i=0; i<n; i++) {
                 if (i==nonzeroIndex || coeff[i][j] == 0.0)
                     continue;
-                double temp = coeff[i][j];
+                const double temp = coeff[i][j];
                 for (k=j; k<n; k++)
                     coeff[i][k] -= temp * coeff[nonzeroIndex][k];
                 col[i] -= temp * col[nonzeroIndex];

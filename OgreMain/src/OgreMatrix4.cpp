@@ -113,22 +113,22 @@ namespace Ogre
         Real v4 = m21 * m33 - m23 * m31;
         Real v5 = m22 * m33 - m23 * m32;
 
-        Real t00 = + (v5 * m11 - v4 * m12 + v3 * m13);
-        Real t10 = - (v5 * m10 - v2 * m12 + v1 * m13);
-        Real t20 = + (v4 * m10 - v2 * m11 + v0 * m13);
-        Real t30 = - (v3 * m10 - v1 * m11 + v0 * m12);
+        const Real t00 = + (v5 * m11 - v4 * m12 + v3 * m13);
+        const Real t10 = - (v5 * m10 - v2 * m12 + v1 * m13);
+        const Real t20 = + (v4 * m10 - v2 * m11 + v0 * m13);
+        const Real t30 = - (v3 * m10 - v1 * m11 + v0 * m12);
 
-        Real invDet = 1 / (t00 * m00 + t10 * m01 + t20 * m02 + t30 * m03);
+        const Real invDet = 1 / (t00 * m00 + t10 * m01 + t20 * m02 + t30 * m03);
 
-        Real d00 = t00 * invDet;
-        Real d10 = t10 * invDet;
-        Real d20 = t20 * invDet;
-        Real d30 = t30 * invDet;
+        const Real d00 = t00 * invDet;
+        const Real d10 = t10 * invDet;
+        const Real d20 = t20 * invDet;
+        const Real d30 = t30 * invDet;
 
-        Real d01 = - (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
-        Real d11 = + (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
-        Real d21 = - (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
-        Real d31 = + (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
+        const Real d01 = - (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
+        const Real d11 = + (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
+        const Real d21 = - (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
+        const Real d31 = + (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
 
         v0 = m10 * m31 - m11 * m30;
         v1 = m10 * m32 - m12 * m30;
@@ -137,10 +137,10 @@ namespace Ogre
         v4 = m11 * m33 - m13 * m31;
         v5 = m12 * m33 - m13 * m32;
 
-        Real d02 = + (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
-        Real d12 = - (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
-        Real d22 = + (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
-        Real d32 = - (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
+        const Real d02 = + (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
+        const Real d12 = - (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
+        const Real d22 = + (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
+        const Real d32 = - (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
 
         v0 = m21 * m10 - m20 * m11;
         v1 = m22 * m10 - m20 * m12;
@@ -149,10 +149,10 @@ namespace Ogre
         v4 = m23 * m11 - m21 * m13;
         v5 = m23 * m12 - m22 * m13;
 
-        Real d03 = - (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
-        Real d13 = + (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
-        Real d23 = - (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
-        Real d33 = + (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
+        const Real d03 = - (v5 * m01 - v4 * m02 + v3 * m03) * invDet;
+        const Real d13 = + (v5 * m00 - v2 * m02 + v1 * m03) * invDet;
+        const Real d23 = - (v4 * m00 - v2 * m01 + v0 * m03) * invDet;
+        const Real d33 = + (v3 * m00 - v1 * m01 + v0 * m02) * invDet;
 
         return Matrix4(
             d00, d01, d02, d03,
@@ -172,29 +172,29 @@ namespace Ogre
 
         Real m00 = m[0][0], m01 = m[0][1], m02 = m[0][2];
 
-        Real invDet = 1 / (m00 * t00 + m01 * t10 + m02 * t20);
+        const Real invDet = 1 / (m00 * t00 + m01 * t10 + m02 * t20);
 
         t00 *= invDet; t10 *= invDet; t20 *= invDet;
 
         m00 *= invDet; m01 *= invDet; m02 *= invDet;
 
-        Real r00 = t00;
-        Real r01 = m02 * m21 - m01 * m22;
-        Real r02 = m01 * m12 - m02 * m11;
+        const Real r00 = t00;
+        const Real r01 = m02 * m21 - m01 * m22;
+        const Real r02 = m01 * m12 - m02 * m11;
 
-        Real r10 = t10;
-        Real r11 = m00 * m22 - m02 * m20;
-        Real r12 = m02 * m10 - m00 * m12;
+        const Real r10 = t10;
+        const Real r11 = m00 * m22 - m02 * m20;
+        const Real r12 = m02 * m10 - m00 * m12;
 
-        Real r20 = t20;
-        Real r21 = m01 * m20 - m00 * m21;
-        Real r22 = m00 * m11 - m01 * m10;
+        const Real r20 = t20;
+        const Real r21 = m01 * m20 - m00 * m21;
+        const Real r22 = m00 * m11 - m01 * m10;
 
         Real m03 = m[0][3], m13 = m[1][3], m23 = m[2][3];
 
-        Real r03 = - (r00 * m03 + r01 * m13 + r02 * m23);
-        Real r13 = - (r10 * m03 + r11 * m13 + r12 * m23);
-        Real r23 = - (r20 * m03 + r21 * m13 + r22 * m23);
+        const Real r03 = - (r00 * m03 + r01 * m13 + r02 * m23);
+        const Real r13 = - (r10 * m03 + r11 * m13 + r12 * m23);
+        const Real r23 = - (r20 * m03 + r21 * m13 + r22 * m23);
 
         return Affine3(
             r00, r01, r02, r03,
@@ -225,8 +225,8 @@ namespace Ogre
     {
         // Invert the parameters
         Vector3 invTranslate = -position;
-        Vector3 invScale(1 / scale.x, 1 / scale.y, 1 / scale.z);
-        Quaternion invRot = orientation.Inverse();
+        const Vector3 invScale(1 / scale.x, 1 / scale.y, 1 / scale.z);
+        const Quaternion invRot = orientation.Inverse();
 
         // Because we're inverting, order is translation, rotation, scale
         // So make translation relative to scale & rotation

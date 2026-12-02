@@ -103,7 +103,7 @@ namespace Ogre
     float Math::TanTable (float fValue)
     {
         // Convert range to index values, wrap if required
-        int idx = int(fValue * mTrigTableFactor) % mTrigTableSize;
+        const int idx = int(fValue * mTrigTableFactor) % mTrigTableSize;
         return mTanTable[idx];
     }
     //-----------------------------------------------------------------------
@@ -300,7 +300,7 @@ namespace Ogre
         // derive side
         // NB we don't pass directly since that would require Plane::Side in 
         // interface, which results in recursive includes since Math is so fundamental
-        Plane::Side outside = normalIsOutside ? Plane::POSITIVE_SIDE : Plane::NEGATIVE_SIDE;
+        const Plane::Side outside = normalIsOutside ? Plane::POSITIVE_SIDE : Plane::NEGATIVE_SIDE;
         for (auto& plane : planes)
         {
             // is origin outside?
@@ -308,7 +308,7 @@ namespace Ogre
             {
                 allInside = false;
                 // Test single plane
-                std::pair<bool, Real> planeRes = 
+                const std::pair<bool, Real> planeRes = 
                     ray.intersects(plane);
                 if (planeRes.first)
                 {
@@ -326,7 +326,7 @@ namespace Ogre
             }
             else
             {
-                std::pair<bool, Real> planeRes = 
+                const std::pair<bool, Real> planeRes = 
                     ray.intersects(plane);
                 if (planeRes.first)
                 {
@@ -572,30 +572,30 @@ namespace Ogre
                                            const Vector3& c, bool positiveSide, bool negativeSide)
     {
         const Real EPSILON = 1e-6f;
-        Vector3 E1 = b - a;
-        Vector3 E2 = c - a;
-        Vector3 P = ray.getDirection().crossProduct(E2);
-        Real det = E1.dotProduct(P);
+        const Vector3 E1 = b - a;
+        const Vector3 E2 = c - a;
+        const Vector3 P = ray.getDirection().crossProduct(E2);
+        const Real det = E1.dotProduct(P);
 
         // if determinant is near zero, ray lies in plane of triangle
         if((!positiveSide || det <= EPSILON) && (!negativeSide || det >= -EPSILON))
             return {false, (Real)0};
-        Real inv_det = 1.0f / det;
+        const Real inv_det = 1.0f / det;
 
         // calculate u parameter and test bounds
-        Vector3 T = ray.getOrigin() - a;
-        Real u = T.dotProduct(P) * inv_det;
+        const Vector3 T = ray.getOrigin() - a;
+        const Real u = T.dotProduct(P) * inv_det;
         if(u < 0.0f || u > 1.0f)
             return {false, (Real)0};
 
         // calculate v parameter and test bounds
-        Vector3 Q = T.crossProduct(E1);
-        Real v = ray.getDirection().dotProduct(Q) * inv_det;
+        const Vector3 Q = T.crossProduct(E1);
+        const Real v = ray.getDirection().dotProduct(Q) * inv_det;
         if (v < 0.0f || u + v > 1.0f)
             return {false, (Real)0};
 
         // calculate t, ray intersects triangle
-        Real t = E2.dotProduct(Q) * inv_det;
+        const Real t = E2.dotProduct(Q) * inv_det;
         if (t < 0.0f)
             return {false, (Real)0};
 
@@ -609,7 +609,7 @@ namespace Ogre
 
         // Use splitting planes
         const Vector3& center = sphere.getCenter();
-        Real radius = sphere.getRadius();
+        const Real radius = sphere.getRadius();
         const Vector3& min = box.getMinimum();
         const Vector3& max = box.getMaximum();
 
@@ -638,19 +638,19 @@ namespace Ogre
     {
         //side0 is the vector along one side of the triangle of vertices passed in, 
         //and side1 is the vector along another side. Taking the cross product of these returns the normal.
-        Vector3 side0 = position1 - position2;
-        Vector3 side1 = position3 - position1;
+        const Vector3 side0 = position1 - position2;
+        const Vector3 side1 = position3 - position1;
         //Calculate face normal
         Vector3 normal = side1.crossProduct(side0);
         normal.normalise();
         //Now we use a formula to calculate the tangent. 
-        Real deltaV0 = v1 - v2;
-        Real deltaV1 = v3 - v1;
+        const Real deltaV0 = v1 - v2;
+        const Real deltaV1 = v3 - v1;
         Vector3 tangent = deltaV1 * side0 - deltaV0 * side1;
         tangent.normalise();
         //Calculate binormal
-        Real deltaU0 = u1 - u2;
-        Real deltaU1 = u3 - u1;
+        const Real deltaU0 = u1 - u2;
+        const Real deltaU1 = u3 - u1;
         Vector3 binormal = deltaU1 * side0 - deltaU0 * side1;
         binormal.normalise();
         //Now, we take the cross product of the tangents to get a vector which 
@@ -659,7 +659,7 @@ namespace Ogre
         //then we need to reverse the s and t tangents. 
         //This is because the triangle has been mirrored when going from tangent space to object space.
         //reverse tangents if necessary
-        Vector3 tangentCross = tangent.crossProduct(binormal);
+        const Vector3 tangentCross = tangent.crossProduct(binormal);
         if (tangentCross.dotProduct(normal) < 0.0f)
         {
             tangent = -tangent;
@@ -680,9 +680,9 @@ namespace Ogre
     //-----------------------------------------------------------------------
     Real Math::gaussianDistribution(Real x, Real offset, Real scale)
     {
-        Real nom = Math::Exp(
+        const Real nom = Math::Exp(
             -Math::Sqr(x - offset) / (2 * Math::Sqr(scale)));
-        Real denom = scale * Math::Sqrt(2 * Math::PI);
+        const Real denom = scale * Math::Sqrt(2 * Math::PI);
 
         return nom / denom;
 
@@ -696,8 +696,8 @@ namespace Ogre
         orientation.ToRotationMatrix(rot);
 
         // Make the translation relative to new axes
-        Matrix3 rotT = rot.Transpose();
-        Vector3 trans = -rotT * position;
+        const Matrix3 rotT = rot.Transpose();
+        const Vector3 trans = -rotT * position;
 
         // Make final matrix
         Affine3 viewMatrix = Affine3::IDENTITY;
@@ -723,15 +723,15 @@ namespace Ogre
         // Doesn't optimise manually except division operator, so the
         // code more self-explaining.
 
-        Real inv_w = 1 / (right - left);
-        Real inv_h = 1 / (top - bottom);
-        Real inv_d = 1 / (zFar - zNear);
+        const Real inv_w = 1 / (right - left);
+        const Real inv_h = 1 / (top - bottom);
+        const Real inv_d = 1 / (zFar - zNear);
 
         // Calc matrix elements
-        Real A = 2 * zNear * inv_w;
-        Real B = 2 * zNear * inv_h;
-        Real C = (right + left) * inv_w;
-        Real D = (top + bottom) * inv_h;
+        const Real A = 2 * zNear * inv_w;
+        const Real B = 2 * zNear * inv_h;
+        const Real C = (right + left) * inv_w;
+        const Real D = (top + bottom) * inv_h;
         Real q, qn;
 
         if (zFar == 0)

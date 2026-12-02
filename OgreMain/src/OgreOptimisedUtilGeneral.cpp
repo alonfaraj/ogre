@@ -143,7 +143,7 @@ namespace Ogre {
                 // Blend by multiplying source by blend matrix and scaling by weight
                 // Add to accumulator
                 // NB weights must be normalised!!
-                Real weight = pBlendWeight[blendIdx];
+                const Real weight = pBlendWeight[blendIdx];
                 if (weight)
                 {
                     // Blend position, use 3x4 matrix
@@ -241,9 +241,9 @@ namespace Ogre {
         size_t numVertices,
         bool morphNormals)
     {
-        size_t src1Skip = pos1VSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
-        size_t src2Skip = pos2VSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
-        size_t dstSkip = dstVSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
+        const size_t src1Skip = pos1VSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
+        const size_t src2Skip = pos2VSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
+        const size_t dstSkip = dstVSize/sizeof(float) - 3 - (morphNormals ? 3 : 0);
         
         Vector3f nlerpNormal;
         for (size_t i = 0; i < numVertices; ++i)
@@ -294,13 +294,13 @@ namespace Ogre {
             size_t offset;
 
             offset = t.vertIndex[0] * 3;
-            Vector3 v1(positions[offset+0], positions[offset+1], positions[offset+2]);
+            const Vector3 v1(positions[offset+0], positions[offset+1], positions[offset+2]);
 
             offset = t.vertIndex[1] * 3;
-            Vector3 v2(positions[offset+0], positions[offset+1], positions[offset+2]);
+            const Vector3 v2(positions[offset+0], positions[offset+1], positions[offset+2]);
 
             offset = t.vertIndex[2] * 3;
-            Vector3 v3(positions[offset+0], positions[offset+1], positions[offset+2]);
+            const Vector3 v3(positions[offset+0], positions[offset+1], positions[offset+2]);
 
             *faceNormals++ = Math::calculateFaceNormalWithoutNormalize(v1, v2, v3);
         }

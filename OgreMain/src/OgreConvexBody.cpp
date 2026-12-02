@@ -416,7 +416,7 @@ namespace Ogre
                 {
                     edgeMap.erase(it);
                     // increment itStart before deletion (iterator invalidation)
-                    Polygon::EdgeMap::iterator delistart = itStart++;
+                    const Polygon::EdgeMap::iterator delistart = itStart++;
                     edgeMap.erase(delistart);
                     erased = true;
 
@@ -434,7 +434,7 @@ namespace Ogre
         // to form a ccw polygon)
         while ( !edgeMap.empty() )
         {
-            Polygon::EdgeMap::iterator mapIt = edgeMap.begin();
+            const Polygon::EdgeMap::iterator mapIt = edgeMap.begin();
 
             // build polygon it.first, it.second, point
             Polygon *p = allocatePolygon();
@@ -476,7 +476,7 @@ namespace Ogre
     bool ConvexBody::hasClosedHull( void ) const
     {
         // if this map is returned empty, the body is closed
-        Polygon::EdgeMap edgeMap = getSingleEdges();
+        const Polygon::EdgeMap edgeMap = getSingleEdges();
 
         return edgeMap.empty();
     }
@@ -935,7 +935,7 @@ namespace Ogre
             // check if polygons lie inside or outside (or on the plane)
             // for each vertex check where it is situated in regard to the plane
             // three possibilities appear:
-            Plane::Side clipSide = keepNegative ? Plane::POSITIVE_SIDE : Plane::NEGATIVE_SIDE;
+            const Plane::Side clipSide = keepNegative ? Plane::POSITIVE_SIDE : Plane::NEGATIVE_SIDE;
             // - side is clipSide: vertex will be clipped
             // - side is !clipSide: vertex will be untouched
             // - side is NOSIDE:   vertex will be untouched
@@ -954,7 +954,7 @@ namespace Ogre
             for ( size_t iVertex = 0; iVertex < vertexCount; ++iVertex )
             {
                 // determine the next vertex
-                size_t iNextVertex = ( iVertex + 1 ) % vertexCount;
+                const size_t iNextVertex = ( iVertex + 1 ) % vertexCount;
 
                 const Vector3& vCurrent = p.getVertex( iVertex );
                 const Vector3& vNext    = p.getVertex( iNextVertex );
@@ -978,14 +978,14 @@ namespace Ogre
                     // intersect from the outside vertex towards the inside one
                     Vector3 vDirection = vCurrent - vNext;
                     vDirection.normalise();
-                    Ray ray( vNext, vDirection );
-                    std::pair< bool, Real > intersect = ray.intersects( pl );
+                    const Ray ray( vNext, vDirection );
+                    const std::pair< bool, Real > intersect = ray.intersects( pl );
 
                     // store intersection
                     if ( intersect.first )
                     {
                         // convert distance to vector
-                        Vector3 vIntersect = ray.getPoint( intersect.second );  
+                        const Vector3 vIntersect = ray.getPoint( intersect.second );  
 
                         // store intersection
                         pNew->insertVertex( vIntersect );
@@ -1004,14 +1004,14 @@ namespace Ogre
                     // intersect from the outside vertex towards the inside one
                     Vector3 vDirection = vNext - vCurrent;
                     vDirection.normalise();
-                    Ray ray( vCurrent, vDirection );
-                    std::pair< bool, Real > intersect = ray.intersects( pl );
+                    const Ray ray( vCurrent, vDirection );
+                    const std::pair< bool, Real > intersect = ray.intersects( pl );
 
                     // store intersection
                     if ( intersect.first )
                     {
                         // convert distance to vector
-                        Vector3 vIntersect = ray.getPoint( intersect.second );
+                        const Vector3 vIntersect = ray.getPoint( intersect.second );
 
                         // store intersection
                         pNew->insertVertex( vIntersect );
@@ -1078,11 +1078,11 @@ namespace Ogre
             // Each point is twice in the list because of the fact that we have a convex body
             // with convex polygons. All we have to do is order the edges (an even-odd pair)
             // in a ccw order. The plane normal shows us the direction.
-            Polygon::EdgeMap::iterator it = intersectionEdges.begin();
+            const Polygon::EdgeMap::iterator it = intersectionEdges.begin();
 
             // check the cross product of the first two edges
-            Vector3 vFirst  = it->first;
-            Vector3 vSecond = it->second;
+            const Vector3 vFirst  = it->first;
+            const Vector3 vSecond = it->second;
 
             // remove inserted edge
             intersectionEdges.erase( it );
@@ -1094,8 +1094,8 @@ namespace Ogre
             {
                 // detect the orientation
                 // the polygon must have the same normal direction as the plane and then n
-                Vector3 vCross = ( vFirst - vSecond ).crossProduct( vNext - vSecond );
-                bool frontside = ( pl.normal ).directionEquals( vCross, Degree( 1 ) );
+                const Vector3 vCross = ( vFirst - vSecond ).crossProduct( vNext - vSecond );
+                const bool frontside = ( pl.normal ).directionEquals( vCross, Degree( 1 ) );
 
                 // first inserted vertex
                 Vector3 firstVertex;

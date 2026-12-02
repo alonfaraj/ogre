@@ -107,12 +107,12 @@ namespace Ogre
                 mVData->vertexBufferBinding->getBindings();
             for (const auto & i : bindmap)
             {
-                HardwareVertexBufferSharedPtr srcbuf = i.second;
+                const HardwareVertexBufferSharedPtr srcbuf = i.second;
                 // Derive vertex count from buffer not vertex data, in case using
                 // the vertexStart option in vertex data
-                size_t newVertexCount = srcbuf->getNumVertices() + vertexSplits.size();
+                const size_t newVertexCount = srcbuf->getNumVertices() + vertexSplits.size();
                 // Create new buffer & bind
-                HardwareVertexBufferSharedPtr newBuf = 
+                const HardwareVertexBufferSharedPtr newBuf = 
                     HardwareBufferManager::getSingleton().createVertexBuffer(
                     srcbuf->getVertexSize(), newVertexCount, srcbuf->getUsage(), 
                     srcbuf->hasShadowBuffer());
@@ -122,7 +122,7 @@ namespace Ogre
                 newBuf->copyData(*(srcbuf.get()), 0, 0, srcbuf->getNumVertices() * srcbuf->getVertexSize(), true);
 
                 // Split vertices, read / write from new buffer
-                HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_NORMAL);
+                const HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_NORMAL);
                 char* pBase = static_cast<char*>(newBufLock.pData);
                 for (auto & vertexSplit : vertexSplits)
                 {
@@ -145,19 +145,19 @@ namespace Ogre
                 for (auto idata : mIDataList)
                 {
                     // check index size
-                    HardwareIndexBufferSharedPtr srcbuf = idata->indexBuffer;
+                    const HardwareIndexBufferSharedPtr srcbuf = idata->indexBuffer;
                     if (srcbuf->getType() == HardwareIndexBuffer::IT_16BIT)
                     {
-                        size_t indexCount = srcbuf->getNumIndexes();
+                        const size_t indexCount = srcbuf->getNumIndexes();
 
                         // convert index buffer to 32bit.
-                        HardwareIndexBufferSharedPtr newBuf =
+                        const HardwareIndexBufferSharedPtr newBuf =
                             HardwareBufferManager::getSingleton().createIndexBuffer(
                             HardwareIndexBuffer::IT_32BIT, indexCount,
                             srcbuf->getUsage(), srcbuf->hasShadowBuffer());
 
-                        HardwareBufferLockGuard srcBufLock(srcbuf, HardwareBuffer::HBL_NORMAL);
-                        HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_NORMAL);
+                        const HardwareBufferLockGuard srcBufLock(srcbuf, HardwareBuffer::HBL_NORMAL);
+                        const HardwareBufferLockGuard newBufLock(newBuf, HardwareBuffer::HBL_NORMAL);
                         uint16* pSrcBase = static_cast<uint16*>(srcBufLock.pData);
                         uint32* pBase = static_cast<uint32*>(newBufLock.pData);
 
@@ -185,7 +185,7 @@ namespace Ogre
             IndexData* idata = mIDataList[i];
             // Now do index data
             // no new buffer required, same size but some triangles remapped
-            HardwareBufferLockGuard indexLock(idata->indexBuffer, HardwareBuffer::HBL_NORMAL);
+            const HardwareBufferLockGuard indexLock(idata->indexBuffer, HardwareBuffer::HBL_NORMAL);
             if (idata->indexBuffer->getType() == HardwareIndexBuffer::IT_32BIT)
             {
                 remapIndexes(static_cast<uint32*>(indexLock.pData), i, res);
@@ -252,19 +252,19 @@ namespace Ogre
         for (size_t i = 0; i < mIDataList.size(); ++i)
         {
             IndexData* i_in = mIDataList[i];
-            RenderOperation::OperationType opType = mOpTypes[i];
+            const RenderOperation::OperationType opType = mOpTypes[i];
 
             // Read data from buffers
-            HardwareIndexBufferSharedPtr ibuf = i_in->indexBuffer;
-            HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_READ_ONLY);
+            const HardwareIndexBufferSharedPtr ibuf = i_in->indexBuffer;
+            const HardwareBufferLockGuard ibufLock(ibuf, HardwareBuffer::HBL_READ_ONLY);
             uint16 *p16 = static_cast<uint16*>(ibufLock.pData) + i_in->indexStart;
             uint32 *p32 = static_cast<uint32*>(ibufLock.pData) + i_in->indexStart;
-            bool isIT32 = ibuf->getType() == HardwareIndexBuffer::IT_32BIT;
+            const bool isIT32 = ibuf->getType() == HardwareIndexBuffer::IT_32BIT;
 
             // current triangle
             size_t vertInd[3] = { 0, 0, 0 };
             // loop through all faces to calculate the tangents and normals
-            size_t faceCount = opType == RenderOperation::OT_TRIANGLE_LIST ? 
+            const size_t faceCount = opType == RenderOperation::OT_TRIANGLE_LIST ? 
                 i_in->indexCount / 3 : i_in->indexCount - 2;
             for (size_t f = 0; f < faceCount; ++f)
             {
@@ -337,7 +337,7 @@ namespace Ogre
         Result& result)
     {
         // Calculate parity for this triangle
-        int faceParity = calculateParity(faceTsU, faceTsV, faceNorm);
+        const int faceParity = calculateParity(faceTsU, faceTsV, faceNorm);
         // Now add these to each vertex referenced by the face
         for (int v = 0; v < 3; ++v)
         {
@@ -345,7 +345,7 @@ namespace Ogre
 
             // We want to re-weight these by the angle the face makes with the vertex
             // in order to obtain tessellation-independent results
-            Real angleWeight = calculateAngleWeight(localVertInd[v], 
+            const Real angleWeight = calculateAngleWeight(localVertInd[v], 
                 localVertInd[(v+1)%3], localVertInd[(v+2)%3]);
 
 
@@ -405,7 +405,7 @@ namespace Ogre
                 if (!newVertex && !splitVertex)
                 {
                     // If more than 90 degrees, split
-                    Vector3 uvCurrent = vertex->tangent + vertex->binormal;
+                    const Vector3 uvCurrent = vertex->tangent + vertex->binormal;
 
                     // project down to the plane (plane normal = face normal)
                     Vector3 vRotHalf = uvCurrent - faceNorm;
@@ -420,8 +420,8 @@ namespace Ogre
 
             if (splitVertex)
             {
-                size_t newVertexIndex = mVertexArray.size();
-                VertexSplit splitInfo(localVertInd[v], newVertexIndex);
+                const size_t newVertexIndex = mVertexArray.size();
+                const VertexSplit splitInfo(localVertInd[v], newVertexIndex);
                 result.vertexSplits.push_back(splitInfo);
                 // re-point opposite parity
                 if (splitBecauseOfParity)
@@ -442,7 +442,7 @@ namespace Ogre
             else if (reusedOppositeParity)
             {
                 // didn't split again, but we do need to record the re-used remapping
-                VertexSplit splitInfo(localVertInd[v], reusedOppositeParity);
+                const VertexSplit splitInfo(localVertInd[v], reusedOppositeParity);
                 result.indexesRemapped.push_back(IndexRemap(indexSet, faceIndex, splitInfo));
 
             }
@@ -473,17 +473,17 @@ namespace Ogre
         const VertexInfo& v0 = mVertexArray[vertInd[0]];
         const VertexInfo& v1 = mVertexArray[vertInd[1]];
         const VertexInfo& v2 = mVertexArray[vertInd[2]];
-        Vector2 deltaUV1 = v1.uv - v0.uv;
-        Vector2 deltaUV2 = v2.uv - v0.uv;
-        Vector3 deltaPos1 = v1.pos - v0.pos;
-        Vector3 deltaPos2 = v2.pos - v0.pos;
+        const Vector2 deltaUV1 = v1.uv - v0.uv;
+        const Vector2 deltaUV2 = v2.uv - v0.uv;
+        const Vector3 deltaPos1 = v1.pos - v0.pos;
+        const Vector3 deltaPos2 = v2.pos - v0.pos;
 
         // face normal
         tsN = deltaPos1.crossProduct(deltaPos2);
         tsN.normalise();
 
 
-        Real uvarea = deltaUV1.crossProduct(deltaUV2) * 0.5f;
+        const Real uvarea = deltaUV1.crossProduct(deltaUV2) * 0.5f;
         if (Math::RealEqual(uvarea, 0.0f))
         {
             // no tangent, null uv area
@@ -493,10 +493,10 @@ namespace Ogre
         {
 
             // Normalise by uvarea
-            Real a = deltaUV2.y / uvarea;
-            Real b = -deltaUV1.y / uvarea;
-            Real c = -deltaUV2.x / uvarea;
-            Real d = deltaUV1.x / uvarea;
+            const Real a = deltaUV2.y / uvarea;
+            const Real b = -deltaUV1.y / uvarea;
+            const Real c = -deltaUV2.x / uvarea;
+            const Real d = deltaUV1.x / uvarea;
 
             tsU = (deltaPos1 * a) + (deltaPos2 * b);
             tsU.normalise();
@@ -504,7 +504,7 @@ namespace Ogre
             tsV = (deltaPos1 * c) + (deltaPos2 * d);
             tsV.normalise();
 
-            Real abs_uvarea = Math::Abs(uvarea);
+            const Real abs_uvarea = Math::Abs(uvarea);
             tsU *= abs_uvarea;
             tsV *= abs_uvarea;
 
@@ -521,8 +521,8 @@ namespace Ogre
         const VertexInfo& v1 = mVertexArray[vidx1];
         const VertexInfo& v2 = mVertexArray[vidx2];
 
-        Vector3 diff0 = v1.pos - v0.pos;
-        Vector3 diff1 = v2.pos - v1.pos;
+        const Vector3 diff0 = v1.pos - v0.pos;
+        const Vector3 diff1 = v2.pos - v1.pos;
 
         // Weight is just the angle - larger == better
         return diff0.angleBetween(diff1).valueRadians();
@@ -653,7 +653,7 @@ namespace Ogre
         VertexBufferBinding *vBind = mVData->vertexBufferBinding ;
 
         const VertexElement *tangentsElem = vDecl->findElementBySemantic(targetSemantic, index);
-        VertexElementType tangentsType = mStoreParityInW ? VET_FLOAT4 : VET_FLOAT3;
+        const VertexElementType tangentsType = mStoreParityInW ? VET_FLOAT4 : VET_FLOAT3;
 
         OgreAssert(!tangentsElem || tangentsElem->getType() == tangentsType,
                    "Target semantic set already exists but is not of the right size, therefore cannot contain "
@@ -710,8 +710,8 @@ namespace Ogre
 
         auto pDest = static_cast<uint8*>(
             targetBuffer->lock(pSrc ? HardwareBuffer::HBL_DISCARD : HardwareBuffer::HBL_WRITE_ONLY));
-        size_t origVertSize = origBuffer->getVertexSize();
-        size_t newVertSize = targetBuffer->getVertexSize();
+        const size_t origVertSize = origBuffer->getVertexSize();
+        const size_t newVertSize = targetBuffer->getVertexSize();
         for (size_t v = 0; v < origBuffer->getNumVertices(); ++v)
         {
             if (pSrc)
@@ -723,7 +723,7 @@ namespace Ogre
             // Write in the tangent
             float* pTangent;
             tangentsElem->baseVertexPointerToElement(pDest, &pTangent);
-            VertexInfo& vertInfo = mVertexArray[v];
+            const VertexInfo& vertInfo = mVertexArray[v];
             *pTangent++ = vertInfo.tangent.x;
             *pTangent++ = vertInfo.tangent.y;
             *pTangent++ = vertInfo.tangent.z;

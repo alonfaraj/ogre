@@ -54,8 +54,8 @@ namespace Ogre {
     Quaternion RotationalSpline::interpolate(Real t, bool useShortestPath)
     {
         // Work out which segment this is in
-        Real fSeg = t * (mPoints.size() - 1);
-        unsigned int segIdx = (unsigned int)fSeg;
+        const Real fSeg = t * (mPoints.size() - 1);
+        const unsigned int segIdx = (unsigned int)fSeg;
         // Apportion t 
         t = fSeg - segIdx;
 
@@ -89,10 +89,10 @@ namespace Ogre {
 
         // Real interpolation
         // Use squad using tangents we've already set up
-        Quaternion &p = mPoints[fromIndex];
-        Quaternion &q = mPoints[fromIndex+1];
-        Quaternion &a = mTangents[fromIndex];
-        Quaternion &b = mTangents[fromIndex+1];
+        const Quaternion &p = mPoints[fromIndex];
+        const Quaternion &q = mPoints[fromIndex+1];
+        const Quaternion &a = mTangents[fromIndex];
+        const Quaternion &b = mTangents[fromIndex+1];
 
         // NB interpolate to nearest rotation
         return Quaternion::Squad(t, p, a, b, q, useShortestPath);
@@ -135,7 +135,7 @@ namespace Ogre {
         Quaternion invp, part1, part2, preExp;
         for(i = 0; i < numPoints; ++i)
         {
-            Quaternion &p = mPoints[i];
+            const Quaternion &p = mPoints[i];
             invp = p.Inverse();
 
             if (i ==0)

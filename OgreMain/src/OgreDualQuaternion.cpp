@@ -72,7 +72,7 @@ namespace Ogre {
         z = q.z;
         
         // dual part:
-        Real half = 0.5;
+        const Real half = 0.5;
         dw = -half *  (trans.x * x + trans.y * y + trans.z * z ); 
         dx =  half *  (trans.x * w + trans.y * z - trans.z * y ); 
         dy =  half * (-trans.x * z + trans.y * w + trans.z * x ); 
@@ -90,7 +90,7 @@ namespace Ogre {
         q.z = z;
 
         // translation vector:
-        Real doub = 2.0;
+        const Real doub = 2.0;
         translation.x = doub * (-dw*x + dx*w - dy*z + dz*y);
         translation.y = doub * (-dw*y + dx*z + dy*w - dz*x);
         translation.z = doub * (-dw*z - dx*y + dy*x + dz*w);
@@ -114,7 +114,7 @@ namespace Ogre {
         Quaternion rot;
         toRotationTranslation(rot, pos);
 
-        Vector3 scale = Vector3::UNIT_SCALE;
+        const Vector3 scale = Vector3::UNIT_SCALE;
         kTrans.makeTransform(pos, scale, rot);
     }
 }

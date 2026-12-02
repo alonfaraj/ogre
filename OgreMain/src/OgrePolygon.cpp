@@ -157,7 +157,7 @@ namespace Ogre
     {
         OgreAssert( edgeMap != NULL, "EdgeMap ptr is NULL" );
 
-        size_t vertexCount = getVertexCount();
+        const size_t vertexCount = getVertexCount();
 
         for ( size_t i = 0; i < vertexCount; ++i )
         {
@@ -231,17 +231,17 @@ namespace Ogre
     {
         // sum the angles 
         Real anglesum = 0;
-        size_t n = getVertexCount();
+        const size_t n = getVertexCount();
         for (size_t i = 0; i < n; i++) 
         {
             const Vector3& p1 = getVertex(i);
             const Vector3& p2 = getVertex((i + 1) % n);
 
-            Vector3 v1 = p1 - point;
-            Vector3 v2 = p2 - point;
+            const Vector3 v1 = p1 - point;
+            const Vector3 v2 = p2 - point;
 
-            Real len1 = v1.length();
-            Real len2 = v2.length();
+            const Real len1 = v1.length();
+            const Real len2 = v2.length();
 
             if (Math::RealEqual(len1 * len2, 0.0f, 1e-4f))
             {
@@ -250,7 +250,7 @@ namespace Ogre
             }
             else
             {
-                Real costheta = v1.dotProduct(v2) / (len1 * len2);
+                const Real costheta = v1.dotProduct(v2) / (len1 * len2);
                 anglesum += std::acos(costheta);
             }
         }

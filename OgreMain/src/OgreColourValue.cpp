@@ -291,10 +291,10 @@ namespace {
             // wrap around, and allow mathematical errors
             hueDomain = 0.0f;
         }
-        unsigned short domain = (unsigned short)hueDomain;
-        float f1 = brightness * (1 - saturation);
-        float f2 = brightness * (1 - saturation * (hueDomain - domain));
-        float f3 = brightness * (1 - saturation * (1 - (hueDomain - domain)));
+        const unsigned short domain = (unsigned short)hueDomain;
+        const float f1 = brightness * (1 - saturation);
+        const float f2 = brightness * (1 - saturation * (hueDomain - domain));
+        const float f3 = brightness * (1 - saturation * (1 - (hueDomain - domain)));
 
         switch (domain)
         {
@@ -342,9 +342,9 @@ namespace {
     void ColourValue::getHSB(float& hue, float& saturation, float& brightness) const
     {
 
-        float vMin = std::min(r, std::min(g, b));
-        float vMax = std::max(r, std::max(g, b));
-        float delta = vMax - vMin;
+        const float vMin = std::min(r, std::min(g, b));
+        const float vMax = std::max(r, std::max(g, b));
+        const float delta = vMax - vMin;
 
         brightness = vMax;
 
@@ -359,9 +359,9 @@ namespace {
             // a colour
             saturation = delta / vMax;
 
-            float deltaR = (((vMax - r) / 6.0f) + (delta / 2.0f)) / delta;
-            float deltaG = (((vMax - g) / 6.0f) + (delta / 2.0f)) / delta;
-            float deltaB = (((vMax - b) / 6.0f) + (delta / 2.0f)) / delta;
+            const float deltaR = (((vMax - r) / 6.0f) + (delta / 2.0f)) / delta;
+            const float deltaG = (((vMax - g) / 6.0f) + (delta / 2.0f)) / delta;
+            const float deltaB = (((vMax - b) / 6.0f) + (delta / 2.0f)) / delta;
 
             if (Math::RealEqual(r, vMax))
                 hue = deltaB - deltaG;

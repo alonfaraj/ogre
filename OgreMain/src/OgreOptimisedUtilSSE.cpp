@@ -417,7 +417,7 @@ namespace Ogre {
             s2 = _mm_load_ps1(pSrcPos + 2);
 
             // Transform by collapsed matrix
-            __m128 accumPos = __MM_DOT4x3_PS(m02, m03, m00, m01, s0, s1, s2);   // z 0 x y
+            const __m128 accumPos = __MM_DOT4x3_PS(m02, m03, m00, m01, s0, s1, s2);   // z 0 x y
 
             // Store blended position, no aligned requirement
             _mm_storeh_pi((__m64*)pDestPos, accumPos);
@@ -954,13 +954,13 @@ namespace Ogre {
                 {
                     // Position and normal are sharing with packed buffer
 
-                    size_t srcPosAlign = (size_t)pSrcPos & 15;
+                    const size_t srcPosAlign = (size_t)pSrcPos & 15;
                     assert((srcPosAlign & 3) == 0);
 
                     // Blend unaligned vertices with general SIMD routine
                     if (srcPosAlign == 8)   // Because 8 bytes alignment shift per-vertex
                     {
-                        size_t count = srcPosAlign / 8;
+                        const size_t count = srcPosAlign / 8;
                         numVertices -= count;
                         softwareVertexSkinning_SSE_General(
                             pSrcPos, pDestPos,
@@ -982,7 +982,7 @@ namespace Ogre {
                     }
 
                     // Blend vertices, four vertices per-iteration
-                    size_t numIterations = numVertices / 4;
+                    const size_t numIterations = numVertices / 4;
                     softwareVertexSkinning_SSE_PosNorm_Shared_Packed(
                         pSrcPos, pDestPos,
                         pBlendWeight, pBlendIndex,
@@ -1008,13 +1008,13 @@ namespace Ogre {
                 {
                     // Position and normal are separate buffers, and all of them are packed
 
-                    size_t srcPosAlign = (size_t)pSrcPos & 15;
+                    const size_t srcPosAlign = (size_t)pSrcPos & 15;
                     assert((srcPosAlign & 3) == 0);
 
                     // Blend unaligned vertices with general SIMD routine
                     if (srcPosAlign)
                     {
-                        size_t count = srcPosAlign / 4;
+                        const size_t count = srcPosAlign / 4;
                         numVertices -= count;
                         softwareVertexSkinning_SSE_General(
                             pSrcPos, pDestPos,
@@ -1036,7 +1036,7 @@ namespace Ogre {
                     }
 
                     // Blend vertices, four vertices per-iteration
-                    size_t numIterations = numVertices / 4;
+                    const size_t numIterations = numVertices / 4;
                     softwareVertexSkinning_SSE_PosNorm_Separated_Packed(
                         pSrcPos, pDestPos,
                         pSrcNorm, pDestNorm,
@@ -1071,13 +1071,13 @@ namespace Ogre {
                 {
                     // All buffers are packed
 
-                    size_t srcPosAlign = (size_t)pSrcPos & 15;
+                    const size_t srcPosAlign = (size_t)pSrcPos & 15;
                     assert((srcPosAlign & 3) == 0);
 
                     // Blend unaligned vertices with general SIMD routine
                     if (srcPosAlign)
                     {
-                        size_t count = srcPosAlign / 4;
+                        const size_t count = srcPosAlign / 4;
                         numVertices -= count;
                         softwareVertexSkinning_SSE_General(
                             pSrcPos, pDestPos,
@@ -1097,7 +1097,7 @@ namespace Ogre {
                     }
 
                     // Blend vertices, four vertices per-iteration
-                    size_t numIterations = numVertices / 4;
+                    const size_t numIterations = numVertices / 4;
                     softwareVertexSkinning_SSE_PosOnly_Packed(
                         pSrcPos, pDestPos,
                         pBlendWeight, pBlendIndex,
@@ -1156,7 +1156,7 @@ namespace Ogre {
         __m128 src01, src02, src11, src12, src21, src22;
         __m128 dst0, dst1, dst2;
 
-        __m128 t4 = _mm_load_ps1(&t);
+        const __m128 t4 = _mm_load_ps1(&t);
 
 
         // If we're morphing normals, we have twice the number of floats to process
@@ -1164,9 +1164,9 @@ namespace Ogre {
         // normalise just the normals later; we'll just lerp in the first pass
         // We can't normalise as we go because normals & positions are only 3 floats
         // each so are not aligned for SSE, we'd mix the data up
-        size_t normalsMultiplier = morphNormals ? 2 : 1;
-        size_t numIterations = (numVertices*normalsMultiplier) / 4;
-        size_t numVerticesRemainder = (numVertices*normalsMultiplier) & 3;
+        const size_t normalsMultiplier = morphNormals ? 2 : 1;
+        const size_t numIterations = (numVertices*normalsMultiplier) / 4;
+        const size_t numVerticesRemainder = (numVertices*normalsMultiplier) & 3;
         
         // Save for later
         float *pStartDst = pDst;
@@ -1390,17 +1390,17 @@ namespace Ogre {
         assert(_isAlignedForSSE(pDstMat));
 
         // Load base matrix, unaligned
-        __m128 m0 = _mm_loadu_ps(baseMatrix[0]);
-        __m128 m1 = _mm_loadu_ps(baseMatrix[1]);
-        __m128 m2 = _mm_loadu_ps(baseMatrix[2]);
-        __m128 m3 = _mm_loadu_ps(baseMatrix[3]);        // m3 should be equal to (0, 0, 0, 1)
+        const __m128 m0 = _mm_loadu_ps(baseMatrix[0]);
+        const __m128 m1 = _mm_loadu_ps(baseMatrix[1]);
+        const __m128 m2 = _mm_loadu_ps(baseMatrix[2]);
+        const __m128 m3 = _mm_loadu_ps(baseMatrix[3]);        // m3 should be equal to (0, 0, 0, 1)
 
         for (size_t i = 0; i < numMatrices; ++i)
         {
             // Load source matrix, aligned
-            __m128 s0 = __MM_LOAD_PS((*pSrcMat)[0]);
-            __m128 s1 = __MM_LOAD_PS((*pSrcMat)[1]);
-            __m128 s2 = __MM_LOAD_PS((*pSrcMat)[2]);
+            const __m128 s0 = __MM_LOAD_PS((*pSrcMat)[0]);
+            const __m128 s1 = __MM_LOAD_PS((*pSrcMat)[1]);
+            const __m128 s2 = __MM_LOAD_PS((*pSrcMat)[2]);
 
             ++pSrcMat;
 
@@ -1452,7 +1452,7 @@ namespace Ogre {
             0x80000000, 0x80000000, 0x80000000, 0x80000000,
         };
 
-        size_t numIterations = numTriangles / 4;
+        const size_t numIterations = numTriangles / 4;
         numTriangles &= 3;
 
         // Four triangles per-iteration
@@ -1506,14 +1506,14 @@ namespace Ogre {
             // Calculate triangle face normals
 
             // a = v1 - v0
-            __m128 ax = _mm_sub_ps(x1, x0);
-            __m128 ay = _mm_sub_ps(y1, y0);
-            __m128 az = _mm_sub_ps(z1, z0);
+            const __m128 ax = _mm_sub_ps(x1, x0);
+            const __m128 ay = _mm_sub_ps(y1, y0);
+            const __m128 az = _mm_sub_ps(z1, z0);
 
             // b = v2 - v0
-            __m128 bx = _mm_sub_ps(x2, x0);
-            __m128 by = _mm_sub_ps(y2, y0);
-            __m128 bz = _mm_sub_ps(z2, z0);
+            const __m128 bx = _mm_sub_ps(x2, x0);
+            const __m128 by = _mm_sub_ps(y2, y0);
+            const __m128 bz = _mm_sub_ps(z2, z0);
 
             // n = a cross b
             __m128 nx = _mm_sub_ps(_mm_mul_ps(ay, bz), _mm_mul_ps(az, by));
@@ -1542,17 +1542,17 @@ namespace Ogre {
         for (size_t j = 0; j < numTriangles; ++j)
         {
             // Load vertices of the triangle
-            __m128 v0 = __LOAD_VECTOR3(positions + triangles->vertIndex[0] * 3);
-            __m128 v1 = __LOAD_VECTOR3(positions + triangles->vertIndex[1] * 3);
-            __m128 v2 = __LOAD_VECTOR3(positions + triangles->vertIndex[2] * 3);
+            const __m128 v0 = __LOAD_VECTOR3(positions + triangles->vertIndex[0] * 3);
+            const __m128 v1 = __LOAD_VECTOR3(positions + triangles->vertIndex[1] * 3);
+            const __m128 v2 = __LOAD_VECTOR3(positions + triangles->vertIndex[2] * 3);
             ++triangles;
 
             // Calculate face normal
 
             __m128 t0, t1;
 
-            __m128 a = _mm_sub_ps(v1, v0);                      // ax 0 ay az
-            __m128 b = _mm_sub_ps(v2, v0);                      // bx 0 by bz
+            const __m128 a = _mm_sub_ps(v1, v0);                      // ax 0 ay az
+            const __m128 b = _mm_sub_ps(v2, v0);                      // bx 0 by bz
             t0 = _mm_shuffle_ps(a, a, _MM_SHUFFLE(2,0,1,3));    // az 0 ax ay
             t1 = _mm_shuffle_ps(b, b, _MM_SHUFFLE(2,0,1,3));    // bz 0 bx by
             t0 = _mm_mul_ps(t0, b);                             // az*bx 0 ax*by ay*bz
@@ -1560,7 +1560,7 @@ namespace Ogre {
 
             __m128 n = _mm_sub_ps(t0, t1);                      // ny 0  nz nx
 
-            __m128 d = _mm_mul_ps(                              // dy 0  dz dx
+            const __m128 d = _mm_mul_ps(                              // dy 0  dz dx
                 _mm_shuffle_ps(v0, v0, _MM_SHUFFLE(0,3,1,2)), n);
 
             n = _mm_sub_ps(_mm_sub_ps(_mm_sub_ps(               // nx ny nz -(dx+dy+dz)
@@ -1602,12 +1602,12 @@ namespace Ogre {
         int bitmask;
 
         // Load light vector, unaligned
-        __m128 lp = _mm_loadu_ps(&lightPos.x);
+        const __m128 lp = _mm_loadu_ps(&lightPos.x);
 
         // Perload zero to register for compare dot product values
-        __m128 zero = _mm_setzero_ps();
+        const __m128 zero = _mm_setzero_ps();
 
-        size_t numIterations = numFaces / 4;
+        const size_t numIterations = numFaces / 4;
         numFaces &= 3;
 
         // Four faces per-iteration
@@ -1740,7 +1740,7 @@ namespace Ogre {
             // Directional light, extrusion is along light direction
 
             // Load light vector, unaligned
-            __m128 lp = _mm_loadu_ps(&lightPos.x);
+            const __m128 lp = _mm_loadu_ps(&lightPos.x);
 
             // Calculate extrusion direction, note that we use inverted direction here
             // for eliminate an extra negative instruction, we'll compensate for that
@@ -1749,17 +1749,17 @@ namespace Ogre {
             tmp = _mm_add_ss(_mm_add_ss(tmp, _mm_shuffle_ps(tmp, tmp, 1)), _mm_movehl_ps(tmp, tmp));
             // Looks like VC7.1 generate a bit inefficient code for 'rsqrtss', so use 'rsqrtps' instead
             tmp = _mm_mul_ss(_mm_rsqrt_ps(tmp), _mm_load_ss(&extrudeDist));
-            __m128 dir = _mm_mul_ps(lp, __MM_SELECT(tmp, 0));               // X Y Z -
+            const __m128 dir = _mm_mul_ps(lp, __MM_SELECT(tmp, 0));               // X Y Z -
 
             // Prepare extrude direction for extruding 4 vertices parallelly
-            __m128 dir0 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(0,2,1,0));   // X Y Z X
-            __m128 dir1 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(1,0,2,1));   // Y Z X Y
-            __m128 dir2 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(2,1,0,2));   // Z X Y Z
+            const __m128 dir0 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(0,2,1,0));   // X Y Z X
+            const __m128 dir1 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(1,0,2,1));   // Y Z X Y
+            const __m128 dir2 = _mm_shuffle_ps(dir, dir, _MM_SHUFFLE(2,1,0,2));   // Z X Y Z
 
             __m128 s0, s1, s2;
             __m128 d0, d1, d2;
 
-            size_t numIterations = numVertices / 4;
+            const size_t numIterations = numVertices / 4;
             numVertices &= 3;
 
             // Extruding 4 vertices per-iteration
@@ -1846,12 +1846,12 @@ namespace Ogre {
             // Point light, will calculate extrusion direction for every vertex
 
             // Load light vector, unaligned
-            __m128 lp = _mm_loadu_ps(&lightPos.x);
+            const __m128 lp = _mm_loadu_ps(&lightPos.x);
 
             // Load extrude distance
-            __m128 extrudeDist4 = _mm_load_ps1(&extrudeDist);
+            const __m128 extrudeDist4 = _mm_load_ps1(&extrudeDist);
 
-            size_t numIterations = numVertices / 4;
+            const size_t numIterations = numVertices / 4;
             numVertices &= 3;
 
             // Extruding 4 vertices per-iteration
@@ -1897,7 +1897,7 @@ namespace Ogre {
             for (size_t j = 0; j  < numVertices; ++j)
             {
                 // Load source position
-                __m128 src = _mm_loadh_pi(_mm_load_ss(pSrcPos + 0), (const __m64*)(pSrcPos + 1)); // x 0 y z
+                const __m128 src = _mm_loadh_pi(_mm_load_ss(pSrcPos + 0), (const __m64*)(pSrcPos + 1)); // x 0 y z
                 pSrcPos += 3;
 
                 // Calculate unnormalised extrusion direction
@@ -1911,7 +1911,7 @@ namespace Ogre {
                 dir = _mm_mul_ps(dir, __MM_SELECT(tmp, 0));
 
                 // Calculate extruded position
-                __m128 dst = _mm_add_ps(dir, src);
+                const __m128 dst = _mm_add_ps(dir, src);
 
                 // Store extruded position
                 _mm_store_ss(pDestPos + 0, dst);

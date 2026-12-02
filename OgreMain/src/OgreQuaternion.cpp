@@ -46,7 +46,7 @@ namespace Ogre {
         // Algorithm in Ken Shoemake's article in 1987 SIGGRAPH course notes
         // article "Quaternion Calculus and Fast Animation".
 
-        Real fTrace = kRot[0][0]+kRot[1][1]+kRot[2][2];
+        const Real fTrace = kRot[0][0]+kRot[1][1]+kRot[2][2];
         Real fRoot;
 
         if ( fTrace > 0.0 )
@@ -62,14 +62,14 @@ namespace Ogre {
         else
         {
             // |w| <= 1/2
-            static size_t s_iNext[3] = { 1, 2, 0 };
+            static const size_t s_iNext[3] = { 1, 2, 0 };
             size_t i = 0;
             if ( kRot[1][1] > kRot[0][0] )
                 i = 1;
             if ( kRot[2][2] > kRot[i][i] )
                 i = 2;
-            size_t j = s_iNext[i];
-            size_t k = s_iNext[j];
+            const size_t j = s_iNext[i];
+            const size_t k = s_iNext[j];
 
             fRoot = Math::Sqrt(kRot[i][i]-kRot[j][j]-kRot[k][k] + 1.0f);
             Real* apkQuat[3] = { &x, &y, &z };
@@ -83,18 +83,18 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Quaternion::ToRotationMatrix (Matrix3& kRot) const
     {
-        Real fTx  = x+x;
-        Real fTy  = y+y;
-        Real fTz  = z+z;
-        Real fTwx = fTx*w;
-        Real fTwy = fTy*w;
-        Real fTwz = fTz*w;
-        Real fTxx = fTx*x;
-        Real fTxy = fTy*x;
-        Real fTxz = fTz*x;
-        Real fTyy = fTy*y;
-        Real fTyz = fTz*y;
-        Real fTzz = fTz*z;
+        const Real fTx  = x+x;
+        const Real fTy  = y+y;
+        const Real fTz  = z+z;
+        const Real fTwx = fTx*w;
+        const Real fTwy = fTy*w;
+        const Real fTwz = fTz*w;
+        const Real fTxx = fTx*x;
+        const Real fTxy = fTy*x;
+        const Real fTxz = fTz*x;
+        const Real fTyy = fTy*y;
+        const Real fTyz = fTz*y;
+        const Real fTzz = fTz*z;
 
         kRot[0][0] = 1.0f-(fTyy+fTzz);
         kRot[0][1] = fTxy-fTwz;
@@ -115,8 +115,8 @@ namespace Ogre {
         // The quaternion representing the rotation is
         //   q = cos(A/2)+sin(A/2)*(x*i+y*j+z*k)
 
-        Radian fHalfAngle ( 0.5*rfAngle );
-        Real fSin = Math::Sin(fHalfAngle);
+        const Radian fHalfAngle ( 0.5*rfAngle );
+        const Real fSin = Math::Sin(fHalfAngle);
         w = Math::Cos(fHalfAngle);
         x = fSin*rkAxis.x;
         y = fSin*rkAxis.y;
@@ -128,11 +128,11 @@ namespace Ogre {
         // The quaternion representing the rotation is
         //   q = cos(A/2)+sin(A/2)*(x*i+y*j+z*k)
 
-        Real fSqrLength = x*x+y*y+z*z;
+        const Real fSqrLength = x*x+y*y+z*z;
         if ( fSqrLength > 0.0 )
         {
             rfAngle = 2.0*Math::ACos(w);
-            Real fInvLength = Math::InvSqrt(fSqrLength);
+            const Real fInvLength = Math::InvSqrt(fSqrLength);
             rkAxis.x = x*fInvLength;
             rkAxis.y = y*fInvLength;
             rkAxis.z = z*fInvLength;
@@ -185,44 +185,44 @@ namespace Ogre {
     Vector3 Quaternion::xAxis(void) const
     {
         //Real fTx  = 2.0*x;
-        Real fTy  = 2.0f*y;
-        Real fTz  = 2.0f*z;
-        Real fTwy = fTy*w;
-        Real fTwz = fTz*w;
-        Real fTxy = fTy*x;
-        Real fTxz = fTz*x;
-        Real fTyy = fTy*y;
-        Real fTzz = fTz*z;
+        const Real fTy  = 2.0f*y;
+        const Real fTz  = 2.0f*z;
+        const Real fTwy = fTy*w;
+        const Real fTwz = fTz*w;
+        const Real fTxy = fTy*x;
+        const Real fTxz = fTz*x;
+        const Real fTyy = fTy*y;
+        const Real fTzz = fTz*z;
 
         return Vector3(1.0f-(fTyy+fTzz), fTxy+fTwz, fTxz-fTwy);
     }
     //-----------------------------------------------------------------------
     Vector3 Quaternion::yAxis(void) const
     {
-        Real fTx  = 2.0f*x;
-        Real fTy  = 2.0f*y;
-        Real fTz  = 2.0f*z;
-        Real fTwx = fTx*w;
-        Real fTwz = fTz*w;
-        Real fTxx = fTx*x;
-        Real fTxy = fTy*x;
-        Real fTyz = fTz*y;
-        Real fTzz = fTz*z;
+        const Real fTx  = 2.0f*x;
+        const Real fTy  = 2.0f*y;
+        const Real fTz  = 2.0f*z;
+        const Real fTwx = fTx*w;
+        const Real fTwz = fTz*w;
+        const Real fTxx = fTx*x;
+        const Real fTxy = fTy*x;
+        const Real fTyz = fTz*y;
+        const Real fTzz = fTz*z;
 
         return Vector3(fTxy-fTwz, 1.0f-(fTxx+fTzz), fTyz+fTwx);
     }
     //-----------------------------------------------------------------------
     Vector3 Quaternion::zAxis(void) const
     {
-        Real fTx  = 2.0f*x;
-        Real fTy  = 2.0f*y;
-        Real fTz  = 2.0f*z;
-        Real fTwx = fTx*w;
-        Real fTwy = fTy*w;
-        Real fTxx = fTx*x;
-        Real fTxz = fTz*x;
-        Real fTyy = fTy*y;
-        Real fTyz = fTz*y;
+        const Real fTx  = 2.0f*x;
+        const Real fTy  = 2.0f*y;
+        const Real fTz  = 2.0f*z;
+        const Real fTwx = fTx*w;
+        const Real fTwy = fTy*w;
+        const Real fTxx = fTx*x;
+        const Real fTxz = fTz*x;
+        const Real fTyy = fTy*y;
+        const Real fTyz = fTz*y;
 
         return Vector3(fTxz+fTwy, fTyz-fTwx, 1.0f-(fTxx+fTyy));
     }
@@ -273,10 +273,10 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Quaternion Quaternion::Inverse () const
     {
-        Real fNorm = w*w+x*x+y*y+z*z;
+        const Real fNorm = w*w+x*x+y*y+z*z;
         if ( fNorm > 0.0 )
         {
-            Real fInvNorm = 1.0f/fNorm;
+            const Real fInvNorm = 1.0f/fNorm;
             return Quaternion(w*fInvNorm,-x*fInvNorm,-y*fInvNorm,-z*fInvNorm);
         }
         else
@@ -298,16 +298,16 @@ namespace Ogre {
         // exp(q) = e^w(cos(A)+sin(A)*(x*i+y*j+z*k)).  If sin(A) is near zero,
         // use exp(q) = e^w(cos(A)+(x*i+y*j+z*k)) since sin(A)/A has limit 1.
 
-        Radian fAngle ( Math::Sqrt(x*x+y*y+z*z) );
-        Real fSin = Math::Sin(fAngle);
-		Real fExpW = Math::Exp(w);
+        const Radian fAngle ( Math::Sqrt(x*x+y*y+z*z) );
+        const Real fSin = Math::Sin(fAngle);
+		const Real fExpW = Math::Exp(w);
 
         Quaternion kResult;
         kResult.w = fExpW*Math::Cos(fAngle);
 
         if ( Math::Abs(fAngle.valueRadians()) >= msEpsilon )
         {
-            Real fCoeff = fExpW*(fSin/(fAngle.valueRadians()));
+            const Real fCoeff = fExpW*(fSin/(fAngle.valueRadians()));
             kResult.x = fCoeff*x;
             kResult.y = fCoeff*y;
             kResult.z = fCoeff*z;
@@ -335,13 +335,13 @@ namespace Ogre {
         {
             // According to Neil Dantam, atan2 has the best stability.
             // http://www.neil.dantam.name/note/dantam-quaternion.pdf
-            Real fNormV = Math::Sqrt(x*x + y*y + z*z);
-            Radian fAngle ( Math::ATan2(fNormV, w) );
+            const Real fNormV = Math::Sqrt(x*x + y*y + z*z);
+            const Radian fAngle ( Math::ATan2(fNormV, w) );
 
-            Real fSin = Math::Sin(fAngle);
+            const Real fSin = Math::Sin(fAngle);
             if ( Math::Abs(fSin) >= msEpsilon )
             {
-                Real fCoeff = fAngle.valueRadians()/fSin;
+                const Real fCoeff = fAngle.valueRadians()/fSin;
                 kResult.x = fCoeff*x;
                 kResult.y = fCoeff*y;
                 kResult.z = fCoeff*z;
@@ -360,7 +360,7 @@ namespace Ogre {
     {
 		// nVidia SDK implementation
 		Vector3 uv, uuv;
-		Vector3 qvec(x, y, z);
+		const Vector3 qvec(x, y, z);
 		uv = qvec.crossProduct(v);
 		uuv = qvec.crossProduct(uv);
 		uv *= (2.0f * w);
@@ -390,11 +390,11 @@ namespace Ogre {
         if (Math::Abs(fCos) < 1 - msEpsilon)
         {
             // Standard case (slerp)
-            Real fSin = Math::Sqrt(1 - Math::Sqr(fCos));
-            Radian fAngle = Math::ATan2(fSin, fCos);
-            Real fInvSin = 1.0f / fSin;
-            Real fCoeff0 = Math::Sin((1.0f - fT) * fAngle) * fInvSin;
-            Real fCoeff1 = Math::Sin(fT * fAngle) * fInvSin;
+            const Real fSin = Math::Sqrt(1 - Math::Sqr(fCos));
+            const Radian fAngle = Math::ATan2(fSin, fCos);
+            const Real fInvSin = 1.0f / fSin;
+            const Real fCoeff0 = Math::Sin((1.0f - fT) * fAngle) * fInvSin;
+            const Real fCoeff1 = Math::Sin(fT * fAngle) * fInvSin;
             return fCoeff0 * rkP + fCoeff1 * rkT;
         }
         else
@@ -415,17 +415,17 @@ namespace Ogre {
     Quaternion Quaternion::SlerpExtraSpins (Real fT,
         const Quaternion& rkP, const Quaternion& rkQ, int iExtraSpins)
     {
-        Real fCos = rkP.Dot(rkQ);
-        Radian fAngle ( Math::ACos(fCos) );
+        const Real fCos = rkP.Dot(rkQ);
+        const Radian fAngle ( Math::ACos(fCos) );
 
         if ( Math::Abs(fAngle.valueRadians()) < msEpsilon )
             return rkP;
 
-        Real fSin = Math::Sin(fAngle);
-        Radian fPhase ( Math::PI*iExtraSpins*fT );
-        Real fInvSin = 1.0f/fSin;
-        Real fCoeff0 = Math::Sin((1.0f-fT)*fAngle - fPhase)*fInvSin;
-        Real fCoeff1 = Math::Sin(fT*fAngle + fPhase)*fInvSin;
+        const Real fSin = Math::Sin(fAngle);
+        const Radian fPhase ( Math::PI*iExtraSpins*fT );
+        const Real fInvSin = 1.0f/fSin;
+        const Real fCoeff0 = Math::Sin((1.0f-fT)*fAngle - fPhase)*fInvSin;
+        const Real fCoeff1 = Math::Sin(fT*fAngle + fPhase)*fInvSin;
         return fCoeff0*rkP + fCoeff1*rkQ;
     }
     //-----------------------------------------------------------------------
@@ -435,12 +435,12 @@ namespace Ogre {
     {
         // assert:  q0, q1, q2 are unit quaternions
 
-        Quaternion kQ0inv = rkQ0.UnitInverse();
-        Quaternion kQ1inv = rkQ1.UnitInverse();
-        Quaternion rkP0 = kQ0inv*rkQ1;
-        Quaternion rkP1 = kQ1inv*rkQ2;
-        Quaternion kArg = 0.25*(rkP0.Log()-rkP1.Log());
-        Quaternion kMinusArg = -kArg;
+        const Quaternion kQ0inv = rkQ0.UnitInverse();
+        const Quaternion kQ1inv = rkQ1.UnitInverse();
+        const Quaternion rkP0 = kQ0inv*rkQ1;
+        const Quaternion rkP1 = kQ1inv*rkQ2;
+        const Quaternion kArg = 0.25*(rkP0.Log()-rkP1.Log());
+        const Quaternion kMinusArg = -kArg;
 
         rkA = rkQ1*kArg.Exp();
         rkB = rkQ1*kMinusArg.Exp();
@@ -450,9 +450,9 @@ namespace Ogre {
         const Quaternion& rkP, const Quaternion& rkA,
         const Quaternion& rkB, const Quaternion& rkQ, bool shortestPath)
     {
-        Real fSlerpT = 2.0f*fT*(1.0f-fT);
-        Quaternion kSlerpP = Slerp(fT, rkP, rkQ, shortestPath);
-        Quaternion kSlerpQ = Slerp(fT, rkA, rkB);
+        const Real fSlerpT = 2.0f*fT*(1.0f-fT);
+        const Quaternion kSlerpP = Slerp(fT, rkP, rkQ, shortestPath);
+        const Quaternion kSlerpQ = Slerp(fT, rkA, rkB);
         return Slerp(fSlerpT, kSlerpP ,kSlerpQ);
     }
     //-----------------------------------------------------------------------
@@ -463,12 +463,12 @@ namespace Ogre {
 			// roll = atan2(localx.y, localx.x)
 			// pick parts of xAxis() implementation that we need
 //			Real fTx  = 2.0*x;
-			Real fTy  = 2.0f*y;
-			Real fTz  = 2.0f*z;
-			Real fTwz = fTz*w;
-			Real fTxy = fTy*x;
-			Real fTyy = fTy*y;
-			Real fTzz = fTz*z;
+			const Real fTy  = 2.0f*y;
+			const Real fTz  = 2.0f*z;
+			const Real fTwz = fTz*w;
+			const Real fTxy = fTy*x;
+			const Real fTyy = fTy*y;
+			const Real fTzz = fTz*z;
 
 			// Vector3(1.0-(fTyy+fTzz), fTxy+fTwz, fTxz-fTwy);
 
@@ -487,13 +487,13 @@ namespace Ogre {
 		{
 			// pitch = atan2(localy.z, localy.y)
 			// pick parts of yAxis() implementation that we need
-			Real fTx  = 2.0f*x;
+			const Real fTx  = 2.0f*x;
 //			Real fTy  = 2.0f*y;
-			Real fTz  = 2.0f*z;
-			Real fTwx = fTx*w;
-			Real fTxx = fTx*x;
-			Real fTyz = fTz*y;
-			Real fTzz = fTz*z;
+			const Real fTz  = 2.0f*z;
+			const Real fTwx = fTx*w;
+			const Real fTxx = fTx*x;
+			const Real fTyz = fTz*y;
+			const Real fTzz = fTz*z;
 
 			// Vector3(fTxy-fTwz, 1.0-(fTxx+fTzz), fTyz+fTwx);
 			return Radian(Math::ATan2(fTyz+fTwx, 1.0f-(fTxx+fTzz)));
@@ -511,13 +511,13 @@ namespace Ogre {
 		{
 			// yaw = atan2(localz.x, localz.z)
 			// pick parts of zAxis() implementation that we need
-			Real fTx  = 2.0f*x;
-			Real fTy  = 2.0f*y;
-			Real fTz  = 2.0f*z;
-			Real fTwy = fTy*w;
-			Real fTxx = fTx*x;
-			Real fTxz = fTz*x;
-			Real fTyy = fTy*y;
+			const Real fTx  = 2.0f*x;
+			const Real fTy  = 2.0f*y;
+			const Real fTz  = 2.0f*z;
+			const Real fTwy = fTy*w;
+			const Real fTxx = fTx*x;
+			const Real fTxz = fTz*x;
+			const Real fTyy = fTy*y;
 
 			// Vector3(fTxz+fTwy, fTyz-fTwx, 1.0-(fTxx+fTyy));
 
@@ -535,7 +535,7 @@ namespace Ogre {
         const Quaternion& rkQ, bool shortestPath)
     {
 		Quaternion result;
-        Real fCos = rkP.Dot(rkQ);
+        const Real fCos = rkP.Dot(rkQ);
 		if (fCos < 0.0f && shortestPath)
 		{
 			result = rkP + fT * ((-rkQ) - rkP);
