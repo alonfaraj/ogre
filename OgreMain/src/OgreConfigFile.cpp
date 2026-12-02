@@ -64,7 +64,7 @@ namespace Ogre {
     void ConfigFile::loadFromResourceSystem(const String& filename, 
         const String& resourceGroup, const String& separators, bool trimWhitespace)
     {
-        DataStreamPtr stream = 
+        const DataStreamPtr stream = 
             ResourceGroupManager::getSingleton().openResource(filename, resourceGroup);
         load(stream, separators, trimWhitespace);
     }
@@ -98,12 +98,12 @@ namespace Ogre {
                 else
                 {
                     /* Find the first separator character and split the string there */
-                    Ogre::String::size_type separator_pos = line.find_first_of(separators, 0);
+                    const Ogre::String::size_type separator_pos = line.find_first_of(separators, 0);
                     if (separator_pos != Ogre::String::npos)
                     {
                         optName = line.substr(0, separator_pos);
                         /* Find the first non-separator character following the name */
-                        Ogre::String::size_type nonseparator_pos = line.find_first_not_of(separators, separator_pos);
+                        const Ogre::String::size_type nonseparator_pos = line.find_first_not_of(separators, separator_pos);
                         /* ... and extract the value */
                         /* Make sure we don't crash on an empty setting (it might be a valid value) */
                         optVal = (nonseparator_pos == Ogre::String::npos) ? "" : line.substr(nonseparator_pos);
@@ -122,14 +122,14 @@ namespace Ogre {
     String ConfigFile::getSetting(const String& key, const String& section, const String& defaultValue) const
     {
         
-        SettingsBySection_::const_iterator seci = mSettings.find(section);
+        const SettingsBySection_::const_iterator seci = mSettings.find(section);
         if (seci == mSettings.end())
         {
             return defaultValue;
         }
         else
         {
-            SettingsMultiMap::const_iterator i = seci->second.lower_bound(key);
+            const SettingsMultiMap::const_iterator i = seci->second.lower_bound(key);
             if (i == seci->second.end() || i->first != key)
             {
                 return defaultValue;
@@ -146,7 +146,7 @@ namespace Ogre {
     {
         StringVector ret;
 
-        SettingsBySection_::const_iterator seci = mSettings.find(section);
+        const SettingsBySection_::const_iterator seci = mSettings.find(section);
         if (seci == mSettings.end())
             return ret;
 
@@ -159,7 +159,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     ConfigFile::SettingsIterator ConfigFile::getSettingsIterator(const String& section)
     {
-        SettingsBySection_::iterator seci = mSettings.find(section);
+        const SettingsBySection_::iterator seci = mSettings.find(section);
         if (seci == mSettings.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, 
@@ -172,7 +172,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     const ConfigFile::SettingsMultiMap& ConfigFile::getSettings(const String& section) const
     {
-        SettingsBySection_::const_iterator seci = mSettings.find(section);
+        const SettingsBySection_::const_iterator seci = mSettings.find(section);
         if (seci == mSettings.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, 

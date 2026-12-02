@@ -47,13 +47,13 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Archive* ArchiveManager::load( const String& filename, const String& archiveType, bool readOnly)
     {
-        ArchiveMap::iterator i = mArchives.find(filename);
+        const ArchiveMap::iterator i = mArchives.find(filename);
         Archive* pArch = 0;
 
         if (i == mArchives.end())
         {
             // Search factories
-            ArchiveFactoryMap::iterator it = mArchFactories.find(archiveType);
+            const ArchiveFactoryMap::iterator it = mArchFactories.find(archiveType);
             if (it == mArchFactories.end())
             {
                 // Factory not found
@@ -82,13 +82,13 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ArchiveManager::unload(const String& filename)
     {
-        ArchiveMap::iterator i = mArchives.find(filename);
+        const ArchiveMap::iterator i = mArchives.find(filename);
 
         if (i != mArchives.end())
         {
             i->second->unload();
             // Find factory to destroy. An archive factory created this file, it should still be there!
-            ArchiveFactoryMap::iterator fit = mArchFactories.find(i->second->getType());
+            const ArchiveFactoryMap::iterator fit = mArchFactories.find(i->second->getType());
             assert( fit != mArchFactories.end() && "Cannot find an ArchiveFactory "
                     "to deal with archive this type" );
             fit->second->destroyInstance(i->second);
@@ -113,7 +113,7 @@ namespace Ogre {
             // Unload
             a.second->unload();
             // Find factory to destroy. An archive factory created this file, it should still be there!
-            ArchiveFactoryMap::iterator fit = mArchFactories.find(a.second->getType());
+            const ArchiveFactoryMap::iterator fit = mArchFactories.find(a.second->getType());
             assert( fit != mArchFactories.end() && "Cannot find an ArchiveFactory "
                     "to deal with archive this type" );
             fit->second->destroyInstance(a.second);

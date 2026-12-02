@@ -387,7 +387,7 @@ namespace Ogre {
             return false;
         }
 
-        String err = rs->validateConfigOptions();
+        const String err = rs->validateConfigOptions();
         if (err.length() > 0)
             return false;
 
@@ -680,7 +680,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Root::populateFrameEvent(FrameEventTimeType type, FrameEvent& evtToUpdate)
     {
-        unsigned long now = mTimer->getMilliseconds();
+        const unsigned long now = mTimer->getMilliseconds();
         evtToUpdate.timeSinceLastEvent = calculateEventTime(now, FETT_ANY);
         evtToUpdate.timeSinceLastFrame = calculateEventTime(now, type);
     }
@@ -697,7 +697,7 @@ namespace Ogre {
             return 0;
 
         // Times up to mFrameSmoothingTime seconds old should be kept
-        unsigned long discardThreshold =
+        const unsigned long discardThreshold =
             static_cast<unsigned long>(mFrameSmoothingTime * 1000.0f);
 
         // Find the oldest time to keep
@@ -1025,7 +1025,7 @@ namespace Ogre {
     void Root::uninstallPlugin(Plugin* plugin)
     {
         LogManager::getSingleton().logMessage("Uninstalling plugin: " + plugin->getName());
-        PluginInstanceList::iterator i =
+        const PluginInstanceList::iterator i =
             std::find(mPlugins.begin(), mPlugins.end(), plugin);
         if (i != mPlugins.end())
         {
@@ -1119,7 +1119,7 @@ namespace Ogre {
         // update all targets but don't swap buffers
         mActiveRenderer->_updateAllRenderTargets(false);
         // give client app opportunity to use queued GPU time
-        bool ret = _fireFrameRenderingQueued();
+        const bool ret = _fireFrameRenderingQueued();
         // block for final swap
         mActiveRenderer->_swapAllRenderTargetBuffers();
 
@@ -1137,7 +1137,7 @@ namespace Ogre {
         // update all targets but don't swap buffers
         mActiveRenderer->_updateAllRenderTargets(false);
         // give client app opportunity to use queued GPU time
-        bool ret = _fireFrameRenderingQueued(evt);
+        const bool ret = _fireFrameRenderingQueued(evt);
         // block for final swap
         mActiveRenderer->_swapAllRenderTargetBuffers();
 
@@ -1160,7 +1160,7 @@ namespace Ogre {
     void Root::addMovableObjectFactory(MovableObjectFactory* fact,
         bool overrideExisting)
     {
-        MovableObjectFactoryMap::iterator facti = mMovableObjectFactoryMap.find(
+        const MovableObjectFactoryMap::iterator facti = mMovableObjectFactoryMap.find(
             fact->getType());
         if (!overrideExisting && facti != mMovableObjectFactoryMap.end())
         {
@@ -1198,7 +1198,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     MovableObjectFactory* Root::getMovableObjectFactory(const String& typeName)
     {
-        MovableObjectFactoryMap::iterator i =
+        const MovableObjectFactoryMap::iterator i =
             mMovableObjectFactoryMap.find(typeName);
         if (i == mMovableObjectFactoryMap.end())
         {
@@ -1219,7 +1219,7 @@ namespace Ogre {
                 "Root::_allocateNextMovableObjectTypeFlag");
 
         }
-        uint32 ret = mNextMovableObjectTypeFlag;
+        const uint32 ret = mNextMovableObjectTypeFlag;
         mNextMovableObjectTypeFlag <<= 1;
         return ret;
 
@@ -1227,7 +1227,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Root::removeMovableObjectFactory(MovableObjectFactory* fact)
     {
-        MovableObjectFactoryMap::iterator i = mMovableObjectFactoryMap.find(
+        const MovableObjectFactoryMap::iterator i = mMovableObjectFactoryMap.find(
             fact->getType());
         if (i != mMovableObjectFactoryMap.end())
         {

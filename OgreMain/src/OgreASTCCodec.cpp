@@ -89,7 +89,7 @@ namespace Ogre {
     // Taken from astc_toplevel.cpp in ARM's ASTC Evaluation Codec
     void ASTCCodec::getClosestBlockDim2d(float targetBitrate, int *x, int *y) const
     {
-        int blockdims[6] = { 4, 5, 6, 8, 10, 12 };
+        const int blockdims[6] = { 4, 5, 6, 8, 10, 12 };
 
         float best_error = 1000;
         float aspect_of_best = 1;
@@ -102,13 +102,13 @@ namespace Ogre {
             for (j = i; j < 6; j++)
             {
                 //              NxN       MxN         8x5               10x5              10x6
-                int is_legal = (j==i) || (j==i+1) || (j==3 && i==1) || (j==4 && i==1) || (j==4 && i==2);
+                const int is_legal = (j==i) || (j==i+1) || (j==3 && i==1) || (j==4 && i==1) || (j==4 && i==2);
 
                 if(is_legal)
                 {
-                    float bitrate = 128.0f / (blockdims[i] * blockdims[j]);
-                    float bitrate_error = std::fabs(bitrate - targetBitrate);
-                    float aspect = (float)blockdims[j] / blockdims[i];
+                    const float bitrate = 128.0f / (blockdims[i] * blockdims[j]);
+                    const float bitrate_error = std::fabs(bitrate - targetBitrate);
+                    const float aspect = (float)blockdims[j] / blockdims[i];
                     if (bitrate_error < best_error || (bitrate_error == best_error && aspect < aspect_of_best))
                     {
                         *x = blockdims[j];
@@ -124,7 +124,7 @@ namespace Ogre {
     // Taken from astc_toplevel.cpp in ARM's ASTC Evaluation Codec
     void ASTCCodec::getClosestBlockDim3d(float targetBitrate, int *x, int *y, int *z)
     {
-        int blockdims[4] = { 3, 4, 5, 6 };
+        const int blockdims[4] = { 3, 4, 5, 6 };
 
         float best_error = 1000;
         float aspect_of_best = 1;
@@ -137,13 +137,13 @@ namespace Ogre {
                 for (k = j; k < 4; k++) // X
                 {
                     //              NxNxN              MxNxN                  MxMxN
-                    int is_legal = ((k==j)&&(j==i)) || ((k==j+1)&&(j==i)) || ((k==j)&&(j==i+1));
+                    const int is_legal = ((k==j)&&(j==i)) || ((k==j+1)&&(j==i)) || ((k==j)&&(j==i+1));
 
                     if(is_legal)
                     {
-                        float bitrate = 128.0f / (blockdims[i] * blockdims[j] * blockdims[k]);
-                        float bitrate_error = std::fabs(bitrate - targetBitrate);
-                        float aspect = (float)blockdims[k] / blockdims[j] + (float)blockdims[j] / blockdims[i] + (float)blockdims[k] / blockdims[i];
+                        const float bitrate = 128.0f / (blockdims[i] * blockdims[j] * blockdims[k]);
+                        const float bitrate_error = std::fabs(bitrate - targetBitrate);
+                        const float aspect = (float)blockdims[k] / blockdims[j] + (float)blockdims[j] / blockdims[i] + (float)blockdims[k] / blockdims[i];
 
                         if (bitrate_error < best_error || (bitrate_error == best_error && aspect < aspect_of_best))
                         {
@@ -202,18 +202,18 @@ namespace Ogre {
 
         int xdim = header.blockdim_x;
         int ydim = header.blockdim_y;
-        int zdim = header.blockdim_z;
+        const int zdim = header.blockdim_z;
 
-        int xsize = header.xsize[0] + 256 * header.xsize[1] + 65536 * header.xsize[2];
-        int ysize = header.ysize[0] + 256 * header.ysize[1] + 65536 * header.ysize[2];
-        int zsize = header.zsize[0] + 256 * header.zsize[1] + 65536 * header.zsize[2];
+        const int xsize = header.xsize[0] + 256 * header.xsize[1] + 65536 * header.xsize[2];
+        const int ysize = header.ysize[0] + 256 * header.ysize[1] + 65536 * header.ysize[2];
+        const int zsize = header.zsize[0] + 256 * header.zsize[1] + 65536 * header.zsize[2];
 
         PixelFormat format = PF_UNKNOWN;
 
         // For 3D we calculate the bitrate then find the nearest 2D block size.
         if(zdim > 1)
         {
-            float bitrate = 128.0f / (xdim * ydim * zdim);
+            const float bitrate = 128.0f / (xdim * ydim * zdim);
             getClosestBlockDim2d(bitrate, &xdim, &ydim);
         }
 

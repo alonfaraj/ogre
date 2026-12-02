@@ -69,7 +69,7 @@ namespace Ogre {
     {
         String lwrcase = extension;
         StringUtil::toLowerCase(lwrcase);
-        CodecList::const_iterator i = msMapCodecs.find(lwrcase);
+        const CodecList::const_iterator i = msMapCodecs.find(lwrcase);
         if (i == msMapCodecs.end())
         {
             String formats_str;
@@ -89,7 +89,7 @@ namespace Ogre {
     {
         for (auto& c : msMapCodecs)
         {
-            String ext = c.second->magicNumberToFileExt(magicNumberPtr, maxbytes);
+            const String ext = c.second->magicNumberToFileExt(magicNumberPtr, maxbytes);
             if (!ext.empty())
             {
                 // check codec type matches

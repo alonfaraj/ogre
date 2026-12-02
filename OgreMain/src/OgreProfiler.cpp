@@ -588,7 +588,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Profiler::removeListener(ProfileSessionListener* listener)
     {
-        TProfileSessionListener::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
+        const TProfileSessionListener::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
         if (i != mListeners.end())
             mListeners.erase(i);
     }

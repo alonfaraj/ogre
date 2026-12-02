@@ -282,20 +282,20 @@ namespace Ogre {
     bool StringConverter::parse(const String& val, int64& ret)
     {
         char* end;
-        int64 tmp = strtoll_l(val.c_str(), &end, 0, _numLocale);
+        const int64 tmp = strtoll_l(val.c_str(), &end, 0, _numLocale);
         return assignValid(val.c_str() != end, tmp, ret);
     }
     //-----------------------------------------------------------------------
     bool StringConverter::parse(const String& val, unsigned long& ret)
     {
         char* end;
-        unsigned long tmp = strtoull_l(val.c_str(), &end, 0, _numLocale);
+        const unsigned long tmp = strtoull_l(val.c_str(), &end, 0, _numLocale);
         return assignValid(val.c_str() != end, tmp, ret);
     }
     bool StringConverter::parse(const String& val, unsigned long long& ret)
     {
         char* end;
-        unsigned long long tmp = strtoull_l(val.c_str(), &end, 0, _numLocale);
+        const unsigned long long tmp = strtoull_l(val.c_str(), &end, 0, _numLocale);
         return assignValid(val.c_str() != end, tmp, ret);
     }
     //-----------------------------------------------------------------------

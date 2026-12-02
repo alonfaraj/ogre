@@ -126,7 +126,7 @@ namespace {
                                 mz_zip_get_error_string(mz_zip_get_last_error(&mZipArchive)));
 
             // Cache names
-            mz_uint n = mz_zip_reader_get_num_files(&mZipArchive);
+            const mz_uint n = mz_zip_reader_get_num_files(&mZipArchive);
             // ZIP filenames are length prefixed by a 16 bit field
             std::vector<char> nameBuf(MZ_UINT16_MAX + 1);
             for (mz_uint i = 0; i < n; ++i)
@@ -189,11 +189,11 @@ namespace {
     {
         // zip is not threadsafe
         OGRE_LOCK_AUTO_MUTEX;
-        String lookUpFileName = filename;
+        const String lookUpFileName = filename;
         mz_uint32 entryIndex = 0;
 
 #if OGRE_RESOURCEMANAGER_STRICT
-        bool open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL,
+        const bool open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL,
                                                  MZ_ZIP_FLAG_CASE_SENSITIVE, &entryIndex);
 #else
         bool open = mz_zip_reader_locate_file_v2(&mZipArchive, lookUpFileName.c_str(), NULL, 0, &entryIndex);
@@ -225,8 +225,8 @@ namespace {
         }
 
         // Construct & return stream
-        size_t entrySize = stat.m_uncomp_size;
-        size_t compSize  = stat.m_comp_size;
+        const size_t entrySize = stat.m_uncomp_size;
+        const size_t compSize  = stat.m_comp_size;
         // repetitive log files have a typical ratio of ~50:1, XML 30:1, images 5:1
         const size_t MAX_RATIO = 100;
         if ((entrySize > 0 && (compSize == 0 || entrySize / compSize > MAX_RATIO)) || compSize > mStream->size())
@@ -285,10 +285,10 @@ namespace {
         OGRE_LOCK_AUTO_MUTEX;
         auto ret = std::make_shared<StringVector>();
         // If pattern contains a directory name, do a full match
-        bool full_match = (pattern.find ('/') != String::npos) ||
+        const bool full_match = (pattern.find ('/') != String::npos) ||
                           (pattern.find ('\\') != String::npos);
         // this "flattens" the zip, so "*txt" will find all txt files, even in subdirs
-        bool wildCard = pattern.find('*') != String::npos;
+        const bool wildCard = pattern.find('*') != String::npos;
             
         for (auto& f : mFileList)
             if ((dirs == (f.compressedSize == size_t (-1))) &&
@@ -306,10 +306,10 @@ namespace {
         OGRE_LOCK_AUTO_MUTEX;
         auto ret = std::make_shared<FileInfoList>();
         // If pattern contains a directory name, do a full match
-        bool full_match = (pattern.find ('/') != String::npos) ||
+        const bool full_match = (pattern.find ('/') != String::npos) ||
                           (pattern.find ('\\') != String::npos);
         // this "flattens" the zip, so "*txt" will find all txt files, even in subdirs
-        bool wildCard = pattern.find('*') != String::npos;
+        const bool wildCard = pattern.find('*') != String::npos;
 
         for (auto& f : mFileList)
             if ((dirs == (f.compressedSize == size_t (-1))) &&

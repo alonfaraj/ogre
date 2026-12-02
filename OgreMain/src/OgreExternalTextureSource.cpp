@@ -141,7 +141,7 @@ namespace Ogre
     //------------------------------------------------------------------------------//
     String CmdPlayMode::doGet(const void* target) const
     {
-        eTexturePlayMode eMode = static_cast<const ExternalTextureSource*>(target)->getPlayMode();
+        const eTexturePlayMode eMode = static_cast<const ExternalTextureSource*>(target)->getPlayMode();
         String val;
 
         switch(eMode)

@@ -96,7 +96,7 @@ namespace Ogre {
             tmpBuf[readCount] = '\0';
 
             // Find first delimiter
-            size_t pos = strcspn(tmpBuf, delim.c_str());
+            const size_t pos = strcspn(tmpBuf, delim.c_str());
 
             if (pos < readCount)
             {
@@ -146,7 +146,7 @@ namespace Ogre {
             tmpBuf[readCount] = '\0';
 
             // Find first delimiter
-            size_t pos = strcspn(tmpBuf, delim.c_str());
+            const size_t pos = strcspn(tmpBuf, delim.c_str());
 
             if (pos < readCount)
             {
@@ -169,14 +169,14 @@ namespace Ogre {
     {
         // Read the entire buffer - ideally in one read, but if the size of
         // the buffer is unknown, do multiple fixed size reads.
-        size_t bufSize = (mSize > 0 ? mSize : 4096);
+        const size_t bufSize = (mSize > 0 ? mSize : 4096);
         char* pBuf = OGRE_ALLOC_T(char, bufSize, MEMCATEGORY_GENERAL);
         // Ensure read from begin of stream
         seek(0);
         String result;
         while (!eof())
         {
-            size_t nr = read(pBuf, bufSize);
+            const size_t nr = read(pBuf, bufSize);
             result.append(pBuf, nr);
         }
         OGRE_FREE(pBuf, MEMCATEGORY_GENERAL);
@@ -214,7 +214,7 @@ namespace Ogre {
         if (mSize == 0 && !sourceStream.eof())
         {
             // size of source is unknown, read all of it into memory
-            String contents = sourceStream.getAsString();
+            const String contents = sourceStream.getAsString();
             mSize = contents.size();
             mData = OGRE_ALLOC_T(uchar, mSize, MEMCATEGORY_GENERAL);
             mPos = mData;
@@ -240,7 +240,7 @@ namespace Ogre {
         if (mSize == 0 && !sourceStream->eof())
         {
             // size of source is unknown, read all of it into memory
-            String contents = sourceStream->getAsString();
+            const String contents = sourceStream->getAsString();
             mSize = contents.size();
             mData = OGRE_ALLOC_T(uchar, mSize, MEMCATEGORY_GENERAL);
             mPos = mData;
@@ -266,7 +266,7 @@ namespace Ogre {
         if (mSize == 0 && !sourceStream.eof())
         {
             // size of source is unknown, read all of it into memory
-            String contents = sourceStream.getAsString();
+            const String contents = sourceStream.getAsString();
             mSize = contents.size();
             mData = OGRE_ALLOC_T(uchar, mSize, MEMCATEGORY_GENERAL);
             mPos = mData;
@@ -292,7 +292,7 @@ namespace Ogre {
         if (mSize == 0 && !sourceStream->eof())
         {
             // size of source is unknown, read all of it into memory
-            String contents = sourceStream->getAsString();
+            const String contents = sourceStream->getAsString();
             mSize = contents.size();
             mData = OGRE_ALLOC_T(uchar, mSize, MEMCATEGORY_GENERAL);
             mPos = mData;
@@ -342,7 +342,7 @@ namespace Ogre {
         // Read over end of memory?
         if (mPos >= mEnd)
             return 0;
-        size_t cnt = std::min(count, static_cast<size_t>(mEnd - mPos));
+        const size_t cnt = std::min(count, static_cast<size_t>(mEnd - mPos));
         if (cnt == 0)
             return 0;
 

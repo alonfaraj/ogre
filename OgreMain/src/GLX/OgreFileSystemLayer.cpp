@@ -44,7 +44,7 @@ namespace Ogre
             do
             {
                 char* buf = OGRE_ALLOC_T(char, bufsize, Ogre::MEMCATEGORY_GENERAL);
-                ssize_t retval = readlink(symlink.c_str(), buf, bufsize);
+                const ssize_t retval = readlink(symlink.c_str(), buf, bufsize);
                 if (retval == -1)
                 {
                     OGRE_FREE(buf, Ogre::MEMCATEGORY_GENERAL);
@@ -96,9 +96,9 @@ namespace Ogre
         if (appPath.empty())
         {
             // if /proc/self/exe isn't available, try it via the program's pid
-            pid_t pid = getpid();
+            const pid_t pid = getpid();
             char proc[64];
-            int retval = snprintf(proc, sizeof(proc), "/proc/%llu/exe", (unsigned long long) pid);
+            const int retval = snprintf(proc, sizeof(proc), "/proc/%llu/exe", (unsigned long long) pid);
             if (retval > 0 && retval < (long)sizeof(proc))
                 appPath = resolveSymlink(proc);
         }
@@ -106,7 +106,7 @@ namespace Ogre
         if (!appPath.empty())
         {
             // we need to strip the executable name from the path
-            Ogre::String::size_type pos = appPath.rfind('/');
+            const Ogre::String::size_type pos = appPath.rfind('/');
             if (pos != Ogre::String::npos)
                 appPath.erase(pos);
 
@@ -119,11 +119,11 @@ namespace Ogre
         {
             String base(info.dli_fname);
             // need to strip the module filename from the path
-            String::size_type pos = base.rfind('/');
+            const String::size_type pos = base.rfind('/');
             if (pos != String::npos)
                 base.erase(pos);
 
-            String dirname = StringUtil::format("OGRE-%d.%d/", OGRE_VERSION_MAJOR, OGRE_VERSION_MINOR);
+            const String dirname = StringUtil::format("OGRE-%d.%d/", OGRE_VERSION_MAJOR, OGRE_VERSION_MINOR);
             // search inside ../share/OGRE-X.Y
             mConfigPaths.push_back(StringUtil::normalizeFilePath(base + "/../share/"+dirname, false));
             // then look relative to PIP structure

@@ -154,7 +154,7 @@ namespace Ogre {
         }
 
         // Insert the handle
-        std::pair<ResourceHandleMap::iterator, bool> resultHandle = mResourcesByHandle.emplace(res->getHandle(), res);
+        const std::pair<ResourceHandleMap::iterator, bool> resultHandle = mResourcesByHandle.emplace(res->getHandle(), res);
         if (!resultHandle.second)
         {
             OGRE_EXCEPT(Exception::ERR_DUPLICATE_ITEM, getResourceType()+" with the handle " +
@@ -181,7 +181,7 @@ namespace Ogre {
 
         if(ResourceGroupManager::getSingleton().isResourceGroupInGlobalPool(res->getGroup()))
         {
-            ResourceMap::iterator nameIt = mResources.find(res->getName());
+            const ResourceMap::iterator nameIt = mResources.find(res->getName());
             if (nameIt != mResources.end())
             {
                 mResources.erase(nameIt);
@@ -189,10 +189,10 @@ namespace Ogre {
         }
         else
         {
-            ResourceWithGroupMap::iterator groupIt = mResourcesWithGroup.find(res->getGroup());
+            const ResourceWithGroupMap::iterator groupIt = mResourcesWithGroup.find(res->getGroup());
             if (groupIt != mResourcesWithGroup.end())
             {
-                ResourceMap::iterator nameIt = groupIt->second.find(res->getName());
+                const ResourceMap::iterator nameIt = groupIt->second.find(res->getName());
                 if (nameIt != groupIt->second.end())
                 {
                     groupIt->second.erase(nameIt);
@@ -205,7 +205,7 @@ namespace Ogre {
             }
         }
 
-        ResourceHandleMap::iterator handleIt = mResourcesByHandle.find(res->getHandle());
+        const ResourceHandleMap::iterator handleIt = mResourcesByHandle.find(res->getHandle());
         if (handleIt != mResourcesByHandle.end())
         {
             mResourcesByHandle.erase(handleIt);
@@ -228,7 +228,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ResourceManager::unload(const String& name, const String& group)
     {
-        ResourcePtr res = getResourceByName(name, group);
+        const ResourcePtr res = getResourceByName(name, group);
 
 #if OGRE_RESOURCEMANAGER_STRICT
         if (!res)
@@ -244,7 +244,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ResourceManager::unload(ResourceHandle handle)
     {
-        ResourcePtr res = getByHandle(handle);
+        const ResourcePtr res = getByHandle(handle);
 
 #if OGRE_RESOURCEMANAGER_STRICT
         OgreAssert(res, "attempting to unload unknown resource");
@@ -260,8 +260,8 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
 
-        bool reloadableOnly = (flags & Resource::LF_INCLUDE_NON_RELOADABLE) == 0;
-        bool unreferencedOnly = (flags & Resource::LF_ONLY_UNREFERENCED) != 0;
+        const bool reloadableOnly = (flags & Resource::LF_INCLUDE_NON_RELOADABLE) == 0;
+        const bool unreferencedOnly = (flags & Resource::LF_ONLY_UNREFERENCED) != 0;
         for (auto& r : mResources)
         {
             // A use count of 3 means that only RGM and RM have references
@@ -281,8 +281,8 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
 
-        bool reloadableOnly = (flags & Resource::LF_INCLUDE_NON_RELOADABLE) == 0;
-        bool unreferencedOnly = (flags & Resource::LF_ONLY_UNREFERENCED) != 0;
+        const bool reloadableOnly = (flags & Resource::LF_INCLUDE_NON_RELOADABLE) == 0;
+        const bool unreferencedOnly = (flags & Resource::LF_ONLY_UNREFERENCED) != 0;
         for (auto& r : mResources)
         {
             // A use count of 3 means that only RGM and RM have references
@@ -305,7 +305,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ResourceManager::remove(const String& name, const String& group)
     {
-        ResourcePtr res = getResourceByName(name, group);
+        const ResourcePtr res = getResourceByName(name, group);
 
 #if OGRE_RESOURCEMANAGER_STRICT
         if (!res)
@@ -321,7 +321,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ResourceManager::remove(ResourceHandle handle)
     {
-        ResourcePtr res = getByHandle(handle);
+        const ResourcePtr res = getByHandle(handle);
 
 #if OGRE_RESOURCEMANAGER_STRICT
         OgreAssert(res, "attempting to remove unknown resource");
@@ -385,7 +385,7 @@ namespace Ogre {
         OGRE_LOCK_AUTO_MUTEX;
 
         // resource should be in global pool
-        bool isGlobal = ResourceGroupManager::getSingleton().isResourceGroupInGlobalPool(groupName);
+        const bool isGlobal = ResourceGroupManager::getSingleton().isResourceGroupInGlobalPool(groupName);
 
         if(isGlobal)
         {
@@ -509,7 +509,7 @@ namespace Ogre {
 
         OGRE_LOCK_AUTO_MUTEX;
 
-        ResourcePoolMap::iterator i = mResourcePoolMap.find(pool->getName());
+        const ResourcePoolMap::iterator i = mResourcePoolMap.find(pool->getName());
         if (i != mResourcePoolMap.end())
             mResourcePoolMap.erase(i);
 
@@ -521,7 +521,7 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
 
-        ResourcePoolMap::iterator i = mResourcePoolMap.find(name);
+        const ResourcePoolMap::iterator i = mResourcePoolMap.find(name);
         if (i != mResourcePoolMap.end())
         {
             OGRE_DELETE i->second;

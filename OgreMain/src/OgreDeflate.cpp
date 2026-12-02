@@ -116,12 +116,12 @@ namespace Ogre
         if (getAccessMode() == READ)
         {
             mTmp = (unsigned char*)OGRE_MALLOC(OGRE_DEFLATE_TMP_SIZE, MEMCATEGORY_GENERAL);
-            size_t restorePoint = mCompressedStream->tell();
+            const size_t restorePoint = mCompressedStream->tell();
             // read early chunk
             mZStream->next_in = mTmp;
             mZStream->avail_in = static_cast<uint>(mCompressedStream->read(mTmp, getAvailInForSinglePass()));
             
-            int windowBits = (mStreamType == Deflate) ? -MAX_WBITS : (mStreamType == GZip) ? 16 + MAX_WBITS : MAX_WBITS;
+            const int windowBits = (mStreamType == Deflate) ? -MAX_WBITS : (mStreamType == GZip) ? 16 + MAX_WBITS : MAX_WBITS;
             if (inflateInit2(mZStream, windowBits) != Z_OK)
             {
                 mStreamType = Invalid;
@@ -132,7 +132,7 @@ namespace Ogre
                 // in fact, inflateInit on some implementations doesn't try to read
                 // anything. We need to at least read something to test
                 Bytef testOut[4];
-                size_t savedIn = mZStream->avail_in;
+                const size_t savedIn = mZStream->avail_in;
                 mZStream->avail_out = 4;
                 mZStream->next_out = testOut;
                 if (inflate(mZStream, Z_SYNC_FLUSH) != Z_OK)
@@ -233,9 +233,9 @@ namespace Ogre
         else 
         {
 
-            size_t restorePoint = mCompressedStream->tell();
+            const size_t restorePoint = mCompressedStream->tell();
             // read from cache first
-            size_t cachereads = mReadCache.read(buf, count);
+            const size_t cachereads = mReadCache.read(buf, count);
             
             size_t newReadUncompressed = 0;
 
@@ -255,9 +255,9 @@ namespace Ogre
                     
                     if (mZStream->avail_in || mZStream->avail_out)
                     {
-                        int availpre = mZStream->avail_out;
+                        const int availpre = mZStream->avail_out;
                         mStatus = inflate(mZStream, Z_SYNC_FLUSH);
-                        size_t readUncompressed = availpre - mZStream->avail_out;
+                        const size_t readUncompressed = availpre - mZStream->avail_out;
                         newReadUncompressed += readUncompressed;
                         if (mStatus != Z_OK)
                         {
@@ -270,7 +270,7 @@ namespace Ogre
                             else 
                             {
                                 // back up the stream so that it can be used from the end onwards                                                   
-                                long unusedCompressed = mZStream->avail_in;
+                                const long unusedCompressed = mZStream->avail_in;
                                 mCompressedStream->skip(-unusedCompressed);
                             }
 
@@ -317,7 +317,7 @@ namespace Ogre
         char in[OGRE_DEFLATE_TMP_SIZE];
         char out[OGRE_DEFLATE_TMP_SIZE];
         
-        int windowBits = (mStreamType == Deflate) ? -MAX_WBITS : (mStreamType == GZip) ? 16 + MAX_WBITS : MAX_WBITS;
+        const int windowBits = (mStreamType == Deflate) ? -MAX_WBITS : (mStreamType == GZip) ? 16 + MAX_WBITS : MAX_WBITS;
         if (deflateInit2(mZStream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, windowBits, 8, Z_DEFAULT_STRATEGY) != Z_OK)
         {
             destroy();
@@ -326,11 +326,11 @@ namespace Ogre
                         "DeflateStream::init");
         }
         
-        DataStreamPtr inFile = Root::openFileStream(mTempFileName, "");
+        const DataStreamPtr inFile = Root::openFileStream(mTempFileName, "");
         
         do 
         {
-            size_t read = inFile->read(in, OGRE_DEFLATE_TMP_SIZE);
+            const size_t read = inFile->read(in, OGRE_DEFLATE_TMP_SIZE);
             if (read < OGRE_DEFLATE_TMP_SIZE && !inFile->eof())
             {
                 deflateEnd(mZStream);
@@ -350,7 +350,7 @@ namespace Ogre
                 mZStream->next_out = (Bytef*)out;
                 ret = deflate(mZStream, flush);    /* no bad return value */
                 assert(ret != Z_STREAM_ERROR);  /* state not clobbered */
-                size_t compressed = OGRE_DEFLATE_TMP_SIZE - mZStream->avail_out;
+                const size_t compressed = OGRE_DEFLATE_TMP_SIZE - mZStream->avail_out;
                 mCompressedStream->write(out, compressed);
             } while (mZStream->avail_out == 0);
             assert(mZStream->avail_in == 0);     /* all input will be used */

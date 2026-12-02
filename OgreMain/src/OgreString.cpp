@@ -138,7 +138,7 @@ namespace Ogre {
         ret.reserve(maxSplits ? maxSplits+1 : 10);    // 10 is guessed capacity for most case
 
         unsigned int numSplits = 0;
-        String delims = singleDelims + doubleDelims;
+        const String delims = singleDelims + doubleDelims;
 
         // Use STL methods 
         size_t start, pos;
@@ -157,7 +157,7 @@ namespace Ogre {
 
             if (pos == start)
             {
-                char curDelim = str.at(pos);
+                const char curDelim = str.at(pos);
                 if (doubleDelims.find_first_of(curDelim) != String::npos)
                 {
                     curDoubleDelim = curDelim;
@@ -247,7 +247,7 @@ namespace Ogre {
         if (pattern.empty() || pattern.size() > str.size())
             return false;
 
-        size_t offset = str.size() - pattern.size();
+        const size_t offset = str.size() - pattern.size();
 
         if (lowerCase)
         {
@@ -271,7 +271,7 @@ namespace Ogre {
     String StringUtil::normalizeFilePath(const String& init, bool makeLowerCase)
     {
         const char* bufferSrc = init.c_str();
-        int pathLen = (int)init.size();
+        const int pathLen = (int)init.size();
         int indexSrc = 0;
         int indexDst = 0;
         int metaPathArea = 0;
@@ -360,7 +360,7 @@ namespace Ogre {
         // Replace \ with / first
         std::replace( path.begin(), path.end(), '\\', '/' );
         // split based on final /
-        size_t i = path.find_last_of('/');
+        const size_t i = path.find_last_of('/');
 
         if (i == String::npos)
         {
@@ -378,7 +378,7 @@ namespace Ogre {
     void StringUtil::splitBaseFilename(const Ogre::String& fullName, 
         Ogre::String& outBasename, Ogre::String& outExtention)
     {
-        size_t i = fullName.find_last_of('.');
+        const size_t i = fullName.find_last_of('.');
         if (i == Ogre::String::npos)
         {
             outExtention.clear();
@@ -473,7 +473,7 @@ namespace Ogre {
         {
             va_list va;
             va_start(va, fmt);
-            int len = vsnprintf(pbuf, bsize, fmt, va);
+            const int len = vsnprintf(pbuf, bsize, fmt, va);
             va_end(va);
 
             OgreAssert(len >= 0, "Check format string for errors");

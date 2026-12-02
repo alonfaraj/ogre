@@ -55,7 +55,7 @@ namespace Ogre {
                 
         uint16 dest;
         // read header id manually (no conversion)
-        size_t actually_read = stream->read(&dest, sizeof(uint16));
+        const size_t actually_read = stream->read(&dest, sizeof(uint16));
         // skip back
         stream->skip(0 - (long)actually_read);
         if (actually_read != sizeof(uint16))
@@ -108,7 +108,7 @@ namespace Ogre {
     void Serializer::writeFileHeader(void)
     {
         
-        uint16 val = HEADER_STREAM_ID;
+        const uint16 val = HEADER_STREAM_ID;
         writeShorts(&val, 1);
 
         writeString(mVersion);
@@ -128,7 +128,7 @@ namespace Ogre {
         }
 #endif
         writeShorts(&id, 1);
-        uint32 uint32size = static_cast<uint32>(size);
+        const uint32 uint32size = static_cast<uint32>(size);
         writeInts(&uint32size, 1);
     }
     //---------------------------------------------------------------------
@@ -239,7 +239,7 @@ namespace Ogre {
         if (headerID == HEADER_STREAM_ID)
         {
             // Read version
-            String ver = readString(stream);
+            const String ver = readString(stream);
             if (ver != mVersion)
             {
                 OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR, 
@@ -258,7 +258,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     unsigned short Serializer::readChunk(const DataStreamPtr& stream)
     {
-        size_t pos = stream->tell();
+        const size_t pos = stream->tell();
         unsigned short id;
         readShorts(stream, &id, 1);
         

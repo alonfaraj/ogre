@@ -82,7 +82,7 @@ namespace Ogre
                             OGRE_LOCK_AUTO_MUTEX;
             }
 
-            LoadingState state = mLoadingState.load();
+            const LoadingState state = mLoadingState.load();
             if( state != LOADSTATE_PREPARED && state != LOADSTATE_LOADING && state != LOADSTATE_LOADED )
             {
                 OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Another thread failed in resource operation",
@@ -189,7 +189,7 @@ namespace Ogre
                                     OGRE_LOCK_AUTO_MUTEX;
                 }
 
-                LoadingState state = mLoadingState.load();
+                const LoadingState state = mLoadingState.load();
                 if( state == LOADSTATE_PREPARED || state == LOADSTATE_PREPARING )
                 {
                     // another thread is preparing, loop around
@@ -322,7 +322,7 @@ namespace Ogre
     {
         if (mGroup != newGroup)
         {
-            String oldGroup = mGroup;
+            const String oldGroup = mGroup;
             mGroup = newGroup;
             ResourceGroupManager::getSingleton()
                 ._notifyResourceGroupChanged(oldGroup, this);

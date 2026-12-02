@@ -174,14 +174,14 @@ namespace {
 
         // pattern can contain a directory name, separate it from mask
         size_t pos1 = pattern.rfind ('/');
-        size_t pos2 = pattern.rfind ('\\');
+        const size_t pos2 = pattern.rfind ('\\');
         if (pos1 == pattern.npos || ((pos2 != pattern.npos) && (pos1 < pos2)))
             pos1 = pos2;
         String directory;
         if (pos1 != pattern.npos)
             directory = pattern.substr (0, pos1 + 1);
 
-        String full_pattern = concatenate_path(mName, pattern);
+        const String full_pattern = concatenate_path(mName, pattern);
 
 #if OGRE_FILESYSTEM_USE_WIDECHAR
         lHandle = _wfindfirst(FileSystemUtil::toWide(full_pattern).c_str(), &tagData);
@@ -316,7 +316,7 @@ namespace {
     {
         // Use filesystem to determine size 
         // (quicker than streaming to the end and back)
-        size_t st_size = FileSystemUtil::getFileSize(full_path);
+        const size_t st_size = FileSystemUtil::getFileSize(full_path);
 
         std::istream* baseStream = 0;
         std::ifstream* roStream = 0;
@@ -367,11 +367,11 @@ namespace {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Cannot create a file in a read-only archive");
         }
 
-        String full_path = concatenate_path(mName, filename);
+        const String full_path = concatenate_path(mName, filename);
 
         // Always open in binary mode
         // Also, always include reading
-        std::ios::openmode mode = std::ios::out | std::ios::binary;
+        const std::ios::openmode mode = std::ios::out | std::ios::binary;
         std::fstream* rwStream = OGRE_NEW_T(std::fstream, MEMCATEGORY_GENERAL)();
         FileSystemUtil::openInputOutputFile(*rwStream, full_path, mode);
 
@@ -395,7 +395,7 @@ namespace {
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Cannot remove a file from a read-only archive");
         }
-        String full_path = concatenate_path(mName, filename);
+        const String full_path = concatenate_path(mName, filename);
         FileSystemLayer::removeFile(full_path);
     }
     //-----------------------------------------------------------------------
@@ -444,7 +444,7 @@ namespace {
         if (filename.empty())
             return false;
 
-        String full_path = concatenate_path(mName, filename);
+        const String full_path = concatenate_path(mName, filename);
 
         bool ret = FileSystemLayer::fileExists(full_path);
 
@@ -469,7 +469,7 @@ namespace {
     //---------------------------------------------------------------------
     time_t FileSystemArchive::getModifiedTime(const String& filename) const
     {
-        String full_path = concatenate_path(mName, filename);
+        const String full_path = concatenate_path(mName, filename);
 
         return FileSystemUtil::getFileModifiedTime(full_path);
     }

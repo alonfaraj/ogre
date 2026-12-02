@@ -61,7 +61,7 @@ namespace Ogre
         /* Main loop */
         for (;len > 0; len--) {
             hash  += OGRE_GET16BITS (data);
-            uint32 tmp    = (OGRE_GET16BITS (data+2) << 11) ^ hash;
+            const uint32 tmp    = (OGRE_GET16BITS (data+2) << 11) ^ hash;
             hash   = (hash << 16) ^ tmp;
             data  += 2*sizeof (uint16);
             hash  += hash >> 11;
@@ -227,7 +227,7 @@ namespace Ogre
         OgreAssert(mEndian != ENDIAN_AUTO,
                    "Endian mode has not been determined, did you disable header without setting?");
 
-        size_t homePos = mStream->tell();
+        const size_t homePos = mStream->tell();
         uint32 ret;
         read(&ret);
         mStream->seek(homePos);
@@ -260,7 +260,7 @@ namespace Ogre
     void StreamSerialiser::readHeader()
     {
         uint32 headerid = 0;
-        size_t actually_read = mStream->read(&headerid, sizeof(uint32));
+        const size_t actually_read = mStream->read(&headerid, sizeof(uint32));
         // skip back
         mStream->skip(0 - (long)actually_read);
         // validate that this is a header chunk
@@ -349,7 +349,7 @@ namespace Ogre
         writeChunkImpl(HEADER_ID, 1);
 
         // real format
-        bool realIsDouble = (mRealFormat == REAL_DOUBLE);
+        const bool realIsDouble = (mRealFormat == REAL_DOUBLE);
         write(&realIsDouble);
 
         writeChunkEnd(HEADER_ID);
@@ -378,7 +378,7 @@ namespace Ogre
         Chunk* c = popChunk(id);
 
         // update the sizes
-        size_t currPos = mStream->tell();
+        const size_t currPos = mStream->tell();
         c->length = static_cast<uint32>(currPos - c->offset - CHUNK_HEADER_SIZE);
 
         // seek to 'length' position in stream for this chunk
@@ -386,7 +386,7 @@ namespace Ogre
         mStream->seek(c->offset + sizeof(uint32) + sizeof(uint16));
         write(&c->length);
         // write updated checksum
-        uint32 checksum = calculateChecksum(c);
+        const uint32 checksum = calculateChecksum(c);
         write(&checksum);
 
         // seek back to previous position
@@ -406,8 +406,8 @@ namespace Ogre
         }
         else
         {
-            size_t pos = mStream->tell();
-            size_t diff = pos - mChunkStack.back()->offset;
+            const size_t pos = mStream->tell();
+            const size_t diff = pos - mChunkStack.back()->offset;
             if(diff >= CHUNK_HEADER_SIZE)
                 return diff - CHUNK_HEADER_SIZE;
             else
@@ -434,7 +434,7 @@ namespace Ogre
         if (checksum != calculateChecksum(chunk.get()))
         {
             // no good, this is an invalid chunk
-            uint32 off = chunk->offset;
+            const uint32 off = chunk->offset;
             OGRE_EXCEPT(Exception::ERR_INVALID_STATE, 
                 "Corrupt chunk detected in stream " + mStream->getName() + " at byte "
                 + StringConverter::toString(off), 
@@ -468,7 +468,7 @@ namespace Ogre
     {
         checkStream(false, false, true);
 
-        size_t totSize = size * count;
+        const size_t totSize = size * count;
         if (mFlipEndian)
         {
             void* pToWrite = OGRE_MALLOC(totSize, MEMCATEGORY_GENERAL);
@@ -513,7 +513,7 @@ namespace Ogre
     void StreamSerialiser::write(const String* string)
     {
         // uint32 of size first, then (unterminated) string
-        uint32 len = static_cast<uint32>(string->length());
+        const uint32 len = static_cast<uint32>(string->length());
         write(&len);
         mStream->write(string->c_str(), len);
     }
@@ -534,7 +534,7 @@ namespace Ogre
     {
         for (size_t i = 0; i < count; ++i, ++aabb)
         {
-            bool infinite = aabb->isInfinite();
+            const bool infinite = aabb->isInfinite();
             write(&infinite);
             write(&aabb->getMinimum());
             write(&aabb->getMaximum());
@@ -547,7 +547,7 @@ namespace Ogre
         for (size_t i = 0; i < count; ++i, ++sphere)
         {
             write(&sphere->getCenter());
-            Real radius = sphere->getRadius();
+            const Real radius = sphere->getRadius();
             write(&radius);
         }
     }
@@ -574,7 +574,7 @@ namespace Ogre
     {
         for (size_t i = 0; i < count; ++i, ++rad)
         {
-            Real r = rad->valueRadians();
+            const Real r = rad->valueRadians();
             write(&r);
         }
     }
@@ -593,7 +593,7 @@ namespace Ogre
     {
         for (size_t i = 0; i < count; ++i, ++val)
         {
-            char c = (*val)? 1 : 0;
+            const char c = (*val)? 1 : 0;
             write(&c);
         }
     }
@@ -617,7 +617,7 @@ namespace Ogre
     {
         checkStream(true, true, false);
 
-        size_t totSize = size * count;
+        const size_t totSize = size * count;
         mStream->read(buf, totSize);
 
         if (mFlipEndian)
@@ -793,25 +793,25 @@ namespace Ogre
     //---------------------------------------------------------------------
     void StreamSerialiser::writeFloatsAsDoubles(const float* val, size_t count)
     {
-        double t = 0;
+        const double t = 0;
         writeConverted(val, t, count);
     }
     //---------------------------------------------------------------------
     void StreamSerialiser::writeDoublesAsFloats(const double* val, size_t count)
     {
-        float t = 0;
+        const float t = 0;
         writeConverted(val, t, count);
     }
     //---------------------------------------------------------------------
     void StreamSerialiser::readFloatsAsDoubles(double* val, size_t count)
     {
-        float t = 0;
+        const float t = 0;
         readConverted(val, t, count);
     }
     //---------------------------------------------------------------------
     void StreamSerialiser::readDoublesAsFloats(float* val, size_t count)
     {
-        double t = 0;
+        const double t = 0;
         readConverted(val, t, count);
     }
     //---------------------------------------------------------------------
@@ -852,7 +852,7 @@ namespace Ogre
     {
 #if OGRE_NO_ZIP_ARCHIVE == 0
         OgreAssert( !mOriginalStream , "Don't start (un)compressing twice!" );
-        DataStreamPtr deflateStream(OGRE_NEW DeflateStream(mStream,"",avail_in));
+        const DataStreamPtr deflateStream(OGRE_NEW DeflateStream(mStream,"",avail_in));
         mOriginalStream = mStream;
         mStream = deflateStream;
 #else

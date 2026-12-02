@@ -35,17 +35,17 @@ namespace Ogre
         int startIndex = 1;
         for (int i = 1; i < numargs; ++i)
         {
-            String tmp(argv[i]);
+            const String tmp(argv[i]);
             if (StringUtil::startsWith(tmp, "-"))
             {
-                UnaryOptionList::iterator ui = unaryOptList.find(argv[i]);
+                const UnaryOptionList::iterator ui = unaryOptList.find(argv[i]);
                 if(ui != unaryOptList.end())
                 {
                     ui->second = true;
                     ++startIndex;
                     continue;
                 }
-                BinaryOptionList::iterator bi = binOptList.find(argv[i]);
+                const BinaryOptionList::iterator bi = binOptList.find(argv[i]);
                 if(bi != binOptList.end())
                 {
                     bi->second = argv[i+1];

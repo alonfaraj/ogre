@@ -159,7 +159,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void DefaultWorkQueueBase::processMainThreadTasks()
     {
-        unsigned long msStart = Root::getSingleton().getTimer()->getMilliseconds();
+        const unsigned long msStart = Root::getSingleton().getTimer()->getMilliseconds();
         unsigned long msCurrent = 0;
 
         // keep going until we run out of responses or out of time

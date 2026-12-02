@@ -61,14 +61,14 @@ uint64_t Timer::getMicroseconds()
 //-- Common Across All Timers ----------------------------------------------------//
 uint64_t Timer::getMillisecondsCPU()
 {
-    clock_t newClock = clock();
+    const clock_t newClock = clock();
     return (uint64_t)((float)(newClock-zeroClock) / ((float)CLOCKS_PER_SEC/1000.0)) ;
 }
 
 //-- Common Across All Timers ----------------------------------------------------//
 uint64_t Timer::getMicrosecondsCPU()
 {
-    clock_t newClock = clock();
+    const clock_t newClock = clock();
     return (uint64_t)((float)(newClock-zeroClock) / ((float)CLOCKS_PER_SEC/1000000.0)) ;
 }
 

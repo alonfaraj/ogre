@@ -172,7 +172,7 @@ namespace Ogre {
             LoadUnloadResourceList::iterator l = oi.second.begin();
             while (l != oi.second.end())
             {
-                ResourcePtr res = *l;
+                const ResourcePtr res = *l;
 
                 // Fire resource events no matter whether resource needs preparing
                 // or not. This ensures that the number of callbacks
@@ -236,7 +236,7 @@ namespace Ogre {
             auto l = oi.second.begin();
             while (l != oi.second.end())
             {
-                ResourcePtr res = *l;
+                const ResourcePtr res = *l;
 
                 // Fire resource events no matter whether resource is already
                 // loaded or not. This ensures that the number of callbacks
@@ -416,8 +416,8 @@ namespace Ogre {
         Archive* pArch = ArchiveManager::getSingleton().load( name, locType, readOnly );
         // Add to location list
 
-        ResourceLocation loc = {pArch, recursive};
-        StringVectorPtr vec = pArch->find("*", recursive);
+        const ResourceLocation loc = {pArch, recursive};
+        const StringVectorPtr vec = pArch->find("*", recursive);
 
         ResourceGroup* grp = getResourceGroup(resGroup);
         if (!grp)
@@ -535,7 +535,7 @@ namespace Ogre {
             groupName == AUTODETECT_RESOURCE_GROUP_NAME || grp->inGlobalPool ||
             (!OGRE_RESOURCEMANAGER_STRICT && (groupName == DEFAULT_RESOURCE_GROUP_NAME))))
         {
-            std::pair<Archive*, ResourceGroup*> ret = resourceExistsInAnyGroupImpl(resourceName);
+            const std::pair<Archive*, ResourceGroup*> ret = resourceExistsInAnyGroupImpl(resourceName);
 
             if(ret.second && resourceBeingLoaded && !ret.second->inGlobalPool) {
                 resourceBeingLoaded->changeGroupOwnership(ret.second->name);
@@ -575,12 +575,12 @@ namespace Ogre {
         {
             Archive* arch = li.archive;
             // Find all the names based on whether this archive is recursive
-            StringVectorPtr names = arch->find(pattern, li.recursive);
+            const StringVectorPtr names = arch->find(pattern, li.recursive);
 
             // Iterate over the names and load a stream for each
             for (auto & ni : *names)
             {
-                DataStreamPtr ptr = arch->open(ni);
+                const DataStreamPtr ptr = arch->open(ni);
                 if (ptr)
                 {
                     ret.push_back(ptr);
@@ -663,7 +663,7 @@ namespace Ogre {
             if (!arch->isReadOnly() && 
                 (locationPattern.empty() || StringUtil::match(arch->getName(), locationPattern, false)))
             {
-                StringVectorPtr matchingFiles = arch->find(filePattern);
+                const StringVectorPtr matchingFiles = arch->find(filePattern);
                 for (auto& f : *matchingFiles)
                 {
                     arch->remove(f);
@@ -715,7 +715,7 @@ namespace Ogre {
         LogManager::getSingleton().logMessage(
             "Unregistering ResourceManager for type " + resourceType);
         
-        ResourceManagerMap::iterator i = mResourceManagerMap.find(resourceType);
+        const ResourceManagerMap::iterator i = mResourceManagerMap.find(resourceType);
         if (i != mResourceManagerMap.end())
         {
             mResourceManagerMap.erase(i);
@@ -733,7 +733,7 @@ namespace Ogre {
     {
             OGRE_LOCK_AUTO_MUTEX;
 
-        Real order = su->getLoadingOrder();
+        const Real order = su->getLoadingOrder();
         auto range = mScriptLoaderOrderMap.equal_range(order);
         for (auto oi = range.first; oi != range.second; /* no increment */)
         {
@@ -785,7 +785,7 @@ namespace Ogre {
             const StringVector& patterns = su->getScriptPatterns();
             for (const auto& pattern : patterns)
             {
-                FileInfoListPtr fileList = findResourceFileInfo(grp->name, pattern);
+                const FileInfoListPtr fileList = findResourceFileInfo(grp->name, pattern);
                 FileInfoList& lst = scriptLoaderFileList.back().second;
                 lst.insert(lst.end(), fileList->begin(), fileList->end());
             }
@@ -846,10 +846,10 @@ namespace Ogre {
             // Retrieve the appropriate manager
             ResourceManager* mgr = _getResourceManager(dcl.resourceType);
             // Create the resource
-            ResourcePtr res = mgr->createResource(dcl.resourceName, grp->name,
+            const ResourcePtr res = mgr->createResource(dcl.resourceName, grp->name,
                 dcl.loader != 0, dcl.loader, &dcl.parameters);
             // Add resource to load list
-            ResourceGroup::LoadResourceOrderMap::iterator li = 
+            const ResourceGroup::LoadResourceOrderMap::iterator li = 
                 grp->loadResourceOrderMap.find(mgr->getLoadingOrder());
 
             if (li == grp->loadResourceOrderMap.end())
@@ -894,7 +894,7 @@ namespace Ogre {
             if (grp)
             {
                             OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
-                ResourceGroup::LoadResourceOrderMap::iterator i = 
+                const ResourceGroup::LoadResourceOrderMap::iterator i = 
                     grp->loadResourceOrderMap.find(
                         res->getCreator()->getLoadingOrder());
                 if (i != grp->loadResourceOrderMap.end())
@@ -928,8 +928,8 @@ namespace Ogre {
         {
                     OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
-            Real order = res->getCreator()->getLoadingOrder();
-            ResourceGroup::LoadResourceOrderMap::iterator i = 
+            const Real order = res->getCreator()->getLoadingOrder();
+            const ResourceGroup::LoadResourceOrderMap::iterator i = 
                 grp->loadResourceOrderMap.find(order);
             assert(i != grp->loadResourceOrderMap.end());
             LoadUnloadResourceList& loadList = i->second;
@@ -989,9 +989,9 @@ namespace Ogre {
     void ResourceGroupManager::addCreatedResource(ResourcePtr& res, ResourceGroup& grp) const
     {
             OGRE_LOCK_MUTEX(grp.OGRE_AUTO_MUTEX_NAME);
-        Real order = res->getCreator()->getLoadingOrder();
+        const Real order = res->getCreator()->getLoadingOrder();
 
-        ResourceGroup::LoadResourceOrderMap::iterator i = grp.loadResourceOrderMap.find(order);
+        const ResourceGroup::LoadResourceOrderMap::iterator i = grp.loadResourceOrderMap.find(order);
         LoadUnloadResourceList& loadList =
             i == grp.loadResourceOrderMap.end() ? grp.loadResourceOrderMap[order] : i->second;
 
@@ -1002,7 +1002,7 @@ namespace Ogre {
                                                                                 bool throwOnFailure) const
     {
         OGRE_LOCK_AUTO_MUTEX;
-        ResourceGroupMap::const_iterator i = mResourceGroupMap.find(name);
+        const ResourceGroupMap::const_iterator i = mResourceGroupMap.find(name);
 
         if (i == mResourceGroupMap.end())
         {
@@ -1019,7 +1019,7 @@ namespace Ogre {
     {
         OGRE_LOCK_AUTO_MUTEX;
 
-        ResourceManagerMap::const_iterator i = mResourceManagerMap.find(resourceType);
+        const ResourceManagerMap::const_iterator i = mResourceManagerMap.find(resourceType);
         if (i == mResourceManagerMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND, 
@@ -1240,7 +1240,7 @@ namespace Ogre {
         // Iterate over the archives
         for (auto& i : grp->locationList)
         {
-            StringVectorPtr lst = i.archive->list(i.recursive, dirs);
+            const StringVectorPtr lst = i.archive->list(i.recursive, dirs);
             vec->insert(vec->end(), lst->begin(), lst->end());
         }
 
@@ -1260,7 +1260,7 @@ namespace Ogre {
         // Iterate over the archives
         for (auto& i : grp->locationList)
         {
-            FileInfoListPtr lst = i.archive->listFileInfo(i.recursive, dirs);
+            const FileInfoListPtr lst = i.archive->listFileInfo(i.recursive, dirs);
             vec->insert(vec->end(), lst->begin(), lst->end());
         }
 
@@ -1280,7 +1280,7 @@ namespace Ogre {
             // Iterate over the archives
         for (auto& i : grp->locationList)
         {
-            StringVectorPtr lst = i.archive->find(pattern, i.recursive, dirs);
+            const StringVectorPtr lst = i.archive->find(pattern, i.recursive, dirs);
             vec->insert(vec->end(), lst->begin(), lst->end());
         }
 
@@ -1299,7 +1299,7 @@ namespace Ogre {
         // Iterate over the archives
         for (auto& i : grp->locationList)
         {
-            FileInfoListPtr lst = i.archive->findFileInfo(pattern, i.recursive, dirs);
+            const FileInfoListPtr lst = i.archive->findFileInfo(pattern, i.recursive, dirs);
             vec->insert(vec->end(), lst->begin(), lst->end());
         }
 
@@ -1319,7 +1319,7 @@ namespace Ogre {
             OGRE_LOCK_MUTEX(grp->OGRE_AUTO_MUTEX_NAME); // lock group mutex
 
         // Try indexes first
-        ResourceLocationIndex::iterator rit = grp->resourceIndexCaseSensitive.find(resourceName);
+        const ResourceLocationIndex::iterator rit = grp->resourceIndexCaseSensitive.find(resourceName);
         if (rit != grp->resourceIndexCaseSensitive.end())
         {
             // Found in the index
@@ -1433,7 +1433,7 @@ namespace Ogre {
         // Iterate over the archives
         for (auto& i : grp->locationList)
         {
-            String location = i.archive->getName();
+            const String location = i.archive->getName();
             // Search for the pattern
             if(StringUtil::match(location, pattern))
             {
@@ -1500,7 +1500,7 @@ namespace Ogre {
     void ResourceGroupManager::ResourceGroup::addToIndex(const String& filename, Archive* arch)
     {
         // internal, assumes mutex lock has already been obtained
-        bool added = this->resourceIndexCaseSensitive.emplace(filename, arch).second;
+        const bool added = this->resourceIndexCaseSensitive.emplace(filename, arch).second;
 
 #if !OGRE_RESOURCEMANAGER_STRICT
         if (!arch->isCaseSensitive())
@@ -1521,7 +1521,7 @@ namespace Ogre {
     void ResourceGroupManager::ResourceGroup::removeFromIndex(const String& filename, Archive* arch)
     {
         // internal, assumes mutex lock has already been obtained
-        ResourceLocationIndex::iterator i = this->resourceIndexCaseSensitive.find(filename);
+        const ResourceLocationIndex::iterator i = this->resourceIndexCaseSensitive.find(filename);
         if (i != this->resourceIndexCaseSensitive.end() && i->second == arch)
             this->resourceIndexCaseSensitive.erase(i);
 
@@ -1561,7 +1561,7 @@ namespace Ogre {
         {
             if (rit->second == arch)
             {
-                ResourceLocationIndex::iterator del = rit++;
+                const ResourceLocationIndex::iterator del = rit++;
                 this->resourceIndexCaseSensitive.erase(del);
             }
             else

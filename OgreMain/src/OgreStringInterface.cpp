@@ -38,7 +38,7 @@ namespace Ogre {
 
     ParamCommand* ParamDictionary::getParamCommand(const String& name)
     {
-        ParamCommandMap::iterator i = mParamCommands.find(name);
+        const ParamCommandMap::iterator i = mParamCommands.find(name);
         if (i != mParamCommands.end())
         {
             return i->second;
@@ -51,7 +51,7 @@ namespace Ogre {
 
     const ParamCommand* ParamDictionary::getParamCommand(const String& name) const
     {
-        ParamCommandMap::const_iterator i = mParamCommands.find(name);
+        const ParamCommandMap::const_iterator i = mParamCommands.find(name);
         if (i != mParamCommands.end())
         {
             return i->second;
@@ -72,7 +72,7 @@ namespace Ogre {
     {
         OGRE_LOCK_MUTEX( msDictionaryMutex );
 
-        ParamDictionaryMap::iterator it = msDictionary.find(className);
+        const ParamDictionaryMap::iterator it = msDictionary.find(className);
 
         if ( it == msDictionary.end() )
         {
@@ -90,7 +90,7 @@ namespace Ogre {
 
     const ParameterList& StringInterface::getParameters(void) const
     {
-        static ParameterList emptyList;
+        static const ParameterList emptyList;
 
         const ParamDictionary* dict = getParamDictionary();
         if (dict)

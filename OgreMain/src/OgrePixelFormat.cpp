@@ -294,7 +294,7 @@ namespace Ogre {
 
         for (int i = 0; i < PF_COUNT; ++i)
         {
-            PixelFormat pf = static_cast<PixelFormat>(i);
+            const PixelFormat pf = static_cast<PixelFormat>(i);
             if (!accessibleOnly || isAccessible(pf))
             {
                 if (tmp == getFormatName(pf))
@@ -431,7 +431,7 @@ namespace Ogre {
         const PixelFormatDescription &des = getDescriptionFor(pf);
         if(isBitmaskPacked(des)) {
             // Shortcut for integer formats packing
-            unsigned int value = ((Bitwise::fixedToFixed(r, 8, des.rbits)<<des.rshift) & des.rmask) |
+            const unsigned int value = ((Bitwise::fixedToFixed(r, 8, des.rbits)<<des.rshift) & des.rmask) |
                 ((Bitwise::fixedToFixed(g, 8, des.gbits)<<des.gshift) & des.gmask) |
                 ((Bitwise::fixedToFixed(b, 8, des.bbits)<<des.bshift) & des.bmask) |
                 ((Bitwise::fixedToFixed(a, 8, des.abits)<<des.ashift) & des.amask);
@@ -673,7 +673,7 @@ namespace Ogre {
             OgreAssert(src.format == dst.format && src.isConsecutive() && dst.isConsecutive(),
                        "This method can not be used to compress or decompress images");
             // we can copy with slice granularity, useful for Tex2DArray handling
-            size_t bytesPerSlice = getMemorySize(src.getWidth(), src.getHeight(), 1, src.format);
+            const size_t bytesPerSlice = getMemorySize(src.getWidth(), src.getHeight(), 1, src.format);
             memcpy(dst.data + bytesPerSlice * dst.front, src.data + bytesPerSlice * src.front,
                    bytesPerSlice * src.getDepth());
             return;
@@ -828,8 +828,8 @@ namespace Ogre {
     {
         ColourValue cv;
 
-        size_t pixelSize = PixelUtil::getNumElemBytes(format);
-        size_t pixelOffset = pixelSize * (z * slicePitch + y * rowPitch + x);
+        const size_t pixelSize = PixelUtil::getNumElemBytes(format);
+        const size_t pixelOffset = pixelSize * (z * slicePitch + y * rowPitch + x);
         PixelUtil::unpackColour(&cv, format, (unsigned char *)data + pixelOffset);
 
         return cv;
@@ -837,8 +837,8 @@ namespace Ogre {
 
     void PixelBox::setColourAt(ColourValue const &cv, size_t x, size_t y, size_t z)
     {
-        size_t pixelSize = PixelUtil::getNumElemBytes(format);
-        size_t pixelOffset = pixelSize * (z * slicePitch + y * rowPitch + x);
+        const size_t pixelSize = PixelUtil::getNumElemBytes(format);
+        const size_t pixelOffset = pixelSize * (z * slicePitch + y * rowPitch + x);
         PixelUtil::packColour(cv, format, (unsigned char *)data + pixelOffset);
     }
 

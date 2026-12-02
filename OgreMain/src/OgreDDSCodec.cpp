@@ -207,14 +207,14 @@ namespace {
     {
         Image* image = any_cast<Image*>(input);
 
-        bool isCubeMap = image->hasFlag(IF_CUBEMAP);
+        const bool isCubeMap = image->hasFlag(IF_CUBEMAP);
 
         // Establish texture attributes
-        bool isVolume = (image->getDepth() > 1);
-        bool isFloat32r = (image->getFormat() == PF_FLOAT32_R);
-        bool isFloat16 = (image->getFormat() == PF_FLOAT16_RGBA);
-        bool isFloat16r = (image->getFormat() == PF_FLOAT16_R);
-        bool isFloat32 = (image->getFormat() == PF_FLOAT32_RGBA);
+        const bool isVolume = (image->getDepth() > 1);
+        const bool isFloat32r = (image->getFormat() == PF_FLOAT32_R);
+        const bool isFloat16 = (image->getFormat() == PF_FLOAT16_RGBA);
+        const bool isFloat16r = (image->getFormat() == PF_FLOAT16_R);
+        const bool isFloat32 = (image->getFormat() == PF_FLOAT32_RGBA);
         bool notImplemented = false;
         String notImplementedString = "";
 
@@ -403,16 +403,16 @@ namespace {
 
             if( image->getFormat() == PF_B8G8R8 )
             {
-                PixelBox src( image->getSize() / 3, 1, 1, PF_B8G8R8, image->getData() );
+                const PixelBox src( image->getSize() / 3, 1, 1, PF_B8G8R8, image->getData() );
                 tmpData = new char[image->getSize()];
-                PixelBox dst( image->getSize() / 3, 1, 1, PF_R8G8B8, tmpData );
+                const PixelBox dst( image->getSize() / 3, 1, 1, PF_R8G8B8, tmpData );
 
                 PixelUtil::bulkPixelConversion( src, dst );
 
                 dataPtr = tmpData;
             }
 
-            size_t totalSize = sizeof(uint32) + DDS_HEADER_SIZE + image->getSize();
+            const size_t totalSize = sizeof(uint32) + DDS_HEADER_SIZE + image->getSize();
             auto pMemStream = OGRE_NEW Ogre::MemoryDataStream(totalSize);
 
             pMemStream->write(&ddsMagic, sizeof(uint32));
@@ -428,18 +428,18 @@ namespace {
     //---------------------------------------------------------------------
     void DDSCodec::encodeToFile(const Any& input, const String& outFileName) const
     {
-        DataStreamPtr strm = encode(input);
+        const DataStreamPtr strm = encode(input);
 
         try
         {
             // Write the file
-            DataStreamPtr of = Root::createFileStream(outFileName, "", true);
+            const DataStreamPtr of = Root::createFileStream(outFileName, "", true);
 
             const size_t buffSize = 4096;
             char buffer[buffSize];
 
             while (!strm->eof()) {
-                size_t bytesRead = strm->read(buffer, buffSize);
+                const size_t bytesRead = strm->read(buffer, buffSize);
                 of->write(buffer, bytesRead);
             }
 
@@ -622,7 +622,7 @@ namespace {
         // General search through pixel formats
         for (int i = PF_UNKNOWN + 1; i < PF_COUNT; ++i)
         {
-            PixelFormat pf = static_cast<PixelFormat>(i);
+            const PixelFormat pf = static_cast<PixelFormat>(i);
             if (PixelUtil::getNumElemBits(pf) == rgbBits)
             {
                 uint64 testMasks[4];
@@ -678,7 +678,7 @@ namespace {
             for (size_t x = 0; x < 4; ++x)
             {
                 // LSB come first
-                uint8 colIdx = static_cast<uint8>(block.indexRow[row] >> (x * 2) & 0x3);
+                const uint8 colIdx = static_cast<uint8>(block.indexRow[row] >> (x * 2) & 0x3);
                 if (pf == PF_DXT1)
                 {
                     // Overwrite entire colour
@@ -705,12 +705,12 @@ namespace {
         // Note - we assume all values have already been endian swapped
         
         // This is an explicit alpha block, 4 bits per pixel, LSB first
-        for (unsigned short row : block.alphaRow)
+        for (const unsigned short row : block.alphaRow)
         {
             for (size_t x = 0; x < 4; ++x)
             {
                 // Shift and mask off to 4 bits
-                uint8 val = static_cast<uint8>(row >> (x * 4) & 0xF);
+                const uint8 val = static_cast<uint8>(row >> (x * 4) & 0xF);
                 // Convert to [0,1]
                 pCol->a = (Real)val / (Real)0xF;
                 pCol++;
@@ -932,7 +932,7 @@ namespace {
 
             for(size_t mip = 0; mip <= num_mipmaps; ++mip)
             {
-                size_t dstPitch = width * PixelUtil::getNumElemBytes(format);
+                const size_t dstPitch = width * PixelUtil::getNumElemBytes(format);
                 
                 if (PixelUtil::isCompressed(sourceFormat))
                 {
@@ -944,7 +944,7 @@ namespace {
                         DXTExplicitAlphaBlock eAlpha;
                         // 4x4 block of decompressed colour
                         ColourValue tempColours[16];
-                        size_t destBpp = PixelUtil::getNumElemBytes(format);
+                        const size_t destBpp = PixelUtil::getNumElemBytes(format);
 
                         // slices are done individually
                         for(size_t z = 0; z < depth; ++z)
@@ -954,15 +954,15 @@ namespace {
                             // 4x4 blocks in x/y
                             for (size_t y = 0; y < height; y += 4)
                             {
-                                size_t sy = std::min<size_t>( remainingHeight, 4u );
+                                const size_t sy = std::min<size_t>( remainingHeight, 4u );
                                 remainingHeight -= sy;
 
                                 size_t remainingWidth = width;
 
                                 for (size_t x = 0; x < width; x += 4)
                                 {
-                                    size_t sx = std::min<size_t>( remainingWidth, 4u );
-                                    size_t destPitchMinus4 = dstPitch - destBpp * sx;
+                                    const size_t sx = std::min<size_t>( remainingWidth, 4u );
+                                    const size_t destPitchMinus4 = dstPitch - destBpp * sx;
 
                                     remainingWidth -= sx;
 
@@ -1030,7 +1030,7 @@ namespace {
                     {
                         // load directly
                         // DDS format lies! sizeOrPitch is not always set for DXT!!
-                        size_t dxtSize = PixelUtil::getMemorySize(width, height, depth, format);
+                        const size_t dxtSize = PixelUtil::getMemorySize(width, height, depth, format);
                         readOrThrow(stream, destPtr, dxtSize);
                         destPtr = static_cast<void*>(static_cast<uchar*>(destPtr) + dxtSize);
                     }

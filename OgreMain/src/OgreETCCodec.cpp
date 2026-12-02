@@ -169,11 +169,11 @@ namespace Ogre {
         if (PKM_MAGIC != FOURCC(header.name[0], header.name[1], header.name[2], header.name[3]) ) // "PKM 10"
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "No PKM header found");
 
-        uint16 width = (header.iWidthMSB << 8) | header.iWidthLSB;
-        uint16 height = (header.iHeightMSB << 8) | header.iHeightLSB;
+        const uint16 width = (header.iWidthMSB << 8) | header.iWidthLSB;
+        const uint16 height = (header.iHeightMSB << 8) | header.iHeightLSB;
         //uint16 paddedWidth = (header.iPaddedWidthMSB << 8) | header.iPaddedWidthLSB;
         //uint16 paddedHeight = (header.iPaddedHeightMSB << 8) | header.iPaddedHeightLSB;
-        uint16 type = (header.iTextureTypeMSB << 8) | header.iTextureTypeLSB;
+        const uint16 type = (header.iTextureTypeMSB << 8) | header.iTextureTypeLSB;
 
         PixelFormat format = PF_UNKNOWN;
 
@@ -336,8 +336,8 @@ namespace Ogre {
         // Now deal with the data
         uchar* destPtr = image->getData();
         size_t mipOffset = 0;
-        uint32 numFaces = header.numberOfFaces;
-        size_t faceSize = image->getSize() / numFaces;
+        const uint32 numFaces = header.numberOfFaces;
+        const size_t faceSize = image->getSize() / numFaces;
         for (uint32 level = 0; level < header.numberOfMipmapLevels; ++level)
         {
             uint32 imageSize = 0;

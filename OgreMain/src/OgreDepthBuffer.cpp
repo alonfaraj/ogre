@@ -95,7 +95,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void DepthBuffer::_notifyRenderTargetDetached( RenderTarget *renderTarget )
     {
-        RenderTargetSet::iterator itor = mAttachedRenderTargets.find( renderTarget );
+        const RenderTargetSet::iterator itor = mAttachedRenderTargets.find( renderTarget );
         assert( itor != mAttachedRenderTargets.end() );
 
         mAttachedRenderTargets.erase( itor );

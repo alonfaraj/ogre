@@ -45,7 +45,7 @@ namespace Ogre {
         if (format == PF_UNKNOWN)
             return;
 
-        size_t size = calculateSize(0, 1,  width, height, depth, mFormat);
+        const size_t size = calculateSize(0, 1,  width, height, depth, mFormat);
 
         if (size == 0)
             return;
@@ -58,7 +58,7 @@ namespace Ogre {
     void Image::create(PixelFormat format, uint32 width, uint32 height, uint32 depth, uint32 numFaces,
                        uint32 numMipMaps)
     {
-        size_t size = calculateSize(numMipMaps, numFaces, width, height, depth, format);
+        const size_t size = calculateSize(numMipMaps, numFaces, width, height, depth, format);
         if (!mAutoDelete || !mBuffer || mBufSize != size)
         {
             freeMemory();
@@ -145,8 +145,8 @@ namespace Ogre {
         {
             for (uint32 mip = 0; mip <= mNumMipmaps; mip++)
             {
-                PixelBox box = getPixelBox(face, mip);
-                size_t rowSize = box.getWidth() * mPixelSize;
+                const PixelBox box = getPixelBox(face, mip);
+                const size_t rowSize = box.getWidth() * mPixelSize;
                 uchar* row = box.data;
                 for (uint32 y = 0; y < box.getHeight() * box.getDepth(); y++, row += rowSize)
                 {
@@ -209,7 +209,7 @@ namespace Ogre {
                               PixelFormat eFormat, uint32 numFaces, uint32 numMipMaps)
     {
 
-        size_t size = calculateSize(numMipMaps, numFaces, uWidth, uHeight, uDepth, eFormat);
+        const size_t size = calculateSize(numMipMaps, numFaces, uWidth, uHeight, uDepth, eFormat);
         OgreAssert(size == stream->size(), "Wrong stream size");
 
         uchar *buffer = (uchar*)malloc(size);
@@ -226,13 +226,13 @@ namespace Ogre {
 
         String strExt;
 
-        size_t pos = strFileName.find_last_of('.');
+        const size_t pos = strFileName.find_last_of('.');
         if( pos != String::npos && pos < (strFileName.length() - 1))
         {
             strExt = strFileName.substr(pos+1);
         }
 
-        DataStreamPtr encoded = ResourceGroupManager::getSingleton().openResource(strFileName, group);
+        const DataStreamPtr encoded = ResourceGroupManager::getSingleton().openResource(strFileName, group);
         return load(encoded, strExt);
 
     }
@@ -277,7 +277,7 @@ namespace Ogre {
         {
             // derive from magic number
             // read the first 32 bytes or file size, if less
-            size_t magicLen = std::min(stream->size(), (size_t)32);
+            const size_t magicLen = std::min(stream->size(), (size_t)32);
             char magicBuf[32];
             stream->read(magicBuf, magicLen);
             // return to start
@@ -303,7 +303,7 @@ namespace Ogre {
     String Image::getFileExtFromMagic(const DataStreamPtr stream)
     {
         // read the first 32 bytes or file size, if less
-        size_t magicLen = std::min(stream->size(), (size_t)32);
+        const size_t magicLen = std::min(stream->size(), (size_t)32);
         char magicBuf[32];
         stream->read(magicBuf, magicLen);
         // return to start
@@ -330,7 +330,7 @@ namespace Ogre {
 
         OgreAssert( bpp == 24 || bpp == 32, "");
 
-        uint stride = bpp >> 3;
+        const uint stride = bpp >> 3;
         
         uchar gammaramp[256];
         const Real exponent = 1.0f / gamma;
@@ -352,7 +352,7 @@ namespace Ogre {
         OgreAssert(mDepth == 1, "only 2D formats supported");
 
         // reassign buffer to temp image, make sure auto-delete is true
-        Image temp(mFormat, mWidth, mHeight, 1, mBuffer, true);
+        const Image temp(mFormat, mWidth, mHeight, 1, mBuffer, true);
 
         // do not delete[] mBuffer!  temp will destroy it
         mBuffer = 0;
@@ -485,7 +485,7 @@ namespace Ogre {
         uint8 *offset = mBuffer;
         // Base offset is number of full faces
         uint32 width = getWidth(), height=getHeight(), depth=getDepth();
-        uint32 numMips = getNumMipmaps();
+        const uint32 numMips = getNumMipmaps();
 
         // Figure out the offsets 
         size_t fullFaceSize = 0;
@@ -570,7 +570,7 @@ namespace Ogre {
                      PixelUtil::isCompressed(alpha.getFormat())),
                    "Compressed formats are not supported in this method");
 
-        uint32 numFaces = rgb.getNumFaces();
+        const uint32 numFaces = rgb.getNumFaces();
         create(fmt, rgb.getWidth(), rgb.getHeight(), rgb.getDepth(), numFaces, rgb.getNumMipmaps());
 
         for (uint32 face = 0; face < numFaces; ++face)
@@ -578,12 +578,12 @@ namespace Ogre {
             for (uint8 mip = 0; mip <= mNumMipmaps; ++mip)
             {
                 // convert the RGB first
-                PixelBox srcRGB = rgb.getPixelBox(face, mip);
-                PixelBox dst = getPixelBox(face, mip);
+                const PixelBox srcRGB = rgb.getPixelBox(face, mip);
+                const PixelBox dst = getPixelBox(face, mip);
                 PixelUtil::bulkPixelConversion(srcRGB, dst);
 
                 // now selectively add the alpha
-                PixelBox srcAlpha = alpha.getPixelBox(face, mip);
+                const PixelBox srcAlpha = alpha.getPixelBox(face, mip);
                 uchar* psrcAlpha = srcAlpha.data;
                 uchar* pdst = dst.data;
                 for (uint32 d = 0; d < mDepth; ++d)

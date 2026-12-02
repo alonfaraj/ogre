@@ -59,7 +59,7 @@ namespace Ogre {
         assert(0 < alignment && alignment <= 128 && Bitwise::isPO2(alignment));
 
         unsigned char* p = new unsigned char[size + alignment];
-        size_t offset = alignment - (size_t(p) & (alignment-1));
+        const size_t offset = alignment - (size_t(p) & (alignment-1));
 
         unsigned char* result = p + offset;
         result[-1] = (unsigned char)offset;

@@ -112,7 +112,7 @@ int _findnext(intptr_t id, struct _finddata_t *data)
         free (fs->curfn);
     data->name = fs->curfn = strdup (entry->d_name);
 
-    size_t namelen = strlen (entry->d_name);
+    const size_t namelen = strlen (entry->d_name);
     char *xfn = new char [fs->dirlen + 1 + namelen + 1];
     sprintf (xfn, "%s/%s", fs->directory, entry->d_name);
 

@@ -50,7 +50,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     DynLib* DynLibManager::load( const String& filename)
     {
-        DynLibList::iterator i = mLibList.find(filename);
+        const DynLibList::iterator i = mLibList.find(filename);
         if (i != mLibList.end())
         {
             return i->second;
@@ -66,7 +66,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void DynLibManager::unload(DynLib* lib)
     {
-        DynLibList::iterator i = mLibList.find(lib->getName());
+        const DynLibList::iterator i = mLibList.find(lib->getName());
         if (i != mLibList.end())
         {
             mLibList.erase(i);
