@@ -199,7 +199,7 @@ namespace Ogre
         // name to be consistent & unique no matter what generator is being used
         // so use our own pointer as identifier, use FashHash rather than just casting
         // the pointer to a long so we support 64-bit pointers
-        Terrain* pTerrain = this;
+        const Terrain* pTerrain = this;
         mMaterialName = "OgreTerrain/" + StringConverter::toString(FastHash((const char*)&pTerrain, sizeof(Terrain*)));
 
         memset(mNeighbours, 0, sizeof(Terrain*) * NEIGHBOUR_COUNT);
@@ -2243,7 +2243,7 @@ namespace Ogre
             const Real A = 1.0f / Math::Tan(cam->getFOVy() * 0.5f);
             // T = 2 * maxPixelError / vertRes
             const Real maxPixelError = TerrainGlobalOptions::getSingleton().getMaxPixelError() * cam->_getLodBiasInverse();
-            Viewport* lodVp = cam->getViewport();
+            const Viewport* lodVp = cam->getViewport();
             const Real T = 2.0f * maxPixelError / (Real)lodVp->getActualHeight();
 
             // CFactor = A / T
@@ -3917,7 +3917,7 @@ namespace Ogre
             uint32 nx, ny;
             NeighbourIndex ni = NEIGHBOUR_EAST;
             getNeighbourPointOverflow(x, y, &ni, &nx, &ny);
-            Terrain* neighbour = getNeighbour(ni);
+            const Terrain* neighbour = getNeighbour(ni);
             if (neighbour)
             {
                 Vector3 neighbourPos = Vector3::ZERO;

@@ -47,7 +47,7 @@ bool SGTechniqueResolverListener::afterIlluminationPassesCreated(Ogre::Technique
 {
     if(mShaderGenerator->hasRenderState(tech->getSchemeName()))
     {
-        Ogre::Material* mat = tech->getParent();
+        const Ogre::Material* mat = tech->getParent();
         mShaderGenerator->validateMaterialIlluminationPasses(tech->getSchemeName(),
                                                              mat->getName(), mat->getGroup());
         return true;
@@ -59,7 +59,7 @@ bool SGTechniqueResolverListener::beforeIlluminationPassesCleared(Ogre::Techniqu
 {
     if(mShaderGenerator->hasRenderState(tech->getSchemeName()))
     {
-        Ogre::Material* mat = tech->getParent();
+        const Ogre::Material* mat = tech->getParent();
         mShaderGenerator->invalidateMaterialIlluminationPasses(tech->getSchemeName(),
                                                                mat->getName(), mat->getGroup());
         return true;

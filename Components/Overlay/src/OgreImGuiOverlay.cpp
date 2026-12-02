@@ -305,7 +305,7 @@ void ImGuiOverlay::ImGUIRenderable::_update()
 
 bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rsys)
 {
-    Viewport* vp = rsys->_getViewport();
+    const Viewport* vp = rsys->_getViewport();
 
     // Instruct ImGui to Render() and process the resulting CmdList-s
     // Adopted from https://bitbucket.org/ChaosCreator/imgui-ogre2.1-binding
@@ -313,12 +313,12 @@ bool ImGuiOverlay::ImGUIRenderable::preRender(SceneManager* sm, RenderSystem* rs
     const int vpWidth = vp->getActualWidth();
     const int vpHeight = vp->getActualHeight();
 
-    TextureUnitState* tu = mMaterial->getBestTechnique()->getPass(0)->getTextureUnitState(0);
+    const TextureUnitState* tu = mMaterial->getBestTechnique()->getPass(0)->getTextureUnitState(0);
 
     mRenderOp.indexData->indexStart = 0;
     size_t vtxOffset = 0;
 
-    ImDrawData* draw_data = ImGui::GetDrawData();
+    const ImDrawData* draw_data = ImGui::GetDrawData();
     for (const ImDrawList* draw_list : draw_data->CmdLists)
     {
         mRenderOp.vertexData->vertexCount = draw_list->VtxBuffer.size();

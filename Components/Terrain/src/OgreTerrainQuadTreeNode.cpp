@@ -510,7 +510,7 @@ namespace Ogre
                 // if so, destroy it to free RAM, this should be fast enough to
                 // to direct
                 HardwareVertexBufferSharedPtr posbuf, deltabuf;
-                VertexData* targetVertexData = mVertexDataRecord->cpuVertexData;
+                const VertexData* targetVertexData = mVertexDataRecord->cpuVertexData;
                 if(!cpuData)
                 {
                     if(mVertexDataRecord->gpuVertexData == NULL)
@@ -996,7 +996,7 @@ namespace Ogre
         {
             // copy data from CPU to GPU, but re-use vertex buffers (so don't use regular clone)
             mVertexDataRecord->gpuVertexData = OGRE_NEW VertexData();
-            VertexData* srcData = mVertexDataRecord->cpuVertexData;
+            const VertexData* srcData = mVertexDataRecord->cpuVertexData;
             VertexData* destData = mVertexDataRecord->gpuVertexData;
 
             // copy vertex buffers

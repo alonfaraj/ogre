@@ -531,7 +531,7 @@ void LodOutsideMarker::markVertices()
         }
         addHullTriangleVertices(stack, &t);
         while (!stack.empty()) {
-            CHVertex* vert = stack.back();
+            const CHVertex* vert = stack.back();
             stack.pop_back();
             for (auto& tr : vert->triangles) {
                 if (t.normal.dotProduct(tr->normal) > mWalkAngle) {

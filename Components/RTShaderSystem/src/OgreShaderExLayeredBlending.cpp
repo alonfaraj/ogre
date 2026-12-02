@@ -500,7 +500,7 @@ void LayeredBlendingFactory::writeInstance(MaterialSerializer* ser, SubRenderSta
         getTextureUnitStateIndex(srcTextureState);
     
     //get blend mode for current texture unit
-    LayeredBlending* layeredBlendingSubRenderState = static_cast<LayeredBlending*>(subRenderState);
+    const LayeredBlending* layeredBlendingSubRenderState = static_cast<LayeredBlending*>(subRenderState);
     
     //write the blend mode
     const BlendMode blendMode = layeredBlendingSubRenderState->getBlendMode(texIndex);

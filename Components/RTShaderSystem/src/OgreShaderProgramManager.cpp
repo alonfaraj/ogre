@@ -260,7 +260,7 @@ String ProgramManager::generateHash(const String& programString, const String& d
 //-----------------------------------------------------------------------
 void ProgramManager::matchVStoPSInterface( ProgramSet* programSet )
 {
-    Function* vertexMain = programSet->getCpuProgram(GPT_VERTEX_PROGRAM)->getMain();
+    const Function* vertexMain = programSet->getCpuProgram(GPT_VERTEX_PROGRAM)->getMain();
     Function* pixelMain = programSet->getCpuProgram(GPT_FRAGMENT_PROGRAM)->getMain();
 
     // save the pixel program original input parameters

@@ -108,7 +108,7 @@ btHeightfieldTerrainShape* createHeightfieldTerrainShape(const Terrain* terrain,
     OgreAssert(terrain && terrain->getHeightData() && terrain->isLoaded(), "invalid terrain supplied");
     int i;
     const uint16 size = terrain->getSize();
-    float *heightData = terrain->getHeightData();
+    const float *heightData = terrain->getHeightData();
     /* need to flip terrain data */
 
     data->terrainHeights = new float[size * size];
@@ -591,7 +591,7 @@ void VertexIndexToShape::addAnimatedVertexData(const VertexData* vertex_data, co
             mBoneIndex = new BoneIndex();
         BoneIndex::iterator i;
 
-        Vector3* curVertices = &mVertexBuffer[prev_size];
+        const Vector3* curVertices = &mVertexBuffer[prev_size];
 
         const unsigned int vertexCount = (unsigned int)vertex_data->vertexCount;
         for (unsigned int j = 0; j < vertexCount; ++j)
@@ -722,8 +722,8 @@ btBvhTriangleMeshShape* VertexIndexToShape::createTrimesh()
     const unsigned int numFaces = mIndexCount / 3;
 
     btTriangleMesh* trimesh = new btTriangleMesh();
-    unsigned int* indices = mIndexBuffer;
-    Vector3* vertices = mVertexBuffer;
+    const unsigned int* indices = mIndexBuffer;
+    const Vector3* vertices = mVertexBuffer;
 
     btVector3 vertexPos[3];
     for (unsigned int n = 0; n < numFaces; ++n)
@@ -819,7 +819,7 @@ void VertexIndexToShape::addEntity(const Entity* entity, const Affine3& transfor
 
     for (unsigned int i = 0; i < entity->getNumSubEntities(); ++i)
     {
-        SubMesh* sub_mesh = entity->getSubEntity(i)->getSubMesh();
+        const SubMesh* sub_mesh = entity->getSubEntity(i)->getSubMesh();
 
         if (!sub_mesh->useSharedVertices)
         {
@@ -857,7 +857,7 @@ void VertexIndexToShape::addMesh(const MeshPtr& mesh, const Affine3& transform)
 
     for (unsigned int i = 0; i < mesh->getNumSubMeshes(); ++i)
     {
-        SubMesh* sub_mesh = mesh->getSubMesh(i);
+        const SubMesh* sub_mesh = mesh->getSubMesh(i);
 
         if (!sub_mesh->useSharedVertices)
         {

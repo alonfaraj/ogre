@@ -316,7 +316,7 @@ SubRenderState* NormalMapLightingFactory::createInstance(const ScriptProperty& p
 void NormalMapLightingFactory::writeInstance(MaterialSerializer* ser, SubRenderState* subRenderState,
                                              const TextureUnitState* srcTex, const TextureUnitState* dstTex)
 {
-    NormalMapLighting* normalMapSubRenderState = static_cast<NormalMapLighting*>(subRenderState);
+    const NormalMapLighting* normalMapSubRenderState = static_cast<NormalMapLighting*>(subRenderState);
 
     auto textureIdx = srcTex->getParent()->getTextureUnitStateIndex(srcTex);
     if(textureIdx != normalMapSubRenderState->getNormalMapSamplerIndex())

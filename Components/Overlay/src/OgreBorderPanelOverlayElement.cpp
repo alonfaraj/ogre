@@ -195,7 +195,7 @@ namespace Ogre {
 
         // Vertex data
 
-        VertexDeclaration* decl = mRenderOp2.vertexData->vertexDeclaration;
+        const VertexDeclaration* decl = mRenderOp2.vertexData->vertexDeclaration;
 
         // Vertex buffer #1, position
         HardwareVertexBufferSharedPtr vbuf =

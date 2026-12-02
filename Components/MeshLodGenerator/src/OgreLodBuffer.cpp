@@ -48,11 +48,11 @@ namespace Ogre
             const size_t vSize = vbuf->getVertexSize();
             unsigned char* vStart =
                 static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY)) + data->vertexStart * vSize;
-            unsigned char* vertex = vStart;
+            const unsigned char* vertex = vStart;
 
             const VertexElement* elemNormal = 0;
             HardwareVertexBufferSharedPtr vNormalBuf;
-            unsigned char* vNormal = NULL;
+            const unsigned char* vNormal = NULL;
             Vector3f* pNormalOut = NULL;
             size_t vNormalSize = 0;
             bool useVertexNormals = true;
@@ -74,7 +74,7 @@ namespace Ogre
 
             // Loop through all vertices and insert them to the Unordered Map.
             Vector3f* pOut = (Vector3f *)vertexBuffer->lock(HardwareBuffer::HBL_DISCARD);
-            Vector3f* pEnd = pOut + vertexCount;
+            const Vector3f* pEnd = pOut + vertexCount;
             for (; pOut < pEnd; pOut++) {
                 memcpy(pOut, vertex + elemPos->getOffset(), sizeof(Vector3f));
                 vertex += vSize;

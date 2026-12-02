@@ -34,7 +34,7 @@ namespace Ogre
 //! [font_translate]
 void FontTranslator::translate(ScriptCompiler* compiler, const AbstractNodePtr& node)
 {
-    ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
+    const ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
 
     // Must have a name - unless we are in legacy mode. Then the class is the name.
     if (obj->name.empty() && obj->cls == "font")
@@ -303,7 +303,7 @@ ScriptTranslator* OverlayTranslatorManager::getTranslator(const AbstractNodePtr&
     if (node->type != ANT_OBJECT)
         return NULL;
 
-    ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
+    const ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
 
     if (obj->id == ID_FONT)
         return &mFontTranslator;

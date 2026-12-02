@@ -177,7 +177,7 @@ namespace Ogre {
         // Allocate space for positions & texture coords
         // Note - mRenderOp.vertexData->vertexCount will be less than allocatedVertexCount
         const size_t allocatedVertexCount = mAllocSize * 6;
-        VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
+        const VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
         VertexBufferBinding* bind = mRenderOp.vertexData->vertexBufferBinding;
 
         // Create dynamic since text tends to change a lot

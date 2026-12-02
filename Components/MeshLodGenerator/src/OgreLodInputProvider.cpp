@@ -69,7 +69,7 @@ namespace Ogre
     static void addTriangleToEdges(LodData* data, LodData::Triangle* triangle)
     {
         if(MESHLOD_QUALITY >= 3) {
-            LodData::Triangle* duplicate = isDuplicateTriangle(triangle);
+            const LodData::Triangle* duplicate = isDuplicateTriangle(triangle);
             if (duplicate != NULL) {
 #if OGRE_DEBUG_MODE
                 std::stringstream str;
@@ -332,7 +332,7 @@ namespace Ogre
         const HardwareBufferLockGuard lock(id->indexBuffer, HardwareBuffer::HBL_READ_ONLY);
         const size_t isize = id->indexBuffer->getIndexSize();
         uchar* iStart = (uchar*)lock.pData + id->indexStart * isize;
-        uchar* iEnd = iStart + id->indexCount * isize;
+        const uchar* iEnd = iStart + id->indexCount * isize;
 
         if (renderOp == RenderOperation::OT_TRIANGLE_LIST ||
             renderOp == RenderOperation::OT_TRIANGLE_STRIP ||

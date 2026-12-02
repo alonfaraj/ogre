@@ -77,7 +77,7 @@ void SGMaterialSerializerListener::techniqueEventRaised(MaterialSerializer* ser,
 void SGMaterialSerializerListener::serializePassAttributes(MaterialSerializer* ser, ShaderGenerator::SGPass* passEntry)
 {
     // Grab the custom render state this pass uses.
-    RenderState* customRenderState = passEntry->getCustomRenderState();
+    const RenderState* customRenderState = passEntry->getCustomRenderState();
 
     if (!customRenderState)
         return;
@@ -106,7 +106,7 @@ void SGMaterialSerializerListener::serializeTextureUnitStateAttributes(MaterialS
                                                                        const TextureUnitState* srcTextureUnit)
 {
     // Grab the custom render state this pass uses.
-    RenderState* customRenderState = passEntry->getCustomRenderState();
+    const RenderState* customRenderState = passEntry->getCustomRenderState();
 
     if (!customRenderState)
         return;
@@ -116,7 +116,7 @@ void SGMaterialSerializerListener::serializeTextureUnitStateAttributes(MaterialS
     ser->beginSection(4);
 
     //retrive the destintion texture unit state
-    TextureUnitState* dstTextureUnit = NULL;
+    const TextureUnitState* dstTextureUnit = NULL;
     const unsigned short texIndex = srcTextureUnit->getParent()->getTextureUnitStateIndex(srcTextureUnit);
     if (texIndex < passEntry->getDstPass()->getNumTextureUnitStates())
     {

@@ -94,7 +94,7 @@ namespace Ogre
                 Vector3 collapseEdge = src->position - dst->position;
                 collapseEdge.normalise();
                 for (const auto& e : src->edges) {
-                    LodData::Vertex* neighbor = e.dst;
+                    const LodData::Vertex* neighbor = e.dst;
                     if (neighbor != dst && e.refCount == 1) {
                         Vector3 otherBorderEdge = src->position - neighbor->position;
                         otherBorderEdge.normalise();
@@ -172,7 +172,7 @@ namespace Ogre
             //Take into account vertex normals.
             Real normalCost = 0;
             for (const auto& e : src->edges) {
-                LodData::Vertex* neighbor = e.dst;
+                const LodData::Vertex* neighbor = e.dst;
                 const Real beforeDist = neighbor->position.distance(src->position);
                 const Real afterDist = neighbor->position.distance(dst->position);
                 const Real beforeDot = neighbor->normal.dotProduct(src->normal);

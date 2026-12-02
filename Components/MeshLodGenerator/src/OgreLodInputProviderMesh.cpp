@@ -44,7 +44,7 @@ namespace Ogre
         }
 
         const SubMesh* submesh = mMesh->getSubMesh(subMeshIndex);
-        VertexData* vertexData = (submesh->useSharedVertices ? mMesh->sharedVertexData : submesh->vertexData);
+        const VertexData* vertexData = (submesh->useSharedVertices ? mMesh->sharedVertexData : submesh->vertexData);
 
         OgreAssert(vertexData->vertexCount != 0, "");
 
@@ -61,7 +61,7 @@ namespace Ogre
         unsigned char* vStart =
             static_cast<unsigned char*>(vbuf->lock(HardwareBuffer::HBL_READ_ONLY)) + vertexData->vertexStart * vSize;
         unsigned char* vertex = vStart;
-        unsigned char* vEnd = vertex + vertexData->vertexCount * vSize;
+        const unsigned char* vEnd = vertex + vertexData->vertexCount * vSize;
 
         VertexLookupList& lookup = useSharedVertices ? mSharedVertexLookup : mVertexLookup;
         lookup.clear();

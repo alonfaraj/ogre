@@ -38,8 +38,8 @@ SGScriptTranslator::SGScriptTranslator() :
 //-----------------------------------------------------------------------------
 void SGScriptTranslator::translate(ScriptCompiler* compiler, const AbstractNodePtr &node)
 {
-    ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
-    ObjectAbstractNode* parent = static_cast<ObjectAbstractNode*>(obj->parent);
+    const ObjectAbstractNode* obj = static_cast<ObjectAbstractNode*>(node.get());
+    const ObjectAbstractNode* parent = static_cast<ObjectAbstractNode*>(obj->parent);
 
     // Translate section within a pass context.
     if (parent->id == ID_PASS)
@@ -69,11 +69,11 @@ note: we can know the texture unit index by getting parent then finding it in th
 */
 void SGScriptTranslator::translateTextureUnit(ScriptCompiler* compiler, const AbstractNodePtr &node)
 {
-    ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());    
+    const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());    
     TextureUnitState* texState = any_cast<TextureUnitState*>(obj->parent->context);
-    Pass* pass = texState->getParent();
-    Technique* technique = pass->getParent();
-    Material* material = technique->getParent();
+    const Pass* pass = texState->getParent();
+    const Technique* technique = pass->getParent();
+    const Material* material = technique->getParent();
     ShaderGenerator* shaderGenerator = ShaderGenerator::getSingletonPtr();
     String dstTechniqueSchemeName = obj->name;
     bool techniqueCreated;
@@ -137,10 +137,10 @@ void SGScriptTranslator::translateTextureUnit(ScriptCompiler* compiler, const Ab
 //-----------------------------------------------------------------------------
 void SGScriptTranslator::translatePass(ScriptCompiler* compiler, const AbstractNodePtr &node)
 {
-    ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());    
+    const ObjectAbstractNode *obj = static_cast<ObjectAbstractNode*>(node.get());    
     Pass* pass = any_cast<Pass*>(obj->parent->context);
-    Technique* technique = pass->getParent();
-    Material* material = technique->getParent();
+    const Technique* technique = pass->getParent();
+    const Material* material = technique->getParent();
     ShaderGenerator* shaderGenerator = ShaderGenerator::getSingletonPtr();
     String dstTechniqueSchemeName = obj->name;
     bool techniqueCreated;

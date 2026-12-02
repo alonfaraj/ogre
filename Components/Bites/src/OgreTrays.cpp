@@ -29,7 +29,7 @@ void Widget::cleanup()
 
 void Widget::nukeOverlayElement(Ogre::OverlayElement *element)
 {
-    Ogre::OverlayContainer* container = dynamic_cast<Ogre::OverlayContainer*>(element);
+    const Ogre::OverlayContainer* container = dynamic_cast<Ogre::OverlayContainer*>(element);
     if (container)
     {
         std::vector<Ogre::OverlayElement*> toDelete;

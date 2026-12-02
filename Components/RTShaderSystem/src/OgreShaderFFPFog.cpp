@@ -180,7 +180,7 @@ bool FFPFog::preAddToRenderState(const RenderState* renderState, Pass* srcPass, 
     {
         mFogMode = srcPass->getFogMode();
     }
-    else if (Technique* tech = dstPass->getParent())
+    else if (const Technique* tech = dstPass->getParent())
     {
         // shared by all scene managers, see SGScheme::synchronizeWithFogSettings
         mFogMode = ShaderGenerator::getSingleton().getFogMode(tech->getSchemeName());
@@ -240,7 +240,7 @@ void FFPFogFactory::writeInstance(MaterialSerializer* ser, SubRenderState* subRe
     ser->writeAttribute(4, "fog_stage");
     ser->writeValue("ffp");
 
-    FFPFog* fogSubRenderState = static_cast<FFPFog*>(subRenderState);
+    const FFPFog* fogSubRenderState = static_cast<FFPFog*>(subRenderState);
 
 
     if (fogSubRenderState->getCalcMode() == FFPFog::CM_PER_VERTEX)

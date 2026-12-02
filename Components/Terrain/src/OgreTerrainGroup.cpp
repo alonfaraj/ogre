@@ -404,7 +404,7 @@ namespace Ogre
     {
         if(mAutoUpdateLod)
         {
-            TerrainSlot* slot = getTerrainSlot(x, y, synchronous);
+            const TerrainSlot* slot = getTerrainSlot(x, y, synchronous);
             if (slot)
             {
                 mAutoUpdateLod->autoUpdateLod(slot->instance, synchronous, data);
@@ -418,7 +418,7 @@ namespace Ogre
         {
             for (const auto& s : mTerrainSlots)
             {
-                TerrainSlot* slot = s.second;
+                const TerrainSlot* slot = s.second;
                 mAutoUpdateLod->autoUpdateLod(slot->instance, synchronous, data);
             }
         }
@@ -468,7 +468,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     Terrain* TerrainGroup::getTerrain(long x, long y) const
     {
-        TerrainSlot* slot = getTerrainSlot(x, y);
+        const TerrainSlot* slot = getTerrainSlot(x, y);
         if (slot)
             return slot->instance;
         else
@@ -485,7 +485,7 @@ namespace Ogre
     {
         long x, y;
         convertWorldPositionToTerrainSlot(pos, &x, &y);
-        TerrainSlot* slot = getTerrainSlot(x, y);
+        const TerrainSlot* slot = getTerrainSlot(x, y);
         if (slot && slot->instance && slot->instance->isLoaded())
         {
             if (ppTerrain)
@@ -787,7 +787,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void TerrainGroup::connectNeighbour(TerrainSlot* slot, long offsetx, long offsety)
     {
-        TerrainSlot* neighbourSlot = getTerrainSlot(slot->x + offsetx, slot->y + offsety);
+        const TerrainSlot* neighbourSlot = getTerrainSlot(slot->x + offsetx, slot->y + offsety);
         if (neighbourSlot && neighbourSlot->instance && neighbourSlot->instance->isLoaded())
         {
             // reclaculate if imported

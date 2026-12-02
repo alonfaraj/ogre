@@ -69,7 +69,7 @@ namespace Ogre
 
     Real LodCollapseCostQuadric::computeEdgeCollapseCost( LodData* data, LodData::Vertex* src, LodData::Edge* dstEdge )
     {
-        LodData::Vertex* dst = dstEdge->dst;
+        const LodData::Vertex* dst = dstEdge->dst;
 
         if (isBorderVertex(src)) {
             return LodData::NEVER_COLLAPSE_COST;

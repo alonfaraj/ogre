@@ -131,7 +131,7 @@ namespace Ogre {
         if(!mInitialised)
             return;
 
-        VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
+        const VertexDeclaration* decl = mRenderOp.vertexData->vertexDeclaration;
 
         // Vertex buffer #1
         const HardwareVertexBufferSharedPtr vbuf =
