@@ -160,7 +160,7 @@ namespace Ogre
             String::size_type endPos = defines.find_first_of(";,=", pos);
             if (endPos != String::npos)
             {
-                String::size_type macro_name_start = pos;
+                const String::size_type macro_name_start = pos;
                 pos = endPos;
 
                 // Check definition part
@@ -170,7 +170,7 @@ namespace Ogre
                     defines[pos] = '\0';
                     // set up a definition, skip delim
                     ++pos;
-                    String::size_type macro_val_start = pos;
+                    const String::size_type macro_val_start = pos;
 
                     endPos = defines.find_first_of(";,", pos);
                     if (endPos == String::npos)
@@ -286,16 +286,16 @@ namespace Ogre
         size_t startMarker = 0;
         size_t i = inSource.find("#include");
 
-        String lineFilename = supportsFilename ? StringUtil::format(" \"%s\"", fileName.c_str()) : " 0";
+        const String lineFilename = supportsFilename ? StringUtil::format(" \"%s\"", fileName.c_str()) : " 0";
 
         while (i != String::npos)
         {
-            size_t includePos = i;
-            size_t afterIncludePos = includePos + 8;
-            size_t newLineBefore = inSource.rfind('\n', includePos);
+            const size_t includePos = i;
+            const size_t afterIncludePos = includePos + 8;
+            const size_t newLineBefore = inSource.rfind('\n', includePos);
 
             // check we're not in a comment
-            size_t lineCommentIt = inSource.rfind("//", includePos);
+            const size_t lineCommentIt = inSource.rfind("//", includePos);
             if (lineCommentIt != String::npos)
             {
                 if (newLineBefore == String::npos || lineCommentIt > newLineBefore)
@@ -306,10 +306,10 @@ namespace Ogre
                 }
 
             }
-            size_t blockCommentIt = inSource.rfind("/*", includePos);
+            const size_t blockCommentIt = inSource.rfind("/*", includePos);
             if (blockCommentIt != String::npos)
             {
-                size_t closeCommentIt = inSource.rfind("*/", includePos);
+                const size_t closeCommentIt = inSource.rfind("*/", includePos);
                 if (closeCommentIt == String::npos || closeCommentIt < blockCommentIt)
                 {
                     // commented
@@ -320,7 +320,7 @@ namespace Ogre
             }
 
             // find following newline (or EOF)
-            size_t newLineAfter = std::min(inSource.find('\n', afterIncludePos), inSource.size());
+            const size_t newLineAfter = std::min(inSource.find('\n', afterIncludePos), inSource.size());
             // find include file string container
             char endDelimiter = '"';
             size_t startIt = inSource.find('"', afterIncludePos);
@@ -339,7 +339,7 @@ namespace Ogre
                     endDelimiter = '>';
                 }
             }
-            size_t endIt = inSource.find(endDelimiter, startIt+1);
+            const size_t endIt = inSource.find(endDelimiter, startIt+1);
             if (endIt == String::npos || endIt <= startIt)
             {
                 OGRE_EXCEPT(Exception::ERR_INTERNAL_ERROR,
@@ -349,10 +349,10 @@ namespace Ogre
             }
 
             // extract filename
-            String filename(inSource.substr(startIt+1, endIt-startIt-1));
+            const String filename(inSource.substr(startIt+1, endIt-startIt-1));
 
             // open included file
-            DataStreamPtr resource = ResourceGroupManager::getSingleton().
+            const DataStreamPtr resource = ResourceGroupManager::getSingleton().
                 openResource(filename, resourceBeingLoaded->getGroup(), resourceBeingLoaded);
 
             // replace entire include directive line
@@ -361,10 +361,10 @@ namespace Ogre
                 outSource.append(inSource.substr(startMarker, newLineBefore-startMarker+1));
 
             // Count the line number of #include statement, +1 for new line after the statement
-            size_t lineCount = std::count(inSource.begin(), inSource.begin() + newLineAfter, '\n') + 1;
+            const size_t lineCount = std::count(inSource.begin(), inSource.begin() + newLineAfter, '\n') + 1;
 
             // use include filename if supported (cg) - else use include line as id (glsl)
-            String incLineFilename = supportsFilename ? StringUtil::format(" \"%s\"", filename.c_str()) : StringUtil::format(" %zu", lineCount);
+            const String incLineFilename = supportsFilename ? StringUtil::format(" \"%s\"", filename.c_str()) : StringUtil::format(" %zu", lineCount);
 
             // Add #line to the start of the included file to correct the line count)
             outSource.append("#line 1 " + incLineFilename + "\n");

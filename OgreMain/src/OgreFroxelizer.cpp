@@ -8,8 +8,8 @@ namespace Ogre
 /// Compute the froxel layout (XY tile count + tile size) for a given viewport and buffer budget
 static Vector4f computeFroxelLayout(const Viewport* viewport, int sliceCount, uint32 bufferEntryCount)
 {
-    int width = std::max(1, viewport->getActualWidth());
-    int height = std::max(1, viewport->getActualHeight());
+    const int width = std::max(1, viewport->getActualWidth());
+    const int height = std::max(1, viewport->getActualHeight());
     sliceCount = std::max(2, sliceCount);
 
     // Number of froxels in the XY plane; the Z slices consume buffer entries:
@@ -22,7 +22,7 @@ static Vector4f computeFroxelLayout(const Viewport* viewport, int sliceCount, ui
 
     uint32 countYTmp = uint32(std::sqrt(double(froxelPlaneCount) / double(aspect)));
     countYTmp = std::max<uint32>(1u, countYTmp);
-    uint32 countXTmp = std::max<uint32>(1u, uint32(froxelPlaneCount) / countYTmp);
+    const uint32 countXTmp = std::max<uint32>(1u, uint32(froxelPlaneCount) / countYTmp);
 
     // Square froxel edge length in pixels (round up to the larger ratio so the
     // resulting tile count never exceeds the budget)
@@ -30,8 +30,8 @@ static Vector4f computeFroxelLayout(const Viewport* viewport, int sliceCount, ui
     tileSizePx = std::max<uint32>(1u, tileSizePx);
 
     // Final tile count derived from the final tile size
-    uint32 countX = (width + tileSizePx - 1) / tileSizePx;
-    uint32 countY = (height + tileSizePx - 1) / tileSizePx;
+    const uint32 countX = (width + tileSizePx - 1) / tileSizePx;
+    const uint32 countY = (height + tileSizePx - 1) / tileSizePx;
 
     const RenderTarget* rt = viewport->getTarget();
     const float yFix = !rt->requiresTextureFlipping() ? float(height) : -1.0f;
@@ -146,8 +146,8 @@ bool Froxelizer::binLights(const Camera* cam, const LightList& lights)
             continue;
 
         // sphere spans z in [c.z - r, c.z + r]; c.z + r is the near side
-        int sliceMin = std::max(findSliceZ(float(centerVS.z + radius)) - 1, 0);
-        int sliceMax = std::min(findSliceZ(float(centerVS.z - radius)) + 1, cz - 1);
+        const int sliceMin = std::max(findSliceZ(float(centerVS.z + radius)) - 1, 0);
+        const int sliceMax = std::min(findSliceZ(float(centerVS.z - radius)) + 1, cz - 1);
 
         // --- Screen-space XY tile range via sphere projection ---
         RealRect lightRect; // NDC [-1,1], y up

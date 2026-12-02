@@ -100,7 +100,7 @@ namespace Ogre {
         // Was it created?
         if(res.second)
         {
-            TexturePtr tex = static_pointer_cast<Texture>(res.first);
+            const TexturePtr tex = static_pointer_cast<Texture>(res.first);
             tex->setTextureType(texType);
             tex->setNumMipmaps((numMipmaps == MIP_DEFAULT)? mDefaultNumMipmaps :
                 static_cast<uint32>(numMipmaps));
@@ -118,7 +118,7 @@ namespace Ogre {
                                        int numMipmaps, Real gamma, bool isAlpha,
                                        PixelFormat desiredFormat, bool hwGamma)
     {
-        ResourceCreateOrRetrieveResult res =
+        const ResourceCreateOrRetrieveResult res =
             createOrRetrieve(name,group,false,0,0,texType,numMipmaps,gamma,isAlpha,desiredFormat,hwGamma);
         TexturePtr tex = static_pointer_cast<Texture>(res.first);
         tex->prepare();
@@ -314,7 +314,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool TextureManager::isEquivalentFormatSupported(TextureType ttype, PixelFormat format, int usage)
     {
-        PixelFormat supportedFormat = getNativeFormat(ttype, format, usage);
+        const PixelFormat supportedFormat = getNativeFormat(ttype, format, usage);
 
         // Assume that same or greater number of bits means quality not degraded
         return PixelUtil::getNumElemBits(supportedFormat) >= PixelUtil::getNumElemBits(format);

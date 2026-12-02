@@ -133,7 +133,7 @@ namespace Ogre
     uint32 GpuProgram::_getHash(uint32 seed) const
     {
         // include filename as same source can be used with different defines & entry points
-        uint32 hash = FastHash(mName.c_str(), mName.size(), seed);
+        const uint32 hash = FastHash(mName.c_str(), mName.size(), seed);
         return FastHash(mSource.c_str(), mSource.size(), hash);
     }
 
@@ -211,7 +211,7 @@ namespace Ogre
             return;
 
         // Keep a reference to old ones to copy
-        GpuProgramParametersSharedPtr savedParams = mDefaultParams;
+        const GpuProgramParametersSharedPtr savedParams = mDefaultParams;
         // reset params to stop them being referenced in the next create
         mDefaultParams.reset();
 
@@ -296,7 +296,7 @@ namespace Ogre
             // only consider non-array entries
             if (name.find('[') == String::npos)
             {
-                GpuLogicalIndexUseMap::value_type val(
+                const GpuLogicalIndexUseMap::value_type val(
                     def.logicalIndex,
                     GpuLogicalIndexUse(def.physicalIndex, def.arraySize * def.elementSize, def.variability, GpuConstantDefinition::getBaseType(def.constType)));
                 mLogicalToPhysical->map.emplace(val);

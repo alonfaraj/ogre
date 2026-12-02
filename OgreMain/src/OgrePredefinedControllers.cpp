@@ -85,13 +85,13 @@ namespace Ogre
     //-----------------------------------------------------------------------
     float TextureFrameControllerValue::getValue(void) const
     {
-        int numFrames = mTextureLayer->getNumFrames();
+        const int numFrames = mTextureLayer->getNumFrames();
         return ((float)mTextureLayer->getCurrentFrame() / (float)numFrames);
     }
     //-----------------------------------------------------------------------
     void TextureFrameControllerValue::setValue(float value)
     {
-        int numFrames = mTextureLayer->getNumFrames();
+        const int numFrames = mTextureLayer->getNumFrames();
         mTextureLayer->setCurrentFrame(numFrames ? (int)(value * numFrames) % numFrames : 0);
     }
     //-----------------------------------------------------------------------
@@ -317,12 +317,12 @@ namespace Ogre
     }
     //-----------------------------------------------------------------------
     float LinearControllerFunction::calculate(float source) {
-        Real input = getAdjustedInput(source*mFrequency);
+        const Real input = getAdjustedInput(source*mFrequency);
 
         auto it = std::upper_bound(mKeys.begin(), mKeys.end(), input);
-        size_t idx = Math::Clamp<size_t>(it - mKeys.begin(), 1, mKeys.size() - 1) - 1;
+        const size_t idx = Math::Clamp<size_t>(it - mKeys.begin(), 1, mKeys.size() - 1) - 1;
 
-        Real alpha = Math::inverseLerp(mKeys[idx], mKeys[idx + 1], input);
+        const Real alpha = Math::inverseLerp(mKeys[idx], mKeys[idx + 1], input);
         return Math::lerp(mValues[idx], mValues[idx + 1], alpha);
     }
 }

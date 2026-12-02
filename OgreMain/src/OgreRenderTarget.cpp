@@ -54,7 +54,7 @@ namespace Ogre {
     RenderTarget::~RenderTarget()
     {
         // make a copy of the list to avoid crashes, the viewport destructor change the list
-        ViewportList vlist = mViewportList;
+        const ViewportList vlist = mViewportList;
         
         // Delete viewports
         for (auto & i : vlist)
@@ -172,7 +172,7 @@ namespace Ogre {
     Viewport* RenderTarget::addViewport(Camera* cam, int ZOrder, FloatRect rect)
     {       
         // Check no existing viewport with this Z-order
-        ViewportList::iterator it = mViewportList.find(ZOrder);
+        const ViewportList::iterator it = mViewportList.find(ZOrder);
 
         if (it != mViewportList.end())
         {
@@ -195,7 +195,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void RenderTarget::removeViewport(int ZOrder)
     {
-        ViewportList::iterator it = mViewportList.find(ZOrder);
+        const ViewportList::iterator it = mViewportList.find(ZOrder);
 
         if (it != mViewportList.end())
         {
@@ -208,7 +208,7 @@ namespace Ogre {
     void RenderTarget::removeAllViewports(void)
     {
         // make a copy of the list to avoid crashes, the viewport destructor change the list
-        ViewportList vlist = mViewportList;
+        const ViewportList vlist = mViewportList;
 
         for (auto& vl : vlist)
         {
@@ -240,10 +240,10 @@ namespace Ogre {
     void RenderTarget::updateStats(void)
     {
         ++mFrameCount;
-        unsigned long thisTime = mTimer->getMilliseconds();
+        const unsigned long thisTime = mTimer->getMilliseconds();
 
         // check frame time
-        unsigned long frameTime = thisTime - mLastTime ;
+        const unsigned long frameTime = thisTime - mLastTime ;
         mLastTime = thisTime ;
 
         mStats.bestFrameTime = std::min(mStats.bestFrameTime, frameTime);
@@ -292,7 +292,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void RenderTarget::removeListener(RenderTargetListener* listener)
     {
-        RenderTargetListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
+        const RenderTargetListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
         if (i != mListeners.end())
             mListeners.erase(i);
     }
@@ -338,7 +338,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     Viewport* RenderTarget::getViewportByZOrder(int ZOrder)
     {
-        ViewportList::iterator i = mViewportList.find(ZOrder);
+        const ViewportList::iterator i = mViewportList.find(ZOrder);
         if(i == mViewportList.end())
         {
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,"No viewport with given Z-order: "
@@ -349,7 +349,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     bool RenderTarget::hasViewportWithZOrder(int ZOrder)
     {
-        ViewportList::iterator i = mViewportList.find(ZOrder);
+        const ViewportList::iterator i = mViewportList.find(ZOrder);
         return i != mViewportList.end();
     }
     //-----------------------------------------------------------------------
@@ -422,7 +422,7 @@ namespace Ogre {
     {
         Image img(suggestPixelFormat(), mWidth, mHeight);
 
-        PixelBox pb = img.getPixelBox();
+        const PixelBox pb = img.getPixelBox();
         copyContentsToMemory(pb, pb);
 
         img.save(filename);
@@ -445,7 +445,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void RenderTarget::update(bool swap)
     {
-        GpuEventScope profileScope(mName);
+        const GpuEventScope profileScope(mName);
         // call implementation
         updateImpl();
 

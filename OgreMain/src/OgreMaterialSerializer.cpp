@@ -59,7 +59,7 @@ namespace Ogre
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Queue is empty !", "MaterialSerializer::exportQueued");
 
         LogManager::getSingleton().logMessage("MaterialSerializer : writing material(s) to material script : " + fileName, LML_NORMAL);
-        DataStreamPtr fp = Root::createFileStream(fileName, "", true);
+        const DataStreamPtr fp = Root::createFileStream(fileName, "", true);
 
         // output gpu program definitions to material script file if includeProgDef is true
         if (includeProgDef && !mGpuProgramBuffer.empty())
@@ -75,7 +75,7 @@ namespace Ogre
         // were not included in material script
         if (!includeProgDef && !mGpuProgramBuffer.empty() && !programFilename.empty())
         {
-            DataStreamPtr locFp = Root::createFileStream(programFilename, "", true);
+            const DataStreamPtr locFp = Root::createFileStream(programFilename, "", true);
             locFp->write(mGpuProgramBuffer.c_str(), mGpuProgramBuffer.size());
             locFp->close();
         }
@@ -614,7 +614,7 @@ namespace Ogre
             if (mDefaults ||
                 pPass->getCullingMode() != CULL_CLOCKWISE)
             {
-                CullingMode hcm = pPass->getCullingMode();
+                const CullingMode hcm = pPass->getCullingMode();
                 writeAttribute(3, "cull_hardware");
                 switch (hcm)
                 {
@@ -634,7 +634,7 @@ namespace Ogre
             if (mDefaults ||
                 pPass->getManualCullingMode() != MANUAL_CULL_BACK)
             {
-                ManualCullingMode scm = pPass->getManualCullingMode();
+                const ManualCullingMode scm = pPass->getManualCullingMode();
                 writeAttribute(3, "cull_software");
                 switch (scm)
                 {
@@ -1502,14 +1502,14 @@ namespace Ogre
         // This will represent the values which have been set
 
         // float params
-        GpuLogicalBufferStructPtr floatLogical = params->getLogicalBufferStruct();
+        const GpuLogicalBufferStructPtr floatLogical = params->getLogicalBufferStruct();
         if( floatLogical )
         {
             OGRE_LOCK_MUTEX(floatLogical->mutex);
 
             for (const auto& f : floatLogical->map)
             {
-                size_t logicalIndex = f.first;
+                const size_t logicalIndex = f.first;
                 const GpuLogicalIndexUse& logicalUse = f.second;
 
                 const GpuProgramParameters::AutoConstantEntry* autoEntry =
@@ -1740,12 +1740,12 @@ namespace Ogre
     {
         // iterate through gpu program names in container
         GpuProgramDefIterator currentDef = mGpuProgramDefinitionContainer.begin();
-        GpuProgramDefIterator endDef = mGpuProgramDefinitionContainer.end();
+        const GpuProgramDefIterator endDef = mGpuProgramDefinitionContainer.end();
 
         while (currentDef != endDef)
         {
             // get gpu program from gpu program manager
-            GpuProgramPtr program = GpuProgramManager::getSingleton().getByName(
+            const GpuProgramPtr program = GpuProgramManager::getSingleton().getByName(
                 *currentDef, ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME);
             // write gpu program definition type to buffer
             // check program type for vertex program
@@ -1797,7 +1797,7 @@ namespace Ogre
                 if (program->hasDefaultParameters())
                 {
                     mGpuProgramBuffer += "\n";
-                    GpuProgramParametersSharedPtr gpuDefaultParams = program->getDefaultParameters();
+                    const GpuProgramParametersSharedPtr gpuDefaultParams = program->getDefaultParameters();
                     writeAttribute(1, "default_params", false);
                     beginSection(1, false);
                     writeGPUProgramParameters(gpuDefaultParams, 0, 2, false);
@@ -1823,7 +1823,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     void MaterialSerializer::removeListener(Listener* listener)
     {
-        ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
+        const ListenerList::iterator i = std::find(mListeners.begin(), mListeners.end(), listener);
         if (i != mListeners.end())
             mListeners.erase(i);
     }

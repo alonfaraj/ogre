@@ -91,7 +91,7 @@ namespace Ogre {
     void Texture::loadImage( const Image &img )
     {
         OgreAssert(img.getSize(), "cannot load empty image");
-        LoadingState old = mLoadingState.load();
+        const LoadingState old = mLoadingState.load();
 
         // Scope lock for actual loading
         try
@@ -189,7 +189,7 @@ namespace Ogre {
         }
 
         // The custom mipmaps in the image clamp the request
-        uint32 imageMips = images[0]->getNumMipmaps();
+        const uint32 imageMips = images[0]->getNumMipmaps();
 
         if(imageMips > 0)
         {
@@ -260,7 +260,7 @@ namespace Ogre {
             for(uint32 i = 0; i < std::max(faces, uint32(images.size())); ++i)
             {
                 PixelBox src;
-                size_t face = (mDepth == 1) ? i : 0; // depth = 1, then cubemap face else 3d/ array layer
+                const size_t face = (mDepth == 1) ? i : 0; // depth = 1, then cubemap face else 3d/ array layer
 
                 auto buffer = getBuffer(face, mip);
                 Box dst(0, 0, 0, buffer->getWidth(), buffer->getHeight(), buffer->getDepth());
@@ -285,8 +285,8 @@ namespace Ogre {
                 if(mGamma != 1.0f) {
                     // Apply gamma correction
                     // Do not overwrite original image but do gamma correction in temporary buffer
-                    Image tmp(src.format, src.getWidth(), getHeight(), src.getDepth());
-                    PixelBox corrected = tmp.getPixelBox();
+                    const Image tmp(src.format, src.getWidth(), getHeight(), src.getDepth());
+                    const PixelBox corrected = tmp.getPixelBox();
                     PixelUtil::bulkPixelConversion(src, corrected);
 
                     Image::applyGamma(corrected.data, mGamma, tmp.getSize(), tmp.getBPP());
@@ -411,7 +411,7 @@ namespace Ogre {
         OgreAssert(face < getNumFaces(), "out of range");
         OgreAssert(mipmap <= mNumMipmaps, "out of range");
 
-        size_t idx = face * (mNumMipmaps + 1) + mipmap;
+        const size_t idx = face * (mNumMipmaps + 1) + mipmap;
         assert(idx < mSurfaceList.size());
         return mSurfaceList[idx];
     }
@@ -419,7 +419,7 @@ namespace Ogre {
     //---------------------------------------------------------------------
     void Texture::convertToImage(Image& destImage, bool includeMipMaps)
     {
-        uint32 numMips = includeMipMaps? getNumMipmaps() : 0;
+        const uint32 numMips = includeMipMaps? getNumMipmaps() : 0;
         destImage.create(getFormat(), getWidth(), getHeight(), getDepth(), getNumFaces(), numMips);
 
         for (uint32 face = 0; face < getNumFaces(); ++face)
@@ -438,7 +438,7 @@ namespace Ogre {
 
     void Texture::readImage(LoadedImages& imgs, const String& name, const String& ext, bool haveNPOT)
     {
-        DataStreamPtr dstream = ResourceGroupManager::getSingleton().openResource(name, mGroup, this);
+        const DataStreamPtr dstream = ResourceGroupManager::getSingleton().openResource(name, mGroup, this);
 
         imgs.push_back(Image());
         Image& img = imgs.back();
@@ -448,8 +448,8 @@ namespace Ogre {
             return;
 
         // Scale to nearest power of 2
-        uint32 w = Bitwise::firstPO2From(img.getWidth());
-        uint32 h = Bitwise::firstPO2From(img.getHeight());
+        const uint32 w = Bitwise::firstPO2From(img.getWidth());
+        const uint32 h = Bitwise::firstPO2From(img.getHeight());
         if((img.getWidth() != w) || (img.getHeight() != h))
             img.resize(w, h);
     }
@@ -462,7 +462,7 @@ namespace Ogre {
         const RenderSystemCapabilities* renderCaps =
             Root::getSingleton().getRenderSystem()->getCapabilities();
 
-        bool haveNPOT = renderCaps->hasCapability(RSC_NON_POWER_OF_2_TEXTURES) ||
+        const bool haveNPOT = renderCaps->hasCapability(RSC_NON_POWER_OF_2_TEXTURES) ||
                         (renderCaps->getNonPOW2TexturesLimited() && mNumMipmaps == 0);
 
         String baseName, ext;

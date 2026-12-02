@@ -91,7 +91,7 @@ CompositorPtr CompositorManager::getByName(const String& name, const String& gro
 //-----------------------------------------------------------------------
 CompositorChain *CompositorManager::getCompositorChain(Viewport *vp)
 {
-    Chains::iterator i=mChains.find(vp);
+    const Chains::iterator i=mChains.find(vp);
     if(i != mChains.end())
     {
         return i->second;
@@ -111,7 +111,7 @@ bool CompositorManager::hasCompositorChain(const Viewport *vp) const
 //-----------------------------------------------------------------------
 void CompositorManager::removeCompositorChain(const Viewport *vp)
 {
-    Chains::iterator i = mChains.find(vp);
+    const Chains::iterator i = mChains.find(vp);
     if (i != mChains.end())
     {
         OGRE_DELETE  i->second;
@@ -143,15 +143,15 @@ Renderable *CompositorManager::_getTexturedRectangle2D()
     }
     RenderSystem* rs = Root::getSingleton().getRenderSystem();
     Viewport* vp = rs->_getViewport();
-    Real hOffset = rs->getHorizontalTexelOffset() / (0.5f * vp->getActualWidth());
-    Real vOffset = rs->getVerticalTexelOffset() / (0.5f * vp->getActualHeight());
+    const Real hOffset = rs->getHorizontalTexelOffset() / (0.5f * vp->getActualWidth());
+    const Real vOffset = rs->getVerticalTexelOffset() / (0.5f * vp->getActualHeight());
     mRectangle->setCorners(-1 + hOffset, 1 - vOffset, 1 + hOffset, -1 - vOffset);
     return mRectangle;
 }
 //-----------------------------------------------------------------------
 CompositorInstance *CompositorManager::addCompositor(Viewport *vp, const String &compositor, int addPosition)
 {
-    CompositorPtr comp = getByName(compositor);
+    const CompositorPtr comp = getByName(compositor);
     if(!comp)
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Compositor '"+compositor+"' not found");
     CompositorChain *chain = getCompositorChain(vp);
@@ -161,7 +161,7 @@ CompositorInstance *CompositorManager::addCompositor(Viewport *vp, const String 
 void CompositorManager::removeCompositor(Viewport *vp, const String &compositor)
 {
     CompositorChain *chain = getCompositorChain(vp);
-    size_t pos = chain->getCompositorPosition(compositor);
+    const size_t pos = chain->getCompositorPosition(compositor);
 
     if(pos == CompositorChain::NPOS)
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Compositor '"+compositor+"' not in chain");
@@ -172,7 +172,7 @@ void CompositorManager::removeCompositor(Viewport *vp, const String &compositor)
 void CompositorManager::setCompositorEnabled(Viewport *vp, const String &compositor, bool value)
 {
     CompositorChain *chain = getCompositorChain(vp);
-    size_t pos = chain->getCompositorPosition(compositor);
+    const size_t pos = chain->getCompositorPosition(compositor);
 
     if(pos == CompositorChain::NPOS)
         OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, "Compositor '"+compositor+"' not in chain");
@@ -233,14 +233,14 @@ TexturePtr CompositorManager::getPooledTexture(const CompositionTechnique::Textu
 {
     OgreAssert(idef.scope != CompositionTechnique::TS_GLOBAL, "Global scope texture can not be pooled");
 
-    bool srgb = idef.hwGammaWrite && !PixelUtil::isFloatingPoint(f);
-    TextureDef def(idef.width, idef.height, idef.type, f, idef.fsaa, aaHint, srgb);
+    const bool srgb = idef.hwGammaWrite && !PixelUtil::isFloatingPoint(f);
+    const TextureDef def(idef.width, idef.height, idef.type, f, idef.fsaa, aaHint, srgb);
 
     if (idef.scope == CompositionTechnique::TS_CHAIN)
     {
-        StringPair pair = std::make_pair(inst->getCompositor()->getName(), localName);
+        const StringPair pair = std::make_pair(inst->getCompositor()->getName(), localName);
         TextureDefMap& defMap = mChainTexturesByDef[pair];
-        TextureDefMap::iterator it = defMap.find(def);
+        const TextureDefMap::iterator it = defMap.find(def);
         if (it != defMap.end())
         {
             return it->second;
@@ -251,7 +251,7 @@ TexturePtr CompositorManager::getPooledTexture(const CompositionTechnique::Textu
         return newTex;
     }
 
-    TexturesByDef::iterator i = mTexturesByDef.emplace(def, TextureList()).first;
+    const TexturesByDef::iterator i = mTexturesByDef.emplace(def, TextureList()).first;
 
     CompositorInstance* previous = inst->getChain()->getPreviousInstance(inst);
     CompositorInstance* next = inst->getChain()->getNextInstance(inst);
@@ -335,7 +335,7 @@ bool CompositorManager::isInputPreviousTarget(CompositorInstance* inst, const Te
         if (tp->getInputMode() == CompositionTargetPass::IM_PREVIOUS)
         {
             // Don't have to worry about an MRT, because no MRT can be input previous
-            TexturePtr t = inst->getTextureInstance(tp->getOutputName(), 0);
+            const TexturePtr t = inst->getTextureInstance(tp->getOutputName(), 0);
             if (t && t.get() == tex.get())
                 return true;
         }
@@ -369,7 +369,7 @@ bool CompositorManager::isInputToOutputTarget(CompositorInstance* inst, const Te
     {
         for (size_t i = 0; i < p->getNumInputs(); ++i)
         {
-            TexturePtr t = inst->getTextureInstance(p->getInput(i).name, 0);
+            const TexturePtr t = inst->getTextureInstance(p->getInput(i).name, 0);
             if (t && t.get() == tex.get())
                 return true;
         }
@@ -439,7 +439,7 @@ void CompositorManager::registerCompositorLogic(const String& name, CompositorLo
 //---------------------------------------------------------------------
 void CompositorManager::unregisterCompositorLogic(const String& name)
 {
-    CompositorLogicMap::iterator itor = mCompositorLogics.find(name);
+    const CompositorLogicMap::iterator itor = mCompositorLogics.find(name);
     if( itor == mCompositorLogics.end() )
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -452,7 +452,7 @@ void CompositorManager::unregisterCompositorLogic(const String& name)
 //---------------------------------------------------------------------
 CompositorLogic* CompositorManager::getCompositorLogic(const String& name)
 {
-    CompositorLogicMap::iterator it = mCompositorLogics.find(name);
+    const CompositorLogicMap::iterator it = mCompositorLogics.find(name);
     if (it == mCompositorLogics.end())
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -481,7 +481,7 @@ void CompositorManager::registerCustomCompositionPass(const String& name, Custom
 //---------------------------------------------------------------------
 void CompositorManager::unregisterCustomCompositionPass(const String& name)
 {	
-	CustomCompositionPassMap::iterator itor = mCustomCompositionPasses.find(name);
+	const CustomCompositionPassMap::iterator itor = mCustomCompositionPasses.find(name);
 	if( itor == mCustomCompositionPasses.end() )
 	{
 		OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
@@ -498,7 +498,7 @@ bool CompositorManager::hasCustomCompositionPass(const String& name)
 //---------------------------------------------------------------------
 CustomCompositionPass* CompositorManager::getCustomCompositionPass(const String& name)
 {
-    CustomCompositionPassMap::iterator it = mCustomCompositionPasses.find(name);
+    const CustomCompositionPassMap::iterator it = mCustomCompositionPasses.find(name);
     if (it == mCustomCompositionPasses.end())
     {
         OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,

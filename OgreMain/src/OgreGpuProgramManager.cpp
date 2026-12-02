@@ -249,7 +249,7 @@ namespace {
     //---------------------------------------------------------------------
     GpuSharedParametersPtr GpuProgramManager::getSharedParameters(const String& name) const
     {
-        SharedParametersMap::const_iterator i = mSharedParametersMap.find(name);
+        const SharedParametersMap::const_iterator i = mSharedParametersMap.find(name);
         if (i == mSharedParametersMap.end())
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -353,7 +353,7 @@ namespace {
         serialiser.writeChunkBegin(CACHE_CHUNK_ID, 3);
 
         // write the size of the array
-        uint32 sizeOfArray = static_cast<uint32>(mMicrocodeCache.size());
+        const uint32 sizeOfArray = static_cast<uint32>(mMicrocodeCache.size());
         serialiser.write(&sizeOfArray);
         
         // loop the array and save it
@@ -364,7 +364,7 @@ namespace {
 
             // saves the microcode
             const Microcode & microcodeOfShader = entry.second;
-            uint32 microcodeLength = static_cast<uint32>(microcodeOfShader->size());
+            const uint32 microcodeLength = static_cast<uint32>(microcodeOfShader->size());
             serialiser.write(&microcodeLength);
             serialiser.writeData(microcodeOfShader->getPtr(), 1, microcodeLength);
         }
@@ -411,7 +411,7 @@ namespace {
             uint32 microcodeLength = 0;
             serialiser.read(&microcodeLength);
 
-            Microcode microcodeOfShader(OGRE_NEW MemoryDataStream(microcodeLength));
+            const Microcode microcodeOfShader(OGRE_NEW MemoryDataStream(microcodeLength));
             microcodeOfShader->seek(0);
             serialiser.readData(microcodeOfShader->getPtr(), 1, microcodeLength);
 
@@ -435,7 +435,7 @@ namespace {
     {
         // Remove only if equal to registered one, since it might overridden
         // by other plugins
-        FactoryMap::iterator it = mFactories.find(factory->getLanguage());
+        const FactoryMap::iterator it = mFactories.find(factory->getLanguage());
         if (it != mFactories.end() && it->second == factory)
         {
             mFactories.erase(it);

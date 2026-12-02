@@ -56,7 +56,7 @@ namespace Ogre {
         ScriptTokenList tokens;
 
         // Iterate over the input
-        for(char i : str)
+        for(const char i : str)
         {
             lastc = c;
             c = i;

@@ -91,11 +91,11 @@ namespace Ogre {
             caps = rs->getCapabilities();
         else
         {
-            static RenderSystemCapabilities nullCaps;
+            static const RenderSystemCapabilities nullCaps;
             caps = &nullCaps;
         }
 
-        unsigned short numTexUnits = caps->getNumTextureUnits();
+        const unsigned short numTexUnits = caps->getNumTextureUnits();
         for (i = mPasses.begin(); i != mPasses.end(); ++i, ++passNum)
         {
             Pass* currPass = *i;
@@ -199,10 +199,10 @@ namespace Ogre {
             //Check compilation errors for all program types.
             for (int t = 0; t < GPT_COUNT; t++)
             {
-                GpuProgramType programType = GpuProgramType(t);
+                const GpuProgramType programType = GpuProgramType(t);
                 if (currPass->hasGpuProgram(programType))
                 {
-                    GpuProgramPtr program = currPass->getGpuProgram(programType);
+                    const GpuProgramPtr program = currPass->getGpuProgram(programType);
                     if (!program->isSupported())
                     {
                         compileErrors << "Pass " << passNum <<
@@ -973,7 +973,7 @@ namespace Ogre {
     const IlluminationPassList&
     Technique::getIlluminationPasses(void)
     {
-        IlluminationPassesState targetState = IPS_COMPILED;
+        const IlluminationPassesState targetState = IPS_COMPILED;
         if(mIlluminationPassesCompilationPhase != targetState
         && mIlluminationPassesCompilationPhase != IPS_COMPILE_DISABLED)
         {

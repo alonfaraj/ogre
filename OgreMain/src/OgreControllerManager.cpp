@@ -74,7 +74,7 @@ namespace Ogre {
     void ControllerManager::updateAllControllers(void)
     {
         // Only update once per frame
-        unsigned long thisFrameNumber = Root::getSingleton().getNextFrameNumber();
+        const unsigned long thisFrameNumber = Root::getSingleton().getNextFrameNumber();
         if (thisFrameNumber != mLastFrameNumber)
         {
             auto controllersCopy = mControllers;
@@ -207,7 +207,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void ControllerManager::destroyController(ControllerFloat* controller)
     {
-        ControllerList::iterator i = std::find(mControllers.begin(), mControllers.end(), controller);
+        const ControllerList::iterator i = std::find(mControllers.begin(), mControllers.end(), controller);
         if (i != mControllers.end())
         {
             std::swap(*i, mControllers.back());

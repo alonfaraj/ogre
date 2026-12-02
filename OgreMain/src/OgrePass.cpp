@@ -44,7 +44,7 @@ namespace Ogre {
         {
             OGRE_LOCK_MUTEX(p->mTexUnitChangeMutex);
             uint32 hash = 0;
-            ushort c = p->getNumTextureUnitStates();
+            const ushort c = p->getNumTextureUnitStates();
 
             for (ushort i = 0; i < c; ++i)
             {
@@ -386,7 +386,7 @@ namespace Ogre {
         if (state->getName().empty())
         {
             // its the last entry in the container so its index is size - 1
-            size_t idx = mTextureUnitStates.size() - 1;
+            const size_t idx = mTextureUnitStates.size() - 1;
 
             // allow 8 digit hex number. there should never be that many texture units.
             // This sprintf replaced a call to StringConverter::toString for performance reasons
@@ -447,7 +447,7 @@ namespace Ogre {
         OGRE_LOCK_MUTEX(mTexUnitChangeMutex);
         assert (index < mTextureUnitStates.size() && "Index out of bounds");
 
-        TextureUnitStates::iterator i = mTextureUnitStates.begin() + index;
+        const TextureUnitStates::iterator i = mTextureUnitStates.begin() + index;
         OGRE_DELETE *i;
         mTextureUnitStates.erase(i);
         _notifyNeedsRecompile();
@@ -657,7 +657,7 @@ namespace Ogre {
 
         if (mTextureUnitStates.size() > numUnits)
         {
-            size_t start = mTextureUnitStates.size() - numUnits;
+            const size_t start = mTextureUnitStates.size() - numUnits;
 
             Pass* newPass = mParent->createPass();
 
@@ -823,7 +823,7 @@ namespace Ogre {
 
     const std::unique_ptr<GpuProgramUsage>& Pass::getProgramUsage(GpuProgramType programType) const
     {
-        static std::unique_ptr<GpuProgramUsage> nullUsage;
+        static const std::unique_ptr<GpuProgramUsage> nullUsage;
         auto& ret = mProgramUsage[programType % GPT_PIPELINE_COUNT];
         return ret && ret->getType() == programType ? ret : nullUsage;
     }

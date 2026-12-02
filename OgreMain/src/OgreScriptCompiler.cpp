@@ -77,13 +77,13 @@ namespace Ogre
         node->abstract = abstract;
         for(const auto & i : children)
         {
-            AbstractNodePtr newNode = AbstractNodePtr(i->clone());
+            const AbstractNodePtr newNode = AbstractNodePtr(i->clone());
             newNode->parent = node;
             node->children.push_back(newNode);
         }
         for(const auto & value : values)
         {
-            AbstractNodePtr newNode = AbstractNodePtr(value->clone());
+            const AbstractNodePtr newNode = AbstractNodePtr(value->clone());
             newNode->parent = node;
             node->values.push_back(newNode);
         }
@@ -141,7 +141,7 @@ namespace Ogre
         node->id = id;
         for(const auto & value : values)
         {
-            AbstractNodePtr newNode = AbstractNodePtr(value->clone());
+            const AbstractNodePtr newNode = AbstractNodePtr(value->clone());
             newNode->parent = node;
             node->values.push_back(newNode);
         }
@@ -265,7 +265,7 @@ namespace Ogre
 
     bool ScriptCompiler::compile(const String &str, const String &source, const String &group)
     {
-        ConcreteNodeListPtr nodes = ScriptParser::parse(ScriptLexer::tokenize(str, source), source);
+        const ConcreteNodeListPtr nodes = ScriptParser::parse(ScriptLexer::tokenize(str, source), source);
         return compile(nodes, group);
     }
 
@@ -343,7 +343,7 @@ namespace Ogre
             mListener->preConversion(this, nodes);
 
         // Convert our nodes to an AST
-        AbstractNodeListPtr ast = convertToAST(*nodes);
+        const AbstractNodeListPtr ast = convertToAST(*nodes);
         // Processes the imports for this script
         processImports(*ast);
         // Process object inheritance
@@ -437,7 +437,7 @@ namespace Ogre
             // If any replacement happens, then we are still assured that
             // i points to the node *after* the replaced nodes, no matter
             // how many insertions and deletions may happen
-            AbstractNodeList::iterator cur = i++;
+            const AbstractNodeList::iterator cur = i++;
             if((*cur)->type == ANT_IMPORT)
             {
                 ImportAbstractNode *import = (ImportAbstractNode*)(*cur).get();
@@ -445,7 +445,7 @@ namespace Ogre
                 if(mImports.find(import->source) == mImports.end())
                 {
                     // Load the script
-                    AbstractNodeListPtr importedNodes = loadImportPath(import->source);
+                    const AbstractNodeListPtr importedNodes = loadImportPath(import->source);
                     if(importedNodes && !importedNodes->empty())
                     {
                         processImports(*importedNodes);
@@ -563,7 +563,7 @@ namespace Ogre
                 auto skipNode = exclude ? exclude : obj; // set to us at the top level
 
 #ifdef OGRE_BUILD_COMPONENT_OVERLAY
-                bool isOverlayElement = obj->cls == "overlay_element";
+                const bool isOverlayElement = obj->cls == "overlay_element";
 #endif
                 // Overlay base classes in order.
                 for (String& base : obj->bases)
@@ -622,7 +622,7 @@ namespace Ogre
         // Overlay the environment of one on top the other first
         for(const auto & i : src.getVariables())
         {
-            std::pair<bool,String> var = dest.getVariable(i.first);
+            const std::pair<bool,String> var = dest.getVariable(i.first);
             if(!var.first)
                 dest.setVariable(i.first, i.second);
         }
@@ -647,7 +647,7 @@ namespace Ogre
             }
             else
             {
-                AbstractNodePtr newNode(i->clone());
+                const AbstractNodePtr newNode(i->clone());
                 newNode->parent = &dest;
                 dest.overrides.push_back(newNode);
             }
@@ -669,14 +669,14 @@ namespace Ogre
                 overridden[node] = false;
 
                 // special treatment for materials with * in their name
-                bool nodeHasWildcard=node->name.find('*') != String::npos;
+                const bool nodeHasWildcard=node->name.find('*') != String::npos;
 
                 // Find the matching name node
                 for(size_t j = 0; j < overrides.size(); ++j)
                 {
                     ObjectAbstractNode *temp = overrides[j].first.get();
                     // Consider a match a node that has a wildcard and matches an input name
-                    bool wildcardMatch = nodeHasWildcard &&
+                    const bool wildcardMatch = nodeHasWildcard &&
                         (StringUtil::match(temp->name,node->name,true) ||
                             (node->name.size() == 1 && temp->name.empty()));
                     if(temp->cls == node->cls && !node->name.empty() && (temp->name == node->name || wildcardMatch))
@@ -689,7 +689,7 @@ namespace Ogre
                             if (wildcardMatch)
                             {
                                 //If wildcard is matched, make a copy of current material and put it before the iterator, matching its name to the parent. Use same reinterpret cast as above when node is set
-                                AbstractNodePtr newNode((*i)->clone());
+                                const AbstractNodePtr newNode((*i)->clone());
                                 currentIterator = dest.children.insert(currentIterator, newNode);
                                 currentNode = static_cast<ObjectAbstractNode*>((*currentIterator).get());
                                 currentNode->name = temp->name;//make the regex match its matcher
@@ -714,7 +714,7 @@ namespace Ogre
                 if (nodeHasWildcard)
                 {
                     //if the node has a wildcard it will be deleted since it was duplicated for every match
-                    AbstractNodeList::iterator deletable=i++;
+                    const AbstractNodeList::iterator deletable=i++;
                     dest.children.erase(deletable);
                 }
                 else
@@ -738,7 +738,7 @@ namespace Ogre
                 if(!overridden[node])
                 {
                     // Retrieve the minimum override index from the map
-                    size_t overrideIndex = indices[node];
+                    const size_t overrideIndex = indices[node];
 
                     if(overrideIndex < overrides.size())
                     {
@@ -773,7 +773,7 @@ namespace Ogre
             {
                 // No override was possible, so insert this node at the insert position
                 // into the destination (child) object
-                AbstractNodePtr newNode(override.first->clone());
+                const AbstractNodePtr newNode(override.first->clone());
                 newNode->parent = &dest;
                 if(insertPos != dest.children.end())
                 {
@@ -838,7 +838,7 @@ namespace Ogre
         AbstractNodeList::iterator i = nodes.begin();
         while(i != nodes.end())
         {
-            AbstractNodeList::iterator cur = i;
+            const AbstractNodeList::iterator cur = i;
             ++i;
 
             if((*cur)->type == ANT_OBJECT)
@@ -879,7 +879,7 @@ namespace Ogre
                     varAccess = scope->getVariable(var->name);
                 if(!scope || !varAccess.first)
                 {
-                    std::map<String,String>::iterator k = mEnv.find(var->name);
+                    const std::map<String,String>::iterator k = mEnv.find(var->name);
                     varAccess.first = k != mEnv.end();
                     if(varAccess.first)
                         varAccess.second = k->second;
@@ -896,8 +896,8 @@ namespace Ogre
                     }
 
                     // Found the variable, so process it and insert it into the tree
-                    ConcreteNodeListPtr cst = ScriptParser::parseChunk(ScriptLexer::tokenize(varAccess.second, var->file), var->file);
-                    AbstractNodeListPtr ast = convertToAST(*cst);
+                    const ConcreteNodeListPtr cst = ScriptParser::parseChunk(ScriptLexer::tokenize(varAccess.second, var->file), var->file);
+                    const AbstractNodeListPtr ast = convertToAST(*cst);
 
                     // Set up ownership for these nodes
                     for(auto & j : *ast)
@@ -1241,7 +1241,7 @@ namespace Ogre
 	uint32 ScriptCompiler::registerCustomWordId(const String &word)
 	{
 		// if the word is already registered, just return the right id
-		IdMap::iterator iter = mIds.find(word);
+		const IdMap::iterator iter = mIds.find(word);
 		if(iter != mIds.end())
 			return iter->second;
 
@@ -1314,10 +1314,10 @@ namespace Ogre
             }
 
             ConcreteNodeList::iterator i = node->children.begin();
-            String name = (*i)->token;
+            const String name = (*i)->token;
 
             ++i;
-            String value = (*i)->token;
+            const String value = (*i)->token;
 
             if(mCurrent && mCurrent->type == ANT_OBJECT)
             {
@@ -1395,7 +1395,7 @@ namespace Ogre
                 ++iter;
 
                 // try to map the cls to an id
-                ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->cls);
+                const ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->cls);
                 if(iter2 != mCompiler->mIds.end())
                 {
                     impl->id = iter2->second;
@@ -1470,7 +1470,7 @@ namespace Ogre
                 impl->file = node->file;
                 impl->name = node->token;
 
-                ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->name);
+                const ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->name);
                 if(iter2 != mCompiler->mIds.end())
                     impl->id = iter2->second;
 
@@ -1492,7 +1492,7 @@ namespace Ogre
             impl->file = node->file;
             impl->value = node->token;
 
-            ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->value);
+            const ScriptCompiler::IdMap::const_iterator iter2 = mCompiler->mIds.find(impl->value);
             if(iter2 != mCompiler->mIds.end())
                 impl->id = iter2->second;
 
@@ -1643,7 +1643,7 @@ namespace Ogre
     //-----------------------------------------------------------------------
     void ScriptCompilerManager::parseScript(DataStreamPtr& stream, const String& groupName)
     {
-        ConcreteNodeListPtr nodes =
+        const ConcreteNodeListPtr nodes =
             ScriptParser::parse(ScriptLexer::tokenize(stream->getAsString(), stream->getName()), stream->getName());
         {
             // compile is not reentrant

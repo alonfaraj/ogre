@@ -58,7 +58,7 @@ CompositionTechnique::TextureDefinition *CompositionTechnique::createTextureDefi
 void CompositionTechnique::removeTextureDefinition(size_t index)
 {
     assert (index < mTextureDefinitions.size() && "Index out of bounds.");
-    TextureDefinitions::iterator i = mTextureDefinitions.begin() + index;
+    const TextureDefinitions::iterator i = mTextureDefinitions.begin() + index;
     OGRE_DELETE (*i);
     mTextureDefinitions.erase(i);
 }
@@ -100,7 +100,7 @@ CompositionTargetPass *CompositionTechnique::createTargetPass()
 void CompositionTechnique::removeTargetPass(size_t index)
 {
     assert (index < mTargetPasses.size() && "Index out of bounds.");
-    TargetPasses::iterator i = mTargetPasses.begin() + index;
+    const TargetPasses::iterator i = mTargetPasses.begin() + index;
     OGRE_DELETE (*i);
     mTargetPasses.erase(i);
 }
@@ -173,13 +173,13 @@ bool CompositionTechnique::isSupported(bool acceptTextureDegradation)
         if( Root::getSingleton().getRenderSystem()->getCapabilities()->
             hasCapability( RSC_MRT_SAME_BIT_DEPTHS ) && !td->formatList.empty() )
         {
-            PixelFormat nativeFormat = texMgr.getNativeFormat( td->type, td->formatList.front(),
+            const PixelFormat nativeFormat = texMgr.getNativeFormat( td->type, td->formatList.front(),
                                                                 TU_RENDERTARGET );
-            size_t nativeBits = PixelUtil::getNumElemBits( nativeFormat );
+            const size_t nativeBits = PixelUtil::getNumElemBits( nativeFormat );
             for( PixelFormatList::iterator pfi = td->formatList.begin()+1;
                     pfi != td->formatList.end(); ++pfi )
             {
-                PixelFormat nativeTmp = texMgr.getNativeFormat( td->type, *pfi, TU_RENDERTARGET );
+                const PixelFormat nativeTmp = texMgr.getNativeFormat( td->type, *pfi, TU_RENDERTARGET );
                 if( PixelUtil::getNumElemBits( nativeTmp ) != nativeBits )
                 {
                     return false;

@@ -67,7 +67,7 @@ namespace Ogre
 
         if (!program)
         {
-            String progType = GpuProgram::getProgramTypeName(type);
+            const String progType = GpuProgram::getProgramTypeName(type);
             OGRE_EXCEPT(Exception::ERR_ITEM_NOT_FOUND,
                         "Unable to locate " + progType + " program called " + name);
         }
@@ -137,8 +137,8 @@ namespace Ogre
         // check type
         if (mProgram->isLoaded() && mProgram->getType() != mType)
         {
-            String myType = GpuProgram::getProgramTypeName(mType);
-            String yourType = GpuProgram::getProgramTypeName(mProgram->getType());
+            const String myType = GpuProgram::getProgramTypeName(mType);
+            const String yourType = GpuProgram::getProgramTypeName(mProgram->getType());
 
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS, 
                 mProgram->getName() + " is a " + yourType + " program, but you are assigning it to a " 
@@ -169,7 +169,7 @@ namespace Ogre
     void GpuProgramUsage::recreateParameters()
     {
         // Keep a reference to old ones to copy
-        GpuProgramParametersSharedPtr savedParams = mParameters;
+        const GpuProgramParametersSharedPtr savedParams = mParameters;
 
         // Create new params
         mParameters = mProgram->createParameters();

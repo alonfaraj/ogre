@@ -166,7 +166,7 @@ void CompositorChain::removeCompositor(size_t index)
         index = mInstances.size() - 1;
 
     assert (index < mInstances.size() && "Index out of bounds.");
-    Instances::iterator i = mInstances.begin() + index;
+    const Instances::iterator i = mInstances.begin() + index;
     OGRE_DELETE *i;
     mInstances.erase(i);
     
@@ -191,7 +191,7 @@ void CompositorChain::removeAllCompositors()
 //-----------------------------------------------------------------------
 void CompositorChain::_removeInstance(CompositorInstance *i)
 {
-    Instances::iterator it = std::find(mInstances.begin(), mInstances.end(), i);
+    const Instances::iterator it = std::find(mInstances.begin(), mInstances.end(), i);
     assert(it != mInstances.end());
     if(it != mInstances.end())
     {
@@ -219,7 +219,7 @@ size_t CompositorChain::getCompositorPosition(const String& name) const
 }
 CompositorInstance *CompositorChain::getCompositor(const String& name) const
 {
-    size_t idx = getCompositorPosition(name);
+    const size_t idx = getCompositorPosition(name);
     return idx == NPOS ? NULL : mInstances[idx];
 }
 //-----------------------------------------------------------------------
@@ -480,7 +480,7 @@ void CompositorChain::_compile()
 
     // force default scheme so materials for compositor quads will determined correctly
     MaterialManager& matMgr = MaterialManager::getSingleton();
-    String prevMaterialScheme = matMgr.getActiveScheme();
+    const String prevMaterialScheme = matMgr.getActiveScheme();
     matMgr.setActiveScheme(Root::getSingleton().getRenderSystem()->_getDefaultViewportMaterialScheme());
     
     /// Set previous CompositorInstance for each compositor in the list

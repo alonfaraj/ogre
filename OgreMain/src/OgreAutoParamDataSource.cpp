@@ -113,7 +113,7 @@ namespace Ogre {
     {
         mGpuParamsDirty |= GPV_PER_OBJECT;
 
-        bool useIdentityView = rend && rend->getUseIdentityView();
+        const bool useIdentityView = rend && rend->getUseIdentityView();
         if (mCurrentUseIdentityView != useIdentityView)
         {
             mCurrentUseIdentityView = useIdentityView;
@@ -123,7 +123,7 @@ namespace Ogre {
             mGpuParamsDirty |= GPV_GLOBAL;
         }
 
-        bool useIdentityProj = rend && rend->getUseIdentityProjection();
+        const bool useIdentityProj = rend && rend->getUseIdentityProjection();
         if (mCurrentUseIdentityProj != useIdentityProj)
         {
             mCurrentUseIdentityProj = useIdentityProj;
@@ -175,14 +175,14 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     void AutoParamDataSource::setCurrentLightList(const LightList* ll)
     {
-        static LightList NULL_LIGHTS;
+        static const LightList NULL_LIGHTS;
         ll = ll ? ll : &NULL_LIGHTS;
 
         // always refresh the pointer: callers may pass a stack-local LightList
         // whose address differs from the previous one, even if its hash happens to match
         mCurrentLightList = ll;
 
-        uint32 hash = FastHash((const char*)ll->data(), ll->size() * sizeof(Light*));
+        const uint32 hash = FastHash((const char*)ll->data(), ll->size() * sizeof(Light*));
         if (hash == mLastLightHash)
             return;
 
@@ -222,7 +222,7 @@ namespace Ogre {
     {
         const Light& l = getLight(index);
         ColourValue scaled(l.getDiffuseColour());
-        Real power = l.getPowerScale();
+        const Real power = l.getPowerScale();
         // scale, but not alpha
         scaled.r *= power;
         scaled.g *= power;
@@ -234,7 +234,7 @@ namespace Ogre {
     {
         const Light& l = getLight(index);
         ColourValue scaled(l.getSpecularColour());
-        Real power = l.getPowerScale();
+        const Real power = l.getPowerScale();
         // scale, but not alpha
         scaled.r *= power;
         scaled.g *= power;
@@ -350,7 +350,7 @@ namespace Ogre {
             mLightDirViewSpaceArray.resize(size);
             for (size_t i = 0; i < size; ++i)
             {
-                Vector3 dirView = invTransViewMatrix * getLightDirection(i);
+                const Vector3 dirView = invTransViewMatrix * getLightDirection(i);
                 mLightDirViewSpaceArray[i] = Vector4f(dirView.x, dirView.y, dirView.z, 0.0f);
             }
         }
@@ -398,7 +398,7 @@ namespace Ogre {
             mWorldMatrixCount = mCurrentRenderable->getNumWorldTransforms();
             if (mCameraRelativeRendering && !mCurrentRenderable->getUseIdentityView())
             {
-                size_t worldMatrixCount = MeshManager::getBonesUseObjectSpace() ? 1 : mWorldMatrixCount;
+                const size_t worldMatrixCount = MeshManager::getBonesUseObjectSpace() ? 1 : mWorldMatrixCount;
                 for (size_t i = 0; i < worldMatrixCount; ++i)
                 {
                     mWorldMatrix[i].setTrans(mWorldMatrix[i].getTrans() - mCameraRelativePosition);
@@ -716,7 +716,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     Vector4f AutoParamDataSource::getInverseTextureSize(size_t index) const
     {
-        Vector4f size = getTextureSize(index);
+        const Vector4f size = getTextureSize(index);
         return 1 / size;
     }
     //-----------------------------------------------------------------------------
@@ -1085,7 +1085,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     Vector4f AutoParamDataSource::getTime_0_X_packed(Real x) const
     {
-        float t = this->getTime_0_X(x);
+        const float t = this->getTime_0_X(x);
         return Vector4f(t, std::sin(t), std::cos(t), std::tan(t));
     }
     //-----------------------------------------------------------------------------
@@ -1111,7 +1111,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     Vector4f AutoParamDataSource::getTime_0_1_packed(Real x) const
     {
-        float t = this->getTime_0_1(x);
+        const float t = this->getTime_0_1(x);
         return Vector4f(t, std::sin(t), std::cos(t), std::tan(t));
     }
     //-----------------------------------------------------------------------------
@@ -1137,7 +1137,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     Vector4f AutoParamDataSource::getTime_0_2Pi_packed(Real x) const
     {
-        float t = this->getTime_0_2Pi(x);
+        const float t = this->getTime_0_2Pi(x);
         return Vector4f(t, std::sin(t), std::cos(t), std::tan(t));
     }
     //-----------------------------------------------------------------------------
@@ -1222,12 +1222,12 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     const Vector4& AutoParamDataSource::getSceneDepthRange() const
     {
-        static Vector4 dummy(0, 100000, 100000, 1.f/100000);
+        static const Vector4 dummy(0, 100000, 100000, 1.f/100000);
 
         if (mSceneDepthRangeDirty)
         {
             // calculate depth information
-            Real depthRange = mMainCamBoundsInfo->maxDistanceInFrustum - mMainCamBoundsInfo->minDistanceInFrustum;
+            const Real depthRange = mMainCamBoundsInfo->maxDistanceInFrustum - mMainCamBoundsInfo->minDistanceInFrustum;
             if (depthRange > std::numeric_limits<Real>::epsilon())
             {
                 mSceneDepthRange = Vector4(
@@ -1249,7 +1249,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------------
     const Vector4& AutoParamDataSource::getShadowSceneDepthRange(size_t index) const
     {
-        static Vector4 dummy(0, 100000, 100000, 1.0f/100000);
+        static const Vector4 dummy(0, 100000, 100000, 1.0f/100000);
 
         if (!mCurrentSceneManager->isShadowTechniqueTextureBased())
             return dummy;
@@ -1262,7 +1262,7 @@ namespace Ogre {
                     mCurrentSceneManager->getVisibleObjectsBoundsInfo(
                         (const Camera*)mCurrentTextureProjector[index]);
 
-                Real depthRange = info.maxDistanceInFrustum - info.minDistanceInFrustum;
+                const Real depthRange = info.maxDistanceInFrustum - info.minDistanceInFrustum;
                 if (depthRange > std::numeric_limits<Real>::epsilon())
                 {
                     mShadowCamDepthRanges[index] = Vector4(

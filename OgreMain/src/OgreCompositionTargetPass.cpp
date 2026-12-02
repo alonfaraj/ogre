@@ -134,7 +134,7 @@ CompositionPass *CompositionTargetPass::createPass(CompositionPass::PassType typ
 void CompositionTargetPass::removePass(size_t index)
 {
     assert (index < mPasses.size() && "Index out of bounds.");
-    Passes::iterator i = mPasses.begin() + index;
+    const Passes::iterator i = mPasses.begin() + index;
     OGRE_DELETE (*i);
     mPasses.erase(i);
 }

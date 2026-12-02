@@ -82,7 +82,7 @@ namespace Ogre {
         if(mFixedFunctionParams)
             return;
 
-        GpuLogicalBufferStructPtr logicalBufferStruct(new GpuLogicalBufferStruct());
+        const GpuLogicalBufferStructPtr logicalBufferStruct(new GpuLogicalBufferStruct());
         mFixedFunctionParams.reset(new GpuProgramParameters);
         mFixedFunctionParams->_setLogicalIndexes(logicalBufferStruct);
         mFixedFunctionParams->setAutoConstant(0, GpuProgramParameters::ACT_WORLD_MATRIX);
@@ -101,7 +101,7 @@ namespace Ogre {
         // allocate per light parameters. slots 21..69
         for(int i = 0; i < OGRE_MAX_SIMULTANEOUS_LIGHTS; i++)
         {
-            size_t light_offset = 21 + i * 6;
+            const size_t light_offset = 21 + i * 6;
             mFixedFunctionParams->setConstant(light_offset + 0, Vector4::ZERO); // position
             mFixedFunctionParams->setConstant(light_offset + 1, Vector4::ZERO); // direction
             mFixedFunctionParams->setConstant(light_offset + 2, Vector4::ZERO); // diffuse
@@ -116,7 +116,7 @@ namespace Ogre {
         if(!mFixedFunctionParams)
             return;
 
-        size_t light_offset = 21 + 6 * index;
+        const size_t light_offset = 21 + 6 * index;
         if (!enabled)
         {
             mFixedFunctionParams->clearAutoConstant(light_offset + 0);
@@ -338,7 +338,7 @@ namespace Ogre {
         if (miscParams)
         {
             ss << " miscParams: ";
-            NameValuePairList::const_iterator it;
+            const NameValuePairList::const_iterator it;
             for (const auto& p : *miscParams)
             {
                 ss << p.first << "=" << p.second << " ";
@@ -376,7 +376,7 @@ namespace Ogre {
     //---------------------------------------------------------------------------------------------
     RenderTarget * RenderSystem::getRenderTarget( const String &name )
     {
-        RenderTargetMap::iterator it = mRenderTargets.find( name );
+        const RenderTargetMap::iterator it = mRenderTargets.find( name );
         RenderTarget *ret = NULL;
 
         if( it != mRenderTargets.end() )
@@ -390,7 +390,7 @@ namespace Ogre {
     //---------------------------------------------------------------------------------------------
     RenderTarget * RenderSystem::detachRenderTarget( const String &name )
     {
-        RenderTargetMap::iterator it = mRenderTargets.find( name );
+        const RenderTargetMap::iterator it = mRenderTargets.find( name );
         RenderTarget *ret = NULL;
 
         if( it != mRenderTargets.end() )
@@ -513,7 +513,7 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void RenderSystem::setDepthBufferFor( RenderTarget *renderTarget )
     {
-        uint16 poolNum = renderTarget->getDepthBufferPool();
+        const uint16 poolNum = renderTarget->getDepthBufferPool();
         if( poolNum == RBP_NONE )
             return; //RenderTarget explicitly requested no depth buffer
 
@@ -631,7 +631,7 @@ namespace Ogre {
         else
             val = op.vertexData->vertexCount;
 
-        size_t trueInstanceNum = std::max<size_t>(op.numberOfInstances,1);
+        const size_t trueInstanceNum = std::max<size_t>(op.numberOfInstances,1);
         val *= trueInstanceNum;
 
         // account for a pass having multiple iterations

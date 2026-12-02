@@ -191,8 +191,8 @@ public:
         if (mQuadCornerModified)
         {
             // insure positions are using peculiar render system offsets 
-            Real hOffset = rs->getHorizontalTexelOffset() / (0.5f * vp->getActualWidth());
-            Real vOffset = rs->getVerticalTexelOffset() / (0.5f * vp->getActualHeight());
+            const Real hOffset = rs->getHorizontalTexelOffset() / (0.5f * vp->getActualWidth());
+            const Real vOffset = rs->getVerticalTexelOffset() / (0.5f * vp->getActualHeight());
             rect->setCorners(mQuad.left + hOffset, mQuad.top - vOffset, mQuad.right + hOffset, mQuad.bottom - vOffset);
         }
 
@@ -403,7 +403,7 @@ void CompositorInstance::collectPasses(TargetOperation &finalState, const Compos
             }
             srctech = srcmat->getBestTechnique(0);
             /// Create local material
-            MaterialPtr localMat = createLocalMaterial(srcmat->getName());
+            const MaterialPtr localMat = createLocalMaterial(srcmat->getName());
             /// Copy and adapt passes from source material
             for(auto *srcpass : srctech->getPasses())
             {
@@ -541,7 +541,7 @@ void CompositorInstance::setTechnique(CompositionTechnique* tech, bool reuseText
             {
                 if (def->pooled)
                 {
-                    LocalTextureMap::iterator i = mLocalTextures.find(def->name);
+                    const LocalTextureMap::iterator i = mLocalTextures.find(def->name);
                     if (i != mLocalTextures.end())
                     {
                         // overwriting duplicates is fine, we only want one entry per def
@@ -663,7 +663,7 @@ void CompositorInstance::createResources(bool forResizeOnly)
             {
                 for (size_t atch = 0; atch < def->formatList.size(); atch++)
                 {
-                    Ogre::TexturePtr mrttex = parentComp->getTextureInstance(def->name, atch);
+                    const Ogre::TexturePtr mrttex = parentComp->getTextureInstance(def->name, atch);
                     mLocalTextures[getMRTTexLocalName(def->name, atch)] = mrttex;
                 }
                 mrt = static_cast<MultiRenderTarget*>(parentComp->getRenderTarget(def->name));
@@ -695,7 +695,7 @@ void CompositorInstance::createResources(bool forResizeOnly)
             }
 
             // need dummy counter as there may be multiple definitions with the same name in the chain
-            String baseName = StringUtil::format("%s.chain%zu.%s", def->name.c_str(), dummyCounter++,
+            const String baseName = StringUtil::format("%s.chain%zu.%s", def->name.c_str(), dummyCounter++,
                                                  mChain->getViewport()->getTarget()->getName().c_str());
 
             /// Make the tetxure
@@ -709,8 +709,8 @@ void CompositorInstance::createResources(bool forResizeOnly)
                 for (auto p : def->formatList)
                 {
                     derivedDef.name = StringUtil::format("mrt%d.%s", atch, baseName.c_str());
-                    String mrtLocalName = getMRTTexLocalName(def->name, atch);
-                    TexturePtr mrttex = getLocalTexture(derivedDef, p, fsaaHint, mrtLocalName, assignedTextures);
+                    const String mrtLocalName = getMRTTexLocalName(def->name, atch);
+                    const TexturePtr mrttex = getLocalTexture(derivedDef, p, fsaaHint, mrtLocalName, assignedTextures);
                     RenderTexture* rt = mrttex->getBuffer()->getRenderTarget();
                     rt->setAutoUpdated(false);
                     mrt->bindSurface(atch, rt);
@@ -768,7 +768,7 @@ void CompositorInstance::setupRenderTarget(RenderTarget* rendTarget, uint16 dept
     {
         // Save last viewport and current aspect ratio
         Viewport* oldViewport = camera->getViewport();
-        Real aspectRatio = camera->getAspectRatio();
+        const Real aspectRatio = camera->getAspectRatio();
         
         v = rendTarget->addViewport( camera );
 
@@ -884,15 +884,15 @@ void CompositorInstance::freeResources(bool forResizeOnly, bool clearReserveText
         // potentially only remove this one if based on size
         if (!forResizeOnly || (def->width == 0) || (def->height == 0))
         {
-            size_t subSurf = def->formatList.size();
+            const size_t subSurf = def->formatList.size();
 
             // Potentially many surfaces
             for (size_t s = 0; s < subSurf; ++s)
             {
-                String texName = subSurf > 1 ? getMRTTexLocalName(def->name, s)
+                const String texName = subSurf > 1 ? getMRTTexLocalName(def->name, s)
                     : def->name;
 
-                LocalTextureMap::iterator i = mLocalTextures.find(texName);
+                const LocalTextureMap::iterator i = mLocalTextures.find(texName);
                 if (i != mLocalTextures.end())
                 {
                     if (!def->pooled && def->scope != CompositionTechnique::TS_GLOBAL)
@@ -911,7 +911,7 @@ void CompositorInstance::freeResources(bool forResizeOnly, bool clearReserveText
 
             if (subSurf > 1)
             {
-                LocalMRTMap::iterator mrti = mLocalMRTs.find(def->name);
+                const LocalMRTMap::iterator mrti = mLocalMRTs.find(def->name);
                 if (mrti != mLocalMRTs.end())
                 {
                     if (def->scope != CompositionTechnique::TS_GLOBAL) 
@@ -996,14 +996,14 @@ CompositorInstance::resolveTexReference(const CompositionTechnique::TextureDefin
 RenderTarget *CompositorInstance::getRenderTarget(const String &name, int slice)
 {
     // try simple texture
-    LocalTextureMap::iterator i = mLocalTextures.find(name);
+    const LocalTextureMap::iterator i = mLocalTextures.find(name);
     if(i != mLocalTextures.end())
     {
         return i->second->getRenderTarget(slice);
     }
 
     // try MRTs
-    LocalMRTMap::iterator mi = mLocalMRTs.find(name);
+    const LocalMRTMap::iterator mi = mLocalMRTs.find(name);
     if (mi != mLocalMRTs.end())
         return mi->second;
     
@@ -1108,7 +1108,7 @@ const TexturePtr &CompositorInstance::getSourceForTex(const String &name, size_t
     if (texDef->formatList.size() == 1) 
     {
         //This is a simple texture
-        LocalTextureMap::iterator i = mLocalTextures.find(name);
+        const LocalTextureMap::iterator i = mLocalTextures.find(name);
         if(i != mLocalTextures.end())
         {
             return i->second;
@@ -1117,7 +1117,7 @@ const TexturePtr &CompositorInstance::getSourceForTex(const String &name, size_t
     else
     {
         // try MRTs - texture (rather than target)
-        LocalTextureMap::iterator i = mLocalTextures.find(getMRTTexLocalName(name, mrtIndex));
+        const LocalTextureMap::iterator i = mLocalTextures.find(getMRTTexLocalName(name, mrtIndex));
         if (i != mLocalTextures.end())
         {
             return i->second;
@@ -1144,7 +1144,7 @@ void CompositorInstance::addListener(Listener *l)
 //-----------------------------------------------------------------------
 void CompositorInstance::removeListener(Listener *l)
 {
-    Listeners::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
+    const Listeners::iterator i = std::find(mListeners.begin(), mListeners.end(), l);
     if (i != mListeners.end())
         mListeners.erase(i);
 }
@@ -1177,7 +1177,7 @@ void CompositorInstance::notifyCameraChanged(Camera* camera)
 {
     // update local texture's viewports.
     LocalTextureMap::iterator localTexIter = mLocalTextures.begin();
-    LocalTextureMap::iterator localTexIterEnd = mLocalTextures.end();
+    const LocalTextureMap::iterator localTexIterEnd = mLocalTextures.end();
     while (localTexIter != localTexIterEnd)
     {
         RenderTexture* target = localTexIter->second->getBuffer()->getRenderTarget();
@@ -1191,7 +1191,7 @@ void CompositorInstance::notifyCameraChanged(Camera* camera)
 
     // update MRT's viewports.
     LocalMRTMap::iterator localMRTIter = mLocalMRTs.begin();
-    LocalMRTMap::iterator localMRTIterEnd = mLocalMRTs.end();
+    const LocalMRTMap::iterator localMRTIterEnd = mLocalMRTs.end();
     while (localMRTIter != localMRTIterEnd)
     {
         MultiRenderTarget* target = localMRTIter->second;

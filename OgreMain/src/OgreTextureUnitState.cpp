@@ -223,13 +223,13 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void TextureUnitState::setTextureName( const String& name)
     {
-        if(TexturePtr tex = retrieveTexture(name))
+        if(const TexturePtr tex = retrieveTexture(name))
             setTexture(tex);
     }
 
     void TextureUnitState::setTextureName( const String& name, TextureType texType)
     {
-        TexturePtr tex = retrieveTexture(name);
+        const TexturePtr tex = retrieveTexture(name);
 
         if(!tex)
             return;
@@ -428,7 +428,7 @@ namespace Ogre {
     std::pair<uint32, uint32> TextureUnitState::getTextureDimensions(unsigned int frame) const
     {
         
-        TexturePtr tex = _getTexturePtr(frame);
+        const TexturePtr tex = _getTexturePtr(frame);
         if (!tex)
             OGRE_EXCEPT( Exception::ERR_ITEM_NOT_FOUND, "Could not find texture " + StringConverter::toString(frame),
             "TextureUnitState::getTextureDimensions" );
@@ -602,7 +602,7 @@ namespace Ogre {
         {
             // Replace - must be unique
             // Search for existing effect of this type
-            EffectMap::iterator i = mEffects.find(effect.type);
+            const EffectMap::iterator i = mEffects.find(effect.type);
             if (i != mEffects.end())
             {
                 // Destroy old effect controller if exist
@@ -686,7 +686,7 @@ namespace Ogre {
     void TextureUnitState::removeEffect(TextureEffectType type)
     {
         // Get range of items matching this effect
-        std::pair< EffectMap::iterator, EffectMap::iterator > remPair = 
+        const std::pair< EffectMap::iterator, EffectMap::iterator > remPair = 
             mEffects.equal_range( type );
         // Remove controllers
         for (EffectMap::iterator i = remPair.first; i != remPair.second; ++i)
@@ -765,9 +765,9 @@ namespace Ogre {
         if (mRotate != Radian(0))
         {
             Affine3 rot = Affine3::IDENTITY;
-            Radian theta ( mRotate );
-            Real cosTheta = Math::Cos(theta);
-            Real sinTheta = Math::Sin(theta);
+            const Radian theta ( mRotate );
+            const Real cosTheta = Math::Cos(theta);
+            const Real sinTheta = Math::Sin(theta);
 
             rot[0][0] = cosTheta;
             rot[0][1] = -sinTheta;
@@ -983,7 +983,7 @@ namespace Ogre {
         if(err.empty())
             return true;
 
-        String msg = err+", but '"+tex->getName()+"' is not. Texture layer will be blank";
+        const String msg = err+", but '"+tex->getName()+"' is not. Texture layer will be blank";
         LogManager::getSingleton().logError(msg);
         mTextureLoadFailed = true;
         return false;
@@ -1001,7 +1001,7 @@ namespace Ogre {
         }
         catch (Exception& e)
         {
-            String msg = "preparing texture '" + tex->getName() +
+            const String msg = "preparing texture '" + tex->getName() +
                          "'. Texture layer will be blank: " + e.getDescription();
             LogManager::getSingleton().logError(msg);
             mTextureLoadFailed = true;
@@ -1024,7 +1024,7 @@ namespace Ogre {
         }
         catch (Exception& e)
         {
-            String msg = "loading texture '" + tex->getName() +
+            const String msg = "loading texture '" + tex->getName() +
                          "'. Texture layer will be blank: " + e.getDescription();
             LogManager::getSingleton().logError(msg);
             mTextureLoadFailed = true;
@@ -1172,7 +1172,7 @@ namespace Ogre {
     }
     const Frustum* TextureUnitState::getProjectiveTexturingFrustum() const
     {
-        EffectMap::const_iterator i = mEffects.find(ET_PROJECTIVE_TEXTURE);
+        const EffectMap::const_iterator i = mEffects.find(ET_PROJECTIVE_TEXTURE);
         if (i != mEffects.end())
         {
             return i->second.frustum;

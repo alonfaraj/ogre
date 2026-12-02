@@ -60,7 +60,7 @@ CompositionTechnique *Compositor::createTechnique()
 void Compositor::removeTechnique(size_t index)
 {
     assert (index < mTechniques.size() && "Index out of bounds.");
-    Techniques::iterator i = mTechniques.begin() + index;
+    const Techniques::iterator i = mTechniques.begin() + index;
     OGRE_DELETE (*i);
     mTechniques.erase(i);
     mSupportedTechniques.clear();
@@ -155,7 +155,7 @@ CompositionTechnique* Compositor::getSupportedTechnique(const String& schemeName
 TexturePtr createTexture(const String& name, const CompositionTechnique::TextureDefinition& def, PixelFormat pf,
                          const String& fsaaHint)
 {
-    bool hwGamma = def.hwGammaWrite && !PixelUtil::isFloatingPoint(pf);
+    const bool hwGamma = def.hwGammaWrite && !PixelUtil::isFloatingPoint(pf);
     return TextureManager::getSingleton().createManual(name, RGN_INTERNAL, def.type, def.width, def.height, def.depth,
                                                        0, pf, TU_RENDERTARGET, 0, hwGamma, def.fsaa, fsaaHint);
 }
@@ -190,7 +190,7 @@ void Compositor::createGlobalTextures()
             //TODO GSOC : Heavy copy-pasting from CompositorInstance. How to we solve it?
 
             // unique, even without dummyCounter, as these are global
-            String baseName = StringUtil::format("%s.%s", def->name.c_str(), mName.c_str());
+            const String baseName = StringUtil::format("%s.%s", def->name.c_str(), mName.c_str());
 
             /// Make the tetxure
             RenderTarget* rendTarget;
@@ -204,15 +204,15 @@ void Compositor::createGlobalTextures()
                 for (auto p : def->formatList)
                 {
 
-                    String texname = StringUtil::format("mrt%d.%s", atch, baseName.c_str());
-                    TexturePtr tex = createTexture(texname, *def, p);
+                    const String texname = StringUtil::format("mrt%d.%s", atch, baseName.c_str());
+                    const TexturePtr tex = createTexture(texname, *def, p);
 
                     RenderTexture* rt = tex->getBuffer()->getRenderTarget();
                     rt->setAutoUpdated(false);
                     mrt->bindSurface(atch, rt);
 
                     // Also add to local textures so we can look up
-                    String mrtLocalName = CompositorInstance::getMRTTexLocalName(def->name, atch);
+                    const String mrtLocalName = CompositorInstance::getMRTTexLocalName(def->name, atch);
                     mGlobalTextures[mrtLocalName] = tex;
                     atch++;
                 }
@@ -227,7 +227,7 @@ void Compositor::createGlobalTextures()
                 // this is an auto generated name - so no spaces can't hart us.
                 std::replace( texName.begin(), texName.end(), ' ', '_' );
 
-                TexturePtr tex = createTexture(texName, *def, def->formatList[0]);
+                const TexturePtr tex = createTexture(texName, *def, def->formatList[0]);
                 rendTarget = tex->getBuffer()->getRenderTarget();
                 mGlobalTextures[def->name] = tex;
             }
@@ -297,7 +297,7 @@ const TexturePtr& Compositor::getTextureInstance(const String& name, size_t mrtI
         return i->second;
     }
     //Try MRT
-    String mrtName = CompositorInstance::getMRTTexLocalName(name, mrtIndex);
+    const String mrtName = CompositorInstance::getMRTTexLocalName(name, mrtIndex);
     i = mGlobalTextures.find(mrtName);
     if(i != mGlobalTextures.end())
     {
@@ -311,12 +311,12 @@ const TexturePtr& Compositor::getTextureInstance(const String& name, size_t mrtI
 RenderTarget* Compositor::getRenderTarget(const String& name, int slice)
 {
     // try simple texture
-    GlobalTextureMap::iterator i = mGlobalTextures.find(name);
+    const GlobalTextureMap::iterator i = mGlobalTextures.find(name);
     if(i != mGlobalTextures.end())
         return i->second->getRenderTarget(slice);
 
     // try MRTs
-    GlobalMRTMap::iterator mi = mGlobalMRTs.find(name);
+    const GlobalMRTMap::iterator mi = mGlobalMRTs.find(name);
     if (mi != mGlobalMRTs.end())
         return mi->second;
 

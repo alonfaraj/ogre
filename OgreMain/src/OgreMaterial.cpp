@@ -175,7 +175,7 @@ namespace Ogre {
             return newMat;
 
         // Keep handle (see below, copy overrides everything)
-        ResourceHandle newHandle = newMat->getHandle();
+        const ResourceHandle newHandle = newMat->getHandle();
         // Assign values from this
         *newMat = *this;
         // Restore new group if required, will have been overridden by operator
@@ -202,9 +202,9 @@ namespace Ogre {
     void Material::copyDetailsTo(MaterialPtr& mat) const
     {
         // Keep handle (see below, copy overrides everything)
-        ResourceHandle savedHandle = mat->mHandle;
-        String savedName = mat->mName;
-        String savedGroup = mat->mGroup;
+        const ResourceHandle savedHandle = mat->mHandle;
+        const String savedName = mat->mName;
+        const String savedGroup = mat->mGroup;
         // Assign values from this
         *mat = *this;
         // Correct the name & handle, they get copied too
@@ -215,14 +215,14 @@ namespace Ogre {
     //-----------------------------------------------------------------------
     void Material::applyDefaults(void)
     {
-        MaterialPtr defaults = MaterialManager::getSingleton().getDefaultSettings();
+        const MaterialPtr defaults = MaterialManager::getSingleton().getDefaultSettings();
 
         if (defaults)
         {
             // save name & handle
-            String savedName = mName;
-            String savedGroup = mGroup;
-            ResourceHandle savedHandle = mHandle;
+            const String savedName = mName;
+            const String savedGroup = mGroup;
+            const ResourceHandle savedHandle = mHandle;
             *this = *defaults;
             // restore name & handle
             mName = savedName;
@@ -285,7 +285,7 @@ namespace Ogre {
     {
         mSupportedTechniques.push_back(t);
         // get scheme
-        unsigned short schemeIndex = t->_getSchemeIndex();
+        const unsigned short schemeIndex = t->_getSchemeIndex();
 
         // Insert won't replace if supported technique for this scheme/lod is
         // already there, which is what we want
@@ -357,7 +357,7 @@ namespace Ogre {
     void Material::removeTechnique(unsigned short index)
     {
         assert (index < mTechniques.size() && "Index out of bounds.");
-        Techniques::iterator i = mTechniques.begin() + index;
+        const Techniques::iterator i = mTechniques.begin() + index;
         OGRE_DELETE(*i);
         mTechniques.erase(i);
         clearBestTechniqueList();
@@ -403,7 +403,7 @@ namespace Ogre {
         size_t techNo = 0;
         for (auto *t : mTechniques)
         {
-            String compileMessages = t->_compile(autoManageTextureUnits);
+            const String compileMessages = t->_compile(autoManageTextureUnits);
             if (t->isSupported())
             {
                 insertSupportedTechnique(t);

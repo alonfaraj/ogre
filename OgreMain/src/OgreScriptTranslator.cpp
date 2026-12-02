@@ -996,7 +996,7 @@ namespace Ogre{
 
         // Create a material with the given name
         CreateMaterialScriptCompilerEvent evt(node->file, obj->name, compiler->getResourceGroup());
-        bool processed = compiler->_fireEvent(&evt, (void*)&mMaterial);
+        const bool processed = compiler->_fireEvent(&evt, (void*)&mMaterial);
 
         if(!processed)
         {
@@ -1195,11 +1195,11 @@ namespace Ogre{
                     }
                     else
                     {
-                        AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
-                        AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
+                        const AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
+                        const AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
 
                         Technique::GPUVendorRule rule;
-                        uint32 id0 = getAtomId(*i0);
+                        const uint32 id0 = getAtomId(*i0);
                         if (id0 == ID_INCLUDE)
                         {
                             rule.includeOrExclude = Technique::INCLUDE;
@@ -1238,11 +1238,11 @@ namespace Ogre{
                     }
                     else
                     {
-                        AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
-                        AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
+                        const AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
+                        const AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
 
                         Technique::GPUDeviceNameRule rule;
-                        uint32 id0 = getAtomId(*i0);
+                        const uint32 id0 = getAtomId(*i0);
                         if (id0 == ID_INCLUDE)
                         {
                             rule.includeOrExclude = Technique::INCLUDE;
@@ -1261,7 +1261,7 @@ namespace Ogre{
 
                         if (prop->values.size() == 3)
                         {
-                            AbstractNodeList::const_iterator i2 = getNodeAt(prop->values, 2);
+                            const AbstractNodeList::const_iterator i2 = getNodeAt(prop->values, 2);
                             if (!getBoolean(*i2, &rule.caseSensitive))
                                 compiler->addError(*prop, "gpu_device_rule third argument must be \"true\", \"false\", \"yes\", \"no\", \"on\", or \"off\"");
                         }
@@ -1656,7 +1656,7 @@ namespace Ogre{
                         }
                         else
                         {
-                            String val2;
+                            const String val2;
                             if (prop->values.front()->getString()=="force")
                             {
                                 mPass->setTransparentSortingEnabled(true);
@@ -1881,7 +1881,7 @@ namespace Ogre{
                         }
                     };
 
-                    AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
+                    const AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0);
                     auto atomid = getAtomId(*i0);
                     if(atomid == ID_ONCE)
                     {
@@ -1895,7 +1895,7 @@ namespace Ogre{
                     {
                         mPass->setPassIterationCount(uival);
 
-                        AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
+                        const AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
                         if(i1 != prop->values.end())
                         {
                             atomid = getAtomId(*i1);
@@ -1905,7 +1905,7 @@ namespace Ogre{
                             }
                             else if(atomid == ID_PER_N_LIGHTS)
                             {
-                                AbstractNodeList::const_iterator i2 = getNodeAt(prop->values, 2);
+                                const AbstractNodeList::const_iterator i2 = getNodeAt(prop->values, 2);
                                 if(i2 != prop->values.end() && getValue(*i2, uival))
                                 {
                                     mPass->setLightCountPerIteration(static_cast<unsigned short>(uival));
@@ -2032,7 +2032,7 @@ namespace Ogre{
                 {
                     // auto assign inline defined programs
                     processNode(compiler, i);
-                    GpuProgramType type = getProgramType(child->id);
+                    const GpuProgramType type = getProgramType(child->id);
                     mPass->setGpuProgram(type, GpuProgramUsage::_getProgramByName(child->name, mPass->getResourceGroup(), type));
                 }
                 }
@@ -2048,7 +2048,7 @@ namespace Ogre{
             return nullptr;
         }
 
-        String name = processResourceName(compiler, ResourceType::GPU_PROGRAM, node->name);
+        const String name = processResourceName(compiler, ResourceType::GPU_PROGRAM, node->name);
 
         auto& mgr = GpuProgramManager::getSingleton();
         if (auto ret = mgr.getByName(name, compiler->getResourceGroup()))
@@ -2073,7 +2073,7 @@ namespace Ogre{
         pass->setGpuProgram(type, program);
         if(program->isSupported())
         {
-            GpuProgramParametersSharedPtr params = pass->getGpuProgramParameters(type);
+            const GpuProgramParametersSharedPtr params = pass->getGpuProgramParameters(type);
             GpuProgramTranslator::translateProgramParameters(compiler, params, node);
         }
     }
@@ -2101,7 +2101,7 @@ namespace Ogre{
         caster_pass->setGpuProgram(type, program);
         if(program->isSupported())
         {
-            GpuProgramParametersSharedPtr params = caster_pass->getGpuProgramParameters(type);
+            const GpuProgramParametersSharedPtr params = caster_pass->getGpuProgramParameters(type);
             GpuProgramTranslator::translateProgramParameters(compiler, params, node);
         }
     }
@@ -2128,7 +2128,7 @@ namespace Ogre{
         receiver_pass->setGpuProgram(type, program);
         if(program->isSupported())
         {
-            GpuProgramParametersSharedPtr params = receiver_pass->getGpuProgramParameters(type);
+            const GpuProgramParametersSharedPtr params = receiver_pass->getGpuProgramParameters(type);
             GpuProgramTranslator::translateProgramParameters(compiler, params, node);
         }
     }
@@ -2283,7 +2283,7 @@ namespace Ogre{
             return;
         }
 
-        SamplerPtr sampler = TextureManager::getSingleton().createSampler(obj->name);
+        const SamplerPtr sampler = TextureManager::getSingleton().createSampler(obj->name);
 
         // Set the properties for the material
         for(auto & i : obj->children)
@@ -2440,7 +2440,7 @@ namespace Ogre{
                                 ++j;
                             }
 
-                            String name = processResourceName(compiler, ResourceType::TEXTURE, val);
+                            const String name = processResourceName(compiler, ResourceType::TEXTURE, val);
 
                             if(isAlpha)
                             {
@@ -2479,7 +2479,7 @@ namespace Ogre{
                     }
                     else
                     {
-                        AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
+                        const AbstractNodeList::const_iterator i1 = getNodeAt(prop->values, 1);
                         uint32 nframes = 0;
                         if(getValue(*i1, nframes))
                         {
@@ -2501,7 +2501,7 @@ namespace Ogre{
                         {
                             // Long form has n number of frames
                             Real duration = 0;
-                            AbstractNodeList::const_iterator in = getNodeAt(prop->values, static_cast<int>(prop->values.size()) - 1);
+                            const AbstractNodeList::const_iterator in = getNodeAt(prop->values, static_cast<int>(prop->values.size()) - 1);
                             if(getReal(*in, &duration))
                             {
                                 std::vector<String> names;
@@ -2627,7 +2627,7 @@ namespace Ogre{
 
                             if(op == LBX_BLEND_MANUAL)
                             {
-                                AbstractNodeList::const_iterator i3 = getNodeAt(prop->values, 3);
+                                const AbstractNodeList::const_iterator i3 = getNodeAt(prop->values, 3);
                                 if(i3 != prop->values.end())
                                 {
                                     if(!getReal(*i3, &manualBlend))
@@ -2746,7 +2746,7 @@ namespace Ogre{
 
                             if(op == LBX_BLEND_MANUAL)
                             {
-                                AbstractNodeList::const_iterator i3 = getNodeAt(prop->values, 3);
+                                const AbstractNodeList::const_iterator i3 = getNodeAt(prop->values, 3);
                                 if(i3 != prop->values.end())
                                 {
                                     if(!getReal(*i3, &manualBlend))
@@ -3085,7 +3085,7 @@ namespace Ogre{
             {
                 auto prop = i->getProperty();
                 // Glob the property values all together
-                String str = StringConverter::toString(prop.values);
+                const String str = StringConverter::toString(prop.values);
                 ExternalTextureSourceManager::getSingleton().getCurrentPlugIn()->setParameter(prop.name, str);
             }
             else if(i->type == ANT_OBJECT)
@@ -3169,7 +3169,7 @@ namespace Ogre{
                     if(!getValue(prop, compiler, value))
                         return;
 
-                    String name = processResourceName(compiler, ResourceType::GPU_PROGRAM, value);
+                    const String name = processResourceName(compiler, ResourceType::GPU_PROGRAM, value);
 
                     if (name == obj->name)
                     {
@@ -3192,7 +3192,7 @@ namespace Ogre{
                         processResourceNames(compiler, ResourceType::GPU_PROGRAM, values);
                     }
 
-                    String value = StringConverter::toString(values);
+                    const String value = StringConverter::toString(values);
 
                     if(prop->name == "profiles")
                         profiles = value;
@@ -3214,14 +3214,14 @@ namespace Ogre{
         }
 
         // Allocate the program
-        GpuProgramType gpt = getProgramType(obj->id);
+        const GpuProgramType gpt = getProgramType(obj->id);
         GpuProgram *prog = 0;
 
         if(language == "asm")
             language = syntax;
         CreateGpuProgramScriptCompilerEvent evt(obj->file, obj->name, compiler->getResourceGroup(), source,
                                                 language, gpt);
-        bool processed = compiler->_fireEvent(&evt, &prog);
+        const bool processed = compiler->_fireEvent(&evt, &prog);
 
         if(!processed)
         {
@@ -3275,7 +3275,7 @@ namespace Ogre{
         // Set up default parameters
         if(prog->isSupported() && params)
         {
-            GpuProgramParametersSharedPtr ptr = prog->getDefaultParameters();
+            const GpuProgramParametersSharedPtr ptr = prog->getDefaultParameters();
 
             if(prog->hasCompileError())
                 return;
@@ -3292,7 +3292,7 @@ namespace Ogre{
 
         // get the type
         const char* typeStrings[] = {"float", "int", "uint", "double", "bool"};
-        BaseConstantType baseTypes[] = {BCT_FLOAT, BCT_INT, BCT_UINT, BCT_DOUBLE, BCT_BOOL};
+        const BaseConstantType baseTypes[] = {BCT_FLOAT, BCT_INT, BCT_UINT, BCT_DOUBLE, BCT_BOOL};
 
         const char* typeStr = "";
 
@@ -3400,7 +3400,7 @@ namespace Ogre{
                     {
                         if(prop->values.size() >= 3)
                         {
-                            bool named = (prop->id == ID_PARAM_NAMED);
+                            const bool named = (prop->id == ID_PARAM_NAMED);
                             AbstractNodeList::const_iterator i0 = getNodeAt(prop->values, 0), i1 = getNodeAt(prop->values, 1),
                                 k = getNodeAt(prop->values, 2);
 
@@ -3521,7 +3521,7 @@ namespace Ogre{
                 case ID_PARAM_INDEXED_AUTO:
                 case ID_PARAM_NAMED_AUTO:
                     {
-                        bool named = (prop->id == ID_PARAM_NAMED_AUTO);
+                        const bool named = (prop->id == ID_PARAM_NAMED_AUTO);
                         String name;
 
                         if(prop->values.size() >= 2)
@@ -3785,7 +3785,7 @@ namespace Ogre{
 
         GpuSharedParameters* sharedParams = 0;
         CreateGpuSharedParametersScriptCompilerEvent evt(obj->file, obj->name, compiler->getResourceGroup());
-        bool processed = compiler->_fireEvent(&evt, (void*)&sharedParams);
+        const bool processed = compiler->_fireEvent(&evt, (void*)&sharedParams);
 
         if (!processed)
         {
@@ -3970,7 +3970,7 @@ namespace Ogre{
 
         // Allocate the particle system
         CreateParticleSystemScriptCompilerEvent evt(obj->file, obj->name, compiler->getResourceGroup());
-        bool processed = compiler->_fireEvent(&evt, (void*)&mSystem);
+        const bool processed = compiler->_fireEvent(&evt, (void*)&mSystem);
 
         if(!processed)
         {
@@ -4141,7 +4141,7 @@ namespace Ogre{
 
         // Create the compositor
         CreateCompositorScriptCompilerEvent evt(obj->file, obj->name, compiler->getResourceGroup());
-        bool processed = compiler->_fireEvent(&evt, (void*)&mCompositor);
+        const bool processed = compiler->_fireEvent(&evt, (void*)&mCompositor);
 
         if(!processed)
         {
@@ -4359,7 +4359,7 @@ namespace Ogre{
                                 else
                                 {
                                     // pixel format?
-                                    PixelFormat format = PixelUtil::getFormatFromName(atom->value, true);
+                                    const PixelFormat format = PixelUtil::getFormatFromName(atom->value, true);
                                     if (format == PF_UNKNOWN)
                                     {
                                         compiler->addError(*prop, atom->value);
@@ -4705,7 +4705,7 @@ namespace Ogre{
                 case ID_MATERIAL:
                     if(getValue(prop, compiler, sval))
                     {
-                        String name = processResourceName(compiler, ResourceType::MATERIAL, sval);
+                        const String name = processResourceName(compiler, ResourceType::MATERIAL, sval);
                         auto mat = MaterialManager::getSingleton().getByName(name, compiler->getResourceGroup());
                         if (mat)
                             mPass->setMaterial(mat);
@@ -4793,7 +4793,7 @@ namespace Ogre{
                     }
                     else
                     {
-                        uint32 quadNormalsId = getAtomId(prop->values.front());
+                        const uint32 quadNormalsId = getAtomId(prop->values.front());
                         if(quadNormalsId == ID_CAMERA_FAR_CORNERS_VIEW_SPACE)
                             mPass->setQuadFarCorners(true, true);
                         else if(quadNormalsId == ID_CAMERA_FAR_CORNERS_WORLD_SPACE)

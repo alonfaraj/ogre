@@ -83,7 +83,7 @@ namespace Ogre {
             parseCapabilitiesFromArchive(filename, it.first, true);
         }
 
-        String capsName = cfg.getSetting("Custom Capabilities");
+        const String capsName = cfg.getSetting("Custom Capabilities");
         // The custom capabilities have been parsed, let's retrieve them
         RenderSystemCapabilities* rsc = loadParsedCapabilities(capsName);
         if (rsc == 0)
@@ -99,7 +99,7 @@ namespace Ogre {
     {
         // get the list of .rendercaps files
         Archive* arch = ArchiveManager::getSingleton().load(filename, archiveType, true);
-        StringVectorPtr files = arch->find(mScriptPattern, recursive);
+        const StringVectorPtr files = arch->find(mScriptPattern, recursive);
 
         // loop through .rendercaps files and load each one
         for (auto& f : *files)

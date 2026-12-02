@@ -68,7 +68,7 @@ namespace Ogre
 
         file << endl;
 
-        RenderSystemCapabilities::ShaderProfiles profiles = caps->getSupportedShaderProfiles();
+        const RenderSystemCapabilities::ShaderProfiles profiles = caps->getSupportedShaderProfiles();
         // write every profile
         for(const auto & profile : profiles)
         {
@@ -107,7 +107,7 @@ namespace Ogre
         write(caps, name, stream);
         const String contents = stream.str();
 
-        DataStreamPtr file = Root::createFileStream(filename, "", true);
+        const DataStreamPtr file = Root::createFileStream(filename, "", true);
         file->write(contents.c_str(), contents.size());
         file->close();
     }
@@ -412,7 +412,7 @@ namespace Ogre
             }
             everythingElse = everythingElse + tokens[tokens.size() - 1];
 
-            CapabilityKeywordType keywordType = getKeywordType(keyword);
+            const CapabilityKeywordType keywordType = getKeywordType(keyword);
 
             switch(keywordType)
             {
@@ -424,19 +424,19 @@ namespace Ogre
                     break;
                 case SET_INT_METHOD:
                 {
-                    ushort integer = (ushort)StringConverter::parseInt(tokens[1]);
+                    const ushort integer = (ushort)StringConverter::parseInt(tokens[1]);
                     callSetIntMethod(keyword, integer);
                     break;
                 }
                 case SET_BOOL_METHOD:
                 {
-                    bool b = StringConverter::parseBool(tokens[1]);
+                    const bool b = StringConverter::parseBool(tokens[1]);
                     callSetBoolMethod(keyword, b);
                     break;
                 }
                 case SET_REAL_METHOD:
                 {
-                    Real real = StringConverter::parseReal(tokens[1]);
+                    const Real real = StringConverter::parseReal(tokens[1]);
                     callSetRealMethod(keyword, real);
                     break;
                 }
@@ -447,7 +447,7 @@ namespace Ogre
                 }
                 case SET_CAPABILITY_ENUM_BOOL:
                 {
-                    bool b = StringConverter::parseBool(tokens[1]);
+                    const bool b = StringConverter::parseBool(tokens[1]);
                     setCapabilityEnumBool(tokens[0], b);
                     break;
                 }

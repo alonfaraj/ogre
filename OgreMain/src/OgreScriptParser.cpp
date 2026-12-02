@@ -238,7 +238,7 @@ namespace Ogre
                 if(token->type == TID_NEWLINE)
                 {
                     // Look ahead to the next non-newline token and if it isn't an {, this was a property
-                    ScriptTokenList::const_iterator next = skipNewlines(i, end);
+                    const ScriptTokenList::const_iterator next = skipNewlines(i, end);
                     if(next == end || next->type != TID_LBRACKET)
                     {
                         // Ended a property here
@@ -269,7 +269,7 @@ namespace Ogre
 
                     while(j != end && (j->type == TID_WORD || j->type == TID_QUOTE))
                     {
-                        ConcreteNodePtr tempNode = std::make_shared<ConcreteNode>();
+                        const ConcreteNodePtr tempNode = std::make_shared<ConcreteNode>();
                         tempNode->token = j->lexeme;
                         tempNode->file = file;
                         tempNode->line = j->line;
@@ -486,7 +486,7 @@ namespace Ogre
     const ScriptToken *ScriptParser::getToken(ScriptTokenList::const_iterator i, ScriptTokenList::const_iterator end, int offset)
     {
         const ScriptToken *token = 0;
-        ScriptTokenList::const_iterator iter = i + offset;
+        const ScriptTokenList::const_iterator iter = i + offset;
         if(iter != end)
             token = &*i;
         return token;

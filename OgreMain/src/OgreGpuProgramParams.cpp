@@ -243,7 +243,7 @@ namespace Ogre
     void GpuNamedConstantsSerializer::exportNamedConstants(
         const GpuNamedConstants* pConsts, const String& filename, Endian endianMode)
     {
-        DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
+        const DataStreamPtr stream = _openFileStream(filename, std::ios::binary | std::ios::out);
         exportNamedConstants(pConsts, stream, endianMode);
 
         stream->close();
@@ -279,7 +279,7 @@ namespace Ogre
             writeString(name);
             writeInts(((const uint32*)&def.physicalIndex), 1);
             writeInts(((const uint32*)&def.logicalIndex), 1);
-            uint32 constType = static_cast<uint32>(def.constType);
+            const uint32 constType = static_cast<uint32>(def.constType);
             writeInts(&constType, 1);
             writeInts(((const uint32*)&def.elementSize), 1);
             writeInts(((const uint32*)&def.arraySize), 1);
@@ -306,7 +306,7 @@ namespace Ogre
         while (!stream->eof())
         {
             GpuConstantDefinition def;
-            String name = readString(stream);
+            const String name = readString(stream);
             // Hmm, deal with trailing information
             if (name.empty())
                 continue;
@@ -360,7 +360,7 @@ namespace Ogre
         size_t align_size = std::min<size_t>(def.elementSize == 3 ? 4 : def.elementSize, 4); // vec3 is 16 byte aligned, which is max
         align_size *= 4; // bytes
 
-        size_t nextAlignedOffset = ((mOffset + align_size - 1) / align_size) * align_size;
+        const size_t nextAlignedOffset = ((mOffset + align_size - 1) / align_size) * align_size;
 
         // abuse logical index to store offset
         if (mOffset + align_size > nextAlignedOffset)
@@ -484,11 +484,11 @@ namespace Ogre
     //---------------------------------------------------------------------
     void GpuSharedParameters::removeConstantDefinition(const String& name)
     {
-        GpuConstantDefinitionMap::iterator i = mNamedConstants.map.find(name);
+        const GpuConstantDefinitionMap::iterator i = mNamedConstants.map.find(name);
         if (i != mNamedConstants.map.end())
         {
-            GpuConstantDefinition& def = i->second;
-            size_t numElems = def.elementSize * def.arraySize;
+            const GpuConstantDefinition& def = i->second;
+            const size_t numElems = def.elementSize * def.arraySize;
 
             for (auto& j : mNamedConstants.map)
             {
@@ -553,7 +553,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     const GpuConstantDefinition& GpuSharedParameters::getConstantDefinition(const String& name) const
     {
-        GpuConstantDefinitionMap::const_iterator i = mNamedConstants.map.find(name);
+        const GpuConstantDefinitionMap::const_iterator i = mNamedConstants.map.find(name);
         if (i == mNamedConstants.map.end())
         {
             OGRE_EXCEPT(Exception::ERR_INVALIDPARAMS,
@@ -594,7 +594,7 @@ namespace Ogre
     //---------------------------------------------------------------------
     template <typename T> void GpuSharedParameters::_setNamedConstant(const String& name, const T* val, uint32 count)
     {
-        GpuConstantDefinitionMap::const_iterator i = mNamedConstants.map.find(name);
+        const GpuConstantDefinitionMap::const_iterator i = mNamedConstants.map.find(name);
         if (i == mNamedConstants.map.end())
             return; // ignore
 
@@ -895,11 +895,11 @@ namespace Ogre
     void GpuProgramParameters::setConstant(size_t index, const float *val, size_t count)
     {
         // Raw buffer size is 4x count
-        size_t rawCount = count * 4;
+        const size_t rawCount = count * 4;
         // get physical index
         assert(mLogicalToPhysical && "GpuProgram hasn't set up the logical -> physical map!");
 
-        size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_FLOAT);
+        const size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_FLOAT);
 
         // Copy
         _writeRawConstants(physicalIndex, val, rawCount);
@@ -909,11 +909,11 @@ namespace Ogre
     void GpuProgramParameters::setConstant(size_t index, const double *val, size_t count)
     {
         // Raw buffer size is 4x count
-        size_t rawCount = count * 4;
+        const size_t rawCount = count * 4;
         // get physical index
         assert(mLogicalToPhysical && "GpuProgram hasn't set up the logical -> physical map!");
 
-        size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_DOUBLE);
+        const size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_DOUBLE);
         // Copy
         _writeRawConstants(physicalIndex, val, rawCount);
     }
@@ -921,11 +921,11 @@ namespace Ogre
     void GpuProgramParameters::setConstant(size_t index, const int *val, size_t count)
     {
         // Raw buffer size is 4x count
-        size_t rawCount = count * 4;
+        const size_t rawCount = count * 4;
         // get physical index
         assert(mLogicalToPhysical && "GpuProgram hasn't set up the logical -> physical map!");
 
-        size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_INT);
+        const size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_INT);
         // Copy
         _writeRawConstants(physicalIndex, val, rawCount);
     }
@@ -933,11 +933,11 @@ namespace Ogre
     void GpuProgramParameters::setConstant(size_t index, const uint *val, size_t count)
     {
         // Raw buffer size is 4x count
-        size_t rawCount = count * 4;
+        const size_t rawCount = count * 4;
         // get physical index
         assert(mLogicalToPhysical && "GpuProgram hasn't set up the logical -> physical map!");
 
-        size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_INT);
+        const size_t physicalIndex = _getConstantPhysicalIndex(index, rawCount, GPV_GLOBAL, BCT_INT);
         // Copy
         _writeRawConstants(physicalIndex, val, rawCount);
     }
@@ -1213,7 +1213,7 @@ namespace Ogre
         {
             if (requestedSize)
             {
-                size_t physicalIndex = mConstants.size();
+                const size_t physicalIndex = mConstants.size();
 
                 // Expand at buffer end
                 mConstants.insert(mConstants.end(), requestedSize*4, 0);
@@ -1227,11 +1227,11 @@ namespace Ogre
 
                 // Set up a mapping for all items in the count
                 size_t currPhys = physicalIndex;
-                size_t count = std::max<size_t>(requestedSize / 4, 1);
+                const size_t count = std::max<size_t>(requestedSize / 4, 1);
 
                 for (size_t logicalNum = 0; logicalNum < count; ++logicalNum)
                 {
-                    GpuLogicalIndexUseMap::iterator it =
+                    const GpuLogicalIndexUseMap::iterator it =
                             mLogicalToPhysical->map.emplace(
                                 logicalIndex + logicalNum,
                                 GpuLogicalIndexUse(currPhys, requestedSize, variability, type)).first;
@@ -1254,11 +1254,11 @@ namespace Ogre
             // check size
             if (indexUse->currentSize < requestedSize)
             {
-                size_t physicalIndex = indexUse->physicalIndex;
+                const size_t physicalIndex = indexUse->physicalIndex;
                 // init buffer entry wasn't big enough; could be a mistake on the part
                 // of the original use, or perhaps a variable length we can't predict
                 // until first actual runtime use e.g. world matrix array
-                size_t insertCount = requestedSize - indexUse->currentSize;
+                const size_t insertCount = requestedSize - indexUse->currentSize;
                 auto insertPos = mConstants.begin();
                 std::advance(insertPos, physicalIndex);
                 mConstants.insert(insertPos, insertCount*4, 0);
@@ -1364,13 +1364,13 @@ namespace Ogre
         }
 
         // strip array extension
-        size_t arrStart = name.back() == ']' ? name.find('[') : String::npos;
+        const size_t arrStart = name.back() == ']' ? name.find('[') : String::npos;
         auto i = mNamedConstants->map.find(arrStart == String::npos ? name : name.substr(0, arrStart));
         if (i == mNamedConstants->map.end() || (i->second.arraySize == 1 && arrStart != String::npos))
         {
             if (throwExceptionIfNotFound)
 			{
-				String knownNames;
+				const String knownNames;
 #if OGRE_DEBUG_MODE
 				// make it easy to catch typo and/or unused shader parameter elimination made by some drivers
 				knownNames = "Known names are: ";
@@ -1468,7 +1468,7 @@ namespace Ogre
         {
             // do not clear variability, indexUse is shared across all instances
 
-            size_t physicalIndex = indexUse->physicalIndex;
+            const size_t physicalIndex = indexUse->physicalIndex;
             // update existing index if it exists
             for (AutoConstantList::iterator i = mAutoConstants.begin();
                  i != mAutoConstants.end(); ++i)
@@ -1552,7 +1552,7 @@ namespace Ogre
         const Affine3* pMatrix;
         size_t m;
         Vector3 vec3;
-        Vector4 vec4;
+        const Vector4 vec4;
         Matrix3 m3;
         Matrix4 scaleM;
         DualQuaternion dQuat;
@@ -2199,10 +2199,10 @@ namespace Ogre
         uint32 offset = 0;
         if(name.back() == ']')
         {
-            size_t start = name.find('[');
+            const size_t start = name.find('[');
             offset = StringConverter::parseInt(name.substr(start + 1, name.size() - start - 2));
             offset = std::min(offset, def->arraySize - 1);
-            size_t type_sz = def->isDouble() ? 8 : ( def->isSampler() ? 1 : 4);
+            const size_t type_sz = def->isDouble() ? 8 : ( def->isSampler() ? 1 : 4);
             offset *= type_sz;
         }
 
@@ -2336,7 +2336,7 @@ namespace Ogre
     void GpuProgramParameters::setNamedConstant(const String& name,
                                                 const int *val, size_t count, size_t multiple)
     {
-        size_t rawCount = count * multiple;
+        const size_t rawCount = count * multiple;
         // look up, and throw an exception if we're not ignoring missing
         const GpuConstantDefinition* def = _findNamedConstantDefinition(name, !mIgnoreMissingParams);
 
@@ -2471,9 +2471,9 @@ namespace Ogre
                 if (newdef)
                 {
                     // Copy data across, based on smallest common definition size
-                    size_t srcsz = olddef.elementSize * olddef.arraySize;
-                    size_t destsz = newdef->elementSize * newdef->arraySize;
-                    size_t sz = std::min(srcsz, destsz);
+                    const size_t srcsz = olddef.elementSize * olddef.arraySize;
+                    const size_t destsz = newdef->elementSize * newdef->arraySize;
+                    const size_t sz = std::min(srcsz, destsz);
                     if (newdef->isFloat() || newdef->isInt() || newdef->isUnsignedInt() || newdef->isBool())
                     {
                         OgreAssert(mConstants.size() >= (newdef->physicalIndex + sz * 4), "Invalid physical index or size");
@@ -2506,7 +2506,7 @@ namespace Ogre
             for (const auto& autoEntry : source.mAutoConstants)
             {
                 // find dest physical index
-                std::map<size_t, String>::iterator mi = srcToDestNamedMap.find(autoEntry.physicalIndex);
+                const std::map<size_t, String>::iterator mi = srcToDestNamedMap.find(autoEntry.physicalIndex);
                 if (mi != srcToDestNamedMap.end())
                 {
                     if (getAutoConstantDefinition(autoEntry.paramType)->dataType == ACDT_REAL)

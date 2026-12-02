@@ -120,7 +120,7 @@ namespace Ogre {
         // Set up a lit base white material
         create("BaseWhite", ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME);
         // Set up an unlit base white material
-        MaterialPtr baseWhiteNoLighting = create("BaseWhiteNoLighting",
+        const MaterialPtr baseWhiteNoLighting = create("BaseWhiteNoLighting",
         ResourceGroupManager::INTERNAL_RESOURCE_GROUP_NAME);
         baseWhiteNoLighting->setLightingEnabled(false);
 
@@ -160,7 +160,7 @@ namespace Ogre {
     unsigned short MaterialManager::_getSchemeIndex(const String& schemeName)
     {
         unsigned short ret = 0;
-        SchemeMap::iterator i = mSchemes.find(schemeName);
+        const SchemeMap::iterator i = mSchemes.find(schemeName);
         if (i != mSchemes.end())
         {
             ret = i->second;
@@ -249,7 +249,7 @@ namespace Ogre {
 			ListenerList& listenerList = it->second;
 			for(auto & i : listenerList)
 			{
-				bool handled = i->afterIlluminationPassesCreated(tech);
+				const bool handled = i->afterIlluminationPassesCreated(tech);
 				if(handled)
 					return;
 			}
@@ -262,7 +262,7 @@ namespace Ogre {
 			ListenerList& listenerList = it->second;
 			for(auto & i : listenerList)
 			{
-				bool handled = i->afterIlluminationPassesCreated(tech);
+				const bool handled = i->afterIlluminationPassesCreated(tech);
 				if(handled)
 					return;
 			}
@@ -278,7 +278,7 @@ namespace Ogre {
 			ListenerList& listenerList = it->second;
 			for(auto & i : listenerList)
 			{
-				bool handled = i->beforeIlluminationPassesCleared(tech);
+				const bool handled = i->beforeIlluminationPassesCleared(tech);
 				if(handled)
 					return;
 			}
@@ -291,7 +291,7 @@ namespace Ogre {
 			ListenerList& listenerList = it->second;
 			for(auto & i : listenerList)
 			{
-				bool handled = i->beforeIlluminationPassesCleared(tech);
+				const bool handled = i->beforeIlluminationPassesCleared(tech);
 				if(handled)
 					return;
 			}
