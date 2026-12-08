@@ -907,18 +907,16 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[2][0],m[2][2]);
                 yAngle = Radian(0.0);  // any angle works
-                xAngle = yAngle - fRmY;
+                xAngle = Math::ATan2(-m[2][0],m[2][2]);
                 return false;
             }
         }
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(-m[2][0],m[2][2]);
             yAngle = Radian(0.0);  // any angle works
-            xAngle = fRpY - yAngle;
+            xAngle = Math::ATan2(m[2][0],m[2][2]);
             return false;
         }
     }
@@ -941,18 +939,16 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[0][1],m[0][0]);
                 zAngle = Radian(0.0);  // any angle works
-                yAngle = zAngle - fRmY;
+                yAngle = Math::ATan2(-m[0][1],m[0][0]);
                 return false;
             }
         }
         else
         {
             // WARNING.  Not a unique solution.
-            Radian fRpY = Math::ATan2(-m[0][1],m[0][0]);
             zAngle = Radian(0.0);  // any angle works
-            yAngle = fRpY - zAngle;
+            yAngle = Math::ATan2(m[0][1],m[0][0]);
             return false;
         }
     }
@@ -1043,9 +1039,8 @@ namespace Ogre
             else
             {
                 // WARNING.  Not a unique solution.
-                Radian fRmY = Math::ATan2(-m[0][1],m[0][2]);
                 xAngle = Radian(0.0);  // any angle works
-                zAngle = xAngle - fRmY;
+                zAngle = Math::ATan2(-m[0][1],-m[0][2]);
                 return false;
             }
         }
