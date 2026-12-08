@@ -184,6 +184,36 @@ TEST(VectorTests, Matrix3QDU)
         EXPECT_FLOAT_EQ(scale[i], -2);
 }
 //--------------------------------------------------------------------------
+TEST(VectorTests, Matrix3EulerGimbalLock)
+{
+    typedef void (Matrix3::*FromEuler)(const Radian&, const Radian&, const Radian&);
+    typedef bool (Matrix3::*ToEuler)(Radian&, Radian&, Radian&) const;
+    const std::pair<FromEuler, ToEuler> orders[] = {
+        {&Matrix3::FromEulerAnglesXYZ, &Matrix3::ToEulerAnglesXYZ},
+        {&Matrix3::FromEulerAnglesXZY, &Matrix3::ToEulerAnglesXZY},
+        {&Matrix3::FromEulerAnglesYXZ, &Matrix3::ToEulerAnglesYXZ},
+        {&Matrix3::FromEulerAnglesYZX, &Matrix3::ToEulerAnglesYZX},
+        {&Matrix3::FromEulerAnglesZXY, &Matrix3::ToEulerAnglesZXY},
+        {&Matrix3::FromEulerAnglesZYX, &Matrix3::ToEulerAnglesZYX}};
+
+    for (size_t o = 0; o < 6; o++)
+    {
+        for (float mid : {90.0f, -90.0f})
+        {
+            // the angles can't be recovered here, but they must give back the same rotation
+            Matrix3 ref, mat;
+            (ref.*orders[o].first)(Degree(30), Degree(mid), Degree(20));
+            Radian a, b, c;
+            EXPECT_FALSE((ref.*orders[o].second)(a, b, c));
+            (mat.*orders[o].first)(a, b, c);
+
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    EXPECT_NEAR(ref[i][j], mat[i][j], 1e-5) << "order " << o << ", middle angle " << mid;
+        }
+    }
+}
+//--------------------------------------------------------------------------
 TEST(VectorTests, TransformBaseArrayLoading)
 {
     typedef TransformBase<3, float> Matrix3x4f;
